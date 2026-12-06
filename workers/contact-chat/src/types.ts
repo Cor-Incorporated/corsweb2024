@@ -18,7 +18,7 @@ export interface Env {
   CONTACT_CC_EMAIL?: string;
   /** カンマ区切りの社内CC宛先。コード側で配列へ正規化する。 */
   CONTACT_CC_EMAILS?: string;
-  /** 任意（secret）。社内向けの問い合わせの知らせを別の 1 通で送る追加の宛先。カンマ区切り。未設定・不正なら何も送らない。 */
+  /** 任意（secret）。社内向けの問い合わせの知らせを別の 1 通で送る追加の宛先。カンマ区切り。未設定、または有効な宛先が 1 件も無いときは何も送らない。 */
   CONTACT_NOTICE_EXTRA_TO?: string;
   CONTACT_FROM_EMAIL: string; // 問い合わせメールの差出人。
   // D1/Queue は本番・Previewで別バインディングを設定する。未設定時は従来の直送経路を維持。
