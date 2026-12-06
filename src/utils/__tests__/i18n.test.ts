@@ -455,7 +455,10 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
       if (locale === 'ja') {
         expect(text, `${locale} ${key}`).toEqual(japaneseCopy[key]);
       } else {
-        expect(pillarsInTextOrder(text, names), `${locale} ${key}`).toEqual(names);
+        const mentioned = pillarsInTextOrder(text, names);
+        // SEO descriptions may omit any or all pillar names. Check the order of those present.
+        const expected = key.startsWith('meta.') ? names.filter((name) => mentioned.includes(name)) : names;
+        expect(mentioned, `${locale} ${key}`).toEqual(expected);
       }
     }
   });
@@ -474,6 +477,9 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
       // V-083 (Appendix A-1, L431) retains this name in the works description.
       expect(description, locale).toEqual('Cor.株式会社の実績紹介。Grift、社外に出さないセキュアな社内環境（ローカルAI等）、AI受託開発・導入支援の分野で業務課題を解決した事例を、課題・設計・実装・運用の軸で掲載しています。AIを使う前の情報設計から伴走します。');
       names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI受託開発・導入支援'.toLowerCase();
+    } else if (locale === 'en') {
+      // The English works description retains the existing name for contract development and adoption support.
+      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI contract development & adoption support'.toLowerCase();
     }
     const expected = names.filter((_, index) => withCases.has(index));
     expect(pillarsInTextOrder(description, names), locale).toEqual(expected);

@@ -1884,19 +1884,19 @@
         "description": "Our own product that extracts verifiable facts from an engineer's development record. It assigns no scores and gives the same result no matter who runs it. Sales teams at recruiting agencies and SES companies can use it to explain why they recommend a candidate, backed by evidence. Hiring teams at companies that build their own software can use the records a candidate chooses to share to see what their work has actually involved."
       },
       {
-        "name": "A secure in-house environment that keeps data inside the company (local AI, etc.) | Use AI while keeping data inside the company.",
+        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI) | Use AI while keeping data inside the company.",
         "description": "For information that is difficult to share outside the company, such as contracts and customer information, we help you create an AI environment that runs internally. We establish internal rules, permissions, logs, responsibilities and procedures for checking the AI. We use cloud AI and local AI according to information sensitivity."
       },
       {
-        "name": "Factory smart glasses | Keep a record of what workers do with their hands.",
+        "name": "Smart Glasses for Factories | Keep a record of what workers do with their hands.",
         "description": "We are developing software for factory smart glasses. We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
       },
       {
-        "name": "In-house enablement and contract development | Build and keep going.",
+        "name": "In-House Enablement and Contract Development | Build and keep going.",
         "description": "We work alongside you from reviewing operations and assessing existing systems through design, implementation and operation, leaving the methods and know-how in-house. If existing systems or SaaS are sufficient, we propose using them without building a new system."
       },
       {
-        "name": "Education & Community | Growing the number of people who build AI in Fukuoka.",
+        "name": "Education and Local Community | Growing the number of people who build AI in Fukuoka.",
         "description": "Through teaching at a vocational school (planned from April 2027), our work as an education partner for an international programming certification, and preparations for a generative AI exhibition in Fukuoka (being planned with Engineer Cafe), we help grow the number of people who drive AI in Kyushu."
       }
     ]
@@ -2211,7 +2211,7 @@
     "questions": [
       {
         "question": "What can we consult Cor.Inc. about?",
-        "answer": "We take inquiries about in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away when you can operate independently. You can also inquire about contract development, our own product Grift, and smart glasses for factories."
+        "answer": "You can ask us about Grift, our own product, or talk with us about secure in-house environments that keep data inside the company (including local AI), smart glasses for factories, in-house enablement and contract development, or education and local community. For in-house enablement, our CEO works alongside you from reviewing operations and assessing existing systems through training staff and setting up your secure in-house environment. We step away when you can operate independently."
       },
       {
         "question": "What is the first step in introducing AI?",
@@ -2330,7 +2330,7 @@
     },
     "works": {
       "title": "Works | Cor.Inc.",
-      "description": "Case studies from Cor.Inc.: business challenges we solved in Grift, a secure in-house environment that keeps data inside the company (local AI, etc.), and AI contract development & adoption support, presented through the problem, design, implementation, and operations. We work with you starting from information design, before AI is even used."
+      "description": "Case studies from Cor.Inc.: business challenges we solved in Grift, secure in-house environments that keep data inside the company (including local AI), and AI contract development & adoption support, presented through the problem, design, implementation, and operations. We work with you starting from information design, before AI is even used."
     },
     "press": {
       "title": "Press releases | Cor.Inc.",
@@ -2765,7 +2765,7 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Company Profile",
-    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away once you can operate independently. Our products include Grift and software for factory smart glasses.",
+    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We develop our own product, Grift, help build secure in-house environments that keep data inside the company (including local AI), and develop our own software for smart glasses for factories. Our work spans in-house enablement and contract development as well as education and local community. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and setting up your secure in-house environment. We step away once you can operate independently.",
     "asOf": "As of December 6, 2026",
     "profileTitle": "Basic Information",
     "profile": [
@@ -2799,7 +2799,7 @@
       },
       {
         "label": "Business",
-        "value": "In-house enablement (review of operations and existing systems, staff training, and secure in-house environments), contracted software development and operations, our own products (Grift and software for factory smart glasses), corporate training and technical advisory."
+        "value": "Grift (our own product); secure in-house environments that keep data inside the company (including local AI); smart glasses for factories (our own software); in-house enablement and contract development (review of operations and assessment of existing systems, staff training, secure environment setup, and software development and operations under contract); education and local community; corporate training and technical advisory."
       },
       {
         "label": "Corporate number",
@@ -2828,25 +2828,25 @@
         "status": "The CLI is available free of charge under the MIT License. We are preparing trials (PoCs) for recruiting agencies, SES (IT staffing) companies and companies that build their own software."
       },
       {
-        "name": "A secure in-house environment that keeps data inside the company (local AI, etc.)",
+        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI)",
         "tagline": "Use AI while keeping data inside the company.",
         "description": "For information that is difficult to share outside the company, such as contracts and customer information, we help you create an AI environment that runs in-house. We also design the internal rules, permissions and logs.",
         "status": "We provide pre-study and assessment and the Self-running foundation build (pilot production rollout). We continue evaluating local AI internally."
       },
       {
-        "name": "Factory smart glasses",
+        "name": "Smart Glasses for Factories",
         "tagline": "Keep a record of what workers do with their hands.",
         "description": "We are developing software for factory smart glasses.",
         "status": "We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
       },
       {
-        "name": "In-house enablement and contract development",
+        "name": "In-House Enablement and Contract Development",
         "tagline": "Build and keep going.",
         "description": "We work alongside you from reviewing operations and assessing existing systems through design, implementation and operation, and leave the methods inside the company.",
         "status": "We support reviewing operations, training staff and building secure in-house environments from planning through handover."
       },
       {
-        "name": "Education & Community",
+        "name": "Education and Local Community",
         "tagline": "Growing the number of people who build AI in Fukuoka.",
         "description": "Through teaching at a vocational school, our work as an education partner for an international programming certification, and preparations for a generative AI exhibition in Fukuoka, we help grow the number of people who drive AI in Kyushu.",
         "status": "The education partner agreement has been signed. Teaching is planned from April 2027, and the exhibition is being planned with Engineer Cafe."
