@@ -1,7 +1,7 @@
 ---
-title: "Cómo elaborar una propuesta de aprobación interna para la adopción de IA | Justificación de la relación costo-beneficio, riesgos y estimaciones"
-description: "Explicamos cómo estructurar el propósito, los KPI, los costos, los riesgos y la justificación de las estimaciones necesarios para obtener la aprobación interna de la adopción de IA. Un artículo dirigido a los responsables que desean explicar la adopción de IA en su empresa."
-summary: "En la documentación de propuesta para la adopción de IA, en lugar de centrarse en «qué puede hacer la IA», se debe partir del problema operativo a resolver, el alcance, los efectos esperados, los riesgos y el plazo para la toma de decisiones. Es fundamental reunir seis elementos —propósito, alcance, KPI, costos, riesgos y la siguiente decisión— y, lejos de ocultar los riesgos, mostrar cómo se gestionarán."
+title: "Cómo elaborar una propuesta de aprobación interna para la adopción de IA | Explicación de la rentabilidad, los riesgos y la justificación del presupuesto"
+description: "Explicamos cómo estructurar el propósito, los KPI, los costos, los riesgos y la base de las estimaciones presupuestarias necesarias para que se apruebe internamente la adopción de IA. Un artículo dirigido a los responsables que necesitan justificar la adopción de IA en su empresa."
+summary: "El documento de aprobación interna para la adopción de IA no debe centrarse en «lo que la IA puede hacer», sino comenzar por el problema de negocio a resolver, el alcance objetivo, los beneficios esperados, los riesgos y el plazo para la toma de decisiones. Es fundamental estructurar los seis elementos clave: propósito, alcance, KPI, costos, riesgos y el siguiente punto de decisión, mostrando cómo se gestionarán los riesgos en lugar de ocultarlos. La mención sobre la aplicación web de asistencia para presupuestos se conserva tal como estaba en el momento de su publicación original."
 pubDate: 2026-06-13
 updatedDate: 2026-11-15
 author: "Terisuke"
@@ -11,72 +11,72 @@ tags: ["稟議", "費用対効果", "AI導入"]
 lang: "es"
 featured: false
 isDraft: false
-translationSourceHash: "29ef0f3e93e446d17a788bbfeed88aa5253376a2e167d514062604997ae4a760"
-translatedAt: "2026-10-29T05:20:00.000Z"
-translationModel: "manual-i18n-sync"
+translationSourceHash: "7fd35fdce81f6ec0dfbb0dd3ac258d5d27ba885b7ffab2c834d2d7e1ce71f7cb"
+translatedAt: "2026-12-06T11:39:41.240Z"
+translationModel: "gemini-3.8-flash"
 ---
 
-Lo que una solicitud de aprobación para adoptar IA debe responder primero no es la explicación técnica. Es «¿por qué hacerlo ahora?», «¿cuánto costará?» y «¿se pueden gestionar los riesgos?». Hace falta un documento que resista una decisión empresarial, no una expectativa.
+Lo primero a lo que se debe responder en una solicitud de aprobación interna (ringi) para la adopción de IA no es a la explicación técnica. Es a: «¿Por qué hacerlo ahora?», «¿Cuánto costará?» y «¿Se pueden gestionar los riesgos?». No se necesita entusiasmo infundado, sino documentación capaz de resistir el juicio empresarial.
 
-> **Nota agregada el 20 de octubre de 2026**
-> En septiembre de 2026, Grift finalizó el suministro de su aplicación web para el soporte de presupuestos y actualmente ha cambiado su orientación hacia una CLI de código abierto ([griftai.org](https://griftai.org)) que extrae hechos verificables del historial de Git de los ingenieros. Las menciones relativas a Grift en este artículo corresponden al contenido vigente en el momento de su publicación. Para consultas sobre presupuestos de desarrollo a medida y desarrollo de IA, las recibimos a través de nuestro [formulario de contacto](/contact?intent=contract-dev) como desarrollo de IA a medida.
+> **Nota adicional del 20 de octubre de 2026**
+> En septiembre de 2026, Grift finalizó la oferta de su aplicación web de asistencia para estimaciones y actualmente ha cambiado su rumbo hacia una CLI de código abierto (OSS) ([griftai.org](https://griftai.org)) que extrae hechos verificables del historial de Git de los ingenieros. Las menciones a Grift en este artículo corresponden al contenido en el momento de su publicación. Las consultas sobre estimaciones para desarrollo por encargo y desarrollo de IA se atienden a través de [Contacto](/contact?intent=contract-dev) como desarrollo de IA por encargo.
 
-La primera versión de este artículo presentaba la aplicación web de Grift para apoyar estimaciones, que se ofrecía entonces. Esa oferta terminó en septiembre de 2026. El Grift CLI actual es otra forma de oferta: ordena hechos comprobables a partir de los registros de desarrollo. Este artículo conserva la forma de pensar la aprobación y actualiza a dónde consultar ahora. El destino actual es el desarrollo de IA por encargo y el apoyo a la adopción.
+En la primera edición de este artículo se presentaba la aplicación web de asistencia para estimaciones de Grift que se ofrecía en aquel momento. Dicho servicio finalizó en septiembre de 2026. La CLI de Grift actual es una modalidad de entrega diferente que organiza hechos verificables a partir de los registros de desarrollo. En este artículo mantenemos el enfoque conceptual para las solicitudes de aprobación interna y actualizamos las vías de consulta actuales. Las consultas actuales se dirigen a servicios de desarrollo de IA por encargo y soporte para su adopción.
 
-La página del servicio es [Infraestructura de IA y desarrollo por encargo](/services/ai-development/).
+La página del servicio es [Construcción de infraestructura de IA y desarrollo de IA por encargo](/services/ai-development/).
 
-La consulta empieza en [contacto](/contact?intent=contract-dev). Esa entrada es distinta de una prueba de Grift.
+Las consultas se gestionan a través de [Contacto](/contact?intent=contract-dev). Es un punto de acceso independiente de las consultas sobre la adopción de prueba de Grift.
 
-En Cor.Inc. consideramos que los documentos de solicitud para la adopción de IA no deben comenzar con «lo que la IA puede hacer». Lo primero que debe plasmarse son los desafíos operativos a resolver, el alcance, los efectos esperados, los riesgos y los plazos de decisión. En las explicaciones internas sobre la adopción de IA, también es fundamental justificar los importes y las horas de trabajo.
+En Cor.Inc. consideramos que la documentación para la solicitud de aprobación interna de la adopción de IA no debe comenzar con «Qué se puede hacer con la IA». Lo primero que se debe redactar es el problema de negocio que se resolverá, el alcance, los efectos previstos, los riesgos y el plazo para la toma de decisiones. En las explicaciones internas para la adopción de IA, también es fundamental respaldar los importes y las horas de trabajo estimadas.
 
-> **Datos objetivos en los que se fundamenta este artículo**
+> **Datos objetivos tomados como premisa en este artículo**
 >
-> - En la encuesta de McKinsey de 2025 (encuesta en línea del 25 de junio al 29 de julio de 2025, 1.993 respuestas en 105 países), si bien el uso de la IA se expande, la mayoría de las organizaciones aún se encuentran en fase de experimentación o piloto, y solo cerca de un tercio ha logrado escalarla.
-> - En la encuesta de marzo de 2026 de la Organización para las Pequeñas y Medianas Empresas (SMRJ), la tasa de adopción de IA en las pymes fue del 20,4 %, y un 18,6 % de las empresas estaba considerando su adopción.
-> - En la página de destino de [Grift](https://griftai.org), se indica que es posible explicar al cliente «por qué tiene este precio» mediante un informe comparativo entre los estándares del mercado y la propuesta propia.
+> - En la encuesta de McKinsey de 2025 (del 25 de junio al 29 de julio de 2025, 1993 encuestados de 105 países; encuesta en línea), si bien el uso de la IA se está expandiendo, muchas organizaciones todavía se encuentran en fase de experimentación o piloto, y solo alrededor de un tercio ha logrado escalar.
+> - En la encuesta de marzo de 2026 de SMRJ (Organización de Pymes y Apoyo Regional de Japón), la tasa de adopción de IA en las pymes fue del 20,4 %, y las empresas que consideraban su adopción representaban el 18,6 %.
+> - En la landing page de [Grift](https://griftai.org) al momento de su publicación, se indicaba que era posible explicar a los clientes «Por qué este precio» mediante informes comparativos entre el estándar del mercado y las propuestas internas. Esto no significa que la landing page actual explique las funciones de estimación.
 
-## Los 6 elementos necesarios en una solicitud de aprobación interna
+## Los 6 elementos necesarios en la documentación de aprobación interna
 
-- Objetivo: qué desafío operativo se va a resolver.
-- Alcance: quién y en qué tareas se va a utilizar.
-- KPI: qué se medirá, como la reducción de tiempo, la mejora de la calidad, la reducción de consultas o la contribución a las ventas.
-- Costos: separar los costos iniciales, los costos mensuales, los costos de operación y los costos de capacitación.
-- Riesgos: estructurar la fuga de información, las respuestas erróneas, los permisos, los aspectos legales y la responsabilidad operativa.
-- Siguiente decisión: cómo se evaluará la continuidad, detención o expansión a los 30 y 90 días.
+- Objetivo: Qué problema de negocio se va a resolver.
+- Alcance: Quién y en qué tareas se utilizará.
+- KPI: Qué se medirá, como tiempo ahorrado, mejora de calidad, reducción de consultas o contribución a los ingresos.
+- Costes: Desglosar costes iniciales, costes mensuales, costes de operación y costes de capacitación.
+- Riesgos: Organizar fugas de información, respuestas erróneas, permisos, aspectos legales y responsabilidades operativas.
+- Siguiente decisión: Cómo se juzgará la continuidad, interrupción o ampliación tras 30 y 90 días.
 
-Una solicitud que carece de estos 6 elementos no es un documento para tomar decisiones de inversión, sino un mero material explicativo sobre la IA.
+Una solicitud de aprobación que carezca de estos seis elementos no es un documento para la decisión de inversión, sino un mero material explicativo de la IA.
 
-## No evalúe la relación costo-beneficio solo por el «tiempo ahorrado»
+## No evalúe la rentabilidad únicamente por el «tiempo ahorrado»
 
-El efecto de adoptar IA no se reduce únicamente al ahorro de tiempo de trabajo. La velocidad en la presentación de propuestas, la calidad en la toma de decisiones, la eliminación de la dependencia de personas específicas, la transparencia en las explicaciones a los clientes y la acumulación de conocimiento también son cruciales.
+El efecto de adoptar IA no radica solo en la reducción de las horas de trabajo. También son importantes la velocidad de las propuestas, la calidad del juicio, la eliminación de la dependencia de personas específicas, la transparencia en las explicaciones a los clientes y la acumulación de conocimiento.
 
-Por ejemplo, en las tareas de elaboración de presupuestos, no solo se reduce el tiempo de confección, sino que la capacidad de demostrar fundamentos basados en proyectos anteriores y precios de mercado eleva la calidad de las negociaciones comerciales. Esto también es fundamental para evitar la competencia de precios. No todo el tiempo ahorrado se convierte en menos gasto en efectivo. El esfuerzo y el coste de comprobar y operar también van en la misma tabla.
+Por ejemplo, en las tareas de estimación, no solo se reduce el tiempo de elaboración, sino que el poder mostrar fundamentos basados en proyectos anteriores y precios de mercado eleva la calidad de las negociaciones comerciales. Esto también es crucial para evitar guerras de precios. No todo el tiempo ahorrado se traduce necesariamente en una reducción de los desembolsos de efectivo. Las horas de trabajo y los costes dedicados a la verificación y la operación también deben incluirse en la misma tabla.
 
-## Riesgos que deben incluirse en la solicitud y sus métodos de gestión
+## Riesgos a incluir en la solicitud de aprobación y sus métodos de gestión
 
-Cuanto más empeño pone un responsable en sacar adelante la adopción de IA, más tiende a evitar plasmar los riesgos. Sin embargo, quienes toman las decisiones detienen precisamente aquellas propuestas en las que no se vislumbran los riesgos. La gestión de la información, las respuestas erróneas, los permisos, los registros (logs), las explicaciones a los clientes y la capacitación interna deben definirse de antemano.
+Cuanto más empeño tiene un responsable en lograr la aprobación de la adopción de IA, menos desea redactar los riesgos. Sin embargo, quienes toman las decisiones detienen con mayor probabilidad aquellas propuestas cuyos riesgos no son visibles. Se debe plasmar primero la gestión de la información, las respuestas erróneas, los permisos, los registros (logs), las explicaciones a los clientes y la capacitación interna.
 
-En la solicitud de aprobación de IA, lo importante no es ocultar los riesgos, sino mostrar cómo se van a gestionar. La política de seguridad de Cor. también expone la filosofía de operar combinando niveles de confidencialidad, herramientas de IA autorizadas, un registro de seguridad mínimo y un sistema de respuesta ante incidentes. En Cor.Inc. acompañamos el desarrollo de capacidades internas, desde la revisión de procesos hasta la construcción de un entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.).
+En una solicitud de aprobación para la adopción de IA, la clave no es ocultar los riesgos, sino demostrar cómo se gestionarán. En la política de seguridad de Cor., también se plantea el enfoque de operar combinando niveles de confidencialidad, herramientas de IA aprobadas, registros de seguridad mínimos y una estructura de respuesta a incidentes. En Cor.Inc., como soporte a la internalización, acompañamos desde la revisión de los procesos operativos hasta la construcción de entornos internos seguros que no transfieren datos al exterior (como IA local).
 
 ## Preguntas frecuentes
 
 ### P. ¿Qué es lo primero que se debe escribir en una solicitud de aprobación para adoptar IA?
 
-En lugar de las funciones de la IA, lo primero son los desafíos operativos a resolver, el alcance, los KPI, los costos, los riesgos y los plazos de decisión.
+No son las funciones de la IA, sino el problema de negocio a resolver, el alcance, los KPI, los costes, los riesgos y el plazo para la toma de decisiones.
 
-### P. ¿Cómo se debe demostrar la relación costo-beneficio?
+### P. ¿Cómo se debe demostrar la rentabilidad?
 
-Estructure los KPI no solo mediante el tiempo ahorrado, sino también a través de la velocidad en las propuestas, la mejora de la calidad, la eliminación de la dependencia de personas específicas, la reducción de consultas y la transparencia en las explicaciones a los clientes.
+No solo mediante el tiempo ahorrado, sino organizando como KPI aspectos como la velocidad de las propuestas, la mejora de calidad, la eliminación de la dependencia de personas específicas, la reducción de consultas y la transparencia en las explicaciones al cliente.
 
-### P. ¿Qué se necesita para justificar los fundamentos de un presupuesto?
+### P. ¿Qué se necesita para fundamentar una estimación?
 
-Se requiere documentación que organice los requisitos funcionales, el desglose de horas de trabajo, proyectos similares, precios de mercado, la trayectoria del equipo y los factores de riesgo, de modo que pueda explicar por qué se alcanza dicho importe.
+Se requiere documentación capaz de explicar por qué se llega a ese importe, organizando los requisitos funcionales, el desglose de horas de trabajo, proyectos similares, precios de mercado, el historial de resultados del equipo y los factores de riesgo.
 
 ## Materiales de referencia
 
 Las cifras se basan en materiales públicos verificados a fecha del 20 de junio de 2026.
 
-- [McKinsey: The State of AI: Global Survey 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025): encuesta en línea del 25 de junio al 29 de julio de 2025. 1.993 respuestas en 105 países. El 88 % utiliza IA con regularidad en al menos una tarea, cerca de un tercio la escala, el 23 % escala agentes de IA y el 39 % se encuentra en fase de experimentación.
-- [SMRJ: Encuesta sobre la situación del uso y aprovechamiento de la IA y afines en las pymes (marzo de 2026)](https://www.smrj.go.jp/research_case/questionnaire/fbrion0000002pjw-att/202603_AI_point.pdf): tasa de adopción de IA en pymes del 20,4 %, consideración de adopción del 18,6 %, uso de IA generativa en el 82,6 % de las empresas con IA ya adoptada, y la mayor adopción se concentró en los departamentos de administración y gestión general.
-- [Página de destino de Grift](https://griftai.org/): en la página de entonces se confirmó el cotejo del historial de GitHub con los precios de mercado, entrevistas asistidas por IA de 5 a 10 sesiones, informes comparativos y estudios de mercado que entonces estaban en versión alfa. No describe la oferta actual.
-- [Sitio web de Cor.: Seguridad](https://cor-jp.com/security/): se confirmó el enfoque *local-first*, el registro mínimo, los niveles de confidencialidad, la política de uso de IA y el ISMS (con certificación obtenida en noviembre de 2026; alcance: «Desarrollo y operación de software por encargo»).
+- [McKinsey: The State of AI: Global Survey 2025](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025) - Encuesta en línea del 25 de junio al 29 de julio de 2025. 1993 encuestados en 105 países. El 88 % utiliza IA de forma habitual en al menos una tarea, cerca de un tercio ha escalado, el 23 % ha escalado agentes de IA y el 39 % se encuentra en fase de experimentación.
+- [SMRJ: Encuesta sobre la situación real de la utilización de IA y tecnologías afines en pequeñas y medianas empresas (marzo de 2026)](https://www.smrj.go.jp/research_case/questionnaire/fbrion0000002pjw-att/202603_AI_point.pdf) - Tasa de adopción de IA en pymes del 20,4 %, consideración de adopción del 18,6 %, uso de IA generativa en empresas que ya han adoptado IA del 82,6 %; el área con mayor adopción fueron los departamentos de asuntos generales y administración.
+- [LP de Grift](https://griftai.org/) - Se verificó en la LP al momento de su publicación la contrastación de resultados de GitHub con precios de mercado, 5 a 10 sesiones de entrevistas con IA, informes comparativos y estudios de mercado que en aquel momento estaban en fase alfa. No describe la modalidad de oferta actual.
+- [Sitio web de Cor.: Seguridad](https://cor-jp.com/security/) - Se verificaron el enfoque "local-first", registros mínimos, niveles de confidencialidad, política de uso de IA e ISMS (certificación obtenida en noviembre de 2026; el alcance es «Desarrollo de software por encargo y operación»).

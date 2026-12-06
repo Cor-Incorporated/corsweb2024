@@ -1,35 +1,35 @@
 ---
-title: "Engineer Cafe Navigator — Logro de OSS de soporte en recepción mediante IA de voz multilingüe"
-description: "Presentamos el caso de éxito del desarrollo como OSS de un agente de recepción con IA de voz multilingüe para el Fukuoka City Engineer Cafe, desarrollado con una arquitectura multiagente."
+title: "Engineer Cafe Navigator — Caso de éxito en OSS: soporte de recepción mediante IA de voz multilingüe"
+description: "Presentamos el caso de desarrollo de un agente de recepción con IA de voz multilingüe para el Engineer Cafe de la ciudad de Fukuoka, implementado con una arquitectura multiagente y publicado como código abierto (OSS)."
 category: "ai-contract"
 tags: ["IA de voz", "Multiagente", "RAG", "OSS", "Soporte multilingüe"]
 publishedAt: 2026-07-02
 updatedAt: 2026-10-23
-summary: "Hemos desarrollado un agente de IA de voz multilingüe que da soporte a la recepción del Fukuoka City Engineer Cafe mediante una arquitectura multiagente, y lo hemos publicado como OSS bajo la licencia ISC."
+summary: "Desarrollamos un agente de IA de voz multilingüe con arquitectura multiagente para atender la recepción del Engineer Cafe de la ciudad de Fukuoka, publicado como OSS bajo la licencia ISC."
 isDraft: false
 featured: true
 lang: "es"
-translationSourceHash: "4442ebd47cb08d3af1237b352e40f2010c433dbf42ec369dd2a828051ac75421"
-translatedAt: "2026-10-23T06:30:27.903Z"
+translationSourceHash: "919e45d17fcb09829d8609ebe6ca300f7081caed88e0dacdae69c5ea3d8854b0"
+translatedAt: "2026-12-06T11:43:35.304Z"
 translationModel: "gemini-3.8-flash"
 ---
 
-## Desafíos
+## El desafío
 
-El Engineer Cafe de la ciudad de Fukuoka recibe a una gran diversidad de visitantes, tanto de Japón como del extranjero. Las consultas son muy variadas y abarcan desde los horarios de apertura hasta las instalaciones y la información sobre eventos, siendo habitual la atención a visitantes internacionales. Si bien se consideraba fundamental que el personal respondiera a cada persona con dedicación, la carga de atender a los nuevos visitantes se fue acumulando, lo que generó la preocupación de que los propios usuarios no pudieran acceder de inmediato a la información que necesitaban.
+El Engineer Cafe de la ciudad de Fukuoka recibe a una gran variedad de visitantes, tanto de Japón como del extranjero. Las consultas abarcan un amplio abanico de temas —como horarios de apertura, instalaciones e información sobre eventos—, y la atención a visitantes internacionales es una tarea cotidiana. Aunque se consideraba prioritario que el personal siguiera respondiendo a cada persona con atención y esmero, la carga acumulada de atender a los nuevos visitantes era cada vez mayor, lo que generaba el problema de que los propios usuarios no pudieran acceder de inmediato a la información que buscaban.
 
-## Enfoque
+## El enfoque
 
-En Cor., decidimos desde un principio no optar por una estructura que se limitara a enviar la pregunta tal cual a un único LLM para devolver una respuesta. El diseño divide a agentes especializados según funciones específicas —como orientación, horarios de apertura, eventos y memoria de conversación—, coordinados por un agente de enrutamiento. Consideramos que, al evitar delegar la respuesta por completo y permitir el seguimiento de qué agente tomó cada decisión y de qué manera, sería posible consolidar tanto la compatibilidad multilingüe como la precisión de las indicaciones. Asimismo, con el propósito de devolver a la sociedad un sistema perfeccionado con el uso real, se estableció la política de publicarlo como OSS (licencia ISC).
+En Cor., decidimos desde el principio no adoptar una arquitectura que se limitara a enviar la pregunta tal cual a un único LLM para devolver una respuesta. El diseño divide agentes especializados según su función —como orientación general, horarios de atención, eventos o memoria de conversación— y sitúa un componente de enrutamiento que los coordina. Consideramos que, al evitar delegar la respuesta por completo y optar por una estructura donde sea posible rastrear qué agente tomó cada decisión y de qué manera, podríamos perfeccionar tanto la precisión de la información como el soporte multilingüe. Asimismo, con el propósito de devolver a la sociedad los mecanismos perfeccionados a través del uso real, establecimos la política de publicarlo como software de código abierto (OSS) bajo la licencia ISC.
 
 ## Implementación
 
-El frontend se desarrolló con Next.js 15, implementando una interfaz de usuario tipo quiosco con un personaje 3D VRM. El backend es un sistema multiagente basado en la arquitectura LangGraph Supervisor, en el que colabora un grupo de agentes especializados en enrutamiento, información de instalaciones, horarios de atención, información de eventos y memoria de conversación, entre otros. Para la base de datos se adoptó Supabase (PostgreSQL + pgvector), diseñando un RAG multilingüe (un mecanismo que permite a la IA consultar documentos internos, entre otros) que hace posible utilizar directamente la base de conocimiento en japonés para responder preguntas en otros idiomas. Para el reconocimiento y la síntesis de voz se utilizó Google Cloud. En cuanto a la calidad, se implementó un control de evaluación mediante RAGAS (un marco de evaluación de la calidad de respuestas RAG) y se avanzó en el desarrollo registrando ADR (registros de decisiones arquitectónicas). También se trabajó en el diseño de la memoria de conversación a corto y largo plazo.
+El frontend se desarrolló con Next.js 15, ofreciendo una interfaz de usuario de tipo quiosco con un personaje 3D en formato VRM. El backend cuenta con una arquitectura multiagente basada en LangGraph Supervisor, en la que colabora un conjunto de agentes especializados en tareas como enrutamiento, información de las instalaciones, horarios de atención, eventos y memoria de conversación. Para la base de datos se adoptó Supabase (PostgreSQL + pgvector), diseñando un sistema de RAG multilingüe (un mecanismo que permite a la IA consultar documentos internos, entre otros) que permite utilizar la base de conocimientos en japonés directamente para consultas en otros idiomas. El reconocimiento y la síntesis de voz se implementaron con Google Cloud. En cuanto a la calidad, se establecieron filtros de evaluación mediante RAGAS (un marco de evaluación de la calidad de respuestas RAG) y el desarrollo avanzó registrando los ADR (registros de decisiones de arquitectura). También se trabajó en el diseño de la memoria conversacional tanto a corto como a largo plazo.
 
 - Repositorio: [github.com/terisuke/engineer-cafe-navigator](https://github.com/terisuke/engineer-cafe-navigator)
-- Arquitectura: Next.js 15 + LangGraph Supervisor + Supabase(pgvector) + Google Cloud STT/TTS
-- Garantía de calidad: control de evaluación con RAGAS, desarrollo guiado por ADR
+- Arquitectura: Next.js 15 + LangGraph Supervisor + Supabase (pgvector) + Google Cloud STT/TTS
+- Garantía de calidad: Filtros de evaluación con RAGAS, desarrollo guiado por ADR
 
 ## Resultados
 
-Gracias a Engineer Cafe Navigator, los visitantes ahora pueden consultar información sobre las instalaciones, los horarios de apertura y los eventos en varios idiomas. Su envergadura alcanza las 182.368 líneas, 1.506 commits y 8 colaboradores (incluido el personal oficial de Engineer Cafe, según mediciones de git a fecha de junio de 2026), de los cuales la tasa de contribución de Cor. es del 87,7% (medición real de git). Al haberse publicado como código abierto (OSS), se ha establecido una estructura en la que las mejoras continúan también con la participación de la comunidad. Consideramos que el hecho de no haberse limitado a crear algo que simplemente funcionara, sino haber diseñado una arquitectura de producción que abarca desde el enrutamiento y la búsqueda hasta la evaluación, ha sido clave para su funcionamiento estable actual.
+Gracias a Engineer Cafe Navigator, los visitantes ahora pueden consultar en múltiples idiomas sobre la guía de las instalaciones, los horarios de atención y la información de los eventos. El proyecto cuenta con una escala de 182.368 líneas, 1.506 commits y 8 contribuidores (incluido el personal oficial del Engineer Cafe, mediciones reales de Git a junio de 2026), de los cuales la tasa de contribución de Cor. es del 87,7% (medición real de Git). Al publicarse como OSS, se ha consolidado una estructura en la que las mejoras continúan, involucrando también a la comunidad. Consideramos que haber construido una arquitectura de producción que integra el enrutamiento, la recuperación y la evaluación —en lugar de conformarse simplemente con hacer que algo funcione— es lo que hace posible su funcionamiento estable en la actualidad.

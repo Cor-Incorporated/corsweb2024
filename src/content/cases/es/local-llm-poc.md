@@ -1,40 +1,40 @@
 ---
-title: "Construcción de la base para operar por cuenta propia (implantación piloto en producción): su primera operación, en producción"
-description: "Presentamos cómo se desarrolla la construcción de la base para operar por cuenta propia (implantación piloto en producción): cuando el estudio previo y la evaluación confirman que es realmente necesaria, la primera operación se pone en producción en un máximo de 3 meses."
+title: "Construcción de infraestructura autónoma (implementación piloto en producción) — Ponemos en producción su primer proceso empresarial"
+description: "Presentamos el enfoque de construcción de infraestructura autónoma (implementación piloto en producción), diseñado para poner en producción un primer proceso empresarial en un máximo de 3 meses, enfocado en aquellas tareas cuya necesidad se haya determinado con certeza tras la evaluación previa."
 category: "local-llm"
-tags: ["IA local", "Implantación piloto en producción", "Entorno interno seguro", "Apoyo a la internalización"]
+tags: ["IA local", "Implementación piloto en producción", "Entorno interno seguro", "Apoyo a la internalización"]
 publishedAt: 2026-07-02
 updatedAt: 2026-10-23
-summary: "Hay datos confidenciales y no se puede enviar todo a la IA en la nube, pero igualmente hace falta un sistema para usar IA dentro de la empresa. Cuando el estudio previo y la evaluación confirman que es necesario, se empieza por poner la primera operación en producción: una construcción de la base para operar por cuenta propia de hasta 3 meses."
+summary: "Existen datos confidenciales que no pueden exponerse por completo a la IA en la nube, pero aun así se requiere un mecanismo para aprovechar la IA internamente. Para los casos en que la evaluación previa confirme su necesidad, ofrecemos la construcción de una infraestructura autónoma de hasta 3 meses, comenzando por la puesta en producción de un primer proceso de negocio."
 relatedSlugs: ["confidential-data-ai-assessment"]
 isDraft: false
 featured: false
 lang: "es"
-translationSourceHash: "5f1bbdd4df5bbb98d57051cee668a22c5ab5ce3245f823811446a21c119eacd3"
-translatedAt: "2026-10-23T06:31:08.203Z"
+translationSourceHash: "676eb29fde9394f481a113d24275a46ce0a9cc9d4f7df07e7eee7b980bbc1687"
+translatedAt: "2026-12-06T11:44:11.555Z"
 translationModel: "gemini-3.8-flash"
 ---
 
-## Desafíos
+## El desafío
 
-Existen operaciones que manejan datos confidenciales y no es posible enviar todo a la IA en la nube. Por otro lado, resulta difícil determinar por cuenta propia si una IA local, que opera en el entorno propio sin enviar datos al exterior, realmente puede ser de utilidad en las operaciones de la empresa. Cada vez recibimos más consultas de este tipo. Cuando se habla de una PoC (prueba de concepto), a menudo se tiende a «crear y dar por terminado», y se escucha con frecuencia en el mercado que, aunque se logró algo funcional, al final no se pudo avanzar hacia la implementación en producción.
+Existen operaciones que manejan datos confidenciales y en las que resulta inviable enviar toda la información a una IA en la nube. Al mismo tiempo, las empresas a menudo no pueden determinar por sí solas si una IA local —que opera en sus propias instalaciones sin enviar datos al exterior— resultará verdaderamente útil para sus procesos de negocio. Cada vez recibimos más consultas de este tipo. Cuando se habla de pruebas de concepto (PoC), con frecuencia terminan siendo proyectos de «crear y descartar», y es habitual escuchar casos en los que se logró algo funcional, pero nunca se pudo avanzar hacia la implementación en producción.
 
-## Enfoque
+## Nuestro enfoque
 
-Cor. no realiza PoC desechables (pruebas de concepto). Solo cuando ambas partes juzgan, tras el estudio previo y la evaluación, que es realmente necesario, acotamos el trabajo a la primera operación de mayor prioridad y construimos un sistema que funcione en producción. Diseñamos bajo la premisa de usar la IA en la nube y la IA local según el nivel de confidencialidad de la información, sin decantarnos de antemano por una sola.
+En Cor. no realizamos pruebas de concepto descartables. Únicamente cuando ambas partes determinamos con certeza su necesidad a través de una investigación y evaluación previas, nos enfocamos en una primera operación de alta prioridad y creamos un sistema que funcione en entornos de producción. No nos limitamos a elegir de antemano entre IA en la nube o IA local; diseñamos la solución sobre la premisa de combinarlas y utilizarlas según el nivel de confidencialidad de la información gestionada.
 
 ## Implementación
 
-A lo largo de un período de hasta 3 meses, avanzamos con el siguiente flujo de trabajo:
+En un plazo máximo de 3 meses, avanzamos con el siguiente proceso:
 
-- Organización de la operación objetivo (la primera operación)
+- Organización y definición del proceso objetivo (la primera operación)
 - Diseño del tratamiento de los datos (límites de entrada, permisos de acceso, registros de operaciones y aprobación humana)
 - Construcción del entorno de producción
-- Acuerdo sobre cómo medir el efecto y su medición
-- Definición de reglas de operación y traspaso a las personas responsables dentro de la empresa
+- Definición acordada de métricas de impacto y medición
+- Establecimiento de normativas operativas y transferencia a los responsables internos
 
-Con base en lo organizado en el estudio previo y la evaluación, decidimos qué operación se pone primero en producción y su alcance.
+A partir de los puntos analizados durante la investigación y evaluación previas, determinamos la primera operación y el alcance que se pondrán en producción.
 
 ## Resultados
 
-Al finalizar el período de hasta 3 meses, la primera operación funciona en producción y las personas responsables dentro de la empresa pueden seguir operándola y mejorándola. Para ampliar a otros departamentos u operaciones, se pasa al despliegue en toda la empresa y la ampliación (cotización individual según los requisitos). Cor. continúa realizando verificaciones con IA local y aprovecha esa experiencia acumulada también en la construcción en producción. La tarifa parte de 3,7 millones de yenes (sin impuestos), con un período de hasta 3 meses.
+Al término del plazo máximo de 3 meses, la primera operación estará funcionando en producción y los responsables internos estarán en condiciones de continuar con su operación y mantenimiento. Si se desea extender la solución a otros departamentos u operaciones, se avanza hacia el despliegue a nivel corporativo y la ampliación de áreas (cotización individual según los requerimientos). Cor. realiza verificaciones continuas de IA local, aplicando esta experiencia acumulada directamente en la construcción de entornos de producción. Las tarifas comienzan a partir de 3,7 millones de yenes (impuestos no incluidos), con una duración máxima de 3 meses.
