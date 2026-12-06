@@ -420,7 +420,18 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     expect(names).toEqual(pillarNames(locale));
   });
 
-  it.each(LOCALES)('locale %s lists every pillar in order in the FAQ, meta, company profile and company lead', (locale) => {
+  // V-006, V-019, V-033, V-035, V-041, V-044 specify the Japanese copy verbatim.
+  const japaneseCopy: Record<string, string> = {
+    'faq.questions[0].answer': '内製化支援のご相談をお受けしています。業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、自社で自走できるようになったら手を離します。受託開発や、自社プロダクトのGrift、工場向けスマートグラスについてもご相談いただけます。',
+    'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、体制、事業内容、情報セキュリティの状況を載せています。',
+    'meta.home.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、お客さまが自社で自走できるようになったら手を離します。製造業をはじめとする中小企業を、福岡から全国に支援しています。',
+    'meta.home.ogDescription': '業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、自社で自走できるようになったら手を離します。福岡発・全国対応の開発ファームです。',
+    'meta.about.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。ミッション・ビジョン・バリュー、Cor.が負う4つの責任、代表の歩みを載せています。',
+    'companyPage.profile.business.value': '内製化支援（業務の見直しと既存システムの見極め、社員の教育、セキュアな社内環境の構築）、ソフトウエアの受託開発および運用、自社プロダクト（Grift、工場向けスマートグラスのソフトウェア）の開発、企業研修・技術顧問',
+    'companyPage.lead': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、お客さまが自社で自走できるようになったら手を離します。自社プロダクトとして、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
+  };
+
+  it.each(LOCALES)('locale %s uses the expected wording in the FAQ, meta and company profile', (locale) => {
     const t = getTranslations(locale);
     const names = pillarNames(locale).map((name) => name.toLowerCase());
     const texts = {
@@ -429,11 +440,17 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
       'meta.home.description': t.meta.home.description,
       'meta.home.ogDescription': t.meta.home.ogDescription,
       'meta.about.description': t.meta.about.description,
-      'companyPage.profile[4].value': t.companyPage.profile[4].value,
+      [locale === 'ja' ? 'companyPage.profile.business.value' : 'companyPage.profile[4].value']: locale === 'ja'
+        ? t.companyPage.profile.find(({ label }) => label === '事業内容')?.value ?? ''
+        : t.companyPage.profile[4].value,
       'companyPage.lead': t.companyPage.lead,
     };
     for (const [key, text] of Object.entries(texts)) {
-      expect(pillarsInTextOrder(text, names), `${locale} ${key}`).toEqual(names);
+      if (locale === 'ja') {
+        expect(text, `${locale} ${key}`).toEqual(japaneseCopy[key]);
+      } else {
+        expect(pillarsInTextOrder(text, names), `${locale} ${key}`).toEqual(names);
+      }
     }
   });
 
@@ -446,8 +463,14 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     }
     const withCases = new Set(categories.map((category) => CASE_CATEGORY_PILLAR[category]));
     const names = pillarNames(locale).map((name) => name.toLowerCase());
+    const description = getTranslations(locale).meta.works.description;
+    if (locale === 'ja') {
+      // V-083 (Appendix A-1, L431) retains this name in the works description.
+      expect(description, locale).toEqual('Cor.株式会社の実績紹介。Grift、社外に出さないセキュアな社内環境（ローカルAI等）、AI受託開発・導入支援の分野で業務課題を解決した事例を、課題・設計・実装・運用の軸で掲載しています。AIを使う前の情報設計から伴走します。');
+      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI受託開発・導入支援'.toLowerCase();
+    }
     const expected = names.filter((_, index) => withCases.has(index));
-    expect(pillarsInTextOrder(getTranslations(locale).meta.works.description, names), `${locale}`).toEqual(expected);
+    expect(pillarsInTextOrder(description, names), locale).toEqual(expected);
   });
 });
 
