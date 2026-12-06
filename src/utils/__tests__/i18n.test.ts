@@ -385,7 +385,7 @@ describe('works / news / press keys required by every locale (#313)', () => {
   });
 });
 
-// ADR-0022: 事業の柱は5本。トップ（services2026）・会社概要・FAQ・meta で同じ並び・同じ言い回しにする。
+// ADR-0022: 事業は5つ（内製化支援が軸）。トップ（services2026）・会社概要・FAQ・meta で同じ並び・同じ言い回しにする。
 // 柱の名前の正本は companyPage.business[].name。文中では小文字になる言語があるため大小は区別しない。
 describe('business pillars keep one order and wording (ADR-0022)', () => {
   const pillarNames = (locale: Locale) =>

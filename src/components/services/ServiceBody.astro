@@ -19,7 +19,7 @@ import LbText from '../common/LbText.astro';
 // /services/<slug>（ja）と /[lang]/services/<slug>（非ja）で共有する、サービスのページの本体（ADR-0024）。
 // どんな業務がよくなるか → 業種ごとのよくあるテーマ → 止まっているところ → 言葉 → 進め方 → 手元に残るもの →
 // 費用 → 実績 → ほかのサービス → 最後に 1 か所だけ相談の CTA。
-// 技術の言葉（ローカルLLM・PoC など）で始めない（読み手はエンジニアではない決裁者。ADR-0024 の 2）。サービス名は見出しの上の小さなラベルにする。
+// 技術の言葉（ローカルAI・自走基盤構築 など）で始めない（読み手はエンジニアではない決裁者。ADR-0024 の 2）。サービス名は見出しの上の小さなラベルにする。
 // 以前はヘッダーの「サービス」から intent 付きの問い合わせページへ直行していた。読んでから Cloudia へつなぐ。
 interface Props {
   serviceKey: ServiceKey;
@@ -27,7 +27,7 @@ interface Props {
 
 type Term = { term: string; description: string };
 type Step = { title: string; description: string };
-// 診断と PoC には「手元に残るもの」「そのあと」があり、AI受託にはない（サイトに書いた事実がないため作らない）
+// 診断と自走基盤構築には「手元に残るもの」「そのあと」があり、AI受託にはない（サイトに書いた事実がないため作らない）
 type ServiceCopy = {
   catch: string;
   lead: string;

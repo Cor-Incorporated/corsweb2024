@@ -13,12 +13,12 @@ const t = getTranslations(currentLocale);
 // ハードウェアAIは開発・実証の準備段階で紹介ページが無いため、リンクを付けない（null）。
 const SERVICE_HREFS: (string | null)[] = [
   getGriftUrl('/', { intent: 'grift-team-beta', source: 'services-reframed' }), // Grift
-  getServiceUrl(getServicePage('serviceLocalLlm'), currentLocale), // ローカルLLM・セキュアAI → PoC のページ
+  getServiceUrl(getServicePage('serviceLocalLlm'), currentLocale), // セキュアな社内環境（ローカルAI等） → 自走基盤構築のページ
   null, // ハードウェアAI
   getServiceUrl(getServicePage('serviceAiDev'), currentLocale), // AI受託開発・導入支援 → AI基盤構築・AI受託のページ
-  getLocalizedUrl('/company', currentLocale), // 教育・地域 → 会社概要（事業の柱）
+  getLocalizedUrl('/company', currentLocale), // 教育・地域 → 会社概要（5つの事業）
 ];
-// カード全体のリンクとは別に置く、同じ柱のもう 1 つの入口。ローカルLLM・セキュアAI の柱には、PoC の前の診断がある。
+// カード全体のリンクとは別に置く、同じ柱のもう 1 つの入口。セキュアな社内環境（ローカルAI等）の柱には、自走基盤構築の前の診断がある。
 const SUB_LINKS: ({ name: string; href: string } | null)[] = [
   null,
   { name: t.nav.serviceAssessment, href: getServiceUrl(getServicePage('serviceAssessment'), currentLocale) },
