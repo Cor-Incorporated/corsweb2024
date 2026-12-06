@@ -16,6 +16,7 @@ export const CONTACT_LOG_EVENTS = [
   'notification_queue_unconfigured',
   'notification_enqueue_failed',
   'email_send_failed',
+  'extra_notice_send_failed',
   'unhandled',
   'retention_cleanup_failed',
   'notification_failed',

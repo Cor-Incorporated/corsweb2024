@@ -8,13 +8,14 @@ import {
   MAX_CONVERSATION_EXCERPT_LEN,
 } from './validate';
 import { documentReplyLanguage } from './document-request';
+import { logContactFailure } from './log';
 
 // --- メール送信プロバイダ抽象化 ---
 // 既定実装は Resend API。将来 SendGrid / SES 等を足すときは EmailProvider を実装するだけ。
 // replyTo: 問い合わせ者のメール（担当者が「返信」で直接顧客に届くようにする）。
 export interface EmailProvider {
   send(
-    to: string,
+    to: string | readonly string[],
     from: string,
     subject: string,
     text: string,
@@ -36,7 +37,7 @@ class ResendProvider implements EmailProvider {
   constructor(private readonly apiKey: string) {}
 
   async send(
-    to: string,
+    to: string | readonly string[],
     from: string,
     subject: string,
     text: string,
@@ -110,7 +111,11 @@ export function getInternalCcRecipients(env: Env): string[] {
   const configured = env.CONTACT_CC_EMAILS?.trim()
     || env.CONTACT_CC_EMAIL?.trim()
     || DEFAULT_INTERNAL_CC.join(',');
-  return [...new Set(configured.split(',').map((address) => address.trim().toLowerCase()).filter(isValidEmail))];
+  return normalizeRecipients(configured.split(','));
+}
+
+function normalizeRecipients(addresses: string[]): string[] {
+  return [...new Set(addresses.map((address) => address.trim().toLowerCase()).filter(isValidEmail))];
 }
 
 // 件名: 分類・intent を含め、社内でトリアージしやすくする。
@@ -217,14 +222,32 @@ export async function sendInquiryEmail(
   inquiry: NormalizedInquiry,
   receiptId: string,
 ): Promise<EmailSendResult> {
-  return provider.send(
+  const primaryArgs = [
     env.CONTACT_TO_EMAIL || 'cloudia@cor-jp.com',
     env.CONTACT_FROM_EMAIL,
     buildSubject(inquiry),
     `受付番号: ${receiptId}\n\n${buildBody(inquiry)}`,
     inquiry.email, // reply_to: isValidEmail 済みの単一アドレス
     getInternalCcRecipients(env),
-  );
+  ] as const;
+  const result = await provider.send(...primaryArgs);
+  if (!env.CONTACT_NOTICE_EXTRA_TO || result?.deliveryStatus !== 'accepted') return result;
+
+  const [to, from, subject, text, , cc] = primaryArgs;
+  const primaryTo = to.trim().toLowerCase();
+  const extraTo = normalizeRecipients(
+    env.CONTACT_NOTICE_EXTRA_TO.split(',').filter((address) => !/[\r\n]/.test(address)),
+  ).filter((address) => address !== primaryTo && !cc.includes(address));
+  if (!extraTo.length) return result;
+
+  try {
+    const extraResult = await provider.send(extraTo, from, subject, text);
+    if (extraResult?.deliveryStatus === 'accepted') return result;
+  } catch {
+    // Log only the fixed event code below.
+  }
+  logContactFailure('extra_notice_send_failed');
+  return result;
 }
 
 /** 社内情報・分類・会話本文を含めない、問い合わせ者本人向けの受付確認本文。 */

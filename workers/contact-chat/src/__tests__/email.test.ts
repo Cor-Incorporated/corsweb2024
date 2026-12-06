@@ -6,6 +6,7 @@ import {
   getEmailProvider,
   getConversationExcerptText,
   getInternalCcRecipients,
+  sendDocumentRequestEmail,
   sendInquiryEmail,
   sendReceiptEmail,
 } from '../email';
@@ -240,6 +241,113 @@ describe('sendInquiryEmail — Resend 呼び出し（fetchモック）', () => {
     expect(body).not.toContain('genuine');
     expect(body).not.toContain('source: internal');
     expect(body).not.toContain('contract-dev');
+  });
+});
+
+describe('sendInquiryEmail with CONTACT_NOTICE_EXTRA_TO', () => {
+  const noticeInquiry = { ...inquiry, name: 'Example Contact', email: 'visitor@example.test' };
+  const receiptId = 'COR-TEST';
+  const env = {
+    RESEND_API_KEY: 're_test',
+    CONTACT_TO_EMAIL: 'internal@example.test',
+    CONTACT_CC_EMAILS: 'copy@example.test',
+    CONTACT_FROM_EMAIL: 'sender@example.test',
+  } as Env;
+  const extra = 'extra@example.test';
+  const extraEnv = { ...env, CONTACT_NOTICE_EXTRA_TO: extra };
+  const accepted = { messageId: 'original-id', deliveryStatus: 'accepted' } as const;
+  const primaryArgs = [
+    env.CONTACT_TO_EMAIL,
+    env.CONTACT_FROM_EMAIL,
+    '[genuine][contract-dev] お問い合わせ: Example Contact',
+    `受付番号: ${receiptId}\n\n${buildBody(noticeInquiry)}`,
+    noticeInquiry.email,
+    ['copy@example.test'],
+  ];
+
+  it.each([undefined, '', '  ', 'invalid, contaminated@example.test\r\n'])('keeps the original call for %j', async (setting) => {
+    const send = vi.fn().mockResolvedValue(accepted);
+    await expect(sendInquiryEmail({ ...env, CONTACT_NOTICE_EXTRA_TO: setting } as Env, { send }, noticeInquiry, receiptId))
+      .resolves.toBe(accepted);
+    expect(send.mock.calls).toEqual([primaryArgs]);
+  });
+
+  it('sends a separate Resend payload with only the extra To and the original content', async () => {
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response('{"id":"original-id"}'))
+      .mockResolvedValueOnce(new Response('{"id":"extra-id"}'));
+    vi.stubGlobal('fetch', fetchMock);
+    const result = getEmailProvider(extraEnv);
+    if (!result.ok) throw new Error('provider should be available');
+
+    await expect(sendInquiryEmail(extraEnv, result.provider, noticeInquiry, receiptId)).resolves.toEqual(accepted);
+    const [to, from, subject, body, reply_to, cc] = primaryArgs;
+    expect(fetchMock.mock.calls.map(([, init]) => JSON.parse(init?.body as string))).toEqual([
+      { to, from, subject, text: body, reply_to, cc },
+      { to: [extra], from, subject, text: body },
+    ]);
+  });
+
+  it('normalizes multiple recipients and removes invalid addresses and the original recipients', async () => {
+    const send = vi.fn().mockResolvedValue(accepted);
+    const configuredEnv = {
+      ...env,
+      CONTACT_NOTICE_EXTRA_TO: ' EXTRA@EXAMPLE.TEST , second@example.test, extra@example.test, bad,\r\ninvalid@example.test, INTERNAL@example.test, copy@example.test',
+    };
+    await sendInquiryEmail(configuredEnv, { send }, noticeInquiry, receiptId);
+    expect(send.mock.calls).toEqual([
+      primaryArgs,
+      [[extra, 'second@example.test'], ...primaryArgs.slice(1, 4)],
+    ]);
+  });
+
+  it.each(['throw', 'reject', 'failure result'])('preserves the original result on extra send %s', async (failure) => {
+    const details = `${extra} ${noticeInquiry.name} ${noticeInquiry.message}`;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const send = vi.fn().mockResolvedValueOnce(accepted);
+    if (failure === 'throw') send.mockImplementationOnce(() => { throw new Error(details); });
+    else if (failure === 'reject') send.mockRejectedValueOnce(new Error(details));
+    else send.mockResolvedValueOnce({ ok: false, error: details });
+
+    await expect(sendInquiryEmail(extraEnv, { send }, noticeInquiry, receiptId)).resolves.toBe(accepted);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(log.mock.calls).toEqual([['contact-chat:extra_notice_send_failed']]);
+  });
+
+  it('sends the extra notice only after the original succeeds on retry', async () => {
+    const error = new Error('original send failed');
+    const send = vi.fn().mockRejectedValueOnce(error).mockResolvedValue(accepted);
+
+    await expect(sendInquiryEmail(extraEnv, { send }, noticeInquiry, receiptId)).rejects.toBe(error);
+    expect(send.mock.calls).toEqual([primaryArgs]);
+
+    await expect(sendInquiryEmail(extraEnv, { send }, noticeInquiry, receiptId)).resolves.toBe(accepted);
+    expect(send.mock.calls).toEqual([primaryArgs, primaryArgs, [[extra], ...primaryArgs.slice(1, 4)]]);
+  });
+
+  it('leaves document notices and visitor receipts on their original routes', async () => {
+    const send = vi.fn().mockResolvedValue(accepted);
+    const document = {
+      name: noticeInquiry.name,
+      email: noticeInquiry.email,
+      company: noticeInquiry.company,
+      industry: '',
+      documentId: 'test-document',
+      consentVersion: 'test-version',
+      receiptId,
+    };
+
+    await sendDocumentRequestEmail(extraEnv, { send }, document);
+    expect(send).toHaveBeenCalledExactlyOnceWith(
+      env.CONTACT_TO_EMAIL, env.CONTACT_FROM_EMAIL, `[資料請求] 受付 ${receiptId}`,
+      expect.any(String), document.email, ['copy@example.test'],
+    );
+    send.mockClear();
+
+    await sendReceiptEmail(extraEnv, { send }, noticeInquiry, receiptId);
+    expect(send).toHaveBeenCalledExactlyOnceWith(
+      noticeInquiry.email, env.CONTACT_FROM_EMAIL, expect.any(String), buildReceiptBody(noticeInquiry, receiptId),
+    );
   });
 });
 
