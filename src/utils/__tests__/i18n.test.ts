@@ -434,15 +434,21 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
   it.each(LOCALES)('locale %s uses the expected wording in the FAQ, meta and company profile', (locale) => {
     const t = getTranslations(locale);
     const names = pillarNames(locale).map((name) => name.toLowerCase());
+    const businessLabels = {
+      en: 'Business',
+      zh: '业务内容',
+      ko: '사업 내용',
+      es: 'Actividad',
+    };
     const texts = {
       'faq.questions[0].answer': t.faq.questions[0].answer,
       'meta.company.description': t.meta.company.description,
       'meta.home.description': t.meta.home.description,
       'meta.home.ogDescription': t.meta.home.ogDescription,
       'meta.about.description': t.meta.about.description,
-      [locale === 'ja' ? 'companyPage.profile.business.value' : 'companyPage.profile[4].value']: locale === 'ja'
+      'companyPage.profile.business.value': locale === 'ja'
         ? t.companyPage.profile.find(({ label }) => label === '事業内容')?.value ?? ''
-        : t.companyPage.profile[4].value,
+        : t.companyPage.profile.find(({ label }) => label === businessLabels[locale])?.value ?? '',
       'companyPage.lead': t.companyPage.lead,
     };
     for (const [key, text] of Object.entries(texts)) {
