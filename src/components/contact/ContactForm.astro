@@ -1,5 +1,6 @@
 ---
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+import { consultationOptionValue } from '../../config/contact';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
 
@@ -80,7 +81,7 @@ const incomingSource = Astro.url.searchParams.get('source') || 'corsweb-contact-
             <option value="">{t.contact.form.fields.consultationTypePlaceholder}</option>
             {
               t.contact.form.fields.consultationOptions.map((option) => (
-                <option value={option}>{option}</option>
+                <option value={consultationOptionValue(option)}>{option}</option>
               ))
             }
           </select>

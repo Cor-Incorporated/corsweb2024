@@ -51,7 +51,7 @@ A los 30 días, más que un ROI perfecto, lo que se determina es si se trata de 
 - Gestión de riesgos: si existen normativas para respuestas erróneas, fuga de información, derechos de propiedad y explicaciones a clientes.
 - Inversión para la siguiente fase: cuánto se invertirá tras la PoC y qué resultados se persiguen.
 
-Una PoC que a los 90 días no permite tomar estas decisiones adolece de un diseño inicial deficiente. La adopción de IA no consiste en «crear algo que funcione», sino en «crear las bases para continuar». En Cor.Inc., al implementar desarrollo de IA a medida, consultoría y formación en IA, así como LLM locales e IA segura, diseñamos la PoC no como una mera verificación técnica, sino como una validación orientada a generar resultados empresariales.
+Una PoC que a los 90 días no permite tomar estas decisiones adolece de un diseño inicial deficiente. La adopción de IA no consiste en «crear algo que funcione», sino en «crear las bases para continuar». En Cor.Inc. prescindimos de las pruebas de concepto (PoC) descartables. Solo cuando el estudio previo y la evaluación confirman que hace falta desarrollar, acompañamos la puesta en producción del primer proceso.
 
 ## Preguntas frecuentes
 

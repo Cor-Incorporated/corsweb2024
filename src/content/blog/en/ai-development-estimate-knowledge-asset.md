@@ -25,7 +25,7 @@ The first edition of this article introduced the Grift estimation-support web ap
 
 The service page is [AI infrastructure and contract development](/services/ai-development/).
 
-Inquiries start from [contact](/contact?intent=contract-dev). That entrance is separate from a Grift trial (PoC).
+Inquiries start from [contact](/contact?intent=contract-dev). That entrance is separate from a Grift trial.
 
 At Cor.Inc., we believe that an estimate is not just a calculation of an amount, but a foundation for building trust with clients. The question is not whether a quote is cheap or expensive, but whether you can explain *why* it costs that much. If you cannot answer that, business negotiations turn into mere price haggling.
 

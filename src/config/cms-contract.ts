@@ -135,7 +135,7 @@ export const blogCategoryOptions = [
 /** ADR-0014 の CONTACT_INTENTS と同じ並び。表示名は管理画面用。 */
 export const blogCtaIntentOptions = [
   { label: '機密データAI活用診断', value: 'confidential-ai-assessment' },
-  { label: 'ローカルLLM / AI基盤PoC', value: 'local-llm-poc' },
+  { label: '自走基盤構築（パイロット本番導入）', value: 'local-llm-poc' },
   { label: 'Grift（テスト導入・CLI）', value: 'grift-team-beta' },
   { label: 'Grift（旧・有料トライアル）', value: 'grift-paid-trial' },
   { label: '見積監査（旧）', value: 'estimate-audit' },

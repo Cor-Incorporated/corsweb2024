@@ -136,11 +136,17 @@ describe('5 言語の文言', () => {
       }
     });
 
-    it(`${locale}: 価格を載せていない（ADR-0024: サービスのページの価格は代表の判断待ち）`, () => {
-      // 通貨の記号（¥100k など）と、数字のあとの通貨（30万円・300万日元・30만 엔・100 yen など）。FAQ の書き方を拾う
-      const PRICE = /[¥￥$€₩]|\d[\d,.]*\s*(?:万|千|만|천|k|M)?\s*(?:円|日元|엔|yen|JPY)/i;
-      const text = JSON.stringify([t.servicePages, SERVICE_KEYS.map((key) => t.meta[key])]);
-      expect(text.match(PRICE)?.[0] ?? null).toBeNull();
+    it(`${locale}: 正本 V4 の事前調査と自走基盤構築の価格を掲載する`, () => {
+      const amounts: Record<string, [string, string]> = {
+        ja: ['30万円（税別）', '370万円〜（税別）'],
+        en: ['¥300,000 (excluding tax)', '¥3,700,000 (excluding tax)'],
+        zh: ['30万日元（不含税）', '370万日元起（不含税）'],
+        ko: ['30만 엔(세금 별도)', '370만 엔부터(세금 별도)'],
+        es: ['300.000 yenes (sin impuestos)', '3.700.000 yenes (sin impuestos)'],
+      };
+      for (const amount of amounts[locale]) {
+        expect(t.servicePages.common.costNote).toContain(amount);
+      }
     });
   }
 });

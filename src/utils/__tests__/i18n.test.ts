@@ -517,7 +517,7 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   const griftAudienceTexts = (locale: Locale) => {
     const t = getTranslations(locale);
     return {
-      'faq.questions[6].answer': t.faq.questions[6].answer,
+      'faq.questions[8].answer': t.faq.questions[8].answer,
       'griftBridge.description': t.griftBridge.description,
       'griftBridge.note': t.griftBridge.note,
       'services2026.items[0].description': t.services2026.items[0].description,
@@ -537,7 +537,7 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   it('says the hiring team reads only what the candidate shares (ja)', () => {
     const t = getJaTranslations();
     const hiringSentences = {
-      'faq.questions[6].answer': t.faq.questions[6].answer,
+      'faq.questions[8].answer': t.faq.questions[8].answer,
       'griftBridge.description': t.griftBridge.description,
       'services2026.items[0].description': t.services2026.items[0].description,
     };

@@ -136,7 +136,7 @@ describe('industry source on the contact worker', () => {
     }, '198.51.100.61'), env);
     const localBody = await local.json() as { reply: string };
     expect(localBody.reply).toContain('学生・生徒の実データ');
-    expect(localBody.reply).toContain('手元の機械で試す');
+    expect(localBody.reply).toContain('社内で完結する環境で動かす');
 
     const unknown = await worker.fetch(post('/api/contact/chat/start', {
       start: true,

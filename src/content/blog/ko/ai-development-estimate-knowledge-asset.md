@@ -25,7 +25,7 @@ translationModel: "manual-i18n-sync"
 
 서비스 페이지는 [AI 기반 구축·AI 수탁](/services/ai-development/)입니다.
 
-상담은 [문의하기](/contact?intent=contract-dev)에서 진행합니다. Grift 테스트 도입(PoC) 상담과는 다른 입구입니다.
+상담은 [문의하기](/contact?intent=contract-dev)에서 진행합니다. Grift 테스트 도입 상담과는 다른 입구입니다.
 
 Cor.주식회사는 견적을 단순한 금액 계산이 아닌, 고객과의 신뢰 구축 과정이라고 생각합니다. 저렴한지 비싼지가 아니라 "왜 이 금액인지"를 설명할 수 있는가. 이 질문에 답하지 못하면 상담은 가격 흥정으로 변질되고 맙니다.
 

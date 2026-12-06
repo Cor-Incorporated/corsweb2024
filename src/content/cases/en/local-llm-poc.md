@@ -1,11 +1,11 @@
 ---
-title: "Local LLM / AI Infrastructure PoC — Providing the Data You Need to Decide"
-description: "An introduction to our 3-month PoC service, designed to gather the evidence needed to decide on production deployment for operations that cannot share confidential data with external AI."
+title: "Self-running foundation build (pilot production rollout) — Running Your First Operation in Production"
+description: "An introduction to our self-running foundation build (pilot production rollout), in which the first operation, once the pre-study and assessment confirm it is truly needed, goes live in production within three months at most."
 category: "local-llm"
-tags: ["Local LLM", "PoC", "Secure AI", "AI Infrastructure"]
+tags: ["Local AI", "Pilot production rollout", "Secure in-house environment", "In-house capability building"]
 publishedAt: 2026-07-02
 updatedAt: 2026-10-23
-summary: "You have confidential data and cannot send everything to cloud AI, yet you cannot determine on your own whether a local LLM is truly viable for your operations. This 3-month PoC takes you from that state to having the necessary materials to make a confident decision on production deployment."
+summary: "You have confidential data and cannot send everything to cloud AI, yet you still need a way to use AI inside your company. When the pre-study and assessment confirm it is needed, we start by running your first operation in production: a self-running foundation build of up to three months."
 relatedSlugs: ["confidential-data-ai-assessment"]
 isDraft: false
 featured: false
@@ -17,24 +17,24 @@ translationModel: "gemini-3.8-flash"
 
 ## Challenges
 
-Many businesses handle confidential data and cannot send everything to cloud-based AI. At the same time, companies often cannot determine on their own whether a local LLM—run on-premise without letting data leave the company—can truly be used for their actual operations. We receive an increasing number of consultations like this. Proof of Concept (PoC) projects also tend to end once built; it is common to hear of cases where a working prototype was created, but the project ultimately never moved forward to production.
+Many businesses handle confidential data and cannot send everything to cloud-based AI. At the same time, companies often cannot determine on their own whether a local AI—run on-premise without letting data leave the company—can truly be used for their actual operations. We receive an increasing number of consultations like this. Proof of Concept (PoC) projects also tend to end once built; it is common to hear of cases where a working prototype was created, but the project ultimately never moved forward to production.
 
 ## Our Approach
 
-What Cor. aims for in a PoC is not a "working demo," but "having all the necessary materials to decide whether to move to production." Rather than committing exclusively to either cloud AI or a local LLM, we design under the premise of using the right tool in the right place according to the confidentiality of the information handled. We strictly adhere to the stance that building something is never the goal in itself.
+Cor. does not run throwaway Proof of Concept (PoC) projects. Only when both sides judge, through the pre-study and assessment, that it is truly needed, we narrow down to the highest-priority first operation and build something that runs in production. We design on the premise of using cloud AI and local AI according to the confidentiality of the information handled, rather than committing to either one.
 
 ## Implementation
 
-Over a three-month period, we proceed through the following phases:
+Over a period of up to three months, we proceed through the following phases:
 
-- Defining target operations
+- Organizing the target operation (the first operation)
 - Designing data handling (input boundaries, access permissions, operation logs, human approval)
-- Building the test environment
-- Setting evaluation metrics and conducting measurements
-- Determining whether to proceed to production
+- Building the production environment
+- Agreeing on how to measure the effect, and measuring it
+- Setting operating rules and handing over to your in-house owners
 
-If findings have already been organized through an assessment (Confidential Data AI Utilization Assessment), we narrow down the scope of the PoC based on those results.
+Based on what was organized in the pre-study and assessment, we decide which operation to run in production first and its scope.
 
 ## Deliverables
 
-At the end of three months, you will have the materials needed to decide whether to move forward with production. If results are favorable, we will proceed to production development and operation/maintenance (quoted individually based on requirements). If not, we believe that deciding "not to proceed at this time" is also a valuable takeaway as an outcome of the PoC. Cor. continuously validates local LLMs and applies these accumulated insights to the design of our PoC projects. Pricing starts from 3 million yen for 3 months (varying depending on challenges and scope).
+At the end of the period of up to three months, your first operation runs in production and your in-house owners can keep operating and improving it. To extend to other departments or operations, we move on to company-wide rollout and expansion (quoted individually based on requirements). Cor. keeps validating local AI and applies that accumulated experience to production builds as well. The fee is from JPY 3,700,000 (excluding tax), for a period of up to three months.

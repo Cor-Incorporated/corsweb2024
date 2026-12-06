@@ -25,7 +25,7 @@ La primera versión de este artículo presentaba la aplicación web de Grift par
 
 La página del servicio es [Infraestructura de IA y desarrollo por encargo](/services/ai-development/).
 
-La consulta empieza en [contacto](/contact?intent=contract-dev). Esa entrada es distinta de una prueba (PoC) de Grift.
+La consulta empieza en [contacto](/contact?intent=contract-dev). Esa entrada es distinta de una prueba de Grift.
 
 En Cor.Inc. consideramos que una estimación no es un simple cálculo de importes, sino la construcción de confianza con el cliente. No se trata de si es barato o caro, sino de si se puede explicar "por qué tiene este importe". Si no se puede responder a esto, la negociación comercial se convierte en un simple regateo de precios.
 

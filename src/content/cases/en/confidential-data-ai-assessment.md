@@ -21,7 +21,7 @@ Contracts, meeting minutes, customer information, price quotes, and internal kno
 
 ## Our Approach
 
-At Cor., we value the philosophy of "designing the information to be handled before using AI." We do not jump straight into building. Information comes with varying levels of confidentiality; it is divided into what can be sent to external cloud AIs and what should be handled by local LLMs running on-premises without letting data leave the company. We begin by organizing this distinction together. If the assessment leads to the conclusion that "it is better not to build yet," we will communicate that conclusion with complete impartiality.
+At Cor., we value the philosophy of "designing the information to be handled before using AI." We do not jump straight into building. Information comes with varying levels of confidentiality; it is divided into what can be sent to external cloud AIs and what should be handled by local AI running on-premises without letting data leave the company. We begin by organizing this distinction together. If the assessment leads to the conclusion that "it is better not to build yet," we will communicate that conclusion with complete impartiality.
 
 ## Implementation
 
@@ -30,14 +30,14 @@ The assessment proceeds according to the following flow:
 - Understanding operations and pain points through on-site interviews
 - Investigating existing workflows and taking inventory of tasks that can be automated with AI
 - Classifying data to be handled (organizing confidentiality levels)
-- Segmenting between cloud AI and local LLMs
+- Segmenting between cloud AI and local AI
 - Outlining risks (based on four design perspectives: input boundaries, access permissions, operation logs, and human approval)
-- Formulating a policy on whether to proceed to a PoC
+- Planning whether to proceed to the Self-running foundation build (pilot production rollout)
 
 Rather than starting with technical discussions, we prioritize articulating what should be handled and how.
 
 ## Deliverables
 
-Upon completion of the assessment, you will receive documentation you can use for subsequent decisions. The contents of this documentation include an inventory of candidate tasks for AI adoption, classification and handling policies for data, risks and mitigation policies, and a proposed direction should you decide to proceed with a PoC.
+When the assessment is complete, you have material for your next decision: an inventory of workflows where AI might be useful, a classification of data and how to handle it, risks and mitigations, and a proposed approach if you proceed to the Self-running foundation build (pilot production rollout). If we judge that evaluation requires it, we build a working MVP (a prototype for assessment) to check the facts. The MVP is outside production use and delivery.
 
-Following the assessment, there are three options: proceed to a local LLM/AI platform PoC (from 3 million yen for 3 months, varying depending on the challenges and scope), proceed directly to small-scale full implementation, or decide not to build anything for now. Whichever path you choose, the assessment is designed to serve as material that helps you determine your next step. The fee is approximately 100,000 to 300,000 yen (varying depending on the challenges and scope).
+After the assessment there are three options: proceed to the Self-running foundation build (pilot production rollout) (from ¥3.7M, excluding tax, up to three months), use existing systems or SaaS without building anything new, or decide to defer the build. Whichever you choose, the assessment helps you decide your next step. The fee is ¥300k (excluding tax), up to one month.

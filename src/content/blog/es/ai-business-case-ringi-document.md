@@ -25,7 +25,7 @@ La primera versión de este artículo presentaba la aplicación web de Grift par
 
 La página del servicio es [Infraestructura de IA y desarrollo por encargo](/services/ai-development/).
 
-La consulta empieza en [contacto](/contact?intent=contract-dev). Esa entrada es distinta de una prueba (PoC) de Grift.
+La consulta empieza en [contacto](/contact?intent=contract-dev). Esa entrada es distinta de una prueba de Grift.
 
 En Cor.Inc. consideramos que los documentos de solicitud para la adopción de IA no deben comenzar con «lo que la IA puede hacer». Lo primero que debe plasmarse son los desafíos operativos a resolver, el alcance, los efectos esperados, los riesgos y los plazos de decisión. En las explicaciones internas sobre la adopción de IA, también es fundamental justificar los importes y las horas de trabajo.
 
@@ -56,7 +56,7 @@ Por ejemplo, en las tareas de elaboración de presupuestos, no solo se reduce el
 
 Cuanto más empeño pone un responsable en sacar adelante la adopción de IA, más tiende a evitar plasmar los riesgos. Sin embargo, quienes toman las decisiones detienen precisamente aquellas propuestas en las que no se vislumbran los riesgos. La gestión de la información, las respuestas erróneas, los permisos, los registros (logs), las explicaciones a los clientes y la capacitación interna deben definirse de antemano.
 
-En la solicitud de aprobación de IA, lo importante no es ocultar los riesgos, sino mostrar cómo se van a gestionar. La política de seguridad de Cor. también expone la filosofía de operar combinando niveles de confidencialidad, herramientas de IA autorizadas, un registro de seguridad mínimo y un sistema de respuesta ante incidentes. En Cor.Inc. ofrecemos cobertura desde el apoyo en la adopción de IA hasta el diseño de LLM locales y sistemas seguros de IA.
+En la solicitud de aprobación de IA, lo importante no es ocultar los riesgos, sino mostrar cómo se van a gestionar. La política de seguridad de Cor. también expone la filosofía de operar combinando niveles de confidencialidad, herramientas de IA autorizadas, un registro de seguridad mínimo y un sistema de respuesta ante incidentes. En Cor.Inc. acompañamos el desarrollo de capacidades internas, desde la revisión de procesos hasta la construcción de un entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.).
 
 ## Preguntas frecuentes
 

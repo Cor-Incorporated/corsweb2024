@@ -24,10 +24,10 @@
     "titleSuffix": " | Cor.Inc. Noticias"
   },
   "homeHero": {
-    "kicker": "Más allá de lo imaginado, lo construimos contigo.",
-    "title": "IA para el día a día,<br />lista para usar con tranquilidad.",
-    "subtitle": "Revisar contratos, atender consultas, buscar en documentos internos. <br class='sm:hidden' />Cor.Inc., en Fukuoka, comprueba dónde puede ayudar la IA, incluso en tareas con información que no puede salir al exterior, y te acompaña desde el diseño hasta la operación.<br />Cuando conviene, también proponemos «aún no construirlo».",
-    "primaryCta": "Consultar diagnóstico de IA con datos confidenciales",
+    "kicker": "Desde Fukuoka, apoyamos a pymes de todo Japón, comenzando por las manufactureras, a desarrollar capacidades internas.",
+    "title": "<span class='nowrap'>Respondemos a su determinación y le guiamos hacia la autonomía.</span><br /><span class='nowrap'>Cor., la firma de desarrollo especializada en internalización.</span>",
+    "subtitle": "La dirección le acompaña desde la revisión de los procesos y la evaluación de los sistemas existentes hasta la formación del personal y la construcción de un entorno interno seguro.<br />La información que no puede salir de la empresa, como contratos y registros de inspección, se utiliza en un entorno interno seguro (IA local, etc.).<br />Nos retiramos cuando el cliente puede operar por su cuenta.",
+    "primaryCta": "Contactar",
     "secondaryCta": "Ver nuestros proyectos",
     "trustBadges": [
       {
@@ -36,7 +36,7 @@
       },
       {
         "id": "engineer-cafe",
-        "label": "Desarrollamos y operamos la recepción con IA multilingüe del Engineer Cafe"
+        "label": "Desarrollamos la recepción con IA multilingüe del Engineer Cafe"
       },
       {
         "id": "fukuoka",
@@ -51,8 +51,13 @@
   },
   "homeChallenges": {
     "eyebrow": "Tu desafío",
-    "title": "Ordenamos contigo el trabajo atascado, empezando por la razón por la que se detuvo.",
+    "title": "Consultas sobre capacidades internas y desarrollo de sistemas",
     "items": [
+      {
+        "title": "Queremos encontrar registros de inspección y planos sin sacarlos de la empresa",
+        "description": "Organizamos los registros dispersos en Excel y equipos personales y creamos un canal interno que responde preguntas sobre procedimientos y registros de calidad.",
+        "link": "/industries/manufacturing"
+      },
       {
         "title": "Usar IA sin que los datos confidenciales salgan al exterior",
         "description": "Diseñamos cómo usar, según la importancia de cada información, IA que no la saca al exterior y herramientas de IA aprobadas por tu empresa.",
@@ -79,8 +84,8 @@
         "link": "/industries/construction"
       },
       {
-        "title": "Llevar el desarrollo con IA dentro de tu equipo",
-        "description": "Desde la estrategia de uso de la IA hasta la formación interna y la organización del desarrollo, avanzamos junto a tu equipo.",
+        "title": "Queremos gestionar el desarrollo internamente",
+        "description": "Revisamos juntos los procesos y sistemas existentes, formamos al personal y establecemos cómo desarrollar. Nos retiramos cuando la empresa pueda operar por su cuenta.",
         "link": "/blog/ai-driven-development-workflow"
       }
     ]
@@ -91,7 +96,7 @@
     "description": "Grift es nuestro producto propio que extrae hechos verificables del historial de desarrollo de un ingeniero (historial de git). Los equipos comerciales de agencias de selección y empresas de SES (cesión de ingenieros) pueden usarlo para explicar, con evidencias, por qué recomiendan a un candidato. Los responsables de contratación de empresas que desarrollan su propio software pueden usar los registros que el propio candidato comparte para comprobar en qué ha consistido realmente su trabajo.",
     "cta": "Ver cómo funciona Grift",
     "ctaGithub": "Ver Grift CLI en GitHub",
-    "note": "Grift CLI se publica de forma gratuita como software de código abierto con licencia MIT. Atendemos consultas de agencias de selección, empresas de SES y empresas que desarrollan su propio software sobre pruebas piloto (PoC).",
+    "note": "Grift CLI se publica de forma gratuita como software de código abierto con licencia MIT. Atendemos consultas de agencias de selección, empresas de SES y empresas que desarrollan su propio software sobre pruebas piloto.",
     "promises": [
       {
         "title": "Sin puntuaciones",
@@ -115,18 +120,18 @@
   },
   "proof": {
     "eyebrow": "Evidencia",
-    "title": "Mostramos nuestra trayectoria y nuestras medidas de seguridad de forma que puedas comprobarlas.",
+    "title": "Casos de preparación de datos y desarrollo de recepción con IA",
     "description": "En cada caso puedes leer en orden el reto, el diseño, la implementación y la operación.",
     "items": [
       {
         "id": "engineer-cafe",
         "title": "Recepción con IA multilingüe del Engineer Cafe",
-        "body": "Para el Engineer Cafe de la ciudad de Fukuoka, desarrollamos Engineer Cafe Navigator, un sistema de recepción con IA de voz multilingüe, y lo publicamos como código abierto (en funcionamiento)."
+        "body": "Para el Engineer Cafe de la ciudad de Fukuoka, desarrollamos Engineer Cafe Navigator, un sistema de recepción con IA de voz multilingüe, y lo publicamos como código abierto."
       },
       {
         "id": "legacy-migration",
-        "title": "Migración a la nube de un sistema central con unos 25 años de uso",
-        "body": "Empezando por una investigación que separa hechos de hipótesis, trasladamos por etapas a la nube la base de datos central de una institución educativa."
+        "title": "Migración de datos centrales de un centro de formación profesional",
+        "body": "Bajo la empresa desarrolladora principal, trabajamos unos ocho meses en la plataforma de datos de un centro de formación profesional, organizando los datos dispersos y consolidándolos en la nube."
       },
       {
         "id": "isms",
@@ -143,7 +148,7 @@
   },
   "securityTrust": {
     "eyebrow": "Seguridad",
-    "title": "Respondemos con diseño a las dudas sobre el manejo de datos confidenciales.",
+    "title": "Proteger con responsabilidad lo que se debe proteger.",
     "description": "Datos de entrada, permisos de acceso, registros de operación, aprobación humana, reglas de borrado y responsables de la operación. Resolvemos en el diseño, una por una, las dudas sobre el manejo de datos confidenciales.",
     "items": [
       "Revisamos contratos, IA, información personal y la operación de ISMS junto con nuestro asesor legal. El alcance del ISMS es «Desarrollo y operación de software por encargo».",
@@ -154,19 +159,19 @@
   },
   "finalCta": {
     "title": "Empecemos por revisar la información que manejas.",
-    "description": "Desde ordenar el reto hasta implementar y operar la IA, te acompañamos de principio a fin como empresa de implementación de IA de Fukuoka.",
+    "description": "La dirección acompaña todo el proceso, desde revisar las operaciones hasta desarrollar junto al personal y retirarse.",
     "items": [
       {
         "intent": "confidential-ai-assessment",
-        "label": "Consultar diagnóstico de IA con datos confidenciales",
-        "audience": "Si aún no tienes requisitos definidos",
-        "price": "Unos ¥100k - ¥300k"
+        "label": "Contactar",
+        "audience": "Para quienes quieren empezar revisando sus procesos y decidiendo si conviene desarrollar",
+        "price": "¥300k (sin impuestos, hasta 1 mes)"
       },
       {
         "intent": "local-llm-poc",
-        "label": "Consultar PoC de LLM local / IA segura",
-        "audience": "Si quieres probar la IA con datos que no pueden salir al exterior",
-        "price": "Desde ¥3M por 3 meses"
+        "label": "Consultar sobre IA local",
+        "audience": "Para quienes necesitan tratar datos que no pueden salir de la empresa con IA que funciona internamente",
+        "price": "Desde ¥3,7M (sin impuestos, hasta 3 meses)"
       },
       {
         "intent": "grift-team-beta",
@@ -176,12 +181,14 @@
       }
     ],
     "founderLead": "Usar la tecnología para hacer llegar lo que las palabras solas no logran transmitir. Por qué fundamos Cor.Inc. lo contamos en la historia de nuestro fundador.",
-    "founderCta": "Lee la historia de nuestro fundador"
+    "founderCta": "Lee la historia de nuestro fundador",
+    "promiseLead": "Pedimos a los clientes que inviertan y tomen decisiones, y Cor. asume cuatro compromisos: proponer cuándo no desarrollar y mostrar los hechos con un MVP, acompañar de principio a fin con el director, poner en producción un primer proceso y traspasar toda la forma de trabajar.",
+    "promiseCta": "Leer los cuatro compromisos"
   },
   "homeIndustries": {
     "eyebrow": "Por sector",
-    "title": "Cada sector se detiene por motivos distintos.",
-    "description": "La forma de tratar los datos, el flujo de trabajo y los criterios de decisión cambian en cada lugar. Antes de empezar a desarrollar, ordenamos contigo cómo avanzar.",
+    "title": "Con foco en manufactura y atención a consultas de salud, servicios profesionales, construcción y educación",
+    "description": "En todos los sectores, el eje es ayudar a que cada cliente pueda operar por su cuenta. El tratamiento de datos, los procesos y los criterios de decisión varían en cada lugar de trabajo. Antes de desarrollar, acordamos juntos cómo avanzar.",
     "rows": [
       {
         "industry": "Medicina",
@@ -255,7 +262,7 @@
         },
         {
           "challenge": "Seguridad de la información · datos confidenciales",
-          "service": "LLM local · IA segura",
+          "service": "Entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.)",
           "description": "Pensamos contigo un entorno de IA que no expone tu información y un diseño de selección y operación de herramientas según el nivel de confidencialidad."
         },
         {
@@ -272,10 +279,10 @@
     },
     "cta": {
       "title": "Empecemos ordenando cómo usar IA con datos confidenciales.",
-      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con un LLM local que no saca tu información al exterior.",
-      "primary": "Consultar diagnóstico de IA con datos confidenciales",
-      "secondary": "Consultar PoC de LLM local / IA segura",
-      "note": "El coste varía según el reto y el alcance. Presupuestamos de forma que queden claros los supuestos, los riesgos y el alcance del trabajo; el precio y el plazo formales se confirman tras revisar los requisitos."
+      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con IA local que no saca tu información al exterior.",
+      "primary": "Contactar",
+      "secondary": "Consultar sobre IA local",
+      "note": "Costes orientativos: estudio previo y evaluación por 300.000 yenes (sin impuestos), hasta un mes. Construcción de la base para operar por cuenta propia (implantación piloto en producción) desde 3.700.000 yenes (sin impuestos), hasta tres meses. Despliegue en toda la empresa y ampliación con presupuesto individual. El presupuesto especifica las premisas, los riesgos y el alcance. El importe y el plazo definitivos se confirman al revisar los requisitos."
     },
     "proposal": {
       "eyebrow": "Medical & Healthcare",
@@ -294,7 +301,7 @@
           "p": "Pueden consultarnos no solo directores de centro y equipos directivos, sino también directores y jefes de enfermería, jefes del servicio de farmacia, y personal de sistemas de información o de administración."
         },
         {
-          "p": "Cor. le ayuda desde la investigación de sus datos actuales y de su forma de trabajar. Qué tareas reducir y qué decisiones dejar en manos de las personas. Desde ordenar eso hasta diseñar e implementar la configuración, avanzamos juntos."
+          "p": "Cor. empieza revisando los datos y la forma de trabajar actuales. Juntos decidimos qué tareas reducir y qué decisiones corresponden a las personas, y avanzamos hasta el diseño y la implementación."
         }
       ],
       "sections": [
@@ -303,7 +310,7 @@
             "title": "Certificación ISMS obtenida",
             "body": [
               {
-                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance del registro es «Desarrollo y operación de software por encargo»."
+                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance es «Desarrollo y operación de software por encargo»."
               },
               {
                 "p": "Fecha de registro inicial: 7 de noviembre de 2026. Número de registro: JP26/00000364.",
@@ -439,7 +446,7 @@
           "h3": "Antes de comprar equipos, comprobamos qué se va a usar y en qué medida"
         },
         {
-          "p": "Cor. cuenta con la tecnología para integrar un LLM local en sistemas que funcionan en PC de uso general. Un LLM local es una IA generativa que funciona en un PC propio, en servidores del centro u otros equipos."
+          "p": "Cor. cuenta con la tecnología para integrar IA local en sistemas que funcionan en PC de uso general. IA local es IA que funciona sin sacar los datos de la empresa, por ejemplo en un PC propio, en servidores del centro u otros equipos."
         },
         {
           "p": "Confirmamos el volumen de datos, el número de personas que lo usarán a la vez y la velocidad de respuesta necesaria, y pensamos la configuración. En ese proceso también valoramos si se pueden aprovechar los equipos actuales o si hace falta preparar algo más."
@@ -457,7 +464,7 @@
           "h3": "En la primera reunión le preguntamos qué quiere hacer y qué lo tiene detenido"
         },
         {
-          "p": "Prevemos que la reunión dure aproximadamente una hora. Le preguntamos qué quiere hacer, qué está ya en marcha y qué dificultades encuentra para avanzar."
+          "p": "Le preguntamos qué quiere hacer, qué está ya en marcha y qué dificultades encuentra para avanzar."
         },
         {
           "p": "Ordenamos lo imprescindible y lo que le gustaría conseguir si es posible, y le presentamos un borrador de lo que investigaremos a continuación."
@@ -466,7 +473,7 @@
           "h3": "Investigamos los datos y el trabajo dentro del alcance acordado"
         },
         {
-          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de investigación."
+          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de estudio previo y evaluación (¥300k, sin impuestos, hasta 1 mes)."
         },
         {
           "p": "Mediante entrevistas con las personas implicadas, entre otros medios, comprobamos quién usa qué registros, para qué y con qué frecuencia. Si es necesario, también hablamos con usted de hacer visitas presenciales."
@@ -478,7 +485,7 @@
           "p": "Si hay varias opciones, las proponemos de forma que sea fácil compararlas dentro del centro, desde la configuración mínima necesaria hasta una que lo cubra todo. Si algo es difícil de lograr, también se lo decimos con franqueza."
         },
         {
-          "p": "Si concluimos que se puede implementar en poco tiempo, tras confirmar el coste y el alcance, también se puede considerar un contrato que incluya la investigación y la creación de un MVP. Un MVP es un sistema con las funciones mínimas necesarias."
+          "p": "Si determinamos que la evaluación puede hacerse en un plazo breve, durante el estudio previo y la evaluación podemos crear un MVP funcional (un prototipo de evaluación) para comprobar los hechos. El MVP se utiliza para evaluar y queda fuera del uso en producción y de la entrega."
         },
         {
           "p": "Para usos relacionados con el diagnóstico o el tratamiento, según su finalidad y sus riesgos, hay que comprobar, entre otras cosas, si se considera un dispositivo médico según la Ley de Productos Farmacéuticos y Dispositivos Médicos (Ley PMD). Que los profesionales revisen y decidan es una cosa; el tratamiento legal del sistema es otra, y ambas se comprueban por separado.",
@@ -594,7 +601,7 @@
       "items": [
         {
           "title": "Avanzamos contigo en el cribado inicial de cláusulas estándar y rutinarias",
-          "service": "LLM local · IA segura",
+          "service": "Entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.)",
           "description": "A partir de tus propias plantillas y criterios de revisión, apoyamos la creación de un sistema que detecta con rapidez cláusulas de riesgo y condiciones especiales. Te ayudamos a aligerar la carga de esa primera revisión a la vista."
         },
         {
@@ -616,10 +623,10 @@
     },
     "cta": {
       "title": "Empecemos ordenando cómo usar IA con datos confidenciales.",
-      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con un LLM local que no saca tu información al exterior.",
-      "primary": "Consultar diagnóstico de IA con datos confidenciales",
-      "secondary": "Consultar PoC de LLM local / IA segura",
-      "note": "El coste varía según el reto y el alcance. Presupuestamos de forma que queden claros los supuestos, los riesgos y el alcance del trabajo; el precio y el plazo formales se confirman tras revisar los requisitos."
+      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con IA local que no saca tu información al exterior.",
+      "primary": "Contactar",
+      "secondary": "Consultar sobre IA local",
+      "note": "Costes orientativos: estudio previo y evaluación por 300.000 yenes (sin impuestos), hasta un mes. Construcción de la base para operar por cuenta propia (implantación piloto en producción) desde 3.700.000 yenes (sin impuestos), hasta tres meses. Despliegue en toda la empresa y ampliación con presupuesto individual. El presupuesto especifica las premisas, los riesgos y el alcance. El importe y el plazo definitivos se confirman al revisar los requisitos."
     },
     "proposal": {
       "eyebrow": "Professional Services",
@@ -647,7 +654,7 @@
             "title": "Certificación ISMS obtenida",
             "body": [
               {
-                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance del registro es «Desarrollo y operación de software por encargo»."
+                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance es «Desarrollo y operación de software por encargo»."
               },
               {
                 "p": "Fecha de registro inicial: 7 de noviembre de 2026. Número de registro: JP26/00000364.",
@@ -768,7 +775,7 @@
           "p": "Usar un servicio existente o crear algo a medida del despacho. Ejecutarlo en el entorno propio o usar la nube. Estudiamos cada opción."
         },
         {
-          "p": "Cor. cuenta con la tecnología para integrar un LLM local como sistema en PC de uso general. Un LLM local es una IA generativa que funciona en un PC propio, en servidores del despacho u otros equipos."
+          "p": "Cor. cuenta con la tecnología para integrar IA local como sistema en PC de uso general. IA local es IA que funciona sin sacar los datos de la empresa, por ejemplo en un PC propio, en servidores del despacho u otros equipos."
         },
         {
           "p": "Los equipos necesarios se deciden según el volumen de documentos, el número de personas que lo usarán a la vez y la velocidad de respuesta que se busca. Antes de comprar equipos, comprobemos hasta dónde se puede llegar con el entorno actual."
@@ -804,16 +811,16 @@
           "h2": "De la primera reunión a la investigación y el desarrollo."
         },
         {
-          "p": "Prevemos que la primera reunión dure aproximadamente una hora. Le preguntamos qué quiere hacer, qué está ya en marcha y qué lo tiene detenido. Ordenamos lo imprescindible y lo que le gustaría conseguir si es posible, y le presentamos un borrador de lo que investigaremos a continuación."
+          "p": "Le preguntamos qué quiere hacer, qué está ya en marcha y qué lo tiene detenido. Ordenamos lo imprescindible y lo que le gustaría conseguir si es posible, y le presentamos un borrador de lo que investigaremos a continuación."
         },
         {
-          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de investigación. Investigamos dónde están los documentos y cómo se usan y, si es necesario, hablamos con usted de hacer entrevistas al personal o visitas presenciales."
+          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de estudio previo y evaluación (¥300k, sin impuestos, hasta 1 mes). Investigamos dónde están los documentos y cómo se usan y, si es necesario, hablamos con usted de hacer entrevistas al personal o visitas presenciales."
         },
         {
           "p": "Tras la investigación, proponemos los preparativos necesarios y un plan de desarrollo. Si hay varias opciones, las presentamos de forma que se puedan comparar, desde la configuración mínima hasta una que lo cubra todo. Si algo es difícil de lograr, también se lo decimos con franqueza."
         },
         {
-          "p": "Si concluimos que se puede implementar en poco tiempo, tras confirmar el coste y el alcance, también se puede considerar un contrato que incluya la investigación y la creación de un MVP. Un MVP es un sistema con las funciones mínimas necesarias."
+          "p": "Si determinamos que la evaluación puede hacerse en un plazo breve, durante el estudio previo y la evaluación podemos crear un MVP funcional (un prototipo de evaluación) para comprobar los hechos. El MVP se utiliza para evaluar y queda fuera del uso en producción y de la entrega."
         },
         {
           "p": "Cor. se encarga desde la infraestructura y la plataforma de datos hasta la definición de requisitos y el desarrollo. La terminología y los formatos del despacho, y la forma de llevar las decisiones profesionales, los aprendemos preguntando a quienes realizan ese trabajo."
@@ -928,17 +935,17 @@
         },
         {
           "title": "Estructuración del know-how del terreno y entorno de asistencia técnica",
-          "service": "LLM local · IA segura",
+          "service": "Entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.)",
           "description": "Ordenamos los vídeos de trabajo de los veteranos, los registros de obra anteriores y los historiales de incidencias en un formato fácil de aprender para la IA. Apoyamos la creación de un sistema del que los jóvenes puedan extraer el saber de la organización cuando surjan dudas en la obra."
         }
       ]
     },
     "cta": {
       "title": "Empecemos ordenando cómo usar IA con datos confidenciales.",
-      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con un LLM local que no saca tu información al exterior.",
-      "primary": "Consultar diagnóstico de IA con datos confidenciales",
-      "secondary": "Consultar PoC de LLM local / IA segura",
-      "note": "El coste varía según el reto y el alcance. Presupuestamos de forma que queden claros los supuestos, los riesgos y el alcance del trabajo; el precio y el plazo formales se confirman tras revisar los requisitos."
+      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con IA local que no saca tu información al exterior.",
+      "primary": "Contactar",
+      "secondary": "Consultar sobre IA local",
+      "note": "Costes orientativos: estudio previo y evaluación por 300.000 yenes (sin impuestos), hasta un mes. Construcción de la base para operar por cuenta propia (implantación piloto en producción) desde 3.700.000 yenes (sin impuestos), hasta tres meses. Despliegue en toda la empresa y ampliación con presupuesto individual. El presupuesto especifica las premisas, los riesgos y el alcance. El importe y el plazo definitivos se confirman al revisar los requisitos."
     },
     "proposal": {
       "eyebrow": "Construction",
@@ -966,7 +973,7 @@
             "title": "Certificación ISMS obtenida",
             "body": [
               {
-                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance del registro es «Desarrollo y operación de software por encargo»."
+                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance es «Desarrollo y operación de software por encargo»."
               },
               {
                 "p": "Fecha de registro inicial: 7 de noviembre de 2026. Número de registro: JP26/00000364.",
@@ -1102,7 +1109,7 @@
           "p": "Antes de añadir dispositivos o aplicaciones nuevos, comprobamos juntos qué se usa ahora y en qué punto las personas vuelven a pasar la información a mano."
         },
         {
-          "p": "El dispositivo que se maneja y el lugar donde funciona la IA se eligen, cada uno, según el trabajo. Por ejemplo, una configuración en la que en la obra se usa el smartphone y el procesamiento de la IA se hace en PC o servidores de la empresa. Cor. se ocupa desde la infraestructura y la plataforma de datos hasta la definición de requisitos y el desarrollo, incluida la integración de un LLM local en PC de uso general."
+          "p": "El dispositivo que se maneja y el lugar donde funciona la IA se eligen, cada uno, según el trabajo. Por ejemplo, una configuración en la que en la obra se usa el smartphone y el procesamiento de la IA se hace en PC o servidores de la empresa. Cor. se ocupa desde la infraestructura y la plataforma de datos hasta la definición de requisitos y el desarrollo, incluida la integración de IA local en PC de uso general."
         },
         {
           "p": "Los equipos y el tipo de conexión necesarios se deciden según la información que se trate, el número de usuarios, la velocidad de procesamiento que se busque y el entorno de comunicaciones de la obra."
@@ -1117,10 +1124,10 @@
           "h2": "Empezamos investigando los documentos que más se usan."
         },
         {
-          "p": "Prevemos que la primera reunión dure aproximadamente una hora. Le preguntamos qué quiere hacer, qué está ya en marcha y qué lo tiene detenido, y le presentamos un borrador de lo que investigaremos a continuación."
+          "p": "Le preguntamos qué quiere hacer, qué está ya en marcha y qué lo tiene detenido, y le presentamos un borrador de lo que investigaremos a continuación."
         },
         {
-          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de investigación. Primero revisamos los documentos más habituales y los formatos excepcionales, y decidimos por dónde empezar."
+          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de estudio previo y evaluación (¥300k, sin impuestos, hasta 1 mes). Primero revisamos los documentos más habituales y los formatos excepcionales, y decidimos por dónde empezar."
         },
         {
           "p": "Tras la investigación, le proponemos los preparativos necesarios y un plan de desarrollo. Empezar con una configuración mínima o abarcar también las tareas relacionadas. Si hay opciones, las presentamos de forma que se puedan comparar y, si algo es difícil de lograr, también se lo decimos con franqueza."
@@ -1247,7 +1254,7 @@
         },
         {
           "title": "Documentación del know-how de fabricación y entorno del que los jóvenes puedan extraerlo",
-          "service": "LLM local · IA segura",
+          "service": "Entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.)",
           "description": "Ordenamos los registros de trabajo y los procedimientos de los operarios expertos en un formato fácil de aprender para la IA. Sin que la información sensible del terreno salga al exterior, apoyamos la construcción de un sistema del que los jóvenes puedan extraer el saber de la organización cuando surjan dudas."
         },
         {
@@ -1264,10 +1271,10 @@
     },
     "cta": {
       "title": "Empecemos ordenando cómo usar IA con datos confidenciales.",
-      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con un LLM local que no saca tu información al exterior.",
-      "primary": "Consultar diagnóstico de IA con datos confidenciales",
-      "secondary": "Consultar PoC de LLM local / IA segura",
-      "note": "El coste varía según el reto y el alcance. Presupuestamos de forma que queden claros los supuestos, los riesgos y el alcance del trabajo; el precio y el plazo formales se confirman tras revisar los requisitos."
+      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con IA local que no saca tu información al exterior.",
+      "primary": "Contactar",
+      "secondary": "Consultar sobre IA local",
+      "note": "Costes orientativos: estudio previo y evaluación por 300.000 yenes (sin impuestos), hasta un mes. Construcción de la base para operar por cuenta propia (implantación piloto en producción) desde 3.700.000 yenes (sin impuestos), hasta tres meses. Despliegue en toda la empresa y ampliación con presupuesto individual. El presupuesto especifica las premisas, los riesgos y el alcance. El importe y el plazo definitivos se confirman al revisar los requisitos."
     },
     "proposal": {
       "eyebrow": "Manufacturing",
@@ -1286,7 +1293,7 @@
           "p": "Cor. combina imágenes, vídeo, audio y los registros existentes para dar al conocimiento de la planta una forma que la IA pueda manejar. Diseñamos e implementamos con usted desde cómo reunir la información necesaria hasta un sistema que la siguiente persona pueda consultar mientras trabaja."
         },
         {
-          "p": "Pueden consultarnos directores generales de empresas manufactureras, directores de planta y responsables de ingeniería de producción o mantenimiento, entre otros, que quieran impulsar la transmisión de competencias o el uso de la IA en planta."
+          "p": "Atendemos consultas de directivos, responsables de planta y personal de ingeniería de producción y mantenimiento que se toman en serio la transmisión de competencias y la formación de responsables internos."
         }
       ],
       "sections": [
@@ -1295,7 +1302,7 @@
             "title": "Certificación ISMS obtenida",
             "body": [
               {
-                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance del registro es «Desarrollo y operación de software por encargo»."
+                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance es «Desarrollo y operación de software por encargo»."
               },
               {
                 "p": "Fecha de registro inicial: 7 de noviembre de 2026. Número de registro: JP26/00000364.",
@@ -1337,10 +1344,10 @@
           "p": "Cor. ha trabajado con fabricantes de dispositivos inteligentes de Japón y del extranjero en el desarrollo de software que captura información sobre el terreno. Además de PC y smartphones, contemplamos gafas inteligentes, cámaras inteligentes, relojes inteligentes y otros dispositivos como opciones según el uso."
         },
         {
-          "h3": "Seguimos trabajando en un desarrollo conjunto con un fabricante de gafas inteligentes."
+          "h3": "Desarrollamos software para gafas inteligentes de fábrica."
         },
         {
-          "p": "Actualmente estamos desarrollando, en colaboración con el fabricante, unas gafas inteligentes para personas con discapacidad visual que leen texto y lo transmiten por voz."
+          "p": "Las proponemos como un siguiente paso en el desarrollo de capacidades internas para conservar como hechos los movimientos de las manos y los registros de los operarios."
         },
         {
           "p": "También en este desarrollo trabajamos en la conexión que va desde recibir la información del entorno y procesarla con IA hasta devolverla a quien la usa. Aplicaremos esa experiencia también al diseño de sistemas que reúnan y aprovechen la información necesaria en la planta."
@@ -1426,19 +1433,40 @@
           "p": "Si la transmisión ha funcionado se comprueba viendo si la siguiente persona responsable llega a la información que necesita y entiende las pistas para decidir. Lo vamos corrigiendo hasta que sea sostenible, teniendo en cuenta también la carga de quien registra y el tiempo de revisión de quien forma."
         },
         {
+          "h2": "Para pymes manufactureras de 30 a 300 empleados"
+        },
+        {
+          "p": "Nos dirigimos principalmente a pymes manufactureras de 30 a 300 empleados de Kyushu y del oeste de Japón. Esto incluye empresas de mecanizado de metales, maquinaria de precisión, fabricación de componentes y montaje. Los registros de inspección, instrumentos, planos y condiciones de mecanizado son conocimientos que no pueden salir de la empresa. Aunque hoy no haya personal de TI interno, podemos avanzar juntos si la dirección decide invertir y formar a responsables internos."
+        },
+        {
+          "h2": "El primer paso es un canal de consultas que opera dentro de la empresa"
+        },
+        {
+          "p": "Para el primer proceso, organizamos con el equipo interno los registros dispersos en Excel y ordenadores personales. En la Construcción de la base para operar por cuenta propia (implantación piloto en producción), ponemos en producción un canal de consultas sobre manuales, normas y registros de calidad. Funciona en un entorno interno donde los datos permanecen dentro de la empresa."
+        },
+        {
+          "p": "Posteriormente podemos ampliar el alcance con pequeños equipos internos que lean instrumentos o registros automáticamente, o con gafas inteligentes para fábricas que permitan registrar y comprobar información durante el trabajo."
+        },
+        {
+          "h2": "Formar a los responsables internos y traspasar la operación"
+        },
+        {
+          "p": "Empezamos revisando los procesos y organizando los datos, y usamos un MVP para comprobar los hechos cuando hace falta. Al poner el primer proceso en producción, formamos a uno o dos responsables internos. Entregamos las reglas de operación, incluida la división de responsabilidades y cómo se comprueba el funcionamiento de la IA, y nos retiramos cuando la empresa puede operar por su cuenta."
+        },
+        {
           "h2": "Empezamos por una tarea que se quiera conservar."
         },
         {
-          "p": "Prevemos que la primera reunión dure aproximadamente una hora. Le preguntamos qué quiere hacer, qué está ya en marcha y qué lo tiene detenido, y le presentamos un borrador de lo que investigaremos a continuación."
+          "p": "Le preguntamos qué quiere hacer, qué está ya en marcha y qué lo tiene detenido, y le presentamos un borrador de lo que investigaremos a continuación."
         },
         {
-          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de investigación. Elegimos una tarea que se quiera conservar o una situación que cause problemas, y ordenamos los registros existentes, los equipos que se usan en planta y lo que se quiere preguntar a las personas experimentadas."
+          "p": "Si está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de estudio previo y evaluación (¥300k, sin impuestos, hasta 1 mes). Elegimos una tarea que se quiera conservar o una situación que cause problemas, y ordenamos los registros existentes, los equipos que se usan en planta y lo que se quiere preguntar a las personas experimentadas."
         },
         {
           "p": "Si se graba vídeo o audio, confirmamos con su empresa el objetivo y el alcance, la explicación a las personas afectadas, quién puede verlo, el periodo de conservación y el tratamiento de la información que se envíe al exterior."
         },
         {
-          "p": "Cor. se ocupa de la integración con los dispositivos, la infraestructura y la plataforma de datos, la definición de requisitos y el desarrollo, incluida la integración de un LLM local en PC de uso general. Si se procesa dentro de la empresa o se usa la nube también lo estudiamos según la información que se trate y las condiciones de la planta."
+          "p": "Cor. se ocupa de la integración con los dispositivos, la infraestructura y la plataforma de datos, la definición de requisitos y el desarrollo, incluida la integración de IA local en PC de uso general. Si se procesa dentro de la empresa o se usa la nube también lo estudiamos según la información que se trate y las condiciones de la planta."
         },
         {
           "p": "Tras la investigación, le proponemos opciones viables, como empezar con una configuración mínima o abarcar también las tareas relacionadas. Si concluimos que se puede implementar en poco tiempo, tras confirmar el coste y el alcance, también se puede considerar combinar la investigación con la creación de un sistema con las funciones mínimas necesarias."
@@ -1557,7 +1585,7 @@
         },
         {
           "title": "Crear un sistema que apoye el cálculo y el borrador de encuestas e informes",
-          "service": "LLM local · IA segura",
+          "service": "Entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.)",
           "description": "Sin que la información del alumnado salga al exterior, te ayudamos a estudiar un entorno que facilite el cálculo de los datos y la creación del esqueleto de los informes."
         },
         {
@@ -1569,43 +1597,43 @@
     },
     "cta": {
       "title": "Empecemos ordenando cómo usar IA con datos confidenciales.",
-      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con un LLM local que no saca tu información al exterior.",
-      "primary": "Consultar diagnóstico de IA con datos confidenciales",
-      "secondary": "Consultar PoC de LLM local / IA segura",
-      "note": "El coste varía según el reto y el alcance. Presupuestamos de forma que queden claros los supuestos, los riesgos y el alcance del trabajo; el precio y el plazo formales se confirman tras revisar los requisitos."
+      "description": "Te ayudamos a decidir por dónde empezar según las restricciones del sector. También puedes consultarnos sobre una validación con IA local que no saca tu información al exterior.",
+      "primary": "Contactar",
+      "secondary": "Consultar sobre IA local",
+      "note": "Costes orientativos: estudio previo y evaluación por 300.000 yenes (sin impuestos), hasta un mes. Construcción de la base para operar por cuenta propia (implantación piloto en producción) desde 3.700.000 yenes (sin impuestos), hasta tres meses. Despliegue en toda la empresa y ampliación con presupuesto individual. El presupuesto especifica las premisas, los riesgos y el alcance. El importe y el plazo definitivos se confirman al revisar los requisitos."
     },
     "proposal": {
       "eyebrow": "Education",
       "title": "Apoyo a la implantación de la IA en centros escolares y universidades, a partir de la integración de los datos administrativos y académicos.",
       "lead": [
         {
-          "p": "Faltaban seis meses para que el profesor se jubilara. Lo supimos en la primera visita al centro, después de firmar el contrato."
+          "p": "Al migrar los datos centrales de un centro de formación profesional, lo primero que encontramos fueron datos dispersos."
         }
       ],
       "sections": [
         {
           "founder": {
-            "h2": "Yo mismo también pasé por alto la posibilidad de que faltara coordinación.",
+            "h2": "Antes de incorporar IA, había que reunir los datos.",
             "byline": "Kousuke Terada, Director Representante de Cor.Inc.",
             "bylineAt": "top",
             "body": [
               {
-                "p": "Esto ocurrió hace un tiempo, cuando Cor., por encargo de un contratista principal, participó en el desarrollo de un sistema para el personal docente y administrativo y los estudiantes de una escuela de formación profesional."
+                "p": "Fue cuando Cor. participó en la migración de los datos centrales de un centro de formación profesional por encargo de la empresa desarrolladora principal."
               },
               {
-                "p": "En la primera visita tras firmar el contrato, me dijeron que el profesor que gestionaba la base de datos interna se jubilaba en seis meses. No se había avanzado en ello y, tal como estaban las cosas, podían surgir problemas incluso en el funcionamiento de la escuela."
+                "p": "El proyecto empezó con una consulta sobre la renovación del sistema académico y el uso de IA. Los datos del centro estaban repartidos entre bases de datos en uso desde hacía años, Access, FileMaker y macros de Excel."
               },
               {
-                "p": "La información de estudiantes, asignaturas, horarios y demás estaba en una base de datos interna que llevaba muchos años en uso. Ese profesor introducía los datos directamente en ella, mientras que, para suplir lo difícil que era de usar, los docentes y el personal administrativo los gestionaban cada uno por su cuenta en Access o FileMaker."
+                "p": "Cor. se encargó de la plataforma de datos como subcontratista de segundo nivel, bajo la empresa desarrolladora principal: migración, diseño y preparación de las bases de datos."
               },
               {
-                "p": "Entre el contratista principal y la escuela no se había avanzado lo suficiente en la definición de requisitos ni en la coordinación. Y yo mismo también había pasado por alto esa posibilidad."
+                "p": "Antes de hablar sobre el sistema a construir, había que identificar dónde estaban los datos y en qué formato."
               },
               {
-                "p": "A partir de ahí, el enfoque de la implementación cambió una y otra vez. Empezamos por preparar la infraestructura de datos y, en este proyecto, tardamos unos seis meses en consolidarlo todo en una base de datos en Google Cloud."
+                "p": "Empezamos por preparar la plataforma de datos y tardamos unos ocho meses en reunir los datos dispersos en una base de datos en la nube. También entregamos los registros de decisiones (ADR) y el material de traspaso."
               },
               {
-                "p": "Puede que lo que se dice sobre el sistema que se quiere construir y lo que de verdad se necesita en el día a día no coincidan. No haberlo comprobado fue también un fallo mío."
+                "p": "¿El sistema que se quería construir se ajustaba a lo que el personal necesitaba de verdad? Al mirar atrás, yo también debí comprobarlo antes."
               },
               {
                 "p": "Precisamente por esta experiencia, en Cor. queremos que, también en las consultas sobre IA que utilice datos internos del centro, empecemos juntos por investigar y ordenar la situación actual."
@@ -1618,7 +1646,7 @@
             "title": "Certificación ISMS obtenida",
             "body": [
               {
-                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance del registro es «Desarrollo y operación de software por encargo»."
+                "p": "Cor.Inc. ha obtenido la certificación de la norma internacional ISO/IEC 27001:2022 para sistemas de gestión de la seguridad de la información (ISMS). El alcance es «Desarrollo y operación de software por encargo»."
               },
               {
                 "p": "Fecha de registro inicial: 7 de noviembre de 2026. Número de registro: JP26/00000364."
@@ -1669,7 +1697,7 @@
           "h3": "«Entonces, ¿por dónde empezamos y qué preparativos hacen falta?»"
         },
         {
-          "p": "Confirmamos el objetivo y los datos disponibles, y decidimos el alcance de la investigación y lo que se va a implementar. Prevemos que la primera reunión dure aproximadamente una hora, y en ella le presentamos un borrador de lo que investigaremos a continuación."
+          "p": "Confirmamos el objetivo y los datos disponibles, y decidimos el alcance de la investigación y lo que se va a implementar. En la primera reunión le presentamos un borrador de lo que investigaremos a continuación."
         },
         {
           "h2": "Aunque se trate de implantar IA, lo que hay que comprobar cambia en cada caso."
@@ -1729,7 +1757,7 @@
           "h2": "Pensamos en los equipos después de confirmar qué trabajo se quiere hacer."
         },
         {
-          "p": "Cor. cuenta con la tecnología para integrar un LLM local (IA generativa que funciona en un PC propio u otro equipo a mano) en sistemas que funcionan en PC de uso general. Podemos encargarnos de todo de principio a fin, desde la infraestructura y la plataforma de datos hasta la definición de requisitos y el desarrollo."
+          "p": "Cor. cuenta con la tecnología para integrar IA local (IA que funciona en ordenadores de la empresa u otros equipos similares) en sistemas que funcionan en PC de uso general. Podemos encargarnos de todo de principio a fin, desde la infraestructura y la plataforma de datos hasta la definición de requisitos y el desarrollo."
         },
         {
           "p": "Confirmamos las tareas, el volumen de datos y el número de personas que lo usarán a la vez, y estudiamos la configuración necesaria. En ese proceso también valoramos si se pueden usar los equipos actuales o si hace falta preparar algo más. Si se ejecuta dentro del centro, también contrastamos los permisos, las comunicaciones externas y el lugar de almacenamiento con las normas del centro."
@@ -1747,7 +1775,7 @@
           "h3": "Decidimos qué se comparte y dónde se trabaja"
         },
         {
-          "p": "Si en la primera reunión está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de investigación. Los datos concretos se comparten una vez firmado el acuerdo de confidencialidad y acordados el alcance de lo que se puede compartir y utilizar y el lugar donde se tratarán."
+          "p": "Si en la primera reunión está de acuerdo con la orientación, pasamos a firmar un acuerdo de confidencialidad y un contrato de estudio previo y evaluación (¥300k, sin impuestos, hasta 1 mes). Los datos concretos se comparten una vez firmado el acuerdo de confidencialidad y acordados el alcance de lo que se puede compartir y utilizar y el lugar donde se tratarán."
         },
         {
           "p": "Estudiamos el lugar de trabajo entre Google Drive, OneDrive o el entorno local del centro, o un entorno de Cor. que se haya acordado. También acordamos cómo proceder a partir de la segunda sesión, incluidas las visitas presenciales."
@@ -1768,7 +1796,7 @@
           "p": "Si hay varias opciones, las proponemos en niveles (por ejemplo, básico / intermedio / completo), desde la configuración completa hasta la mínima. Nos adaptamos al formato que le resulte más cómodo al centro, como Google Docs o un documento de Word. Si las opciones son limitadas o algo es difícil de lograr, también se lo decimos con franqueza."
         },
         {
-          "p": "Si en la primera reunión se concluye que es posible implementarlo en poco tiempo, tras confirmar el coste adicional y el alcance, también se puede considerar un contrato que incluya la investigación y la creación de un MVP (un sistema con las funciones mínimas necesarias). En ese caso, le plantearemos entregar un MVP que funcione en lugar del plan de configuración mínima."
+          "p": "Si en la primera reunión determinamos que es posible evaluar en un plazo breve, durante el estudio previo y la evaluación podemos crear un MVP funcional (un prototipo de evaluación) para comprobar los hechos. El MVP se utiliza para evaluar y queda fuera del uso en producción y de la entrega."
         },
         {
           "p": "El papel que Cor. quiere desempeñar es, por así decirlo, el de un acompañante que planifica todo el ciclo de vida de un proyecto de IA y, al mismo tiempo, el de empresa de desarrollo. Ya que vamos a construir un sistema, queremos que se use durante mucho tiempo en el día a día. Por eso, permítanos pensar con usted desde que la idea todavía no tiene forma."
@@ -1805,7 +1833,7 @@
       {
         "name": "«Grift», nuestro producto propio que extrae hechos verificables del historial de git",
         "tag": "Producto propio",
-        "description": "Reto: con el currículum y una entrevista apenas se transmite en qué consiste realmente el trabajo de un ingeniero, y métricas de actividad como el número de commits se inflan fácilmente con IA generativa. Diseño e implementación: desarrollamos una CLI que no usa IA (LLM) para medir y que extrae del historial de git hechos como la atribución del trabajo o los cambios en las pruebas hechos junto al código, y la publicamos como código abierto (licencia MIT). Operación: atendemos consultas sobre pruebas piloto (PoC) de equipos comerciales de agencias de selección y empresas de SES, y de responsables de contratación de empresas que desarrollan su propio software.",
+        "description": "Reto: con el currículum y una entrevista apenas se transmite en qué consiste realmente el trabajo de un ingeniero, y métricas de actividad como el número de commits se inflan fácilmente con IA generativa. Diseño e implementación: desarrollamos una CLI que no usa IA (LLM) para medir y que extrae del historial de git hechos como la atribución del trabajo o los cambios en las pruebas hechos junto al código, y la publicamos como código abierto (licencia MIT). Operación: atendemos consultas sobre pruebas piloto de equipos comerciales de agencias de selección y empresas de SES, y de responsables de contratación de empresas que desarrollan su propio software.",
         "href": "grift"
       },
       {
@@ -1831,9 +1859,9 @@
         "note": "* Por el NDA, el nombre de la empresa, el del producto y parte de las especificaciones se presentan de forma abstracta."
       },
       {
-        "name": "Migración a la nube de un sistema central heredado, ajustada a los flujos de trabajo",
+        "name": "Migración de datos centrales de un centro de formación profesional (plataforma de datos)",
         "tag": "Renovación de sistema central",
-        "description": "Acompañamiento en la migración de un entorno on-premise envejecido a un entorno en la nube pensado para su operación. Reto: los flujos de trabajo existentes se habían vuelto complejos y una migración sin más a la nube previsiblemente habría causado confusión en el equipo. Diseño e implementación: antes de migrar, pusimos en palabras y ordenamos los problemas operativos del equipo, retiramos las funciones innecesarias y después diseñamos e implementamos la arquitectura en la nube. Operación: aclaramos los ámbitos de responsabilidad que hay que revisar durante la operación y asentamos flujos de mantenimiento y operación que el equipo puede seguir sin dudas.",
+        "description": "Bajo la empresa desarrolladora principal, nos encargamos durante unos ocho meses de migrar, diseñar y preparar la plataforma de datos. Organizamos los datos dispersos, los migramos a la nube y entregamos los registros de decisiones (ADR) y la documentación para el traspaso.",
         "href": "/works/legacy-core-system-cloud-migration",
         "nda": true,
         "note": "* Por motivos de confidencialidad, omitimos la información que podría permitir identificar el proyecto."
@@ -1849,23 +1877,23 @@
     ]
   },
   "services2026": {
-    "title": "Cinco pilares para que la IA esté lista para usarse con tranquilidad.",
+    "title": "Cinco actividades de Cor. centradas en las capacidades internas",
     "items": [
       {
         "name": "Grift",
         "description": "Nuestro producto propio que extrae hechos verificables del historial de desarrollo de un ingeniero. No asigna puntuaciones y da el mismo resultado sin importar quién lo ejecute. Los equipos comerciales de agencias de selección y empresas de SES pueden usarlo para explicar, con evidencias, por qué recomiendan a un candidato. Los responsables de contratación de empresas que desarrollan su propio software pueden usar los registros que el propio candidato comparte para comprobar en qué ha consistido realmente su trabajo."
       },
       {
-        "name": "LLM local e IA segura | IA generativa sin sacar tus datos al exterior.",
-        "description": "Creamos entornos de IA capaces de manejar información difícil de entregar a una IA externa, como contratos o datos de clientes, incluido el diseño de normas internas, permisos y registros. Elegimos entre IA en la nube y LLM locales según el nivel de confidencialidad de la información."
+        "name": "Entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.) | Usar IA manteniendo los datos dentro de la empresa.",
+        "description": "Para información difícil de compartir, como contratos y datos de clientes, ayudamos a crear un entorno de IA que funciona dentro de la empresa. Preparamos reglas internas, permisos, registros, responsabilidades y procedimientos de comprobación de la IA. Usamos IA en la nube o local según la confidencialidad."
       },
       {
-        "name": "IA en hardware | La IA como apoyo cuando ver resulta difícil.",
-        "description": "Junto con un socio de desarrollo, estamos desarrollando gafas inteligentes para personas con discapacidad visual. Nos preparamos para realizar una prueba de campo junto con los usuarios."
+        "name": "Gafas inteligentes para fábricas | Registrar los movimientos de las manos.",
+        "description": "Desarrollamos software para gafas inteligentes de fábrica. Las proponemos como un siguiente paso en el desarrollo de capacidades internas para conservar como hechos los movimientos de las manos y los registros de los operarios."
       },
       {
-        "name": "Desarrollo de IA a medida y apoyo a la adopción | Que no se quede en una PoC.",
-        "description": "Te acompañamos de principio a fin: desde ordenar el problema hasta el diseño, la implementación y la operación. Con IA generativa, RAG, agentes de IA, procesamiento de imagen y voz, entre otros, te ayudamos a crear sistemas de IA que se integren en el trabajo diario, incluida la definición de políticas de uso de IA y normas internas."
+        "name": "Capacidades internas y desarrollo por encargo | Seguir después del desarrollo.",
+        "description": "Acompañamos desde la revisión de procesos y sistemas existentes hasta el diseño, la implementación y la operación, y dejamos los métodos y conocimientos dentro de la empresa. Si bastan los sistemas existentes o el SaaS, proponemos aprovecharlos sin desarrollar un sistema nuevo."
       },
       {
         "name": "Educación y comunidad | Más personas que crean IA en Fukuoka.",
@@ -1887,7 +1915,7 @@
     "grift": "Grift",
     "services": "Servicios",
     "serviceAssessment": "Diagnóstico de IA con datos confidenciales",
-    "serviceLocalLlm": "LLM local / PoC de IA segura",
+    "serviceLocalLlm": "Construcción de la base para operar por cuenta propia (implantación piloto en producción)",
     "serviceAiDev": "Plataforma de IA y desarrollo por contrato",
     "industries": "Sectores",
     "consult": "Contactar",
@@ -1896,12 +1924,12 @@
   "contact": {
     "heading": {
       "title": "Cuéntanos dónde se atasca.",
-      "description": "No necesitas requisitos cerrados. Comparte el problema, las restricciones o la idea; respondemos en 3 días hábiles."
+      "description": "Atendemos consultas sobre el desarrollo de capacidades internas, la revisión de sistemas de trabajo, Grift y formación. Recibimos consultas las 24 horas. Revisamos todas las consultas en un plazo de un día hábil y contactamos primero con las que se ajustan a nuestros criterios de apoyo. Es posible que no respondamos a mensajes comerciales ni a consultas sin un planteamiento concreto."
     },
     "form": {
-      "title": "¡Consulte con confianza!",
-      "description1": "Después de confirmar el contenido de la consulta, nos pondremos en contacto con usted dentro de 3 días hábiles. Por favor, espere un momento.",
-      "description2": "Si no recibe respuesta dentro del período anterior, es posible que haya un problema de envío. Le pedimos que se ponga en contacto con nosotros nuevamente.",
+      "title": "Cuéntenos qué desea consultar",
+      "description1": "Indique su objetivo y qué le impide avanzar.",
+      "description2": "Recibimos consultas las 24 horas. Revisamos todas las consultas en un plazo de un día hábil y contactamos primero con las que se ajustan a nuestros criterios de apoyo. Es posible que no respondamos a mensajes comerciales ni a consultas sin un planteamiento concreto.",
       "fields": {
         "name": "Nombre",
         "email": "Dirección de correo electrónico",
@@ -1910,7 +1938,7 @@
         "consultationOptions": [
           "Diagnóstico de uso de IA con datos confidenciales",
           "Grift",
-          "LLM local / IA segura",
+          "Entorno interno seguro (IA local, etc.)",
           "Desarrollo por contrato con IA / soporte de adopción",
           "Formación en IA / solicitud de ponente",
           "Otros"
@@ -1973,8 +2001,8 @@
   "contactChat": {
     "heading": "Habla con nuestro asistente de IA",
     "intro": "Cuéntanos tu consulta en el chat. Nuestra IA te ayudará a organizar los detalles y te pondrá en contacto con la persona adecuada.",
-    "piiNotice": "Por favor, no introduzcas datos personales como tu nombre o tus datos de contacto en el chat. Te pediremos tus datos de contacto solo en el formulario final.",
-    "greeting": "¡Hola! Soy el asistente de IA de Cor.inc. ¿En qué podemos ayudarte? Describe tu consulta con total libertad.",
+    "piiNotice": "Este chat utiliza un modelo externo de IA. No introduzca información personal ni datos confidenciales de la empresa. Para consultar sobre un entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.), use el formulario de contacto anterior.",
+    "greeting": "Hola, soy el asistente de IA de Cor.Inc. ¿En qué puedo ayudarle? Cuénteme su objetivo y qué le impide avanzar.",
     "placeholder": "Escribe un mensaje…",
     "send": "Enviar",
     "sending": "Enviando…",
@@ -2001,7 +2029,7 @@
       "submitting": "Enviando…",
       "required": "Este campo es obligatorio"
     },
-    "success": "Gracias. Hemos recibido tu consulta y te responderemos en un plazo de 3 días laborables.",
+    "success": "Hemos recibido su consulta. Revisamos todas las consultas en un plazo de un día hábil y contactamos primero con las que se ajustan a nuestros criterios de apoyo. Es posible que no respondamos a mensajes comerciales ni a consultas sin un planteamiento concreto. Revise la respuesta automática enviada a la dirección de correo que indicó.",
     "submitError": "El envío ha fallado. Espera un momento e inténtalo de nuevo."
   },
   "footer": {
@@ -2023,16 +2051,16 @@
     },
     "commonLinksLabel": "Enlaces comunes",
     "sitesLabel": "Sitios",
-    "description": "Cor.Inc. es una empresa de implementación de IA de Fukuoka centrada en LLM locales, nuestro producto propio «Grift» y el desarrollo de IA a medida, que también impulsa espacios de aprendizaje y comunidad en la región."
+    "description": "Cor.Inc. es una firma de desarrollo de Fukuoka especializada en capacidades internas. Ayudamos a pymes, incluidas las manufactureras, a gestionar sus sistemas y datos por sí mismas y luego nos retiramos. También desarrollamos productos propios."
   },
   "header": {
     "skipToContent": "Saltar al contenido principal",
-    "mobileMenuDescription": "Cor.Inc. es una empresa de implementación de IA con sede en Fukuoka. Nos centramos en LLM locales e IA segura, nuestro producto propio «Grift» y el desarrollo de IA a medida y el apoyo a su adopción; también trabajamos en IA en hardware y en crear espacios de aprendizaje y comunidad en la región."
+    "mobileMenuDescription": "Cor.Inc. es una firma de desarrollo de Fukuoka especializada en capacidades internas. Ayudamos a pymes, incluidas las manufactureras, a gestionar sus sistemas y datos por sí mismas y luego nos retiramos. También desarrollamos productos propios."
   },
   "aboutPage": {
     "kicker": "Sobre Cor.Inc.",
     "title": "Persiguiendo el «Kyousou».",
-    "lead": "Cor.Inc. es una empresa de implementación de IA con sede en Fukuoka. Nos centramos en LLM locales que no sacan los datos confidenciales al exterior, en «Grift», nuestro producto propio para generar evidencias verificables, y en el desarrollo a medida desde el diseño hasta la operación; también impulsamos espacios de aprendizaje y comunidad en la región. Escuchamos de cerca la voz real de quienes «quieren hacerlo, pero no logran avanzar» y, sin convertir la IA en un fin en sí mismo, ofrecemos la tecnología como medio para resolver problemas reales del negocio.",
+    "lead": "Cor.Inc. es una firma de desarrollo especializada en capacidades internas. La dirección acompaña la revisión de procesos y sistemas existentes, la formación del personal y la construcción de un entorno interno seguro. Nos retiramos cuando el cliente puede operar por su cuenta. Tratamos la IA como un medio para conseguir esa autonomía.",
     "kyousouTitle": "Qué es el «Kyousou».",
     "kyousouLead": "La IA y los sistemas solo generan valor cuando se usan en el terreno. Por eso no somos simples tomadores de pedidos que construimos lo que nos dicen. Encaramos los desafíos junto a nuestros clientes en pie de igualdad, y cuando la sistematización no es el mejor camino, sugerimos con honestidad que puede ser mejor no construir todavía. Valoramos el espíritu del «Kyousou»: co-crear juntos la resolución esencial de los problemas.",
     "kyousou": [
@@ -2059,30 +2087,26 @@
     ],
     "kyousouAxis": "El «Kyousou» es la actitud de implementación que convierte las diferencias en resultados.",
     "whyFocusTitle": "Para superar los muros que estancan el trabajo real.",
-    "whyFocusBody": "Información confidencial difícil de entregar a una IA externa, y el contenido real del trabajo de un ingeniero, que no se aprecia solo con el currículum o una entrevista. Los lugares de trabajo reales tienen muros que la IA en la nube genérica por sí sola no puede resolver. Para despejar esta incertidumbre práctica y esas cajas negras, nos enfocamos en una infraestructura de IA segura diseñada desde cómo se tratan los datos, y en Grift, que extrae hechos verificables del historial de git.",
+    "whyFocusBody": "Hay información confidencial difícil de compartir con IA externa y aspectos del trabajo de un ingeniero que no se ven solo en el currículum o la entrevista. La IA en la nube de uso general no resuelve por sí sola todos los problemas del trabajo diario. Para reducir esa incertidumbre, Cor. se centra en crear entornos internos seguros que mantienen los datos en la empresa (IA local, etc.) y en Grift, que extrae hechos verificables del historial de git.",
     "mvvTitle": "Mission / Vision / Values",
-    "mission": "A través del «Kyousou», liberar el potencial de quienes crean y de sus negocios.",
-    "vision": "Construir una sociedad donde las diferencias de valores no lleven a la división, sino a una mejor implementación.",
+    "mission": "Situando en medio la IA y los datos, que no toman partido, creamos un mundo en el que las personas y las organizaciones puedan tomar el timón por voluntad propia.",
+    "vision": "Una sociedad en la que las personas y organizaciones que asumen su propia responsabilidad y desafían el futuro, con los hechos como arma, puedan seguir dando el siguiente paso sin dudar.",
     "values": [
       {
-        "title": "Co-creación sin complacencia",
-        "description": "No construimos relaciones basadas solo en seguir la corriente. Preguntamos con franqueza, refutamos cuando hace falta y buscamos una mejor respuesta."
+        "title": "Diseñar para la autonomía",
+        "description": "Evitamos construir sistemas que generen dependencia. Nos retiramos cuando el cliente puede elegir por sí mismo y operar con sus propias manos."
       },
       {
-        "title": "Hablar con evidencia",
-        "description": "No nos quedamos solo en las ideas. Lo mostramos con código, productos, operación y cifras."
+        "title": "Poner los hechos en común",
+        "description": "Partimos de bases objetivas, como datos y sistemas que funcionan, para identificar el paso necesario, por encima de las palabras superficiales, las diferencias de posición y la conveniencia del vendedor."
       },
       {
-        "title": "Conciliar libertad y responsabilidad",
-        "description": "No atamos la capacidad de las personas y protegemos la información que debe protegerse. Diseñamos comodidad y confianza al mismo tiempo."
+        "title": "Materializar una visión asumida con compromiso",
+        "description": "Comprendemos las aspiraciones de quienes han decidido cambiar, cruzamos las barreras de la industria y la tecnología y les damos una forma que funciona en el trabajo diario."
       },
       {
-        "title": "Pulir nuestras diferencias entre todos",
-        "description": "Convertimos las diferencias de rasgos cognitivos, especialidad y valores en resultados, no en concesiones."
-      },
-      {
-        "title": "Liberar la verdadera capacidad de quienes crean",
-        "description": "Usamos la IA no como una herramienta para reemplazar a las personas, sino como una extensión para que den lo mejor de sí."
+        "title": "Proteger con responsabilidad lo que se debe proteger",
+        "description": "Preservamos el conocimiento y los datos acumulados en un entorno seguro como activos fiables y propios de cada empresa."
       }
     ],
     "founderTitle": "Historia del fundador",
@@ -2111,15 +2135,15 @@
       },
       {
         "when": "Tras graduarme",
-        "what": "Trabajé unos cuatro años en un fabricante de instrumentos musicales, promoviendo instrumentos y haciendo propuestas a escuelas, sin dejar de tocar"
+        "what": "Trabaja en ventas técnicas para un fabricante de instrumentos, donde promociona instrumentos y hace propuestas a escuelas (abril de 2014 a marzo de 2021). Continúa trabajando como intérprete."
       },
       {
         "when": "28 años",
         "what": "Me diagnosticaron TEA (trastorno del espectro autista)"
       },
       {
-        "when": "2020",
-        "what": "Perdí el trabajo de músico con la pandemia y entré en Recruit, vendiendo anuncios de empleo a empresas"
+        "when": "Después del fabricante de instrumentos",
+        "what": "Se incorpora a Recruit cuando pierde su trabajo como intérprete durante la pandemia. Combina las ventas a empresas con el desarrollo interno de aplicaciones para mejorar los procesos."
       },
       {
         "when": "En Recruit",
@@ -2146,6 +2170,10 @@
         "what": "Publiqué Grift CLI como código abierto (licencia MIT). Cor.Inc. fue seleccionada entre las 100 empresas representativas de Fukuoka 2026-2027 y en octubre completó la auditoría de fase 2 de ISO/IEC 27001"
       },
       {
+        "when": "Noviembre de 2026",
+        "what": "Obtiene la certificación ISO/IEC 27001:2022 (ISMS), con alcance en el desarrollo de software por encargo y su operación"
+      },
+      {
         "when": "Desde abril de 2027",
         "what": "Está previsto que dé clases en una escuela profesional"
       }
@@ -2163,8 +2191,8 @@
       "¿No habría una forma más natural de que los sentimientos llegaran? Desde niño me lo he preguntado siempre."
     ],
     "founderStoryCta": "Leer el resto de la historia",
-    "teamTitle": "Conoce a nuestro equipo",
-    "teamBody": "Desde la articulación de desafíos hasta el diseño e implementación de infraestructura de IA segura y la construcción de marcos operativos. Miembros con experiencia distinta se enfrentan con honestidad a las inquietudes de clientes que no están familiarizados con la ingeniería, acompañándolos de principio a fin.",
+    "teamTitle": "La dirección le acompaña desde la planificación hasta la operación interna.",
+    "teamBody": "En los encargos directos, el director Terada le acompaña desde la planificación hasta el desarrollo y la operación interna sin subcontratar. Trabaja personalmente y responde de la calidad, por lo que limitamos los encargos simultáneos. Colaboramos con nuestro asesor jurídico en contratos y asuntos legales. En los proyectos bajo un contratista principal, indicamos el área de la que nos encargamos.",
     "founderYoutubeTitle": "Del fundador",
     "founderYoutubeDescription": "Distribuimos contenido de video sobre tecnología y estrategia empresarial. Publicamos casos de uso de IA y detrás de escena del desarrollo de productos.",
     "founderYoutubeMessages": {
@@ -2183,23 +2211,31 @@
     "questions": [
       {
         "question": "¿Qué tipo de consultas podemos realizar a Cor.Inc.?",
-        "answer": "Nuestra actividad se apoya en cinco pilares: Grift, LLM local e IA segura, IA en hardware, desarrollo de IA a medida y apoyo a la adopción, y educación y comunidad. Para la adopción y el desarrollo de IA, puede consultarnos de principio a fin: desde ordenar el problema hasta el diseño, la implementación y la operación. En IA en hardware (gafas inteligentes) y en educación y comunidad, algunas iniciativas están en preparación o previstas."
+        "answer": "Atendemos consultas sobre capacidades internas. La dirección acompaña la revisión de procesos y sistemas existentes, la formación del personal y la construcción de un entorno interno seguro. Nos retiramos cuando la empresa puede operar por su cuenta. También atendemos consultas sobre desarrollo por encargo, nuestro producto Grift y gafas inteligentes para fábricas."
       },
       {
         "question": "¿Cuál es el primer paso para introducir la IA?",
-        "answer": "La primera decisión no es qué modelo de IA usar. Es aclarar qué datos se pueden procesar, cuáles requieren anonimización y cuáles deben mantenerse internamente o en un LLM Local. En Cor.Inc. diseñamos primero los límites de entrada, permisos, registros, aprobaciones humanas y responsabilidades operativas."
+        "answer": "Empezamos revisando los procesos y diagnosticando los datos dispersos. Distinguimos qué pueden resolver los sistemas existentes o el SaaS y qué requiere desarrollo. Cuando no hace falta desarrollar, indicamos que no se necesita un sistema nuevo. Si es necesario, creamos un MVP funcional (un prototipo de evaluación) para comprobar los hechos. Si avanzamos, nos centramos en el primer proceso, acordamos cómo medir el impacto y lo construimos con el personal."
       },
       {
-        "question": "¿Cómo elegir entre IA en la nube y un LLM Local?",
-        "answer": "La IA en la nube es ideal para datos públicos o redacción general. Sin embargo, para documentos confidenciales como contratos, registros de clientes y conocimiento interno, consideramos entornos internos seguros o LLM Locales. En lugar de descartar la IA en la nube, utilizamos ambas según la confidencialidad y los requisitos del negocio."
+        "question": "¿Cómo elegir entre IA en la nube y IA local?",
+        "answer": "Elegimos según la sensibilidad de la información. Usamos IA en la nube para tareas generales e IA local para datos confidenciales difíciles de compartir con IA externa, como contratos o información de clientes. Diseñamos cómo usar esos datos en el trabajo."
       },
       {
         "question": "¿Qué incluye la Evaluación de IA para Datos Confidenciales?",
-        "answer": "Realizamos entrevistas de flujo de trabajo, inventario de tareas para adaptación de IA, clasificación de datos, separación de procesamiento en la nube frente al local, análisis de riesgos de seguridad y redacción de una estrategia de PoC. El costo estimado es de ¥100k - ¥300k yenes."
+        "answer": "Evaluamos cómo utilizar la IA con los datos confidenciales de su empresa y qué procesos podría hacer más eficientes. Partimos de cómo tratar esos datos y proponemos un entorno de IA seguro para el trabajo diario."
       },
       {
-        "question": "¿Cuál es la duración y el costo de una PoC de LLM Local o Infraestructura de IA?",
-        "answer": "Varía según el problema que quiera resolver y el alcance, pero como referencia:\n• Evaluación de IA para Datos Confidenciales: unos ¥100k - ¥300k\n• PoC de LLM Local / Infraestructura de IA: desde ¥3M por 3 meses\n• Construcción en producción y operación/mantenimiento: presupuesto individual según los requisitos\nPresupuestamos de forma que queden claros los supuestos, los riesgos y el alcance del trabajo."
+        "question": "¿Cuáles son los costes y plazos aproximados?",
+        "answer": "Los costes y plazos son los siguientes.\n• Estudio previo y evaluación: 300.000 yenes (sin impuestos), hasta un mes\n• Construcción de la base para operar por cuenta propia (implantación piloto en producción): desde 3.700.000 yenes (sin impuestos), hasta tres meses\n• Despliegue en toda la empresa y ampliación: presupuesto individual\nSi el estudio previo confirma que bastan los sistemas existentes o el SaaS, indicamos que no se necesita un sistema nuevo y no avanzamos a la fase siguiente. La construcción de la base tiene un límite de tres meses. Cualquier ampliación del plazo requiere un contrato separado."
+      },
+      {
+        "question": "¿Cómo se pasa de la consulta a la implantación?",
+        "answer": "Revisamos todas las consultas en un plazo de un día hábil y contactamos primero con las que se ajustan a nuestros criterios de apoyo. Tras la primera conversación, en el estudio previo y la evaluación revisamos los procesos y diagnosticamos los datos para decidir si desarrollar. En caso necesario, creamos un MVP funcional (un prototipo de evaluación) para comprobar los hechos. En la Construcción de la base para operar por cuenta propia (implantación piloto en producción), nos centramos en un primer proceso, acordamos cómo medir el impacto y creamos con su personal un sistema que funcione en producción. En el Despliegue en toda la empresa y ampliación, extendemos la solución a otros departamentos y procesos, preparamos las reglas de operación y las traspasamos al equipo interno. Nos retiramos cuando la empresa puede operar por sí misma."
+      },
+      {
+        "question": "¿Podemos encargarles una prueba de concepto (PoC)?",
+        "answer": "Prescindimos de las pruebas de concepto (PoC) descartables. Durante el estudio previo y la evaluación, creamos un MVP funcional (un prototipo de evaluación) si hace falta para comprobar los hechos. Solo cuando ambas partes determinan que el desarrollo es necesario, empezamos por la Construcción de la base para operar por cuenta propia (implantación piloto en producción) y ponemos el primer proceso en producción."
       },
       {
         "question": "¿Cómo se manejan la seguridad y la privacidad?",
@@ -2207,7 +2243,7 @@
       },
       {
         "question": "¿Qué es Grift?",
-        "answer": "Es nuestro producto propio que extrae hechos verificables del historial de desarrollo de un ingeniero (historial de git). No asigna puntuaciones ni clasificaciones y no utiliza IA (LLM) para medir, por lo que obtiene el mismo resultado sin importar quién lo ejecute, y quien recibe el informe puede comprobarlo. Solo cuando la propia persona ha indicado su identidad y existe un registro de su consentimiento, el informe empieza con frases breves en japonés sobre cómo hizo esa persona el trabajo registrado y con preguntas que conviene hacer en una entrevista. Las frases en sí no se comprueban; lo que se puede comprobar son las cifras en las que se basan. La CLI se publica de forma gratuita como software de código abierto con licencia MIT, y atendemos consultas sobre pruebas piloto (PoC) para que los equipos comerciales de agencias de selección y empresas de SES (cesión de ingenieros) puedan explicar, con evidencias, por qué recomiendan a un candidato, y para que los responsables de contratación de empresas que desarrollan su propio software comprueben, a partir de los registros que el propio candidato comparte, en qué ha consistido realmente su trabajo."
+        "answer": "Es nuestro producto propio que extrae hechos verificables del historial de desarrollo de un ingeniero (historial de git). No asigna puntuaciones ni clasificaciones y no utiliza IA (LLM) para medir, por lo que obtiene el mismo resultado sin importar quién lo ejecute, y quien recibe el informe puede comprobarlo. Solo cuando la propia persona ha indicado su identidad y existe un registro de su consentimiento, el informe empieza con frases breves en japonés sobre cómo hizo esa persona el trabajo registrado y con preguntas que conviene hacer en una entrevista. Las frases en sí no se comprueban; lo que se puede comprobar son las cifras en las que se basan. La CLI se publica de forma gratuita como software de código abierto con licencia MIT, y atendemos consultas sobre pruebas piloto para que los equipos comerciales de agencias de selección y empresas de SES (cesión de ingenieros) puedan explicar, con evidencias, por qué recomiendan a un candidato, y para que los responsables de contratación de empresas que desarrollan su propio software comprueben, a partir de los registros que el propio candidato comparte, en qué ha consistido realmente su trabajo."
       }
     ]
   },
@@ -2248,7 +2284,7 @@
     },
     "industryMedical": {
       "title": "IA para centros sanitarios: derivaciones y enfermería | Cor.Inc.",
-      "description": "Cartas de derivación y resúmenes de enfermería y farmacia: Cor. estudia sus datos y formatos, y le acompaña hasta implantar la IA, incluso con un LLM local."
+      "description": "Cartas de derivación y resúmenes de enfermería y farmacia: Cor. estudia sus datos y formatos, y le acompaña hasta implantar la IA, incluso con IA local."
     },
     "industryShigyo": {
       "title": "IA para despachos profesionales: documentos y respuestas | Cor.Inc.",
@@ -2259,26 +2295,26 @@
       "description": "¿Introduce los mismos datos para cada contratista principal? Le ayudamos a automatizar poco a poco la transcripción de partes diarios y documentos, con revisión humana."
     },
     "industryManufacturing": {
-      "title": "IA y transmisión de competencias en la industria | Cor.Inc.",
-      "description": "¿Qué miraba el veterano y cómo decidía? Cor. organiza imágenes, vídeo, audio y registros de planta para la IA y los convierte en conocimiento para la siguiente persona."
+      "title": "Capacidades internas para manufactura | Registros, planos y conocimientos dentro de la empresa | Cor.Inc.",
+      "description": "Apoyo a las capacidades internas de pymes manufactureras, principalmente de Kyushu y del oeste de Japón. Organizamos los conocimientos que deben permanecer en la empresa, como registros de inspección, planos y condiciones de mecanizado, para utilizarlos en un entorno interno. Formamos a responsables internos y nos retiramos cuando la empresa puede operar por su cuenta."
     },
     "industryEducation": {
       "title": "IA y datos para colegios y universidades | Cor.Inc.",
-      "description": "Cor. apoya la implantación de la IA en colegios y universidades desde el estudio de la situación actual: datos internos, integración con sistemas existentes y LLM local."
+      "description": "A partir de nuestra experiencia con la plataforma de datos de un centro de formación profesional, apoyamos a centros educativos en la adopción de IA desde la revisión de su situación. Trabajamos juntos para organizar datos, integrarlos con sistemas existentes e implantar IA local."
     },
     "home": {
-      "title": "Desarrollo de IA y adopción de IA generativa en Fukuoka | Cor.Inc. (LLM local, Grift)",
-      "description": "Cor.Inc., empresa de implementación de IA en Fukuoka. Nuestra actividad se apoya en cinco pilares: Grift, LLM local e IA segura, IA en hardware, desarrollo de IA a medida y apoyo a la adopción, y educación y comunidad. Te acompañamos desde el diseño hasta la operación para que uses la IA sin sacar los datos confidenciales al exterior. Cuando conviene, proponemos incluso «aún no construirlo».",
-      "ogTitle": "IA para el día a día, lista para usar con tranquilidad. | Cor.Inc.",
-      "ogDescription": "Empresa de implementación de IA de Fukuoka que se apoya en cinco pilares: Grift, LLM local e IA segura, IA en hardware, desarrollo de IA a medida y apoyo a la adopción, y educación y comunidad. Puedes consultarnos aunque aún no tengas definidos los requisitos de IA o del sistema."
+      "title": "Cor., firma de desarrollo de capacidades internas | Desde Fukuoka, para pymes manufactureras y de otros sectores | Cor.Inc.",
+      "description": "Cor.Inc. es una firma de desarrollo de Fukuoka especializada en capacidades internas. La dirección acompaña la revisión de procesos y sistemas existentes, la formación del personal y la construcción de un entorno interno seguro. Nos retiramos cuando el cliente puede operar por su cuenta. Desde Fukuoka apoyamos a pymes de todo Japón, incluidas las manufactureras.",
+      "ogTitle": "Respondemos a su determinación y le guiamos hacia la autonomía. Cor., la firma de desarrollo especializada en internalización. | Cor.Inc.",
+      "ogDescription": "La dirección acompaña la revisión de procesos y sistemas existentes, la formación del personal y la construcción de un entorno interno seguro. Nos retiramos cuando la empresa puede operar por su cuenta. Somos una firma de desarrollo de Fukuoka que presta servicio en todo Japón."
     },
     "about": {
       "title": "Acerca de | Cor.Inc.",
-      "description": "Cor.Inc. es una empresa de implementación de IA de Fukuoka. Nuestra actividad se apoya en cinco pilares: Grift, LLM local e IA segura, IA en hardware, desarrollo de IA a medida y apoyo a la adopción, y educación y comunidad. Te acompañamos de principio a fin, desde ordenar el problema hasta el diseño, la implementación y la operación. Conoce nuestra actitud «Kyousou» y nuestra capacidad de implementación."
+      "description": "Cor.Inc. es una firma de desarrollo de Fukuoka especializada en capacidades internas. Presentamos nuestra misión, visión, valores, los cuatro compromisos de Cor. y la trayectoria de su director."
     },
     "contact": {
       "title": "Contacto | Cor.Inc.",
-      "description": "Contacta con nuestro equipo para aprender más sobre cómo podemos ayudarte."
+      "description": "Contacto con Cor.Inc. Recibimos consultas las 24 horas. Revisamos todas las consultas en un plazo de un día hábil y contactamos primero con las que se ajustan a nuestros criterios de apoyo. Es posible que no respondamos a mensajes comerciales ni a consultas sin un planteamiento concreto."
     },
     "privacy": {
       "title": "Política de privacidad | Cor.Inc.",
@@ -2286,7 +2322,7 @@
     },
     "security": {
       "title": "Seguridad | Cor.Inc.",
-      "description": "La política de seguridad de Cor.Inc. como socio que trabaja con IA para datos confidenciales y LLM locales: diseño de los datos de entrada y los permisos, procesos de aprobación humana, reglas de conservación y eliminación, y la certificación ISO/IEC 27001:2022 (ISMS) obtenida."
+      "description": "Política de seguridad de Cor.Inc. para desarrollar capacidades internas con información que debe permanecer en la empresa. Incluye el diseño de entradas y permisos, aprobación humana, conservación, eliminación y certificación ISO/IEC 27001:2022 (ISMS), cuyo alcance es el desarrollo de software por encargo y su operación."
     },
     "news": {
       "title": "Noticias | Cor.Inc.",
@@ -2294,7 +2330,7 @@
     },
     "works": {
       "title": "Proyectos | Cor.Inc.",
-      "description": "Proyectos de Cor.Inc.: casos en los que resolvimos retos de negocio en los ámbitos de Grift, LLM local e IA segura, y desarrollo de IA a medida y apoyo a la adopción, presentados a lo largo del problema, el diseño, la implementación y la operación. Te acompañamos desde el diseño de la información previo al uso de la IA."
+      "description": "Proyectos de Cor.Inc.: casos en los que resolvimos retos de negocio en los ámbitos de Grift, un entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.), y desarrollo de IA a medida y apoyo a la adopción, presentados a lo largo del problema, el diseño, la implementación y la operación. Te acompañamos desde el diseño de la información previo al uso de la IA."
     },
     "press": {
       "title": "Notas de prensa | Cor.Inc.",
@@ -2302,19 +2338,19 @@
     },
     "company": {
       "title": "Perfil de la empresa | Cor.Inc.",
-      "description": "Perfil de Cor.Inc. (ciudad de Fukuoka): dirección, fundación, representante, actividades (Grift, LLM local e IA segura, IA en hardware, desarrollo de IA a medida y apoyo a la adopción, educación y comunidad), nuestras iniciativas de seguridad de la información y nuestra selección entre las «100 empresas representativas de Fukuoka»."
+      "description": "Perfil de Cor.Inc. (ciudad de Fukuoka), con ubicación, fundación, capital, dirección, equipo, actividad y situación de la seguridad de la información."
     },
     "serviceAssessment": {
       "title": "Diagnóstico de IA con datos confidenciales | Cor.Inc.",
-      "description": "Para quienes dudan si pueden entregar contratos o datos de clientes a una IA externa. El diagnóstico de IA con datos confidenciales no empieza construyendo: parte de inventariar tus tareas, clasificar tus datos y ordenar los riesgos, y te entrega el material para decidir si pasar a una PoC."
+      "description": "Si duda si puede compartir contratos o datos de clientes con IA externa, la evaluación de IA para datos confidenciales empieza revisando los procesos, clasificando los datos y ordenando los riesgos. Le entregamos la información para decidir si hace falta desarrollar."
     },
     "serviceLocalLlm": {
-      "title": "LLM local / PoC de IA segura | Cor.Inc.",
-      "description": "Una PoC de tres meses para comprobar si un LLM local funciona de verdad en tareas cuyos datos confidenciales no pueden ir a una IA externa. En lugar de una demo que funcione, reúne el material para decidir si pasar a producción. La IA en la nube y los LLM locales se usan según el nivel de confidencialidad de la información."
+      "title": "Construcción de la base para operar por cuenta propia (implantación piloto en producción) | Cor.Inc.",
+      "description": "Cuando el estudio previo y la evaluación confirman la necesidad, ponemos el primer proceso en producción mediante una implantación piloto. En un máximo de tres meses, preparamos con sus responsables internos un entorno seguro que mantiene los datos dentro de la empresa (IA local, etc.) y las reglas de operación."
     },
     "serviceAiDev": {
       "title": "Plataforma de IA y desarrollo por contrato | Cor.Inc.",
-      "description": "Desarrollo de IA por contrato que te acompaña de principio a fin, desde ordenar el problema hasta el diseño, la implementación y la operación. Con IA generativa, IA que responde a partir de tus documentos internos (RAG), agentes de IA y procesamiento de imagen y voz, creamos sistemas de IA que se integran en el trabajo diario. Si conviene, también proponemos no construir todavía."
+      "description": "Desarrollo por encargo desde la definición del problema hasta el diseño, la implementación y la operación, dejando los métodos en la empresa. Usamos IA generativa, IA que responde a partir de documentos internos (RAG), agentes de IA y procesamiento de imágenes y audio."
     }
   },
   "privacy": {
@@ -2569,7 +2605,7 @@
   "security": {
     "title": "Seguridad",
     "tagline": "Crea con libertad. Protege con responsabilidad.",
-    "lead": "Cor. Inc. está desarrollando su programa de seguridad de la información para equilibrar la velocidad del desarrollo de IA con la responsabilidad de proteger la valiosa información de nuestros clientes. Manteniendo un entorno local-first en el que los desarrolladores pueden ser muy productivos, operamos con una combinación de controles de acceso según la confidencialidad, herramientas de IA aprobadas, un registro de seguridad mínimo y un marco de respuesta a incidentes.",
+    "lead": "Como firma de desarrollo que ayuda a crear entornos internos seguros donde los datos permanecen en la empresa (IA local, etc.), Cor.Inc. toma en serio las inquietudes del trabajo diario. Al aclarar los problemas y seleccionar las herramientas adecuadas, delimitamos las responsabilidades de operación. Adoptamos medidas técnicas y organizativas para reducir la incertidumbre al operar el sistema.",
     "basicPolicy": {
       "title": "Política Básica de Seguridad de la Información",
       "note": "La versión en japonés es el texto auténtico. Esta traducción al español se ofrece únicamente a título informativo.",
@@ -2615,7 +2651,7 @@
       "isms": "En noviembre de 2026, Cor.Inc. obtuvo la certificación ISO/IEC 27001:2022 (ISMS) con el alcance «Desarrollo y operación de software por encargo». El organismo de certificación es SGS Japón (SGS) y el número de registro es JP26/00000364. La certificación es válida del 7 de noviembre de 2026 al 7 de noviembre de 2029. Se mantiene vigente mientras la continuidad del registro se confirme en las auditorías de seguimiento realizadas durante el período de vigencia. Mediante el refuerzo continuo de nuestra organización, cumplimos con nuestra responsabilidad de proteger la información de nuestros clientes."
     },
     "aiTitle": "Política de uso de IA",
-    "aiDescription": "Cor. aprovecha activamente las herramientas de IA para su trabajo. Al mismo tiempo, al manejar datos confidenciales de clientes, información personal, código fuente, datos de entrenamiento y similares, utilizamos herramientas de IA con contratos y configuraciones que impiden su uso para entrenamiento, cuentas de empresa o entornos aprobados. Los resultados de la IA son verificados por personas y se utilizan solo tras confirmar derechos, exactitud y seguridad.",
+    "aiDescription": "Usamos IA en la nube o IA local según la sensibilidad de la información. Si utilizamos IA externa, comprobamos las condiciones de uso, la conservación de datos, su posible uso para entrenamiento y los permisos de acceso. Definimos el alcance de uso según la información tratada.",
     "tableTitle": "Iniciativas",
     "tableHead": {
       "area": "Área",
@@ -2644,7 +2680,7 @@
         "state": "Preparación operativa en curso"
       },
       {
-        "area": "LLM local",
+        "area": "IA local (entorno interno)",
         "effort": "Apoyo al uso de IA que evita exponer innecesariamente información confidencial al exterior",
         "state": "Aplicado según el proyecto"
       },
@@ -2663,7 +2699,7 @@
     "governanceDescription": "En noviembre de 2026, Cor.Inc. obtuvo la certificación ISO/IEC 27001:2022 (ISMS) con el alcance «Desarrollo y operación de software por encargo». El organismo de certificación es SGS Japón (SGS) y el número de registro es JP26/00000364. La certificación es válida del 7 de noviembre de 2026 al 7 de noviembre de 2029. Se mantiene vigente mientras la continuidad del registro se confirme en las auditorías de seguimiento realizadas durante el período de vigencia. Mediante el refuerzo continuo de nuestra organización, cumplimos con nuestra responsabilidad de proteger la información de nuestros clientes.",
     "ctas": {
       "primary": "Consulta gratuita",
-      "secondary": "Contáctanos",
+      "secondary": "Consultar sobre IA local",
       "tertiary": "Política de privacidad"
     }
   },
@@ -2679,13 +2715,13 @@
       "ctaLabel": "Ponte en contacto"
     },
     "security": {
-      "heading": "Si sientes que puedes confiarnos tu proyecto, ¿por qué no empezamos con una conversación?",
-      "ctaLabel": "Solicita una consulta gratuita"
+      "heading": "Si le convence nuestra forma de proteger la información, envíenos los detalles de su consulta.",
+      "ctaLabel": "Contactar"
     },
     "works": {
       "heading": "¿Le interesó alguno de estos proyectos?",
       "lead": "Déjenos pensar juntos también sus retos.",
-      "ctaLabel": "Consultar el diagnóstico de IA con datos confidenciales"
+      "ctaLabel": "Contactar"
     }
   },
   "press": {
@@ -2708,15 +2744,15 @@
     "categories": {
       "grift": "Grift",
       "confidential-ai": "IA con datos confidenciales",
-      "local-llm": "LLM local",
+      "local-llm": "IA local",
       "ai-contract": "Desarrollo de IA por contrato",
       "tech-culture": "Cultura tecnológica"
     },
     "ctas": {
       "grift": "Probar Grift en su empresa",
-      "confidential-ai": "Consultar el diagnóstico de IA con datos confidenciales",
-      "local-llm": "Consultar un PoC de LLM local / plataforma de IA",
-      "ai-contract": "Consultar desarrollo de IA por contrato",
+      "confidential-ai": "Contactar",
+      "local-llm": "Contactar",
+      "ai-contract": "Contactar",
       "techCultureAbout": "Ver información de la empresa",
       "techCultureContact": "Contacto"
     },
@@ -2729,8 +2765,8 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Perfil de la empresa",
-    "lead": "Cor.Inc. es una empresa de implementación de IA con sede en Fukuoka. Nuestra actividad se apoya en cinco pilares: Grift, LLM local e IA segura, IA en hardware, desarrollo de IA a medida y apoyo a la adopción, y educación y comunidad. Grift es nuestro producto propio que extrae hechos verificables del historial de git de los ingenieros. En IA en hardware y en educación y comunidad, algunas iniciativas están en preparación o previstas.",
-    "asOf": "A 20 de octubre de 2026",
+    "lead": "Cor.Inc. es una firma de desarrollo de Fukuoka especializada en capacidades internas. La dirección acompaña la revisión de procesos y sistemas existentes, la formación del personal y la construcción de un entorno interno seguro. Nos retiramos cuando el cliente puede operar por su cuenta. Desarrollamos Grift y software para gafas inteligentes de fábrica como productos propios.",
+    "asOf": "A 6 de diciembre de 2026",
     "profileTitle": "Información básica",
     "profile": [
       {
@@ -2739,11 +2775,23 @@
       },
       {
         "label": "Fundación",
-        "value": "Diciembre de 2023"
+        "value": "19 de diciembre de 2023"
+      },
+      {
+        "label": "Capital social",
+        "value": "1.000.000 de yenes"
+      },
+      {
+        "label": "Cierre del ejercicio",
+        "value": "Fin de noviembre"
       },
       {
         "label": "Representante",
         "value": "Director Representante Kousuke Terada"
+      },
+      {
+        "label": "Equipo",
+        "value": "Un director representante. El director gestiona los encargos directos de principio a fin sin subcontratarlos. Colaboramos con nuestro asesor jurídico en contratos y asuntos legales."
       },
       {
         "label": "Dirección",
@@ -2751,7 +2799,7 @@
       },
       {
         "label": "Actividad",
-        "value": "Planificación, definición de requisitos, desarrollo y operación de soluciones de IA (Grift, LLM local e IA segura, IA en hardware, desarrollo de IA a medida y apoyo a la adopción, y educación y comunidad)"
+        "value": "Capacidades internas (revisión de procesos y sistemas existentes, formación y entornos internos seguros), desarrollo y operación de software por encargo, productos propios (Grift y software para gafas inteligentes de fábrica), formación empresarial y asesoría técnica."
       },
       {
         "label": "Número de identificación corporativa",
@@ -2763,39 +2811,39 @@
       },
       {
         "label": "Cobertura",
-        "value": "Con sede en Fukuoka y cobertura en todo Japón (también es posible consultarnos en línea)"
+        "value": "Desde Fukuoka, atendemos todo Japón (principalmente Kyushu y el oeste de Japón, con atención en línea en todo el país)."
       },
       {
         "label": "Contacto",
-        "value": "Contáctenos a través de nuestra página de contacto (recepción con IA «Cloudia»)."
+        "value": "Póngase en contacto con nosotros a través de la página de consultas (recepción con IA «Cloudia»). Recibimos consultas las 24 horas. Revisamos todas las consultas en un plazo de un día hábil y contactamos primero con las que se ajustan a nuestros criterios de apoyo. Es posible que no respondamos a mensajes comerciales ni a consultas sin un planteamiento concreto."
       }
     ],
-    "businessTitle": "Pilares del negocio",
-    "businessLead": "Los cinco pilares persiguen un mismo fin: «IA para el día a día, lista para usar con tranquilidad». Los presentamos junto con su grado de avance.",
+    "businessTitle": "Cinco actividades",
+    "businessLead": "Las cinco actividades se centran en desarrollar capacidades internas para que los clientes operen por su cuenta. También indicamos el estado de cada una.",
     "business": [
       {
         "name": "Grift",
         "tagline": "",
         "description": "Nuestro producto propio que extrae hechos verificables del historial de desarrollo de un ingeniero (historial de git). No asigna puntuaciones y da el mismo resultado sin importar quién lo ejecute.",
-        "status": "La CLI está disponible gratis con licencia MIT. Estamos preparando pruebas piloto (PoC) para agencias de selección, empresas de SES (cesión de ingenieros) y empresas que desarrollan su propio software."
+        "status": "La CLI está disponible gratis con licencia MIT. Estamos preparando pruebas piloto para agencias de selección, empresas de SES (cesión de ingenieros) y empresas que desarrollan su propio software."
       },
       {
-        "name": "LLM local e IA segura",
-        "tagline": "IA generativa sin sacar tus datos al exterior.",
-        "description": "Creamos entornos de IA capaces de manejar información difícil de entregar a una IA externa, como contratos o datos de clientes, incluido el diseño de normas internas, permisos y registros.",
-        "status": "Ofrecemos la Evaluación de IA para Datos Confidenciales y PoC de LLM local / infraestructura de IA. También seguimos validando internamente nuestra infraestructura de LLM local."
+        "name": "Entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.)",
+        "tagline": "Usar IA manteniendo los datos dentro de la empresa.",
+        "description": "Para información difícil de compartir, como contratos y datos de clientes, ayudamos a crear un entorno de IA que funciona dentro de la empresa. Diseñamos también las reglas internas, los permisos y los registros.",
+        "status": "Ofrecemos estudio previo y evaluación, además de la Construcción de la base para operar por cuenta propia (implantación piloto en producción). También seguimos evaluando la IA local internamente."
       },
       {
-        "name": "IA en hardware",
-        "tagline": "La IA como apoyo cuando ver resulta difícil.",
-        "description": "Junto con un socio de desarrollo, estamos desarrollando gafas inteligentes para personas con discapacidad visual.",
-        "status": "Nos preparamos para realizar una prueba de campo junto con los usuarios."
+        "name": "Gafas inteligentes para fábricas",
+        "tagline": "Registrar los movimientos de las manos.",
+        "description": "Desarrollamos software para gafas inteligentes de fábrica.",
+        "status": "Las proponemos como un siguiente paso en el desarrollo de capacidades internas para conservar como hechos los movimientos de las manos y los registros de los operarios."
       },
       {
-        "name": "Desarrollo de IA a medida y apoyo a la adopción",
-        "tagline": "Que no se quede en una PoC.",
-        "description": "Te acompañamos de principio a fin: desde ordenar el problema hasta el diseño, la implementación y la operación.",
-        "status": "Damos soporte continuo a desarrollos con IA generativa, RAG, agentes de IA y más, desde el diseño hasta la operación."
+        "name": "Capacidades internas y desarrollo por encargo",
+        "tagline": "Seguir después del desarrollo.",
+        "description": "Acompañamos desde la revisión de procesos y sistemas existentes hasta el diseño, la implementación y la operación, y dejamos los métodos dentro de la empresa.",
+        "status": "Apoyamos la revisión de procesos, la formación del personal y la construcción de entornos internos seguros desde la planificación hasta el traspaso."
       },
       {
         "name": "Educación y comunidad",
@@ -2809,7 +2857,7 @@
     "securityLink": "Ver nuestra política de seguridad",
     "recognitionTitle": "Reconocimientos y vínculos con la comunidad",
     "fukuoka100Body": "Fuimos seleccionados entre las «100 empresas representativas de Fukuoka 2026-2027» de Made In Local.",
-    "engineerCafeBody": "Para el Engineer Cafe de la ciudad de Fukuoka, desarrollamos Engineer Cafe Navigator, un sistema de recepción con IA de voz multilingüe, y lo publicamos como código abierto (en funcionamiento).",
+    "engineerCafeBody": "Para el Engineer Cafe de la ciudad de Fukuoka, desarrollamos Engineer Cafe Navigator, un sistema de recepción con IA de voz multilingüe, y lo publicamos como código abierto.",
     "engineerCafeLink": "Leer el caso",
     "linksTitle": "Páginas relacionadas",
     "links": {
@@ -2819,14 +2867,42 @@
       "news": "Noticias",
       "legal": "Aviso Legal (Ley de Transacciones Comerciales Específicas)"
     },
-    "cta": "Contacto"
+    "cta": "Contacto",
+    "fit": {
+      "title": "Con quién trabajamos",
+      "lead": "Trabajamos con directivos y responsables de decisión que, bajo su propia responsabilidad y criterio, se comprometen en serio a invertir en el futuro que imaginan y a formar a las personas que llevarán el trabajo dentro de su empresa."
+    },
+    "promise": {
+      "title": "Los cuatro compromisos de Cor.",
+      "subtitle": "(Prueba de capacidad e integridad)",
+      "lead": "Pedimos a nuestros clientes que inviertan y tomen decisiones, y Cor. asume cuatro compromisos.",
+      "items": [
+        {
+          "title": "Anteponer los hechos a la venta inmediata, proponiendo no desarrollar y mostrando un MVP",
+          "body": "Si el estudio previo muestra que basta con aprovechar al máximo los sistemas existentes o el SaaS, indicamos claramente que no hace falta un sistema nuevo para evitar inversiones innecesarias. Cuando juzgamos que la evaluación técnica o el consenso lo requieren, mostramos los hechos con un MVP funcional (un prototipo de evaluación), además de la documentación."
+        },
+        {
+          "title": "El director implementa de principio a fin, sin delegar el proyecto a subcontratistas o personal júnior",
+          "body": "El responsable comercial no se limita a participar antes de la firma para pasar después el proyecto a otra persona. En los encargos directos, el director conecta dirección, operaciones y tecnología y trabaja personalmente hasta el final."
+        },
+        {
+          "title": "Implantación piloto y calidad de auditoría, operativas desde el primer proceso y sin una PoC a medias",
+          "body": "Prescindimos de pruebas de concepto (PoC) descartables. Solo si ambas partes determinan que el desarrollo es necesario, iniciamos la implantación piloto en producción con el primer proceso. Con la experiencia de integrar aproximadamente 5,86 millones de filas sin errores y un sistema de gestión certificado ISMS (ISO/IEC 27001), acordamos antes de empezar los indicadores de impacto y los demostramos en el trabajo real."
+        },
+        {
+          "title": "Evitar cajas negras y traspasar toda la forma de trabajar",
+          "body": "Renunciamos a retener clientes mediante contratos de mantenimiento. Entregamos a sus responsables internos los criterios de diseño, los registros de decisiones de arquitectura (ADR) y las reglas de operación. Cuando pueden operar sin Cor., nos retiramos."
+        }
+      ],
+      "note": "En la migración de datos centrales de un centro de formación profesional, nos encargamos de la plataforma de datos como subcontratista de segundo nivel bajo la empresa desarrolladora principal y migramos unos 5,86 millones de filas con cero errores."
+    }
   },
   "servicePages": {
     "common": {
       "termsTitle": "Términos que usamos en esta página",
       "stepsTitle": "Cómo trabajamos",
       "costTitle": "Coste",
-      "costNote": "El coste varía según el reto y el alcance. Presupuestamos de forma que queden claros los supuestos, los riesgos y el alcance del trabajo; el precio y el plazo formales se confirman tras revisar los requisitos.",
+      "costNote": "Costes orientativos: estudio previo y evaluación por 300.000 yenes (sin impuestos), hasta un mes. Construcción de la base para operar por cuenta propia (implantación piloto en producción) desde 3.700.000 yenes (sin impuestos), hasta tres meses. Despliegue en toda la empresa y ampliación con presupuesto individual. El presupuesto especifica las premisas, los riesgos y el alcance. El importe y el plazo definitivos se confirman al revisar los requisitos.",
       "relatedWorksTitle": "Proyectos y casos relacionados",
       "allWorksLabel": "Ver todos los proyectos y casos",
       "industriesTitle": "Temas frecuentes por sector",
@@ -2845,12 +2921,12 @@
           "description": "IA generativa que ofrece un proveedor externo. Lo que introduces se envía fuera de tu empresa."
         },
         {
-          "term": "LLM local",
+          "term": "IA local",
           "description": "IA generativa que funciona en tu propio entorno, sin sacar los datos de tu empresa."
         },
         {
-          "term": "PoC",
-          "description": "Prueba de concepto: probar a pequeña escala, antes de producción, para comprobar que algo funciona."
+          "term": "MVP",
+          "description": "Un prototipo funcional que construimos cuando lo consideramos necesario para evaluar. Queda fuera del uso en producción y de la entrega."
         }
       ],
       "situations": {
@@ -2877,8 +2953,8 @@
             "description": "Clasificamos los datos que manejas según su nivel de confidencialidad."
           },
           {
-            "title": "Separar IA en la nube y LLM local",
-            "description": "Separamos lo que puede ir a una IA externa en la nube de lo que debe tratarse con un LLM local."
+            "title": "Separar IA en la nube y IA local",
+            "description": "Separamos lo que puede ir a una IA externa en la nube de lo que debe tratarse con IA local."
           },
           {
             "title": "Ordenar los riesgos",
@@ -2886,7 +2962,7 @@
           },
           {
             "title": "Definir el rumbo",
-            "description": "Definimos si conviene pasar a una PoC."
+            "description": "Elaboramos un plan para decidir si conviene avanzar a la Construcción de la base para operar por cuenta propia (implantación piloto en producción). En caso necesario, creamos un MVP funcional (un prototipo de evaluación) para comprobar los hechos."
           }
         ]
       },
@@ -2897,87 +2973,87 @@
           "El inventario de tareas candidatas a la IA",
           "La clasificación de tus datos y cómo tratar cada tipo",
           "Los riesgos y cómo abordarlos",
-          "Una propuesta de rumbo si pasas a una PoC"
+          "Borrador para avanzar a la Construcción de la base para operar por cuenta propia (implantación piloto en producción)"
         ]
       },
       "next": {
         "title": "Cómo elegir después del diagnóstico",
         "items": [
-          "Pasar a una PoC de LLM local / infraestructura de IA",
-          "Pasar a una implementación real a pequeña escala",
+          "Avanzar a la Construcción de la base para operar por cuenta propia (implantación piloto en producción)",
+          "Aprovechar los sistemas existentes o el SaaS sin desarrollar un sistema nuevo",
           "Decidir no construir todavía"
         ],
         "note": "El diagnóstico puede concluir que es mejor no construir todavía. También te lo decimos con franqueza. Elijas lo que elijas, el diagnóstico está diseñado para darte el material con el que decidir tu siguiente paso."
       },
-      "ctaLabel": "Consultar diagnóstico de IA con datos confidenciales"
+      "ctaLabel": "Contactar"
     },
     "serviceLocalLlm": {
-      "catch": "Comprobamos si la IA generativa puede usarse incluso en tareas con información que no puede salir de tu empresa.",
-      "lead": "Tienes tareas con datos confidenciales y no puedes enviarlo todo a una IA en la nube. Pero tampoco puedes juzgar por tu cuenta si un LLM local funcionaría de verdad en tu negocio. Partiendo de ahí, esta PoC reúne en tres meses el material para decidir si pasar a producción.",
+      "catch": "Empezamos poniendo el primer proceso en producción.",
+      "lead": "Prescindimos de las pruebas de concepto (PoC) descartables. Solo si ambas partes confirman la necesidad durante el estudio previo y la evaluación, construimos en un máximo de tres meses un sistema que funcione en producción para el primer proceso prioritario. Acordamos cómo medir el impacto al principio y la dirección desarrolla el sistema con uno o dos responsables internos.",
       "terms": [
         {
-          "term": "LLM local",
+          "term": "IA local",
           "description": "IA generativa que funciona en tu propio entorno, sin sacar los datos de tu empresa."
         },
         {
-          "term": "IA segura",
-          "description": "Un entorno de IA creado para poder manejar información difícil de entregar a una IA externa, incluido el diseño de normas internas, permisos y registros."
+          "term": "Entorno interno seguro",
+          "description": "Un entorno de IA que funciona íntegramente dentro de la empresa para información difícil de compartir fuera. Preparamos también las reglas internas, los permisos y los registros."
         },
         {
-          "term": "PoC",
-          "description": "Prueba de concepto: probar a pequeña escala, antes de producción, para comprobar que algo funciona."
+          "term": "Implantación piloto en producción",
+          "description": "Implantación que empieza poniendo en producción un solo proceso."
         }
       ],
       "situations": {
-        "title": "¿Te has quedado atascado en algo así?",
+        "title": "Qué confirmar antes de usar IA en procesos de producción",
         "items": [
           "Tienes datos confidenciales y no puedes enviarlo todo a una IA en la nube.",
-          "No puedes juzgar internamente si un LLM local funcionaría de verdad en tu trabajo.",
-          "Sin normas internas, cada prueba se queda en la PoC."
+          "No puedes juzgar internamente si IA local funcionaría de verdad en tu trabajo.",
+          "Sin reglas internas, el sistema que se construya no se incorpora al trabajo diario."
         ]
       },
       "steps": {
-        "lead": "Durante tres meses avanzamos así. No apostamos solo por la IA en la nube ni solo por un LLM local: el diseño parte de usar cada uno según el nivel de confidencialidad de la información.",
+        "lead": "Seguimos estos pasos en un máximo de tres meses. Diseñamos el uso de IA en la nube o local según la sensibilidad de la información.",
         "items": [
           {
             "title": "Delimitar las tareas",
-            "description": "Acotamos las tareas que cubre la PoC. Si ya tienes lo ordenado en un diagnóstico de IA con datos confidenciales, fijamos el alcance a partir de ello."
+            "description": "Elegimos el primer proceso que irá a producción. Definimos su alcance con los resultados del estudio previo y la evaluación."
           },
           {
             "title": "Diseñar el tratamiento de los datos",
             "description": "Diseñamos dónde trazar la línea de la información que se da a la IA (límites de entrada), los permisos de acceso, los registros de operaciones y la aprobación humana."
           },
           {
-            "title": "Montar un entorno de pruebas",
-            "description": "Creamos un entorno para probar antes de producción."
+            "title": "Construir el entorno de producción",
+            "description": "Creamos con los responsables internos el entorno donde funcionará el primer proceso."
           },
           {
-            "title": "Definir y medir criterios de evaluación",
-            "description": "Decidimos qué cuenta como utilizable y lo medimos de verdad."
+            "title": "Acordar y medir el impacto",
+            "description": "Acordamos inicialmente qué se considerará un efecto y lo medimos en la práctica."
           },
           {
-            "title": "Decidir sobre producción",
-            "description": "Decidimos si pasar a producción."
+            "title": "Reglas de operación y traspaso",
+            "description": "Definimos las responsabilidades y cómo se comprueba el funcionamiento de la IA, y entregamos esas reglas a los responsables internos."
           }
         ]
       },
       "results": {
-        "title": "Lo que te queda tras la PoC",
-        "lead": "El objetivo no es una demo que funcione, sino tener el material para decidir si pasar a producción. Construir no es un fin en sí mismo."
+        "title": "Qué queda al construir la base",
+        "lead": "Buscamos que el primer proceso funcione en producción y que los responsables internos puedan seguir operándolo y mejorándolo, más allá de una demostración funcional."
       },
       "next": {
-        "title": "Después de la PoC",
+        "title": "Cómo avanzar después",
         "items": [
-          "Si va bien, pasas a la construcción en producción y a la operación y mantenimiento (presupuesto individual según los requisitos).",
-          "Si no, creemos que la decisión de «ahora no» también es un resultado de la PoC que puedes llevarte."
+          "Para extender el sistema a otros departamentos o procesos, se pasa al Despliegue en toda la empresa y ampliación. El presupuesto es individual y depende de los requisitos.",
+          "Si basta con el primer proceso, su equipo continúa operándolo internamente y Cor. se retira."
         ],
-        "note": "En Cor. seguimos probando LLM locales y aplicamos esa experiencia al diseño de cada PoC."
+        "note": "Cor. sigue evaluando la IA local y aplica lo aprendido a la construcción de sistemas en producción."
       },
-      "ctaLabel": "Consultar PoC de LLM local / IA segura"
+      "ctaLabel": "Contactar"
     },
     "serviceAiDev": {
-      "catch": "No nos quedamos en la prueba: integramos la IA en tu trabajo diario.",
-      "lead": "Te acompañamos de principio a fin: desde ordenar el problema hasta el diseño, la implementación y la operación. Con IA generativa, RAG, agentes de IA, procesamiento de imagen y voz, entre otros, te ayudamos a crear sistemas de IA que se integren en el trabajo diario, incluida la definición de políticas de uso de IA y normas internas.",
+      "catch": "Integramos la IA en los procesos de trabajo y acompañamos su uso después del desarrollo.",
+      "lead": "Acompañamos desde la definición del problema hasta el diseño, la implementación y la operación, y dejamos los métodos y conocimientos en la empresa. Usamos IA generativa, RAG, agentes de IA y procesamiento de imágenes y audio para crear sistemas integrados en el trabajo diario.",
       "terms": [
         {
           "term": "RAG",
@@ -2988,8 +3064,8 @@
           "description": "Un mecanismo de IA que funciona de forma automática."
         },
         {
-          "term": "PoC",
-          "description": "Prueba de concepto: probar a pequeña escala, antes de producción, para comprobar que algo funciona."
+          "term": "Implantación piloto en producción",
+          "description": "Implantación que empieza poniendo en producción un solo proceso."
         }
       ],
       "situations": {
@@ -3022,12 +3098,12 @@
             "description": "Lo implementamos como un sistema de IA que funciona en el trabajo real, incluida la facturación, las pruebas automatizadas y la publicación."
           },
           {
-            "title": "Operación",
-            "description": "Te acompañamos en la operación tras la publicación, incluida la monitorización."
+            "title": "Operación y traspaso",
+            "description": "Preparamos la operación tras el lanzamiento, incluida la supervisión. Definimos las responsabilidades y las reglas para comprobar la IA y las traspasamos al equipo interno."
           }
         ]
       },
-      "ctaLabel": "Consultar plataforma de IA y desarrollo por contrato"
+      "ctaLabel": "Contactar"
     }
   }
 }

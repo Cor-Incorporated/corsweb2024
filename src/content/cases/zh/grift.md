@@ -1,5 +1,5 @@
 ---
-title: "Grift —— 履历可以夸大，证据无法伪造。从git历史中提取可验证事实的开源软件（OSS）"
+title: "Grift —— 从git历史中提取可验证事实的开源软件（OSS）"
 description: "自研产品Grift能从工程师的git历史中提取可验证的事实（检查值），而非评分。本文将介绍从最初的估算辅助Web应用，转变为面向猎头机构与SES的开源CLI及推荐辅助工具的历程与设计架构。"
 category: "grift"
 tags: ["Grift", "OSS", "CLI", "git", "人才中介", "SES", "招聘"]
@@ -113,6 +113,6 @@ Grift CLI仅通过git历史记录提取如下观测数据：
 
 未添加新命令，不输出评分、排名或合格与否的原则同样保持不变。亦无更改分析数值的修复，但由于提升了定义版本，使用0.9.1保存的报告与比对将无法在0.9.2的`grift verify`中进行验算（仅根据要求生成的项目报告等例外情况请参阅[迁移注意事项](https://github.com/Cor-Incorporated/grift-cli/blob/v0.9.2/docs/migration-v092.md)）。
 
-目前，我们正与中介公司及SES企业推进概念验证（PoC）的筹备工作，旨在基于候选人本人在本地执行的记录，让推荐理由更加具体充实。我们也面向自研企业的招聘负责人，受理基于候选人本人共享的记录来确认其过往工作内容的导入验证（PoC）咨询。关于正式版本，我们计划根据概念验证的结果，争取在2027年开始提供。关于Grift的介绍也可访问 [griftai.org](https://griftai.org)。
+目前，我们正与中介公司及SES企业推进试用的筹备工作，旨在基于候选人本人在本地执行的记录，让推荐理由更加具体充实。我们也面向自研企业的招聘负责人，受理基于候选人本人共享的记录来确认其过往工作内容的试用咨询。关于正式版本，我们计划根据概念验证的结果，争取在2027年开始提供。关于Grift的介绍也可访问 [griftai.org](https://griftai.org)。
 
 关于Grift的设计理念，在[Qiita](https://qiita.com/terisuke/items/c6bb68b3af0db3d43bb1) 与 [note](https://note.com/cor_instrument/n/nd58ba0955317) 的文章中亦有介绍。

@@ -23,7 +23,7 @@ En Cor.Inc., creemos que lo primero que se debe analizar al implementar RAG no e
 >
 > - En el informe Tendencias de DX 2025 de la IPA, se señalan como desafíos para las empresas japonesas al utilizar IA generativa la comprensión de sus efectos y riesgos, la creación de normas y criterios de gestión, y los aspectos de alfabetización digital para no dar por ciertas respuestas erróneas.
 > - OWASP incluye el exceso de confianza (Overreliance) como un riesgo de los LLM, estructurando que no evaluar críticamente las salidas de un LLM afecta la toma de decisiones y las responsabilidades legales.
-> - En el sitio web de Cor., respecto a LLM locales e IA segura, se establece que se diseña una operación de IA acorde con el nivel de confidencialidad, sin exponer datos confidenciales al exterior innecesariamente.
+> - El sitio de Cor. describe un entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.), diseñado para evitar la exposición innecesaria de información confidencial y usar la IA según su nivel de sensibilidad.
 
 ## Causa de fracaso 1: Documentos internos obsoletos o duplicados
 
@@ -43,7 +43,7 @@ Para evaluar una IA de conocimiento interno no basta con que la respuesta suene 
 
 En lugar de dar por concluida la PoC con un simple «parece que sirve», es necesario definir previamente qué procesos se reducirán en cuántos minutos, cuántas consultas se disminuirán y en qué departamentos se pasará a producción antes de iniciar la validación.
 
-Si desea implementar la búsqueda de documentos internos o RAG, pero tiene inquietudes sobre la organización documental, la gestión de permisos o las métricas de evaluación, debe comenzar por el diseño operativo antes de la selección técnica. En Cor.Inc. brindamos soporte en la implementación, incluyendo LLM locales e IA segura.
+Si desea implementar la búsqueda de documentos internos o RAG, pero tiene inquietudes sobre la organización documental, la gestión de permisos o las métricas de evaluación, debe comenzar por el diseño operativo antes de la selección técnica. En Cor.Inc. acompañamos el desarrollo de capacidades internas, incluida la construcción de un entorno interno seguro que mantiene los datos dentro de la empresa (IA local, etc.).
 
 ## Preguntas frecuentes
 

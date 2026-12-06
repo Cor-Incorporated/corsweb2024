@@ -1,11 +1,11 @@
 ---
-title: "PoC de LLM local e infraestructura de IA: reunimos los elementos necesarios para tomar decisiones"
-description: "Presentamos nuestro servicio de PoC de 3 meses, diseñado para recopilar los elementos que permiten evaluar el paso a producción en operaciones donde los datos confidenciales no pueden enviarse a IA externas."
+title: "Construcción de la base para operar por cuenta propia (implantación piloto en producción): su primera operación, en producción"
+description: "Presentamos cómo se desarrolla la construcción de la base para operar por cuenta propia (implantación piloto en producción): cuando el estudio previo y la evaluación confirman que es realmente necesaria, la primera operación se pone en producción en un máximo de 3 meses."
 category: "local-llm"
-tags: ["LLM local", "PoC", "IA segura", "Infraestructura de IA"]
+tags: ["IA local", "Implantación piloto en producción", "Entorno interno seguro", "Apoyo a la internalización"]
 publishedAt: 2026-07-02
 updatedAt: 2026-10-23
-summary: "Existen datos confidenciales que impiden enviar todo a la IA en la nube, pero la empresa no puede determinar por sí misma si un LLM local es realmente viable para sus operaciones. A partir de esa situación, este PoC de 3 meses reúne los elementos necesarios para evaluar el paso a producción."
+summary: "Hay datos confidenciales y no se puede enviar todo a la IA en la nube, pero igualmente hace falta un sistema para usar IA dentro de la empresa. Cuando el estudio previo y la evaluación confirman que es necesario, se empieza por poner la primera operación en producción: una construcción de la base para operar por cuenta propia de hasta 3 meses."
 relatedSlugs: ["confidential-data-ai-assessment"]
 isDraft: false
 featured: false
@@ -17,24 +17,24 @@ translationModel: "gemini-3.8-flash"
 
 ## Desafíos
 
-Existen operaciones que manejan datos confidenciales y no es posible enviar todo a la IA en la nube. Por otro lado, resulta difícil determinar por cuenta propia si un LLM local, que opera en el entorno propio sin enviar datos al exterior, realmente puede ser de utilidad en las operaciones de la empresa. Cada vez recibimos más consultas de este tipo. Cuando se habla de una PoC (prueba de concepto), a menudo se tiende a «crear y dar por terminado», y se escucha con frecuencia en el mercado que, aunque se logró algo funcional, al final no se pudo avanzar hacia la implementación en producción.
+Existen operaciones que manejan datos confidenciales y no es posible enviar todo a la IA en la nube. Por otro lado, resulta difícil determinar por cuenta propia si una IA local, que opera en el entorno propio sin enviar datos al exterior, realmente puede ser de utilidad en las operaciones de la empresa. Cada vez recibimos más consultas de este tipo. Cuando se habla de una PoC (prueba de concepto), a menudo se tiende a «crear y dar por terminado», y se escucha con frecuencia en el mercado que, aunque se logró algo funcional, al final no se pudo avanzar hacia la implementación en producción.
 
 ## Enfoque
 
-En Cor., lo que buscamos con una PoC no es una «demostración funcional», sino un «estado en el que se cuenta con todos los elementos de juicio para decidir si avanzar o no a producción». No nos cerramos de antemano a la IA en la nube o a un LLM local; diseñamos bajo la premisa de utilizarlos en el lugar adecuado según el nivel de confidencialidad de la información que se maneje. Mantenemos una postura rigurosa de no hacer de la mera creación el objetivo final.
+Cor. no realiza PoC desechables (pruebas de concepto). Solo cuando ambas partes juzgan, tras el estudio previo y la evaluación, que es realmente necesario, acotamos el trabajo a la primera operación de mayor prioridad y construimos un sistema que funcione en producción. Diseñamos bajo la premisa de usar la IA en la nube y la IA local según el nivel de confidencialidad de la información, sin decantarnos de antemano por una sola.
 
 ## Implementación
 
-A lo largo de un período de 3 meses, avanzamos con el siguiente flujo de trabajo:
+A lo largo de un período de hasta 3 meses, avanzamos con el siguiente flujo de trabajo:
 
-- Organización de las operaciones objetivo
+- Organización de la operación objetivo (la primera operación)
 - Diseño del tratamiento de los datos (límites de entrada, permisos de acceso, registros de operaciones y aprobación humana)
-- Construcción del entorno de pruebas
-- Definición y medición de los indicadores de evaluación
-- Determinación de si se avanza o no a producción
+- Construcción del entorno de producción
+- Acuerdo sobre cómo medir el efecto y su medición
+- Definición de reglas de operación y traspaso a las personas responsables dentro de la empresa
 
-Si ya se dispone de información organizada a partir de un diagnóstico (diagnóstico para la adopción de IA con datos confidenciales), acotamos el alcance de la PoC con base en ella.
+Con base en lo organizado en el estudio previo y la evaluación, decidimos qué operación se pone primero en producción y su alcance.
 
 ## Resultados
 
-Al finalizar los 3 meses, dispondrá de los elementos necesarios para determinar si se avanza o no a la fase de producción. Si los resultados son favorables, se avanza hacia la construcción en producción y la operación/mantenimiento (cotización individual según los requisitos). De lo contrario, consideramos que la decisión de «no hacerlo por ahora» también es un resultado valioso que se obtiene de una PoC. Cor. continúa realizando verificaciones con LLM locales y aprovecha esa experiencia acumulada en el diseño de las PoC. La tarifa parte de los 3 millones de yenes por 3 meses (variable según los desafíos y el contenido).
+Al finalizar el período de hasta 3 meses, la primera operación funciona en producción y las personas responsables dentro de la empresa pueden seguir operándola y mejorándola. Para ampliar a otros departamentos u operaciones, se pasa al despliegue en toda la empresa y la ampliación (cotización individual según los requisitos). Cor. continúa realizando verificaciones con IA local y aprovecha esa experiencia acumulada también en la construcción en producción. La tarifa parte de 3,7 millones de yenes (sin impuestos), con un período de hasta 3 meses.

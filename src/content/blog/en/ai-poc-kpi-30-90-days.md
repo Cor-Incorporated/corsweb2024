@@ -51,7 +51,7 @@ At the 30-day mark, rather than seeking a perfect ROI, the goal is to determine 
 - Risk Management: Whether rules are in place for incorrect answers, information leaks, rights, and customer-facing explanations.
 - Next-Phase Investment: How much will be invested after the PoC, and what specific outcomes will be targeted.
 
-If these decisions cannot be made within 90 days, the PoC's initial design was flawed. AI implementation is not about building something that works; it is about building the rationale to continue. In our custom AI development, AI advisory and training, and local LLM / secure AI implementation services, Cor.Inc. designs PoCs not as mere technical tests, but as validations directly tied to business results.
+If these decisions cannot be made within 90 days, the PoC's initial design was flawed. AI implementation is not about building something that works; it is about building the rationale to continue. At Cor.Inc., we do not run throwaway proof-of-concept (PoC) projects. We work alongside clients to put the first workflow into production only when the pre-study and assessment confirm that a build is needed.
 
 ## Frequently Asked Questions
 

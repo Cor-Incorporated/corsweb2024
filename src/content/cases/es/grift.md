@@ -1,5 +1,5 @@
 ---
-title: "Grift: el currículum se puede inflar, las pruebas no. Un proyecto OSS que extrae hechos verificables del historial de git"
+title: "Grift: Un proyecto OSS que extrae hechos verificables del historial de git"
 description: "Grift es nuestro producto propio que extrae hechos verificables (valores de inspección), y no puntuaciones, del historial de git de los ingenieros. Presentamos el diseño y el proceso por el cual cambiamos nuestro rumbo, pasando de una aplicación web para la estimación de costes a una CLI de código abierto (OSS) y al soporte de recomendaciones para agencias de empleo y empresas de SES."
 category: "grift"
 tags: ["Grift", "OSS", "CLI", "git", "agencias de empleo", "SES", "contratación"]
@@ -113,6 +113,6 @@ En la versión [0.9.2](https://github.com/Cor-Incorporated/grift-cli/releases/ta
 
 No hay comandos nuevos y se mantiene el criterio de no emitir puntuaciones, clasificaciones ni decisiones de aptitud. Tampoco hay correcciones que alteren los valores del análisis, pero, al haberse incrementado la versión de las definiciones, los informes y cotejos guardados con la 0.9.1 ya no se podrán recalcular con `grift verify` de la 0.9.2 (las excepciones, como los informes de proyectos elaborados exclusivamente a partir de requisitos, se detallan en las [notas de migración](https://github.com/Cor-Incorporated/grift-cli/blob/v0.9.2/docs/migration-v092.md)).
 
-Actualmente estamos preparando pruebas piloto (PoC) con agencias de colocación y empresas de SES para concretar las razones de recomendación a partir de los registros que los propios candidatos han ejecutado en local. Asimismo, atendemos consultas de responsables de selección de empresas de desarrollo propio que deseen realizar pruebas piloto (PoC) para verificar el trabajo realizado por los candidatos a partir de los registros compartidos por ellos mismos. En cuanto a la versión oficial, prevemos comenzar a ofrecerla en 2027 tomando como base los resultados de estas pruebas piloto. Grift también se presenta en [griftai.org](https://griftai.org).
+Actualmente estamos preparando pruebas piloto con agencias de colocación y empresas de SES para concretar las razones de recomendación a partir de los registros que los propios candidatos han ejecutado en local. Asimismo, atendemos consultas de responsables de selección de empresas de desarrollo propio que deseen realizar pruebas piloto para verificar el trabajo realizado por los candidatos a partir de los registros compartidos por ellos mismos. En cuanto a la versión oficial, prevemos comenzar a ofrecerla en 2027 tomando como base los resultados de estas pruebas piloto. Grift también se presenta en [griftai.org](https://griftai.org).
 
 La filosofía de Grift también se expone en sendos artículos en [Qiita](https://qiita.com/terisuke/items/c6bb68b3af0db3d43bb1) y [note](https://note.com/cor_instrument/n/nd58ba0955317).

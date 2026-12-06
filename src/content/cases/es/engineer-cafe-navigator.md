@@ -5,7 +5,7 @@ category: "ai-contract"
 tags: ["IA de voz", "Multiagente", "RAG", "OSS", "Soporte multilingüe"]
 publishedAt: 2026-07-02
 updatedAt: 2026-10-23
-summary: "Hemos desarrollado y puesto en funcionamiento real un agente de IA de voz multilingüe que da soporte a la recepción del Fukuoka City Engineer Cafe mediante una arquitectura multiagente, y lo hemos publicado como OSS bajo la licencia ISC."
+summary: "Hemos desarrollado un agente de IA de voz multilingüe que da soporte a la recepción del Fukuoka City Engineer Cafe mediante una arquitectura multiagente, y lo hemos publicado como OSS bajo la licencia ISC."
 isDraft: false
 featured: true
 lang: "es"
@@ -20,7 +20,7 @@ El Engineer Cafe de la ciudad de Fukuoka recibe a una gran diversidad de visitan
 
 ## Enfoque
 
-En Cor., decidimos desde un principio no optar por una estructura que se limitara a enviar la pregunta tal cual a un único LLM para devolver una respuesta. El diseño divide a agentes especializados según funciones específicas —como orientación, horarios de apertura, eventos y memoria de conversación—, coordinados por un agente de enrutamiento. Consideramos que, al evitar delegar la respuesta por completo y permitir el seguimiento de qué agente tomó cada decisión y de qué manera, sería posible consolidar tanto la compatibilidad multilingüe como la precisión de las indicaciones. Asimismo, con el propósito de devolver a la sociedad un sistema perfeccionado en operaciones reales, se estableció la política de publicarlo como OSS (licencia ISC).
+En Cor., decidimos desde un principio no optar por una estructura que se limitara a enviar la pregunta tal cual a un único LLM para devolver una respuesta. El diseño divide a agentes especializados según funciones específicas —como orientación, horarios de apertura, eventos y memoria de conversación—, coordinados por un agente de enrutamiento. Consideramos que, al evitar delegar la respuesta por completo y permitir el seguimiento de qué agente tomó cada decisión y de qué manera, sería posible consolidar tanto la compatibilidad multilingüe como la precisión de las indicaciones. Asimismo, con el propósito de devolver a la sociedad un sistema perfeccionado con el uso real, se estableció la política de publicarlo como OSS (licencia ISC).
 
 ## Implementación
 
@@ -32,4 +32,4 @@ El frontend se desarrolló con Next.js 15, implementando una interfaz de usuario
 
 ## Resultados
 
-Engineer Cafe Navigator se encuentra actualmente en funcionamiento real, y los visitantes ahora pueden consultar información sobre las instalaciones, los horarios de apertura y los eventos en varios idiomas. Su envergadura alcanza las 182.368 líneas, 1.506 commits y 8 colaboradores (incluido el personal oficial de Engineer Cafe, según mediciones de git a fecha de junio de 2026), de los cuales la tasa de contribución de Cor. es del 87,7% (medición real de git). Al haberse publicado como código abierto (OSS), se ha establecido una estructura en la que las mejoras continúan también con la participación de la comunidad. Consideramos que el hecho de no haberse limitado a crear algo que simplemente funcionara, sino haber diseñado una arquitectura de producción que abarca desde el enrutamiento y la búsqueda hasta la evaluación, ha sido clave para su actual estabilidad operativa.
+Gracias a Engineer Cafe Navigator, los visitantes ahora pueden consultar información sobre las instalaciones, los horarios de apertura y los eventos en varios idiomas. Su envergadura alcanza las 182.368 líneas, 1.506 commits y 8 colaboradores (incluido el personal oficial de Engineer Cafe, según mediciones de git a fecha de junio de 2026), de los cuales la tasa de contribución de Cor. es del 87,7% (medición real de git). Al haberse publicado como código abierto (OSS), se ha establecido una estructura en la que las mejoras continúan también con la participación de la comunidad. Consideramos que el hecho de no haberse limitado a crear algo que simplemente funcionara, sino haber diseñado una arquitectura de producción que abarca desde el enrutamiento y la búsqueda hasta la evaluación, ha sido clave para su funcionamiento estable actual.

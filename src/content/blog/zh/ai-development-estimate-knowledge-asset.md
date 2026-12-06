@@ -25,7 +25,7 @@ translationModel: "manual-i18n-sync"
 
 服务页面是[AI基础构建与AI受托](/services/ai-development/)。
 
-咨询从[联系我们](/contact?intent=contract-dev)进入。这与Grift的试用（PoC）咨询是不同的入口。
+咨询从[联系我们](/contact?intent=contract-dev)进入。这与Grift的试用咨询是不同的入口。
 
 在Cor.株式会社看来，报价不仅仅是金额计算，更是与客户建立信任的过程。重点不在于便宜还是昂贵，而在于能否解释清楚“为什么是这个金额”。如果在这里无法给出合理解释，商务洽谈就会沦为单纯的价格博弈。
 

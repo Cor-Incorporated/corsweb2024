@@ -22,7 +22,7 @@ isDraft: false
 
 サービスのページは[AI基盤構築・AI受託](/services/ai-development/)です。
 
-相談は[お問い合わせ](/contact?intent=contract-dev)から進めます。Griftのテスト導入（PoC）の相談とは、別の入口です。
+相談は[お問い合わせ](/contact?intent=contract-dev)から進めます。Griftのテスト導入の相談とは、別の入口です。
 
 Cor.株式会社では、見積もりは単なる金額計算ではなく、顧客との信頼づくりだと考えています。安いか高いかではなく、「なぜこの金額なのか」を説明できるか。ここで答えられないと、商談は価格交渉になってしまいます。
 

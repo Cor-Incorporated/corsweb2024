@@ -200,4 +200,4 @@ https://www.youtube.com/live/9gGjM0YrqJE?si=kGLBBCYsQp5F4GPi
 
 https://github.com/terisuke/iikanjini
 
-*Feel free to give it a try.*
+*Give it a try.*
