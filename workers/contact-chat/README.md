@@ -145,7 +145,10 @@ npx wrangler tail cor-contact-chat --format pretty | grep --line-buffered daily_
 | `VERTEX_GATEWAY_SECRET` | Vertex時必須 | Gatewayリクエスト署名用HMAC secret |
 | `ANTHROPIC_API_KEY` | Anthropic時必須 | ロールバック用Claude API key |
 | `RESEND_API_KEY` | `/submit` で必須 | Resend のAPIキー。未設定なら `/submit` を **503（fail closed）** |
+| `CONTACT_NOTICE_EXTRA_TO` | 任意 | 社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定・不正なら何も送らない。元の To・CC・reply_to には足さない。対象は問い合わせの社内向けの知らせだけで、**資料請求の通知と、問い合わせ者本人への受付確認には送らない** |
 | `TURNSTILE_SECRET` | 置かない | Cloudflare Turnstile。**`/submit` のみ**（`/chat` では検証しない＝トークン単回使用のため）。**Cloudia がトークンを送るまで未設定のままにする。** 未設定なら検証スキップ（turnstile のみ fail open）。設定するとトークンの無い送信は 400 になる |
+
+追加の宛先の 1 通は、元の知らせが受理された後にだけ送り、失敗しても元の知らせの結果は変わらない（ログは固定の語 `extra_notice_send_failed` だけ）。
 
 ### 通知Outbox
 
