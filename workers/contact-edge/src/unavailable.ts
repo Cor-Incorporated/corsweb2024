@@ -19,7 +19,7 @@ export const UNAVAILABLE_PAGE_TITLES = {
  * - 文は浮きボタンと代わりのページと同じ定義（cloudiaUnavailableCopy.ts）から読む。
  * - 見出しは代わりのページと同じ文（ja と en）。合成監視はこの見出しで「Cloudia が配られていない」と判定する。
  * - 電話の行はまだ描かない（CLOUDIA_UNAVAILABLE_PHONE_VISIBLE を true にするなら、先にここの描き方を決めて足す）。
- * - 要求の値（query など）は本文に写さない。言語は許可した 5 つから選ぶだけ。
+ * - 要求の値（query など）は本文に写さない。言語は許可した ja・en から選ぶだけ。
  * - link・script・form は置かない。読み込み直せば、同じ URL のまま試し直せる。
  */
 const HTML_ESCAPES: Record<string, string> = {

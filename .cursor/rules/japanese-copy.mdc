@@ -16,7 +16,7 @@ alwaysApply: false
 
 規則の本文はそれぞれのスキルのファイルに置きます。
 
-`src/content/blog/ja/` と `src/content/news/ja/` を書く・直すときは、`skills/article-polish/SKILL.md` を読みます。入口は `npm run polish`（`docs/polish-gate.md`）です。文体は、人間の明示の指示が記録されていない限り変えません。翻訳ファイル（en / zh / ko / es）は直しません。
+`src/content/blog/ja/` と `src/content/news/ja/` を書く・直すときは、`skills/article-polish/SKILL.md` を読みます。入口は `npm run polish`（`docs/polish-gate.md`）です。文体は、人間の明示の指示が記録されていない限り変えません。翻訳ファイル（en）は直しません。
 
 提出の前に、次の `run` と `verify` を順に実行します。
 
