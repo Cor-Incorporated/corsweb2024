@@ -79,9 +79,14 @@ describe('判定パターンの網羅性', () => {
 });
 
 describe('B-1 findPhoneLeads', () => {
-  // Issue #323 の検索式 `電話|[Pp]hone|telephone|call us`（zh・ko・es の語は、その言語の公開をやめたので持たない） の各語 + 大文字小文字違い。
+  // Issue #323 の検索式 `電話|电话|전화|[Tt]el[eé]f[oó]n|[Pp]hone|telephone|call us` の各語 + 大文字小文字違い。
   it.each([
     '電話',
+    '电话',
+    '전화',
+    'Teléfono',
+    'telefono',
+    'TELÉFONO',
     'Phone',
     'phone',
     'telephone',
@@ -89,9 +94,16 @@ describe('B-1 findPhoneLeads', () => {
     'Call us',
   ])('本文の「%s」を検出する', (term) => {
     const findings = findPhoneLeads(parsePage(`<main><p>お問い合わせ ${term} まで</p></main>`));
-    // 一致した部分が語の一部であることを確かめる。
+    // es のパターンは語幹（teléfon）で一致する。一致した部分が語の一部であることを確かめる。
     expect(findings).toHaveLength(1);
     expect(term.toLowerCase()).toContain(findings[0].match.toLowerCase());
+  });
+
+  it('zh の「电话」を文脈付きで返す', () => {
+    const findings = findPhoneLeads(parsePage('<main><p>也可以通过电话联系我们。</p></main>'));
+    expect(findings).toEqual([
+      expect.objectContaining({ kind: 'text', match: '电话', context: expect.stringContaining('通过电话联系') }),
+    ]);
   });
 
   it('format-detection の meta は除外する（引用あり・圧縮後の引用なし・大文字）', () => {
@@ -150,6 +162,9 @@ describe('B-1 findPhoneInquiryPhrases（/privacy 用の句レベル）', () => {
     ['ja', '氏名・会社名・部署・役職・メールアドレス・電話番号・取引に関する情報等'],
     ['ja', 'お電話番号をお預かりします'],
     ['en', 'Name, company name, department, job title, email address, telephone number, information'],
+    ['zh', '姓名、公司名称、部门、职务、电子邮箱地址、电话号码、与交易相关的信息等'],
+    ['ko', '성명·회사명·부서·직책·이메일 주소·전화번호·거래에 관한 정보 등'],
+    ['es', 'Nombre, empresa, departamento, cargo, correo electrónico, número de teléfono, información'],
   ])('%s: 収集項目としての電話番号は誤検知しない', (_locale, text) => {
     const document = parsePage(`<main><dd>${text}</dd></main>`);
     expect(findPhoneLeads(document).length).toBeGreaterThan(0);
@@ -276,7 +291,7 @@ describe('B-2 findCalendarCopyMismatches', () => {
 
   it('言及とカレンダーが別の details に分かれていれば両方を検出する', () => {
     const document = parsePage(
-      details('Our location and available times', '<p>location</p>', 'a') +
+      details('Nuestra ubicación y horarios disponibles', '<p>ubicación</p>', 'a') +
         details('地図', CALENDAR_IFRAME, 'b')
     );
     expect(findCalendarCopyMismatches(document)).toEqual([
@@ -323,7 +338,7 @@ describe('B-3 findContactSelfLoops', () => {
     ['絶対パス', '<a href="/contact/">戻る</a>'],
     ['末尾スラッシュ無し・他言語', '<a href="/en/contact">Back</a>'],
     ['相対パス ../', '<a href="../">戻る</a>'],
-    ['同一オリジンの絶対 URL', `<a href="${ORIGIN}/en/contact/index.html?locale=en">Back</a>`],
+    ['同一オリジンの絶対 URL', `<a href="${ORIGIN}/zh/contact/index.html?locale=zh">返回</a>`],
     ['form の送信先', '<form action="/contact/"><button>送信</button></form>'],
   ])('<main> 内の /contact/ への導線を検出する（%s）', (_label, html) => {
     expect(findContactSelfLoops(parsePage(`<main>${html}</main>`), chatUrl)).toHaveLength(1);

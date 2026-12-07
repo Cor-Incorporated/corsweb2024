@@ -69,6 +69,41 @@
         "type": 301
       },
       {
+        "source": "/og/zh/:slug.png",
+        "destination": "/og/en/:slug.png",
+        "type": 301
+      },
+      {
+        "source": "/og/zh/:slug.svg",
+        "destination": "/og/en/:slug.svg",
+        "type": 301
+      },
+      {
+        "source": "/zh/index.html",
+        "destination": "/en/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0/index.html",
+        "destination": "/en/:s0/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0/:s1/index.html",
+        "destination": "/en/:s0/:s1/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0/:s1/:s2/index.html",
+        "destination": "/en/:s0/:s1/:s2/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0/:s1/:s2/:s3/index.html",
+        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "type": 301
+      },
+      {
         "source": "/zh/:s0",
         "destination": "/en/:s0/",
         "type": 301
@@ -109,6 +144,41 @@
         "type": 301
       },
       {
+        "source": "/og/ko/:slug.png",
+        "destination": "/og/en/:slug.png",
+        "type": 301
+      },
+      {
+        "source": "/og/ko/:slug.svg",
+        "destination": "/og/en/:slug.svg",
+        "type": 301
+      },
+      {
+        "source": "/ko/index.html",
+        "destination": "/en/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0/index.html",
+        "destination": "/en/:s0/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0/:s1/index.html",
+        "destination": "/en/:s0/:s1/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0/:s1/:s2/index.html",
+        "destination": "/en/:s0/:s1/:s2/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0/:s1/:s2/:s3/index.html",
+        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "type": 301
+      },
+      {
         "source": "/ko/:s0",
         "destination": "/en/:s0/",
         "type": 301
@@ -146,6 +216,41 @@
       {
         "source": "/es/blog/tags/**",
         "destination": "/en/blog/",
+        "type": 301
+      },
+      {
+        "source": "/og/es/:slug.png",
+        "destination": "/og/en/:slug.png",
+        "type": 301
+      },
+      {
+        "source": "/og/es/:slug.svg",
+        "destination": "/og/en/:slug.svg",
+        "type": 301
+      },
+      {
+        "source": "/es/index.html",
+        "destination": "/en/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0/index.html",
+        "destination": "/en/:s0/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0/:s1/index.html",
+        "destination": "/en/:s0/:s1/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0/:s1/:s2/index.html",
+        "destination": "/en/:s0/:s1/:s2/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0/:s1/:s2/:s3/index.html",
+        "destination": "/en/:s0/:s1/:s2/:s3/",
         "type": 301
       },
       {

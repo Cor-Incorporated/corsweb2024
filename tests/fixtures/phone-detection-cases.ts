@@ -81,6 +81,11 @@ export const PHONE_INQUIRY_PHRASE_DETECT: readonly LocalizedCase[] = [
   ['ja', '電話で問合せいただけます'],
   ['ja', '苦情窓口（電話）'],
   ['en', 'telephone inquiries are accepted'],
+  ['es', 'atención telefónica'],
+  ['ko', '전화나 이메일로 문의'],
+  ['zh', '也可来电咨询'],
+  ['zh', '也可以通过邮件或电话与我们联系'], // 「或电话」だけが拾う（他の句では拾えない）
+  ['zh', '也可透過郵件或電話與我們聯繫'], // 「或電話」だけが拾う
   // #331 最終レビュー LOW-2
   ['ja', 'お<strong>電話</strong>でのお問い合わせも承ります'],
   ['ja', '電話受付：平日10時〜17時（営業時間外は受け付けておりません）'],
@@ -88,6 +93,10 @@ export const PHONE_INQUIRY_PHRASE_DETECT: readonly LocalizedCase[] = [
   ['en', 'We also take phone calls on weekdays'],
   ['en', 'Please give us a call'],
   ['en', 'You can reach us by&nbsp;phone'],
+  ['es', 'También aceptamos una llamada telefónica'],
+  ['ko', '궁금하신 점은 전화 주세요'],
+  ['zh', '欢迎打电话'],
+  ['zh', '欢迎电话垂询'],
   // PR #331 再レビュー（6e174cb）LOW-2: 「ご遠慮なく」は肯定（否定の「ご遠慮ください」と取り違えない）
   ['ja', 'お電話でのご相談もご遠慮なくお寄せください'],
 ];
@@ -98,8 +107,15 @@ export const PHONE_INQUIRY_PHRASE_IGNORE: readonly LocalizedCase[] = [
   ['ja', '氏名・会社名・部署・役職・メールアドレス・電話番号・取引に関する情報等'],
   ['ja', 'お電話番号をお預かりします'],
   ['en', 'Name, company name, department, job title, email address, telephone number, information'],
+  ['zh', '姓名、公司名称、部门、职务、电子邮箱地址、电话号码、与交易相关的信息等'],
+  ['ko', '성명·회사명·부서·직책·이메일 주소·전화번호·거래에 관한 정보 등'],
+  ['es', 'Nombre, empresa, departamento, cargo, correo electrónico, número de teléfono, información'],
   // #331 再レビュー LOW-2 の誤検知
+  ['zh', '电子邮箱或电话号码'],
+  ['zh', '電子郵件或電話號碼'],
   ['en', 'email or phone number'],
+  ['es', 'correo o número de teléfono'],
+  ['ko', '이메일 또는 전화번호'],
   // ja の否定（句の直後の否定だけを除外する）
   ['ja', '電話でのお問い合わせは受け付けておりません'],
   ['ja', 'お電話でのお問い合わせは受け付けておりません'],
