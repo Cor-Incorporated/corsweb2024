@@ -2,6 +2,8 @@
 
 ## ステータス: Accepted (2026-10-27)（Proposed 2026-09-27。CMS は #342・#359・#361 で稼働しているので、代表が承認）
 
+**一部置換**: 公開する言語を ja・en の 2 つにした（ADR-0030）。この ADR の「5 言語」「zh / ko / es」の記述は、ADR-0030 に置き換えられている。
+
 置換: ADR-0001（StudioCMS）、ADR-0008（読みもの AI 支援ワークフロー）、ADR-0009 のうち yomimono の Worker・UI 部分（news / cases のコレクション定義と OGP の PNG 化は存続）
 
 PoC の受入基準をすべて満たした時点で Accepted に改める。

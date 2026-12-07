@@ -4,7 +4,7 @@ ADR-0018（#329）で採用した Sveltia CMS の、編集者向けの使い方�
 
 - 管理画面: **https://cor-jp-cms-admin.web.app/** （公開サイトとは別の Firebase プロジェクト `cor-jp-cms-admin`。main からだけ配信）
 - 画面の名前: **Cor.株式会社 コンテンツ管理**（`app_title` と HTML のタイトル）。GitHub OAuth App の登録名は別の設定です。
-- 編集できるもの: ブログ・ニュース・実績の **日本語の記事だけ**（`src/content/{blog,news,cases}/ja/`）。英語・中国語・韓国語・スペイン語は、翻訳 CI が自動で作ります（ADR-0019）。
+- 編集できるもの: ブログ・ニュース・実績の **日本語の記事だけ**（`src/content/{blog,news,cases}/ja/`）。英語は、翻訳 CI が自動で作ります（ADR-0019）。
 - 仕組み: 保存すると GitHub に develop 宛の PR（プルリクエスト）ができ、「公開」でその PR が develop に取り込まれます。本番（cor-jp.com）には、次の develop → main のリリースで反映されます。
 - 前提の PR とマージ順: #329（ADR）→ #341（develop 宛 PR のプレビュー）→ #342（この CMS）。
 
