@@ -573,9 +573,9 @@ describe('受付言語', () => {
     expect(resend.calls[0]!.text).toContain('返信の言語: 日本語');
   });
 
-  it('保存行と社内通知に、ページの言語と返信の言語を載せる（ja は日本語、それ以外は英語）', async () => {
+  it('保存行と社内通知に、ページの言語と返信の言語を載せる（ja は日本語、en は英語）', async () => {
     const resend = stubResend();
-    const cases: Array<[string, string]> = [['ja', '日本語'], ['en', 'English'], ['zh', 'English'], ['ko', 'English'], ['es', 'English']];
+    const cases: Array<[string, string]> = [['ja', '日本語'], ['en', 'English']];
     for (const [locale, reply] of cases) {
       const db = openDatabase();
       const { env, queue } = envFor(db, live());

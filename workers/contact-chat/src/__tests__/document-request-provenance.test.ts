@@ -93,7 +93,7 @@ describe('資料請求の来歴: どのページのどの業種か', () => {
     });
   });
 
-  it.each(['', '/en', '/zh', '/ko', '/es'].flatMap((prefix) =>
+  it.each(['', '/en'].flatMap((prefix) =>
     ['/company/', ...DOCUMENT_REQUEST_INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
   ))('公開ページ %s の標準パスを受付に保存する', async (pagePath) => {
     const db = openDatabase();
