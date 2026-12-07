@@ -91,7 +91,7 @@
     "description": "Grift is our own product that extracts verifiable facts from an engineer's development record (git history). Sales teams at recruiting agencies and SES (IT staffing) companies can use it to explain why they recommend a candidate, backed by evidence. Hiring teams at companies that build their own software can use the records a candidate chooses to share to see what their work has actually involved.",
     "cta": "See how Grift works",
     "ctaGithub": "View Grift CLI on GitHub",
-    "note": "Grift CLI is published free of charge as open source under the MIT License. We welcome inquiries about trials (PoCs) from recruiting agencies, SES companies and companies that build their own software.",
+    "note": "Grift CLI is published free of charge as open source under the MIT License. We welcome inquiries about trials from recruiting agencies, SES companies and companies that build their own software.",
     "promises": [
       {
         "title": "No scores",
@@ -1805,7 +1805,7 @@
       {
         "name": "Grift — our own product that extracts verifiable facts from git history",
         "tag": "In-house product",
-        "description": "Challenge: résumés and interviews alone rarely convey what an engineer's work actually involves, and activity metrics such as commit counts are easily inflated with generative AI. Design & implementation: we built a CLI that uses no AI (LLM) for measurement and extracts facts such as attribution and test co-changes from git history, and published it as open source (MIT License). Operation: we are accepting inquiries about trials (PoCs) from sales teams at recruiting agencies and SES companies and from hiring teams at companies that build their own software.",
+        "description": "Challenge: résumés and interviews alone rarely convey what an engineer's work actually involves, and activity metrics such as commit counts are easily inflated with generative AI. Design & implementation: we built a CLI that uses no AI (LLM) for measurement and extracts facts such as attribution and test co-changes from git history, and published it as open source (MIT License). Operation: we are accepting inquiries about trials from sales teams at recruiting agencies and SES companies and from hiring teams at companies that build their own software.",
         "href": "grift"
       },
       {
@@ -2207,7 +2207,7 @@
       },
       {
         "question": "What is Grift?",
-        "answer": "Grift is our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores or rankings and uses no AI (LLM) for measurement, so it gives the same result no matter who runs it, and whoever receives the output can verify it. Only when the person has named their own identity and a consent record exists does the report open with short sentences in Japanese on how that person's recorded work was done and with questions worth asking in an interview. The sentences themselves are not checked by verification; what can be verified are the numbers behind them. The CLI is published free of charge as open source under the MIT License, and we are accepting inquiries about trials (PoCs) that help sales teams at recruiting agencies and SES (IT staffing) companies explain why they recommend a candidate, backed by evidence, and help hiring teams at companies that build their own software see, from the records a candidate chooses to share, what their work has actually involved."
+        "answer": "Grift is our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores or rankings and uses no AI (LLM) for measurement, so it gives the same result no matter who runs it, and whoever receives the output can verify it. Only when the person has named their own identity and a consent record exists does the report open with short sentences in Japanese on how that person's recorded work was done and with questions worth asking in an interview. The sentences themselves are not checked by verification; what can be verified are the numbers behind them. The CLI is published free of charge as open source under the MIT License, and we are accepting inquiries about trials that help sales teams at recruiting agencies and SES (IT staffing) companies explain why they recommend a candidate, backed by evidence, and help hiring teams at companies that build their own software see, from the records a candidate chooses to share, what their work has actually involved."
       }
     ]
   },
@@ -2777,7 +2777,7 @@
         "name": "Grift",
         "tagline": "",
         "description": "Our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores and gives the same result no matter who runs it.",
-        "status": "The CLI is available free of charge under the MIT License. We are preparing trials (PoCs) for recruiting agencies, SES (IT staffing) companies and companies that build their own software."
+        "status": "The CLI is available free of charge under the MIT License. We are preparing trials for recruiting agencies, SES (IT staffing) companies and companies that build their own software."
       },
       {
         "name": "Local LLM & Secure AI",
