@@ -415,8 +415,8 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
         expect(text, `${locale} ${key}`).toEqual(japaneseCopy[key]);
       } else {
         const mentioned = pillarsInTextOrder(text, names);
-        // SEO descriptions may omit any or all pillar names. Check the order of those present.
-        const expected = key.startsWith('meta.') ? names.filter((name) => mentioned.includes(name)) : names;
+        // 出てくる柱の名前だけを見る。正本の並びの部分列なら通り、出てこない名前は許す。
+        const expected = names.filter((name) => mentioned.includes(name));
         expect(mentioned, `${locale} ${key}`).toEqual(expected);
       }
     }

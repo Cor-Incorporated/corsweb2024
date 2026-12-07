@@ -2216,7 +2216,7 @@
     "questions": [
       {
         "question": "What can we consult Cor.Inc. about?",
-        "answer": "You can ask us about Grift, our own product, or talk with us about secure in-house environments that keep data inside the company (including local AI), smart glasses for factories, in-house enablement and contract development, or education and local community. For in-house enablement, our CEO works alongside you from reviewing operations and assessing existing systems through training staff and setting up your secure in-house environment. We step away when you can operate independently."
+        "answer": "You can consult us about in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through training staff and setting up your secure in-house environment. We step away when you can operate independently. You can also consult us about contract development, Grift, our own product, and smart glasses for factories."
       },
       {
         "question": "What is the first step in introducing AI?",
@@ -2770,7 +2770,7 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Company Profile",
-    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We develop our own product, Grift, help build secure in-house environments that keep data inside the company (including local AI), and develop our own software for smart glasses for factories. Our work spans in-house enablement and contract development as well as education and local community. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and setting up your secure in-house environment. We step away once you can operate independently.",
+    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and setting up your secure in-house environment. We step away once you can operate independently. As our own products, we develop Grift and software for smart glasses for factories.",
     "asOf": "As of December 6, 2026",
     "profileTitle": "Basic Information",
     "profile": [
@@ -2804,7 +2804,7 @@
       },
       {
         "label": "Business",
-        "value": "Grift (our own product); secure in-house environments that keep data inside the company (including local AI); smart glasses for factories (our own software); in-house enablement and contract development (review of operations and assessment of existing systems, staff training, secure environment setup, and software development and operations under contract); education and local community; corporate training and technical advisory."
+        "value": "In-house enablement (review of operations and assessment of existing systems, staff training, and building a secure in-house environment), software development and operations under contract, development of our own products (Grift and software for smart glasses for factories), and corporate training and technical advisory."
       },
       {
         "label": "Corporate number",
