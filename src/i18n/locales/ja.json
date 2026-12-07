@@ -925,6 +925,11 @@
     "description": "どの業種でも、お客さまが自社で自走できる状態をつくる内製化支援が軸です。データの扱い方も、業務の流れも、判断の基準も、現場ごとに違います。開発に入る前に、進め方から一緒に整理します。",
     "rows": [
       {
+        "industry": "製造",
+        "theme": "目視検査、ノウハウ継承、設備保全、在庫管理",
+        "link": "/industries/manufacturing"
+      },
+      {
         "industry": "医療",
         "theme": "院内データの整理、患者対応、情報セキュリティ、AI活用方針",
         "link": "/industries/medical"
@@ -938,11 +943,6 @@
         "industry": "建設",
         "theme": "労務管理、設計変更、安全確認、ノウハウ継承",
         "link": "/industries/construction"
-      },
-      {
-        "industry": "製造",
-        "theme": "目視検査、ノウハウ継承、設備保全、在庫管理",
-        "link": "/industries/manufacturing"
       },
       {
         "industry": "教育",
@@ -2607,6 +2607,11 @@
         "href": null,
         "nda": true,
         "note": "※NDAのため、企業名・製品名・一部仕様を抽象化して掲載しています。"
+      },
+      {
+        "name": "企業研修・技術顧問",
+        "tag": "研修・技術顧問",
+        "description": "ローカルAIのワークショップ、データ分析企業向けのLLM講座、大手製造業での研修、iPhoneで動くローカルAI議事録の技術顧問を担っています。"
       }
     ]
   },

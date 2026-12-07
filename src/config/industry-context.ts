@@ -1,15 +1,15 @@
 // 5 業種の一覧の正本。業種ページの URL・相談へ渡す source・トップとヘッダーの入口の並びは、ここから導く。
-// 他の場所（5 言語の homeIndustries.rows、src/pages/industries/、src/pages/[lang]/industries/[industry].astro）
+// 他の場所（ja と en の homeIndustries.rows、src/pages/industries/、src/pages/[lang]/industries/[industry].astro）
 // との食い違いは src/config/__tests__/industry-context.test.ts が両方の値を挙げて落とす。
-export const INDUSTRY_SLUGS = ['medical', 'shigyo', 'construction', 'manufacturing', 'education'] as const;
+export const INDUSTRY_SLUGS = ['manufacturing', 'medical', 'shigyo', 'construction', 'education'] as const;
 export type IndustrySlug = (typeof INDUSTRY_SLUGS)[number];
 
 // 業種ページの title と description が入っている locale の key（meta.<key>）
 export const INDUSTRY_META_KEYS = {
+  manufacturing: 'industryManufacturing',
   medical: 'industryMedical',
   shigyo: 'industryShigyo',
   construction: 'industryConstruction',
-  manufacturing: 'industryManufacturing',
   education: 'industryEducation',
 } as const satisfies Record<IndustrySlug, string>;
 

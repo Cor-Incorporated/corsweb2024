@@ -220,15 +220,15 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
   it('has no index-aware key that en carries but ja lacks', () => {
     const en = keySet('en');
     const ja = keySet('ja');
-    // かつて works.items は ja が `href`・非ja が `link` で、さらに非ja だけ7件目を持つという
-    // 食い違いがあった。#313 で全ロケールを `href` / 6件に統一したため、差分はゼロが正。
+    // かつて works.items は ja が `href`・非ja が `link` で、さらに非ja だけ件数が違うという
+    // 食い違いがあった。#313 でキーを `href` にそろえた。いまは両言語とも 7 件で、差分はゼロが正。
     const enNotJa = [...en].filter((k) => !ja.has(k)).sort();
     expect(enNotJa).toEqual([]);
   });
 
   it('gives works.items the same length in every locale', () => {
     const jaLength = arrayLengths('ja').get('works.items');
-    expect(jaLength).toBe(6);
+    expect(jaLength).toBe(7);
     for (const locale of LOCALES) {
       expect(arrayLengths(locale).get('works.items')).toBe(jaLength);
     }
@@ -236,6 +236,7 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
 
   it('uses the href key (not link) for every works.items entry in every locale', () => {
     // `link` が残っていると WorksIndex のフォールバック頼みになり、ロケール毎に挙動がぶれる。
+    // 末尾の研修・技術顧問は href を持たない。href があるのは先の 6 件だけ。
     for (const locale of LOCALES) {
       const keys = keySet(locale);
       expect([...keys].filter((k) => /^works\.items\[\d+\]\.link$/.test(k))).toEqual([]);

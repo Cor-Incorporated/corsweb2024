@@ -14,9 +14,6 @@ type Locale = { proof: { items: { body: string }[] }; companyPage: { securityBod
 const ISMS_FAQ_QUESTIONS = {
   ja: 'セキュリティやプライバシーはどのように扱いますか？',
   en: 'How are security and privacy handled?',
-  zh: '安全和隐私是如何处理的？',
-  ko: '보안과 개인정보는 어떻게 다루어지나요?',
-  es: '¿Cómo se manejan la seguridad y la privacidad?',
 };
 
 // 有効期間の文と、同じ文の中の条件（ja は facts.json の validity_condition と同じ文言）
@@ -51,7 +48,7 @@ describe('ISMS の有効期間の文は、有効の条件つきで書く（2 言
   }
 
   it('2 言語 × 3 か所で、条件の文が同じ数だけある', () => {
-    const counts = LOCALES.map(([lang, locale, , condition]) => [lang, validityStrings(locale).filter(([, t]) => condition.test(t)).length]);
+    const counts = LOCALES.map(([lang, locale, , condition]) => [lang, validityStrings(lang, locale).filter(([, t]) => condition.test(t)).length]);
     expect(counts).toEqual([['ja', 3], ['en', 3]]);
   });
 });

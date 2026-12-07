@@ -187,9 +187,14 @@
   },
   "homeIndustries": {
     "eyebrow": "By industry",
-    "title": "Focused on manufacturing, with support for healthcare, professional services, construction, and education",
-    "description": "Across industries, we help clients build the capabilities to operate independently. Data handling, workflows and decision criteria differ at each workplace. We start by working out how to proceed together.",
+    "title": "Focused on manufacturing, with consultations for healthcare, professional services, construction, and education",
+    "description": "Across industries, our core is in-house enablement that helps clients reach a state where they can operate independently. Data handling, workflows and decision criteria differ at each workplace. Before development begins, we sort out how to proceed together.",
     "rows": [
+      {
+        "industry": "Manufacturing",
+        "theme": "Visual inspection, passing on know-how, equipment maintenance, inventory management",
+        "link": "/industries/manufacturing"
+      },
       {
         "industry": "Healthcare",
         "theme": "Organizing clinical data, patient response, information security, AI strategy",
@@ -204,11 +209,6 @@
         "industry": "Construction",
         "theme": "Labor management, design changes, safety checks, passing on know-how",
         "link": "/industries/construction"
-      },
-      {
-        "industry": "Manufacturing",
-        "theme": "Visual inspection, passing on know-how, equipment maintenance, inventory management",
-        "link": "/industries/manufacturing"
       },
       {
         "industry": "Education",
@@ -1873,6 +1873,11 @@
         "href": null,
         "nda": true,
         "note": "* Under NDA, the client name, product name, and some specifications are presented in abstracted form."
+      },
+      {
+        "name": "Corporate training and technical advisory",
+        "tag": "Training & technical advisory",
+        "description": "We take on local AI workshops, LLM courses for data analysis companies, training at a major manufacturer, and technical advisory for local AI meeting minutes that run on iPhone."
       }
     ]
   },

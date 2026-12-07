@@ -21,30 +21,6 @@ const previousValues = {
     "AI contract development / adoption support",
     "AI training / speaker request",
     "Other"
-  ],
-  "zh": [
-    "机密数据AI应用诊断",
-    "Grift",
-    "本地LLM / 安全AI",
-    "AI受托开发 / AI导入支援",
-    "AI培训 / 讲师邀请",
-    "其他"
-  ],
-  "ko": [
-    "기밀 데이터 AI 활용 진단",
-    "Grift",
-    "로컬 LLM / 보안 AI",
-    "AI 수탁 개발 / AI 도입 지원",
-    "AI 연수 / 강사 의뢰",
-    "기타"
-  ],
-  "es": [
-    "Diagnóstico de uso de IA con datos confidenciales",
-    "Grift",
-    "LLM local / IA segura",
-    "Desarrollo por contrato con IA / soporte de adopción",
-    "Formación en IA / solicitud de ponente",
-    "Otros"
   ]
 };
 

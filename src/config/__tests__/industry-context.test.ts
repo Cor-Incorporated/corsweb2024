@@ -119,7 +119,7 @@ describe('industryRowsInOrder', () => {
 
   it('行が足りないと、両方の値を挙げて止める', () => {
     expect(() => industryRowsInOrder(rows.slice(0, 4), 'ja')).toThrow(
-      /\[medical, shigyo, construction, manufacturing\].*\[medical, shigyo, construction, manufacturing, education\]/,
+      /\[manufacturing, medical, shigyo, construction\].*\[manufacturing, medical, shigyo, construction, education\]/,
     );
   });
 
