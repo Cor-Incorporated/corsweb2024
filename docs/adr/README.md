@@ -37,7 +37,7 @@
 | [ADR-0027](./ADR-0027-article-polish-gate.md) | 記事とニュースの推敲を、ツールに依存しないゲートにする | Proposed (2026-10-28) |
 | [ADR-0028](./ADR-0028-cor-account-billing-foundation.md) | Cor. のサービスに共通のアカウントと課金の基盤: 顧客は Clerk の組織、契約は自前の Stripe、サービスは契約から作った権利（トークンの claim か webhook）で開閉する（横断。bd・XESM が従う） | Proposed (2026-11-09)（決めること 1〜11 は回答済み） |
 | [ADR-0029](./ADR-0029-company-facts-record.md) | 会社の現在の事実（最初は ISMS）を `cor-voice/references/facts.json` に記録し、文体のゲートが記録と照合する（ADR-0007・0022 の ISMS の項を置き換え） | Proposed (2026-11-12) |
-| [ADR-0030](./ADR-0030-published-languages-ja-en.md) | 公開する言語を日本語（ja）と英語（en）の 2 つにする（zh・ko・es を廃止。転送・自動翻訳は en だけ。ADR-0018・0019・0022・0024 の 5 言語の記述を置換） | Accepted |
+| [ADR-0030](./ADR-0030-published-languages-ja-en.md) | 公開する言語を日本語（ja）と英語（en）の 2 つにする（zh・ko・es を廃止。転送・自動翻訳は en だけ。ADR-0004・0018・0019・0022・0024 の 5 言語の記述を置換） | Accepted |
 
 ## フェーズ対応
 
