@@ -42,8 +42,8 @@ export const PREVIEW_SITE = 'cor-jp-main';
 /** develop に取り込める（CMS で「エントリーを公開」できる）アカウント。develop の push 制限と同じ */
 export const PUBLISHERS = Object.freeze(['terisuke', 'cloudia-Cor']);
 /** 翻訳先の言語（scripts/i18n/config.mjs の TARGET_LANGS と同じ。cms-pr-status.test.ts が照合する） */
-export const TRANSLATION_LANGS = Object.freeze(['en', 'zh', 'ko', 'es']);
-const LANG_LABELS = Object.freeze({ en: '英', zh: '中', ko: '韓', es: '西' });
+export const TRANSLATION_LANGS = Object.freeze(['en']);
+const LANG_LABELS = Object.freeze({ en: '英' });
 const NOTIFY_STATES = new Set(['ready', 'needs-approval', 'failed']);
 /** ブランチ保護と同じく、通ったとみなす結論 */
 const PASSED = new Set(['success', 'neutral', 'skipped']);

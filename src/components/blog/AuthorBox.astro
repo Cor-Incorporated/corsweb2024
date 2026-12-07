@@ -18,9 +18,6 @@ interface Props {
 const LABELS: Record<Locale, { heading: string; link: string; company: string }> = {
   ja: { heading: 'この記事を書いた人', link: 'プロフィールを見る', company: '会社概要を見る' },
   en: { heading: 'About the author', link: 'View profile', company: 'View company profile' },
-  zh: { heading: '关于作者', link: '查看简介', company: '查看公司概况' },
-  ko: { heading: '글쓴이 소개', link: '프로필 보기', company: '회사 개요 보기' },
-  es: { heading: 'Sobre el autor', link: 'Ver perfil', company: 'Ver perfil de la empresa' },
 };
 
 const locale = getCurrentLocale(Astro.url);

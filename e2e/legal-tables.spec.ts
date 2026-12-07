@@ -21,7 +21,7 @@ test('特商法表の項目と値を320pxで一緒に読める', async ({ page }
 
 test('横に収まらない対照表をキーで読み、全列が収まればTabで通過する', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 850 });
-  await page.goto('/es/security/');
+  await page.goto('/en/security/');
   const region = page.locator('scrollable-table[aria-labelledby="security-measures-table"]');
   await expect(region).toHaveAttribute('tabindex', '0');
   // macOS WebKit uses Option+Tab to visit all keyboard-focusable elements.

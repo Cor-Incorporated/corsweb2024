@@ -82,7 +82,7 @@ export default defineConfig({
     defaultStrategy: 'hover'
   },
   i18n: {
-    locales: ["ja", "en", "zh", "ko", "es"],
+    locales: ["ja", "en"],
     defaultLocale: "ja",
     routing: {
       prefixDefaultLocale: false
@@ -146,10 +146,7 @@ export default defineConfig({
         defaultLocale: 'ja',
         locales: {
           ja: 'ja',
-          en: 'en',
-          zh: 'zh',
-          ko: 'ko',
-          es: 'es'
+          en: 'en'
         }
       },
       // noindex のページ（タグ一覧・検証用・決済コールバック・404・/contact/chat/）と非ページを除外。

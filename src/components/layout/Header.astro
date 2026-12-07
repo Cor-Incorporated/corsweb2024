@@ -10,7 +10,7 @@ import { ORGANIZATION_NAMES } from '../../config/organization';
 interface Props {
   availableLocales?: readonly Locale[];
 }
-const { availableLocales = ['ja', 'en', 'zh', 'ko', 'es'] } = Astro.props;
+const { availableLocales = ['ja', 'en'] } = Astro.props;
 
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
@@ -120,7 +120,7 @@ const desktopNav = desktopEntries.map((entry): DesktopEntry =>
 );
 
 // 言語切替（プルダウン）: 各言語の遷移先URLを現在パスから算出し、一覧から直接選べるようにする。
-const localeOrder = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const localeOrder = ['ja', 'en'] as const;
 const langNames: Record<string, string> = {
   ja: '日本語',
   en: 'English',

@@ -20,18 +20,12 @@ import type { Locale } from '../utils/i18n';
 export const CONTACT_PAGE_PATHS = {
   ja: '/contact/',
   en: '/en/contact/',
-  zh: '/zh/contact/',
-  ko: '/ko/contact/',
-  es: '/es/contact/',
 } as const satisfies Record<Locale, string>;
 
 /** 5 言語のプライバシーポリシー（B-1 の句レベル検査の対象）。 */
 export const PRIVACY_PAGE_PATHS = {
   ja: '/privacy/',
   en: '/en/privacy/',
-  zh: '/zh/privacy/',
-  ko: '/ko/privacy/',
-  es: '/es/privacy/',
 } as const satisfies Record<Locale, string>;
 
 /**
@@ -60,9 +54,6 @@ export const CLOUDIA_CHAT_PATH = '/contact/chat/';
 export const PHONE_LEAD_PATTERNS = {
   ja: /電話/iu,
   en: /phone|telephone|call us/iu,
-  zh: /电话|電話/iu,
-  ko: /전화/iu,
-  es: /tel[eé]f[oó]n/iu,
 } as const satisfies Record<Locale, RegExp>;
 
 // 番号の区切り（ADR-0021 §2）: 空白（ブロック境界の改行は除く）・Unicode のダッシュ類（\p{Pd}）・
@@ -117,9 +108,6 @@ export function isPlausiblePhoneNumber(candidate: string): boolean {
 export const PHONE_INQUIRY_PHRASE_PATTERNS = {
   ja: /お?電話(?:でも|にて|受付|窓口|相談|連絡|による|で(?:の)?(?:ご?連絡|お?問い?合わ?せ|ご?相談|受け?付|承))|お電話(?!番号)|[(（] ?電話 ?[)）]/u,
   en: /by (?:tele)?phone|over the (?:tele)?phone|via (?:tele)?phone|(?:call|phone|ring) us\b|telephone us|(?:tele)?phone (?:inquir\w*|consultations?|support|calls?)\b|give us a (?:phone )?call\b/iu,
-  zh: /或电话(?!号码)|电话(?:受理|联系|咨询|预约|垂询)|通过电话|打电话|致电|拨打|来电|或電話(?!號碼)|電話(?:受理|聯繫|諮詢|垂詢)|透過電話|打電話|來電/u,
-  ko: /전화나|전화로|전화 ?(?:문의|상담|접수|연락|주세요|주십시오|주시면|해 ?주세요)/u,
-  es: /por tel[eé]fono|v[ií]a telef[oó]nica|telef[oó]nicamente|ll[aá]m(?:enos|anos|arnos)|atenci[oó]n telef[oó]nica|consultas? telef[oó]nicas?|l[ií]nea telef[oó]nica|llamadas? telef[oó]nicas?/iu,
 } as const satisfies Record<Locale, RegExp>;
 
 /**
@@ -244,9 +232,6 @@ export const CALENDAR_EMBED_HOST = 'calendar.google.com';
 export const AVAILABILITY_CLAIM_PATTERNS = {
   ja: /打ち合わせ可能|打合せ可能|空き時間/iu,
   en: /available times|available to meet|availability/iu,
-  zh: /可洽谈|洽谈的时间|空闲时间/iu,
-  ko: /미팅[이가]?\s*가능|가능한\s*시간대/iu,
-  es: /horarios disponibles|podemos reunirnos|disponibilidad/iu,
 } as const satisfies Record<Locale, RegExp>;
 
 export type CalendarCopyFinding = {

@@ -9,7 +9,7 @@ summary: "Grift is our proprietary product that extracts verifiable facts from a
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "6ef8194a514d202c2b450d889b28ec82bda30c14a0122cd1097c0e3a21d0f2b1"
+translationSourceHash: "61e1bc8c907468e11ade72529f205f36654f4d231a092108e35875caf048cea5"
 translatedAt: "2026-10-31T06:22:11.921Z"
 translationModel: "gemini-3.8-flash"
 ---

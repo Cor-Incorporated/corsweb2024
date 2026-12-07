@@ -11,7 +11,7 @@ tags: ["Grift", "OSS", "CLI", "git", "実測"]
 lang: "en"
 featured: false
 isDraft: false
-translationSourceHash: "75880e785376c1dd4282d8cbc16ea72155087b188d630bf6e14a8cf249212451"
+translationSourceHash: "a7de77320612b831502c740a38a414805d69992ef1cde14fb3025cc1ffaa5d40"
 translatedAt: "2026-10-29T05:20:00.000Z"
 translationModel: "manual-i18n-sync"
 ---

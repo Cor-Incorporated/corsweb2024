@@ -1,17 +1,14 @@
 import ja from '../i18n/locales/ja.json';
 import en from '../i18n/locales/en.json';
-import zh from '../i18n/locales/zh.json';
-import ko from '../i18n/locales/ko.json';
-import es from '../i18n/locales/es.json';
 
-export type Locale = 'ja' | 'en' | 'zh' | 'ko' | 'es';
+export type Locale = 'ja' | 'en';
 
 // ja を正とした翻訳スキーマ。ja のみに存在する追加キーがあるため、
 // 他言語は共通部分 (typeof en) で受け、getTranslations は共通スキーマを返す。
 export type Translations = typeof en;
 export type JaTranslations = typeof ja;
 
-const translations: Record<Locale, Translations> = { ja, en, zh, ko, es };
+const translations: Record<Locale, Translations> = { ja, en };
 
 export function getTranslations(locale: Locale): Translations {
   return translations[locale];
@@ -34,20 +31,11 @@ export function getCurrentLocale(url: URL): Locale {
   if (/^\/en(\/|$)/.test(pathname)) {
     return 'en';
   }
-  if (/^\/zh(\/|$)/.test(pathname)) {
-    return 'zh';
-  }
-  if (/^\/ko(\/|$)/.test(pathname)) {
-    return 'ko';
-  }
-  if (/^\/es(\/|$)/.test(pathname)) {
-    return 'es';
-  }
   return 'ja';
 }
 
 export function getOtherLocale(currentLocale: Locale): Locale {
-  const localeOrder: Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+  const localeOrder: Locale[] = ['ja', 'en'];
   const currentIndex = localeOrder.indexOf(currentLocale);
   const nextIndex = (currentIndex + 1) % localeOrder.length;
   return localeOrder[nextIndex];

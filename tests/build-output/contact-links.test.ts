@@ -29,7 +29,7 @@ const BLOG_JA_DIR = path.resolve('src/content/blog/ja');
 const ORIGIN = 'https://cor-jp.com';
 const SAME_SITE_ORIGINS = new Set([ORIGIN, 'https://www.cor-jp.com']);
 // host の末尾にドットが付いた URL（cor-jp.com.）は同じ site として数えない（今の dist には無い。在れば外への link として素通りする）
-const NON_JA = ['en', 'zh', 'ko', 'es'] as const;
+const NON_JA = ['en'] as const;
 type Locale = 'ja' | (typeof NON_JA)[number];
 
 // フッターから、問い合わせページのカレンダーの区画（代表の公開スケジュール）へ直接向ける 1 本
@@ -199,7 +199,7 @@ const describeLink = (link: Link) => {
 describe('サイト内の問い合わせの link（Cloudia のチャットへ直接）', () => {
   it('dist がある', () => {
     expect(existsSync(DIST_DIR), `${DIST_DIR} が無い。先に npm run build を実行する`).toBe(true);
-    expect(pages.length, 'dist の HTML が少なすぎる').toBeGreaterThan(500);
+    expect(pages.length, 'dist の HTML が少なすぎる').toBeGreaterThan(200);
   });
 
   it('5 言語の全ページで、問い合わせページと無いチャットの path への link が 0（問い合わせページ自身と、カレンダーの区画への 1 本を除く。記事の本文の link も含む）', () => {
@@ -263,7 +263,7 @@ describe('サイト内の問い合わせの link（Cloudia のチャットへ直
       );
     }
     const withFooter = pages.filter((page) => page.hasSiteFooter);
-    expect(withFooter.length, 'フッターの在るページが少なすぎる').toBeGreaterThan(500);
+    expect(withFooter.length, 'フッターの在るページが少なすぎる').toBeGreaterThan(200);
     const wrong = withFooter.flatMap((page) => {
       const want = sections[page.locale] ? 1 : 0;
       const have = page.links.filter(isCalendarLinkFor(page.locale)).length;
@@ -342,9 +342,7 @@ describe('サイト内の問い合わせの link（Cloudia のチャットへ直
       ],
     },
     { name: 'ja のセキュリティ', pagePath: '/security/', expected: [{ source: 'security', locale: 'ja' }] },
-    { name: 'ko のセキュリティ', pagePath: '/ko/security/', expected: [{ source: 'security', locale: 'ko' }] },
     { name: 'ja の投げ銭の取り消し', pagePath: '/tip-cancelled/', expected: [{ source: 'tip-cancelled', locale: 'ja' }] },
-    { name: 'es の投げ銭の取り消し', pagePath: '/es/tip-cancelled/', expected: [{ source: 'tip-cancelled', locale: 'es' }] },
     { name: 'ja の実績の一覧', pagePath: '/works/', expected: [{ source: 'works-next', intent: 'confidential-ai-assessment', locale: 'ja' }] },
     { name: 'ja の実績の記事', pagePath: '/works/grift/', expected: [{ source: 'works/grift', locale: 'ja' }] },
     { name: 'ja の取材のページ', pagePath: '/news/press/', expected: [{ source: 'press-page', intent: 'press-speaking-other', locale: 'ja' }] },

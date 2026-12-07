@@ -15,7 +15,7 @@ import {
 import { ORGANIZATION_NAMES } from '../organization';
 import type { Locale } from '../../utils/i18n';
 
-const LOCALES: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: readonly Locale[] = ['ja', 'en'];
 const PAGES_DIR = path.resolve(__dirname, '../../pages');
 const LAYOUT_DIR = path.resolve(__dirname, '../../components/layout');
 

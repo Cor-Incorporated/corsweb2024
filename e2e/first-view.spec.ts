@@ -38,7 +38,7 @@ const VIEWPORTS = [
   { name: 'sp-375x635', width: 375, height: 635, mobile: true },
   { name: 'sp-360x640', width: 360, height: 640, mobile: true },
 ] as const;
-const LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const LOCALES = ['ja', 'en'] as const;
 type Locale = (typeof LOCALES)[number];
 
 // ブラウザの枠とタスクバーを引いたパソコンの窓（画面の解像度から 111〜135px 引いた高さ）。入口が 5 つとも入る

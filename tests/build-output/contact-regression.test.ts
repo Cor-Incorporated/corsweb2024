@@ -235,7 +235,8 @@ describe('ランチャーのボタンは開いている間「閉じる」の文�
     closeLauncherRun(run);
   });
 
-  it.each(['zh', 'ko', 'es'] as const)('%s の旧URLのチャットリンクが表示言語と一致する', (locale) => {
+  it('ja の旧URLのチャットリンクが表示言語と一致する', () => {
+    const locale = 'ja';
     const english = loadDistPage(CONTACT_PAGE_PATHS.en).document.querySelector('[data-legacy-chat-link]');
     const link = loadDistPage(CONTACT_PAGE_PATHS[locale]).document.querySelector('[data-legacy-chat-link]');
     expect(link?.textContent?.trim()).toBeTruthy();
@@ -344,17 +345,17 @@ describe('/contact/chat/ の代わりのページは、locale の query の言�
   // 今の埋める文は build の時の定数だが、後で値の出どころが変わっても、文は文字として入る（要素にならない）ことを守る。
   it('埋めた文に HTML の形が入っても、要素にならず文字のまま出る', () => {
     const markup = '<img src="x" data-injected><b data-injected>x</b>';
-    const run = runUnavailablePage('?locale=zh', (document) => {
+    const run = runUnavailablePage('?locale=en', (document) => {
       const page = document.querySelector('[data-cloudia-unavailable-page]');
       const copies = JSON.parse(page?.getAttribute('data-unavailable-copies') ?? '{}') as Record<string, { message: string }>;
-      copies.zh = { ...copies.zh, message: `${copies.zh.message}${markup}` };
+      copies.en = { ...copies.en, message: `${copies.en.message}${markup}` };
       page?.setAttribute('data-unavailable-copies', JSON.stringify(copies));
     });
     expect(run.errors).toEqual([]);
     const page = run.document.querySelector('[data-cloudia-unavailable-page]');
     expect(page?.querySelectorAll('[data-injected]').length).toBe(0);
     expect(page?.querySelector('[data-cloudia-unavailable-message]')?.textContent).toBe(
-      `${CLOUDIA_UNAVAILABLE_COPY.zh.unavailable}${markup}`
+      `${CLOUDIA_UNAVAILABLE_COPY.en.unavailable}${markup}`
     );
   });
 
@@ -432,10 +433,10 @@ describe('B-3 ランチャーのフォールバックは /contact へ戻さず�
 // 件数を数える注入テストは「注入前との差分」で判定する。dist がすでに壊れているときは本体の
 // B-1〜B-3 だけが落ち、ここは巻き添えで落ちない（失敗の報告先を 1 か所に保つ）。
 describe('反証: dist の実物へ事故を注入すると検出する', () => {
-  it('zh の /contact に「电话」が出る', () => {
-    const { document } = loadDistPage(CONTACT_PAGE_PATHS.zh);
-    lastMain(document).insertAdjacentHTML('beforeend', '<p>也可以通过电话联系我们。</p>');
-    expect(findPhoneLeads(document).map((finding) => finding.match)).toContain('电话');
+  it('en の /contact に「phone」が出る', () => {
+    const { document } = loadDistPage(CONTACT_PAGE_PATHS.en);
+    lastMain(document).insertAdjacentHTML('beforeend', '<p>You can also reach us by phone.</p>');
+    expect(findPhoneLeads(document).map((finding) => finding.match)).toContain('phone');
   });
 
   it.each(LOCALES)('%s の /privacy に削除済みの「電話でも受け付ける」文言が戻る（#323 背景 1）', (locale) => {
@@ -502,18 +503,18 @@ describe('反証: dist の実物へ事故を注入すると検出する', () => 
   });
 
   // 静的な照合は data 属性を読まない。言語を替えた後の DOM で検出する。
-  it('/contact/chat/ の代わりのページの zh の文に電話の案内が入る（locale=zh で表示される）', () => {
+  it('/contact/chat/ の代わりのページの en の文に電話の案内が入る（locale=en で表示される）', () => {
     const inject = (document: Document) => {
       const page = document.querySelector('[data-cloudia-unavailable-page]');
       const copies = JSON.parse(page?.getAttribute('data-unavailable-copies') ?? '{}') as Record<string, { message: string }>;
-      copies.zh = { ...copies.zh, message: `${copies.zh.message}也可以通过电话联系我们。` };
+      copies.en = { ...copies.en, message: `${copies.en.message} You can also reach us by phone.` };
       page?.setAttribute('data-unavailable-copies', JSON.stringify(copies));
     };
     const injected = loadDistPage(CLOUDIA_CHAT_PATH).document;
     inject(injected);
     expect(findPhoneLeads(injected)).toEqual([]);
-    const run = runUnavailablePage('?locale=zh', inject);
-    expect(findPhoneLeads(run.document).map((finding) => finding.match)).toContain('电话');
+    const run = runUnavailablePage('?locale=en', inject);
+    expect(findPhoneLeads(run.document).map((finding) => finding.match)).toContain('phone');
   });
 
   it('en の /contact に tel: リンクが戻る', () => {
@@ -525,7 +526,7 @@ describe('反証: dist の実物へ事故を注入すると検出する', () => 
   // 語を伴わず番号だけが出る回帰（番号は架空）。
   it.each([
     ['ja', '092-000-0000'],
-    ['es', '+81 92-000-0000'],
+    ['en', '+81 92-000-0000'],
   ] as const)('%s の /contact に電話番号だけ（%s）が出る', (locale, number) => {
     const { document } = loadDistPage(CONTACT_PAGE_PATHS[locale]);
     lastMain(document).insertAdjacentHTML('beforeend', `<p>${number}</p>`);

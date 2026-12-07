@@ -58,7 +58,7 @@ const canonical = {
 
 const contentRoot = path.resolve(import.meta.dirname, '../../../src/content');
 const contentFiles = (collection) =>
-  ['ja', 'en', 'zh', 'ko', 'es'].flatMap((lang) =>
+  ['ja', 'en'].flatMap((lang) =>
     readdirSync(path.join(contentRoot, collection, lang)).map((f) =>
       path.join(contentRoot, collection, lang, f)
     )

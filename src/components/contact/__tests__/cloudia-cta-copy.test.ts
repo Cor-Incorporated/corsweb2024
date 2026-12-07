@@ -12,7 +12,7 @@ import { LAUNCHER_COPY } from '../cloudia-launcher-copy';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-const LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const LOCALES = ['ja', 'en'] as const;
 const INDUSTRY_KEYS = [
   'industryMedical',
   'industryShigyo',
@@ -53,7 +53,7 @@ describe('Cloudia のボタンの文字（浮きボタンの開く前と開い�
       buttonCopy.push(launcher.label, launcher.title, launcher.closeLauncher);
       for (const key of INDUSTRY_KEYS) buttonCopy.push(loadIndustryPrimary(locale, key));
     }
-    expect(buttonCopy).toHaveLength(5 * (3 + 5));
+    expect(buttonCopy).toHaveLength(LOCALES.length * (3 + 5));
     for (const value of buttonCopy) expect(value, JSON.stringify(value)).not.toMatch(/Cloudia/);
   });
 });

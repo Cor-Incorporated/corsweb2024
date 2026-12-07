@@ -1,11 +1,11 @@
 // @vitest-environment node
 /**
- * 代表の氏名の表記を決定的にする（PR #405 の CI の訳で、en / es が「Kosuke Terada」、ko が「테라다 코스케」になった）。
- * 正式表記: ja / zh「寺田 康佑」、ko「데라다 코스케」、en / es「Kousuke Terada」（正本は src/config/author.ts の
+ * 代表の氏名の表記を決定的にする（PR #405 の CI の訳で、en が「Kosuke Terada」になった）。
+ * 正式表記: ja「寺田 康佑」、en「Kousuke Terada」（正本は src/config/author.ts の
  * KOUSUKE_TERADA.names。用語集との照合は founder-link.test.mjs）。
  *
  * 事故入力: モデルが氏名を旧表記で訳す。氏名は翻訳前にトークン ⟦F…⟧ へ置き換えるのでモデルには届かず、
- * 翻訳後に各言語の正式表記へ戻る。モデルが自分で書いた表記ゆれも、同じ文字の種類の正式表記にそろえる。
+ * 翻訳後に翻訳先（en）の正式表記へ戻る。モデルが自分で書いた表記ゆれも、正式表記にそろえる。
  */
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from '../frontmatter.mjs';
@@ -36,9 +36,6 @@ const source = parseDocument(JA_FOUNDER);
 /** 氏名を見たら #405 の CI と同じ表記で訳してしまうモデル（実際に起きた事故の再現）。 */
 const MISTRANSLATED = {
   en: 'Kosuke Terada',
-  es: 'Kosuke Terada',
-  ko: '테라다 코스케',
-  zh: '寺田康佑',
 };
 const mistranslateName = (lang) => (text) =>
   text.replace(/寺田[ 　]?康佑|テラダコウスケ/g, MISTRANSLATED[lang]);
@@ -60,9 +57,6 @@ const translate = (lang, client = accidentClient(lang)) =>
 describe('代表の氏名は各言語の正式表記に決定的にそろう', () => {
   it.each([
     ['en', 'Kousuke Terada', 'Cor.Inc.'],
-    ['es', 'Kousuke Terada', 'Cor.Inc.'],
-    ['zh', '寺田 康佑', 'Cor.株式会社'],
-    ['ko', '데라다 코스케', 'Cor.주식회사'],
   ])('%s: モデルが旧表記で訳す事故でも %s になる', async (lang, official, company) => {
     const { text, data } = await translate(lang);
     // コード（`寺田康佑`）は訳さないので、それを除いたところに旧表記が残っていないこと
@@ -77,7 +71,7 @@ describe('代表の氏名は各言語の正式表記に決定的にそろう', (
   });
 
   // 訳の後のそろえ直しがあるので、訳文だけを見ると保護が無くても通ってしまう。モデルに届いた文で保護を確かめる
-  it.each(['en', 'es', 'zh', 'ko'])(
+  it.each(['en'])(
     '%s: 氏名はモデルに渡さない（トークンで送る）。名字だけ・コードの中はそのまま',
     async (lang) => {
       const client = accidentClient(lang);
@@ -95,9 +89,6 @@ describe('代表の氏名は各言語の正式表記に決定的にそろう', (
 
   it.each([
     ['en', ' Kosuke Terada lorem', 'Kousuke Terada lorem'],
-    ['es', ' Terada Kosuke lorem', 'Kousuke Terada lorem'],
-    ['ko', ' 테라다 코스케는 lorem', '데라다 코스케는 lorem'],
-    ['zh', ' 寺田康佑 lorem', '寺田 康佑 lorem'],
   ])(
     '%s: モデルが自分で書いた表記ゆれ（%s）も正式表記にそろえる',
     async (lang, written, expected) => {
@@ -111,7 +102,6 @@ describe('代表の氏名は各言語の正式表記に決定的にそろう', (
 
   it.each([
     ['en', 'Kosuke Terada', 'Kousuke Terada'],
-    ['ko', '테라다 코스케', '데라다 코스케'],
   ])(
     '%s: frontmatter でモデルが自分で書いた表記ゆれ（%s）も正式表記にそろえる',
     async (lang, written, official) => {

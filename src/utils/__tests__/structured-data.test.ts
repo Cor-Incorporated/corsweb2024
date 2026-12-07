@@ -18,7 +18,7 @@ import {
   organizationRef,
 } from '../structured-data';
 
-const LOCALES: Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: Locale[] = ['ja', 'en'];
 
 describe('buildOrganizationJsonLd', () => {
   it.each(LOCALES)('%s: fixed @id, locale name and the legal name from ADR-0007', (locale) => {
@@ -38,7 +38,7 @@ describe('buildOrganizationJsonLd', () => {
       const org = buildOrganizationJsonLd(locale);
       return [org.name, org.legalName, ...(org.alternateName as string[])];
     });
-    expect([...new Set(names)].sort()).toEqual(['Cor.Inc.', 'Cor.주식회사', 'Cor.株式会社'].sort());
+    expect([...new Set(names)].sort()).toEqual(['Cor.Inc.', 'Cor.株式会社'].sort());
   });
 
   it('lists only company accounts in sameAs (the founder\'s personal X stays in the footer only)', () => {
@@ -74,19 +74,19 @@ describe('buildWebSiteJsonLd', () => {
 
 describe('buildServiceJsonLd', () => {
   it('carries only the displayed name and description, with the Organization as provider and no offers', () => {
-    const service = buildServiceJsonLd('ko', {
-      path: '/ko/services/local-llm-poc/',
+    const service = buildServiceJsonLd('en', {
+      path: '/en/services/local-llm-poc/',
       name: 'Name',
       description: 'Description',
     });
     expect(service).toEqual({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://cor-jp.com/ko/services/local-llm-poc/#service',
+      '@id': 'https://cor-jp.com/en/services/local-llm-poc/#service',
       name: 'Name',
       description: 'Description',
-      url: 'https://cor-jp.com/ko/services/local-llm-poc/',
-      provider: organizationRef('ko'),
+      url: 'https://cor-jp.com/en/services/local-llm-poc/',
+      provider: organizationRef('en'),
     });
     expect(service).not.toHaveProperty('offers');
   });
@@ -136,7 +136,7 @@ describe('single source of the Organization', () => {
     // alt 属性や本文・RSS のタイトル中の社名（UI の文言）は対象外。
     const companyName = String.raw`(?:Cor\.(?:inc|Inc\.|株式会社|주식회사)|Cor Inc|Cor株式会社|コー株式会社)`;
     const pattern = new RegExp(
-      String.raw`["']?\b(?:name|legalName|alternateName|ja|en|zh|ko|es)["']?\s*:\s*\[?\s*(['"\x60])` + companyName + String.raw`\1`,
+      String.raw`["']?\b(?:name|legalName|alternateName|ja|en)["']?\s*:\s*\[?\s*(['"\x60])` + companyName + String.raw`\1`,
     );
     const offenders = CODE.filter(({ text }) => pattern.test(text)).map(({ file }) => file);
     expect(offenders).toEqual([]);

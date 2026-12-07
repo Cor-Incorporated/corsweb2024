@@ -83,7 +83,7 @@ describe('computeSourceHash', () => {
     expect(doc.data.tags).toEqual(['Grift', 'AI']);
     const source = translatableSource('blog', doc.data, doc.body);
     expect(source.griftTerms).toEqual([
-      ['work-surface', '作業領域', 'work surface', '工作领域', '작업 영역', 'áreas de trabajo'],
+      ['work-surface', '作業領域', 'work surface'],
     ]);
     const { griftTerms, ...withoutTerms } = source;
     const hashWithoutTerms = createHash('sha256')

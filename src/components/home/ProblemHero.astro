@@ -31,7 +31,7 @@ const BADGE_HREFS: Record<string, string> = {
 //        折り返しは font-size と枠幅だけで決まる（バージョンを上げるとこの前提が変わる）。
 // 注意2: section に overflow-hidden があるため、横溢れは scrollWidth では検知できない（黙って
 //        切られる）。検証する場合は行の矩形とビューポートを直接比較すること。
-const isCjkLocale = ['ja', 'zh', 'ko'].includes(currentLocale);
+const isCjkLocale = ['ja'].includes(currentLocale);
 const heroTitleSizeClass = isCjkLocale
   ? 'text-[clamp(2.15rem,4.5vw,15rem)]'
   : 'text-[clamp(1.5rem,4.5vw,5.5rem)]';

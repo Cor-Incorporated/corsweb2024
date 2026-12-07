@@ -21,7 +21,7 @@ import { getTranslations, type Locale } from './i18n';
 
 export type JsonLd = Record<string, unknown>;
 
-const SITE_LOCALES: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const SITE_LOCALES: readonly Locale[] = ['ja', 'en'];
 
 /** 他ロケールの正式表記（name 以外）。同一エンティティの別名として示す。 */
 function alternateNames(locale: Locale): string[] {

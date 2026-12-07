@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { INDUSTRY_SLUGS, industryPagePath } from '../../src/config/industry-context';
 
 const DIST_DIR = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
-const LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const LOCALES = ['ja', 'en'] as const;
 type Locale = (typeof LOCALES)[number];
 // パソコンのヘッダーから行けるはずの、業種以外のページ（ロケールの接頭辞を除いたパス）
 const REQUIRED_PAGES = ['/works', '/blog', '/about', '/company', '/security', '/news'];

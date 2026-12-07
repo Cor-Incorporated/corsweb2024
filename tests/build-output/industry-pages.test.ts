@@ -24,13 +24,10 @@ import { describe, expect, it } from 'vitest';
 import { DOCUMENT_DOWNLOAD_HREF, PROPOSAL_LINKS } from '../../src/components/industry/proposal-links';
 import { PROPOSAL_LOCALES } from '../../src/components/industry/proposal-locales';
 import en from '../../src/i18n/locales/en.json';
-import es from '../../src/i18n/locales/es.json';
 import ja from '../../src/i18n/locales/ja.json';
-import ko from '../../src/i18n/locales/ko.json';
-import zh from '../../src/i18n/locales/zh.json';
 
 const DIST_DIR = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
-const LOCALES = { ja, en, zh, ko, es } as const;
+const LOCALES = { ja, en } as const;
 type LocaleKey = keyof typeof LOCALES;
 const PAGE_KEYS = {
   medical: 'industryMedical',

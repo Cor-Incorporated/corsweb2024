@@ -215,10 +215,8 @@ describe('リンク・画像の title の引用符が曲がった訳（“…”
 });
 
 describe('japaneseRatio', () => {
-  it('counts kana + kanji for en/ko/es but only kana for zh', () => {
+  it('counts kana and kanji as Japanese letters', () => {
     expect(japaneseRatio('これは日本語です', 'en')).toBe(1);
-    expect(japaneseRatio('这是中文', 'zh')).toBe(0);
-    expect(japaneseRatio('これは中文', 'zh')).toBeCloseTo(3 / 5);
     expect(japaneseRatio('Plain English ⟦P0⟧', 'en')).toBe(0);
   });
 });

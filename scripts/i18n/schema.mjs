@@ -42,7 +42,7 @@ export const CONTACT_INTENT_IDS = Object.freeze([
   'press-speaking-other',
 ]);
 
-const LANG = z.enum(['ja', 'en', 'zh', 'ko', 'es']);
+const LANG = z.enum(['ja', 'en']);
 
 const blogSchema = z.object({
   // 正本（src/config/blog-schema.ts）と同じ: 空・空白だけは不可

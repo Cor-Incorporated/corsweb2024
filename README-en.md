@@ -22,7 +22,7 @@ A corporate website with extreme loading speed optimization. Achieves loading sp
 - **Styling**: Tailwind CSS + @tailwindcss/typography
 - **Hosting**: Firebase Hosting
 - **Language**: TypeScript
-- **i18n**: 5 language support (Japanese, English, Chinese, Korean, Spanish)
+- **i18n**: 2 language support (Japanese, English)
 - **AI Translation**: Gemini API (`@google/genai`, default model `gemini-3.8-flash`) run in CI ([docs/i18n-translation.md](docs/i18n-translation.md))
 - **Content Management**: Astro Content Collections with Zod
 - **YouTube Integration**: YouTube Data API v3 for dynamic video content
@@ -30,7 +30,7 @@ A corporate website with extreme loading speed optimization. Achieves loading sp
 ## 🤖 New Feature: AI-Driven Blog System
 
 ### Automated Translation
-- **Write Japanese, get 5 languages**: a PR that edits `src/content/{blog,news,cases}/ja` gets English, Chinese, Korean and Spanish translations committed by CI (the other language folders are owned by CI)
+- **Write Japanese, get 2 languages**: a PR that edits `src/content/{blog,news,cases}/ja` gets the English translation committed by CI (the English folder is owned by CI)
 - **Incremental**: only missing or outdated translations are translated, based on a hash of the Japanese source (`translationSourceHash`)
 - **Safe by validation**: code, URLs, math and image paths are protected; structure and frontmatter schema are verified, and a translation that fails any check is not written
 - Details: [docs/i18n-translation.md](docs/i18n-translation.md) / [ADR-0019](docs/adr/ADR-0019-i18n-auto-translation.md)
@@ -54,7 +54,7 @@ npm run i18n:translate -- --dry-run
 # Translate what is missing or outdated (needs GEMINI_API_KEY; .env is not loaded automatically)
 node --env-file=.env scripts/i18n/translate-content.mjs --write
 # One article, one language
-node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your-post --langs zh
+node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your-post --langs en
 ```
 
 Normally CI on the pull request (`.github/workflows/translate-content.yml`) translates automatically, so running it locally is optional.
@@ -102,7 +102,7 @@ Normally CI on the pull request (`.github/workflows/translate-content.yml`) tran
 - **Structured Data**: Provide company information with JSON-LD (including company name variations)
 - **Meta Tag Optimization**: Open Graph, Twitter Card support
 - **Automatic Sitemap Generation**: Search engine optimization with @astrojs/sitemap
-- **Multilingual Support**: SEO optimization for 5 languages (Japanese, English, Chinese, Korean, Spanish)
+- **Multilingual Support**: SEO optimization for 2 languages (Japanese, English)
 - **Blog SEO**: Automatic OGP images, hreflang tags, breadcrumb lists
 
 ## 🛠️ Development Environment
@@ -147,10 +147,7 @@ src/
 ├── content/         # Content collections
 │   └── blog/
 │       ├── ja/      # Japanese blog posts (source)
-│       ├── en/      # English blog posts (auto-translated)
-│       ├── zh/      # Chinese blog posts (auto-translated)
-│       ├── ko/      # Korean blog posts (auto-translated)
-│       └── es/      # Spanish blog posts (auto-translated)
+│       └── en/      # English blog posts (auto-translated)
 ├── i18n/           # Internationalization files
 ├── layouts/        # Layout components
 ├── pages/          # Routing pages
@@ -158,14 +155,14 @@ src/
 └── types/          # TypeScript type definitions
 
 scripts/            # Automation scripts
-└── i18n/           # Incremental ja → en/zh/ko/es translation with validation (translate-content.mjs)
+└── i18n/           # Incremental ja → en translation with validation (translate-content.mjs)
 ```
 
 ## 📝 Blog Posting Workflow
 
 1. **Create Japanese Article**: Create Markdown file in `/src/content/blog/ja/`
 2. **Utilize Rich Content**: Use link cards, math equations, code highlighting
-3. **Open a PR**: CI translates to en/zh/ko/es and commits the translations to the same PR (`i18n-check` catches gaps)
+3. **Open a PR**: CI translates to en and commits the translations to the same PR (`i18n-check` catches gaps)
 4. **Review Content**: Review each language in the PR diff (to change a translation, adjust the Japanese source)
 5. **Deploy**: Auto-deploy to Firebase Hosting
 

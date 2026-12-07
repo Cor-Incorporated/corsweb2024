@@ -19,10 +19,7 @@ export const LEGAL_NAME = 'Cor.株式会社';
  */
 export const ORGANIZATION_NAMES: Record<Locale, string> = {
   ja: LEGAL_NAME,
-  zh: LEGAL_NAME,
-  ko: 'Cor.주식회사',
   en: 'Cor.Inc.',
-  es: 'Cor.Inc.',
 };
 
 export type SocialLink = {

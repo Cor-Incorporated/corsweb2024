@@ -38,7 +38,7 @@ export function locateArticle(repo, file) {
   if (rel.startsWith('..')) {
     throw new PolishError(`リポジトリの外のファイルです: ${file}`, { exitCode: 2, code: 'PATH' });
   }
-  const translated = rel.match(/^src\/content\/(blog|news)\/(en|zh|ko|es)\//);
+  const translated = rel.match(/^src\/content\/(blog|news)\/(en)\//);
   if (translated) {
     throw new PolishError('翻訳ファイルは翻訳 CI のものです。ja の原稿を直してください', {
       exitCode: 2,

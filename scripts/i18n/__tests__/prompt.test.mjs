@@ -26,9 +26,6 @@ describe('system instructions', () => {
 
   it.each([
     ['en', 'English', 'Cor.Inc.'],
-    ['zh', 'Simplified Chinese', 'Cor.株式会社'],
-    ['ko', 'Korean', 'Cor.주식회사'],
-    ['es', 'Spanish', 'Cor.Inc.'],
   ])(
     '%s: names the language, the company-name token rule and the placeholder / claim rules',
     (lang, name, official) => {
@@ -50,9 +47,6 @@ describe('system instructions', () => {
 describe('system instructions — 代表の氏名', () => {
   it.each([
     ['en', 'Kousuke Terada'],
-    ['zh', '寺田 康佑'],
-    ['ko', '데라다 코스케'],
-    ['es', 'Kousuke Terada'],
   ])('%s: 氏名のトークン ⟦F…⟧ の決まりと正式表記「%s」を伝える', (lang, official) => {
     const body = bodySystemInstruction(lang);
     expect(body).toContain(`stand for the founder's name, which will be inserted as "${official}"`);
@@ -84,9 +78,9 @@ describe('system instructions — Grift の用語', () => {
   });
 
   it('用語の無い記事のプロンプトは変えない', () => {
-    expect(bodySystemInstruction('ko', [])).toBe(bodySystemInstruction('ko'));
-    expect(bodySystemInstruction('ko')).not.toContain('terms of Grift');
-    expect(fieldsSystemInstruction('zh')).not.toContain('⟦G0⟧');
+    expect(bodySystemInstruction('en', [])).toBe(bodySystemInstruction('en'));
+    expect(bodySystemInstruction('en')).not.toContain('terms of Grift');
+    expect(fieldsSystemInstruction('en')).not.toContain('⟦G0⟧');
   });
 });
 

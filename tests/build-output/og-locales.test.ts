@@ -8,12 +8,9 @@ const DIST_DIR = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
 const EXPECTED = {
   ja: 'ja_JP',
   en: 'en_US',
-  zh: 'zh_CN',
-  ko: 'ko_KR',
-  es: 'es_ES',
 } as const;
 
-describe('5 言語の Open Graph locale (#347)', () => {
+describe('2 言語の Open Graph locale (#347)', () => {
   for (const [locale, expected] of Object.entries(EXPECTED)) {
     for (const route of ['', 'blog/complete-markdown-guide']) {
       it(`${locale}: /${route} の og:locale が ${expected} で、重複しない`, () => {

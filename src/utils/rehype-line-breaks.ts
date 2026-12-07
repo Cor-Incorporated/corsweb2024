@@ -23,7 +23,7 @@ type HastNode = {
 };
 type AstroVFile = { path?: string; history?: string[] };
 
-const CONTENT_FILE = /[\\/]src[\\/]content[\\/](blog|news|cases)[\\/](ja|en|zh|ko|es)[\\/].+\.mdx?$/;
+const CONTENT_FILE = /[\\/]src[\\/]content[\\/](blog|news|cases)[\\/](ja|en)[\\/].+\.mdx?$/;
 const HEADINGS = new Set(['h1', 'h2', 'h3']);
 const BLOCKS = new Set(['p', 'div', 'ul', 'ol', 'table', 'pre', 'blockquote', 'figure', 'section', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 // 中に印を付けない入れ物。link card は外側の div、脚注は section、数式の表示は katex-display。

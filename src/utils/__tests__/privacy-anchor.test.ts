@@ -4,15 +4,12 @@
 // 描いた後の HTML は tests/build-output/privacy-anchor.test.ts が見る。
 import { describe, expect, it } from 'vitest';
 import en from '../../i18n/locales/en.json';
-import es from '../../i18n/locales/es.json';
 import ja from '../../i18n/locales/ja.json';
-import ko from '../../i18n/locales/ko.json';
-import zh from '../../i18n/locales/zh.json';
 
 const AI_RECEPTION_ID = 'ai-reception';
 
 type Section = { title: string; id?: string };
-const LOCALES: Record<string, { privacy: { sections: Section[] } }> = { ja, en, es, ko, zh };
+const LOCALES: Record<string, { privacy: { sections: Section[] } }> = { ja, en };
 
 function sectionIds(locale: string): Array<{ index: number; id: string; title: string }> {
   return LOCALES[locale].privacy.sections

@@ -33,41 +33,6 @@ describe('GRIFT_TERMS（言語ごとの正式表記）', () => {
     });
   });
 
-  it('es / ko / zh は事例ページの訳を固定し、コードの新しさは（未決）で en の表記を使う', () => {
-    expect(byJa('es')).toEqual({
-      検査値: 'valores de inspección',
-      テスト併修率: 'tasa de modificación conjunta de pruebas',
-      手戻り率: 'tasa de retrabajo',
-      磨き直し: 'retoque',
-      コードの新しさ: null,
-      作業領域: 'áreas de trabajo',
-      変更リズム: 'ritmo de cambios',
-      検証の形: 'forma de verificación',
-    });
-    expect(byJa('ko')).toEqual({
-      検査値: '검사값',
-      テスト併修率: '테스트 동시 수정률',
-      手戻り率: '재작업률',
-      磨き直し: '재접촉',
-      コードの新しさ: null,
-      作業領域: '작업 영역',
-      変更リズム: '변경 리듬',
-      検証の形: '검증 형태',
-    });
-    expect(byJa('zh')).toEqual({
-      検査値: '检查值',
-      テスト併修率: '测试伴随修改率',
-      手戻り率: '返工率',
-      磨き直し: '修缮重触',
-      コードの新しさ: null,
-      作業領域: '工作领域',
-      変更リズム: '变更节奏',
-      検証の形: '验证形态',
-    });
-    for (const lang of ['es', 'ko', 'zh'])
-      expect(griftTermForm('コードの新しさ', lang)).toBe('Code recency');
-  });
-
   it('id と ja は重ならず、どの言語の表記もトークンの予約文字を含まない', () => {
     expect(new Set(GRIFT_TERMS.map((t) => t.id)).size).toBe(GRIFT_TERMS.length);
     expect(new Set(GRIFT_TERMS.map((t) => t.ja)).size).toBe(GRIFT_TERMS.length);
@@ -145,12 +110,12 @@ describe('griftTermsIn / griftTermFingerprint（どの記事で固定するか�
 
   it('ハッシュに入れる値は、用語の id と ja と各言語の正式表記（表の値を変えるとハッシュが変わる）', () => {
     expect(griftTermFingerprint(grift, source('Griftの作業領域'))).toEqual([
-      ['work-surface', '作業領域', 'work surface', '工作领域', '작업 영역', 'áreas de trabajo'],
+      ['work-surface', '作業領域', 'work surface'],
     ]);
   });
 });
 
-describe('startsSentence / griftTermOutput（en / es は文の頭だけ大文字）', () => {
+describe('startsSentence / griftTermOutput（en は文の頭だけ大文字）', () => {
   it.each([
     ['', true],
     ['- ', true],
@@ -173,19 +138,10 @@ describe('startsSentence / griftTermOutput（en / es は文の頭だけ大文字
     expect(startsSentence(before, 'en')).toBe(expected);
   });
 
-  it('es はコロンの後を文の頭とみなさない（小文字で続ける）。¿ ¡ は飛ばす', () => {
-    expect(startsSentence('- `survival_scan_disabled`: ', 'es')).toBe(false);
-    expect(startsSentence('¿', 'es')).toBe(true);
-    expect(griftTermOutput('作業領域', 'es', '- ')).toBe('Áreas de trabajo');
-    expect(griftTermOutput('作業領域', 'es', 'Las ')).toBe('áreas de trabajo');
-  });
-
-  it('大文字で書いた表記（Code recency）は文の途中でも大文字のまま。ko / zh は表記どおり', () => {
+  it('大文字で書いた表記（Code recency）は文の途中でも大文字のまま', () => {
     expect(griftTermOutput('作業領域', 'en', '| ')).toBe('Work surface');
     expect(griftTermOutput('作業領域', 'en', 'the ')).toBe('work surface');
     expect(griftTermOutput('コードの新しさ', 'en', 'the ')).toBe('Code recency');
-    expect(griftTermOutput('作業領域', 'ko', '')).toBe('작업 영역');
-    expect(griftTermOutput('作業領域', 'zh', '')).toBe('工作领域');
   });
 });
 
@@ -220,7 +176,9 @@ describe('protect / restore: Grift の記事では用語をトークン ⟦G…�
     expect(en).toContain('| Work surface, change rhythm, verification profile | surface_profile |');
     expect(en).toContain('`作業領域` と https://griftai.org/tep');
     expect(en).toContain('<!-- 作業領域のメモ -->');
-    expect(expandTokens(text, store, 'ko')).toContain('| 작업 영역・변경 리듬・검증 형태 |');
+    expect(expandTokens(text, store, 'en')).toContain(
+      '| Work surface・change rhythm・verification profile |'
+    );
   });
 
   it('griftTermTokens はトークンを表記ごとにまとめる（プロンプトで伝える）', () => {

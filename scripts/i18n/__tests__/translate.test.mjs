@@ -137,11 +137,11 @@ describe('translateDocument with a mocked Gemini client', () => {
 
   it('translates news tags and source, and skips the body call when the body is empty', async () => {
     const client = createMockClient();
-    const { data } = await run(client, { source: news, collection: 'news', lang: 'ko' });
+    const { data } = await run(client, { source: news, collection: 'news', lang: 'en' });
     expect(data).toMatchObject({
       tags: ['lorem', 'lorem'],
-      source: 'Cor.주식회사', // 社名はモデルに渡さず、各言語の正式表記で戻す（glossary.mjs）
-      lang: 'ko',
+      source: 'Cor.Inc.', // 社名はモデルに渡さず、各言語の正式表記で戻す（glossary.mjs）
+      lang: 'en',
       category: 'info',
     });
     expect(client.calls).toHaveLength(1);
@@ -194,15 +194,6 @@ lang: "ja"
     ).toBe('ok');
   });
 
-  it('ko / zh / es は各言語の表記で戻す（コードの新しさは未決のため en の表記）', async () => {
-    const ko = await runCase(createMockClient(), 'ko');
-    expect(ko.text).toContain('- 작업 영역lorem`surface_profile`lorem');
-    expect(ko.text).toContain('| Code recency | survival |');
-    const es = await runCase(createMockClient(), 'es');
-    expect(es.text).toContain('- Áreas de trabajolorem');
-    expect(es.data.description).toBe('loremvalores de inspecciónloremGriftlorem');
-  });
-
   it('用語のトークンを落とした訳は、ほかのプレースホルダと同じく再試行のうえ拒否する', async () => {
     const dropTerm = (t) => t.replace(/⟦G\d+⟧/, 'work area');
     const error = await runCase(createMockClient({ mutateBody: dropTerm })).catch((e) => e);
@@ -240,7 +231,7 @@ describe('frontmatter building blocks', () => {
 
   it('buildTranslatedData keeps ja key order, sets lang in place and does not mutate the source', () => {
     const before = structuredClone(blog.data);
-    const data = buildTranslatedData('blog', blog.data, { fields: { title: 'T' } }, 'zh', {
+    const data = buildTranslatedData('blog', blog.data, { fields: { title: 'T' } }, 'en', {
       hash: 'a'.repeat(64),
       translatedAt: '2026-09-27T00:00:00.000Z',
       model: 'm',
@@ -251,7 +242,7 @@ describe('frontmatter building blocks', () => {
       'translatedAt',
       'translationModel',
     ]);
-    expect(data.lang).toBe('zh');
+    expect(data.lang).toBe('en');
     expect(blog.data).toEqual(before);
   });
 });

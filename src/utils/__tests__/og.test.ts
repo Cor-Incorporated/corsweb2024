@@ -109,9 +109,6 @@ describe('OG image utilities', () => {
   it('picks a CJK font from the article slug', () => {
     expect(ogFontScriptForSlug('ja/litellm-private-registry-patch-window')).toBe('jp');
     expect(ogFontScriptForSlug('en/litellm-private-registry-patch-window')).toBe('jp');
-    expect(ogFontScriptForSlug('es/litellm-private-registry-patch-window')).toBe('jp');
-    expect(ogFontScriptForSlug('zh/litellm-private-registry-patch-window')).toBe('sc');
-    expect(ogFontScriptForSlug('ko/litellm-private-registry-patch-window')).toBe('kr');
     expect(ogFontScriptForSlug('home')).toBe('jp');
 
     const zh = buildBlogOgSvg({

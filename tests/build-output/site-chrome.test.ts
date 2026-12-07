@@ -9,7 +9,7 @@ import { getTranslations } from '../../src/utils/i18n';
 import type { Locale } from '../../src/utils/i18n';
 
 const DIST_DIR = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
-const LOCALES: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: readonly Locale[] = ['ja', 'en'];
 
 function read(relative: string): string {
   const file = path.join(DIST_DIR, relative);

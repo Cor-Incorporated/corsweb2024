@@ -35,17 +35,137 @@
       },
       {
         "source": "/zh/products{,/}",
-        "destination": "/zh",
+        "destination": "/en",
         "type": 301
       },
       {
         "source": "/ko/products{,/}",
-        "destination": "/ko",
+        "destination": "/en",
         "type": 301
       },
       {
         "source": "/es/products{,/}",
-        "destination": "/es",
+        "destination": "/en",
+        "type": 301
+      },
+      {
+        "source": "/zh{,/}",
+        "destination": "/en/",
+        "type": 301
+      },
+      {
+        "source": "/zh/rss.xml",
+        "destination": "/en/rss.xml",
+        "type": 301
+      },
+      {
+        "source": "/zh/news.xml",
+        "destination": "/en/news.xml",
+        "type": 301
+      },
+      {
+        "source": "/zh/blog/tags/**",
+        "destination": "/en/blog/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0",
+        "destination": "/en/:s0/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0/:s1",
+        "destination": "/en/:s0/:s1/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0/:s1/:s2",
+        "destination": "/en/:s0/:s1/:s2/",
+        "type": 301
+      },
+      {
+        "source": "/zh/:s0/:s1/:s2/:s3",
+        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "type": 301
+      },
+      {
+        "source": "/ko{,/}",
+        "destination": "/en/",
+        "type": 301
+      },
+      {
+        "source": "/ko/rss.xml",
+        "destination": "/en/rss.xml",
+        "type": 301
+      },
+      {
+        "source": "/ko/news.xml",
+        "destination": "/en/news.xml",
+        "type": 301
+      },
+      {
+        "source": "/ko/blog/tags/**",
+        "destination": "/en/blog/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0",
+        "destination": "/en/:s0/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0/:s1",
+        "destination": "/en/:s0/:s1/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0/:s1/:s2",
+        "destination": "/en/:s0/:s1/:s2/",
+        "type": 301
+      },
+      {
+        "source": "/ko/:s0/:s1/:s2/:s3",
+        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "type": 301
+      },
+      {
+        "source": "/es{,/}",
+        "destination": "/en/",
+        "type": 301
+      },
+      {
+        "source": "/es/rss.xml",
+        "destination": "/en/rss.xml",
+        "type": 301
+      },
+      {
+        "source": "/es/news.xml",
+        "destination": "/en/news.xml",
+        "type": 301
+      },
+      {
+        "source": "/es/blog/tags/**",
+        "destination": "/en/blog/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0",
+        "destination": "/en/:s0/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0/:s1",
+        "destination": "/en/:s0/:s1/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0/:s1/:s2",
+        "destination": "/en/:s0/:s1/:s2/",
+        "type": 301
+      },
+      {
+        "source": "/es/:s0/:s1/:s2/:s3",
+        "destination": "/en/:s0/:s1/:s2/:s3/",
         "type": 301
       }
     ],

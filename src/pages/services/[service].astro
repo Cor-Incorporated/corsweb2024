@@ -13,6 +13,6 @@ const { serviceKey } = Astro.props as { serviceKey: ServiceKey };
 const meta = getJaTranslations().meta[serviceKey];
 ---
 
-<Layout description={meta.description} title={meta.title} availableLocales={['ja', 'en', 'zh', 'ko', 'es']}>
+<Layout description={meta.description} title={meta.title} availableLocales={['ja', 'en']}>
   <ServiceBody serviceKey={serviceKey} />
 </Layout>

@@ -1,7 +1,7 @@
 // @vitest-environment node
 /**
  * 社名の表記を決定的にする（PR #339 実 API 検証 PR #344 の指摘: 英訳で「Cor.株式会社」が「Cor. Inc.」になった）。
- * 正式表記: ja / zh「Cor.株式会社」、ko「Cor.주식회사」、en / es「Cor.Inc.」（ADR-0007。正本は
+ * 正式表記: ja「Cor.株式会社」、en「Cor.Inc.」（ADR-0007。正本は
  * src/config/organization.ts の ORGANIZATION_NAMES、PR #335）。
  *
  * 事故入力: モデルが社名を「Cor. Inc.」と訳す。社名は翻訳前にトークンへ置き換えるのでモデルには届かず、
@@ -58,9 +58,6 @@ const translate = (lang, client = accidentClient()) =>
 describe('社名は各言語の正式表記に決定的にそろう', () => {
   it.each([
     ['en', 'Cor.Inc.'],
-    ['es', 'Cor.Inc.'],
-    ['zh', 'Cor.株式会社'],
-    ['ko', 'Cor.주식회사'],
   ])('%s: モデルが「Cor. Inc.」と訳す事故でも %s になる', async (lang, official) => {
     const { text, data } = await translate(lang);
     expect(text).not.toContain('Cor. Inc.');
@@ -80,8 +77,6 @@ describe('社名は各言語の正式表記に決定的にそろう', () => {
     const en = parseDocument((await translate('en', client)).text).body;
     expect(en).toContain('Cor.Inc. lorem');
     expect(en).not.toContain('Cor. Inc.');
-    const zh = parseDocument((await translate('zh', client)).text).body;
-    expect(zh).toContain('Cor.株式会社 lorem');
   });
 
   it('社名はモデルに渡さない（トークンで送る）。「Cor.」単独・コード・URL はそのまま', async () => {
@@ -114,7 +109,7 @@ describe('社名は各言語の正式表記に決定的にそろう', () => {
 
 // #339 最終レビュー LOW-2: en / es の正式表記「Cor.Inc.」は「.」で終わるので、文末の社名トークンに
 // モデルが「.」を付けると「Cor.Inc..」になっていた（本文も frontmatter も同じ）
-describe('文末の社名で「.」を重ねない（en / es の Cor.Inc.）', () => {
+describe('文末の社名で「.」を重ねない（en の Cor.Inc.）', () => {
   const JA_END = `---
 title: "相談窓口"
 description: "ご相談はCor.株式会社へ。"
@@ -144,25 +139,16 @@ lang: "ja"
       attempts: 1,
     });
 
-  it.each(['en', 'es'])('%s: 本文と description は「Contact Cor.Inc.」（「Cor.Inc..」にしない）', async (lang) => {
+  it.each(['en'])('%s: 本文と description は「Contact Cor.Inc.」（「Cor.Inc..」にしない）', async (lang) => {
     const { text, data } = await run(lang);
     expect(text).not.toContain('Cor.Inc..');
     expect(parseDocument(text).body.trim()).toBe('Contact Cor.Inc.');
     expect(data.description).toBe('Contact Cor.Inc.');
   });
 
-  it.each([
-    ['zh', 'Cor.株式会社'],
-    ['ko', 'Cor.주식회사'],
-  ])('%s: 正式表記が「.」で終わらない言語では、文末の「.」をそのまま残す', async (lang, official) => {
-    const { text, data } = await run(lang);
-    expect(parseDocument(text).body.trim()).toBe(`Contact ${official}.`);
-    expect(data.description).toBe(`Contact ${official}.`);
-  });
-
   it('モデルが自分で書いた社名（表記ゆれ）の後の「.」も重ねない。省略記号「...」は残す', () => {
     expect(normalizeOrganizationNames('Contact Cor. Inc..', 'en')).toBe('Contact Cor.Inc.');
-    expect(normalizeOrganizationNames('Contact Cor.Inc..', 'es')).toBe('Contact Cor.Inc.');
+    expect(normalizeOrganizationNames('Contact Cor.Inc..', 'en')).toBe('Contact Cor.Inc.');
     expect(normalizeOrganizationNames('Cor.Inc., and more', 'en')).toBe('Cor.Inc., and more');
     expect(normalizeOrganizationNames('Cor.Inc...', 'en')).toBe('Cor.Inc...');
   });
