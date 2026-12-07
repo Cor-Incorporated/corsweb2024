@@ -36,7 +36,7 @@ const ogImageUrl = data.ogImage ?? data.heroImage?.url
 <Layout
   title={`${data.title}${t.caseStudy.titleSuffix}`}
   description={data.description}
-  availableLocales={['ja', 'en', 'zh', 'ko', 'es']}
+  availableLocales={['ja', 'en']}
   ogImage={ogImageUrl}
   ogType="article"
   publishedTime={data.publishedAt.toISOString()}

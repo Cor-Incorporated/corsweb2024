@@ -5,10 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import en from '../../src/i18n/locales/en.json';
-import es from '../../src/i18n/locales/es.json';
 import ja from '../../src/i18n/locales/ja.json';
-import ko from '../../src/i18n/locales/ko.json';
-import zh from '../../src/i18n/locales/zh.json';
 
 const DIST_DIR = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
 const AI_RECEPTION_ID = 'ai-reception';
@@ -17,9 +14,6 @@ type Section = { title: string; id?: string };
 const PAGES: Array<{ locale: string; file: string; sections: Section[] }> = [
   { locale: 'ja', file: 'privacy/index.html', sections: ja.privacy.sections },
   { locale: 'en', file: 'en/privacy/index.html', sections: en.privacy.sections },
-  { locale: 'es', file: 'es/privacy/index.html', sections: es.privacy.sections },
-  { locale: 'ko', file: 'ko/privacy/index.html', sections: ko.privacy.sections },
-  { locale: 'zh', file: 'zh/privacy/index.html', sections: zh.privacy.sections },
 ];
 
 function escapeHtml(text: string): string {

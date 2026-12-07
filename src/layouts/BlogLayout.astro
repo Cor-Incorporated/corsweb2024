@@ -66,7 +66,7 @@ const wordCount = body ? countContentWords(body, currentLocale) : undefined;
 // この記事が翻訳されている言語を算出する（言語切替の飛び先判定用・#307）。記事の slug は
 // "{lang}/{cleanSlug}" 形式。同じ cleanSlug を持つ記事が存在する言語だけを対象にすることで、
 // 未翻訳の言語ではヘッダーの言語切替がホームにフォールバックし、404 を避ける。
-const ALL_LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const ALL_LOCALES = ['ja', 'en'] as const;
 const cleanSlug = post.slug.replace(/^[a-z]{2}\//, '');
 const allBlogPosts = await getCollection('blog', ({ data }) => !data.isDraft);
 const articleLocales = ALL_LOCALES.filter((loc) =>
@@ -81,7 +81,7 @@ const hreflangLinks = buildBlogHreflang(cleanSlug, articleLocales);
 // なお全角｜を <title> のテンプレートに直書きすると astro-compress が誤動作しサフィックスが
 // </head> の外へ漏れるため、必ず1つの文字列変数として組み立ててから {pageTitle} で描画する。
 // 表記の正本は config/organization.ts の ORGANIZATION_NAMES（JSON-LD の Organization.name と共有）。
-const brandSep = currentLocale === 'en' || currentLocale === 'es' ? ' | ' : '｜';
+const brandSep = currentLocale === 'en' ? ' | ' : '｜';
 const pageTitle = `${title}${brandSep}${ORGANIZATION_NAMES[currentLocale]}`;
 
 ---

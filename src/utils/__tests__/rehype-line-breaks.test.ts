@@ -52,15 +52,12 @@ function findAll(node: Node, predicate: (node: Node) => boolean, out: Node[] = [
 describe('lineBreakLocaleOf', () => {
   it.each([
     ['/repo/src/content/blog/ja/a.md', 'ja'],
-    ['/repo/src/content/news/zh/a.mdx', 'zh'],
     ['/repo/src/content/cases/en/a.md', 'en'],
-    ['/repo/src/content/blog/ko/a.md', 'ko'],
-    ['/repo/src/content/blog/es/a.md', 'es'],
   ])('%s は %s', (path, locale) => {
     expect(lineBreakLocaleOf(path)).toBe(locale);
   });
 
-  it.each(['/repo/src/pages/ja/blog/a.astro', '/repo/src/content/blog/fr/a.md', '/repo/docs/a.md'])(
+  it.each(['/repo/src/pages/ja/blog/a.astro', '/repo/src/content/blog/fr/a.md', '/repo/src/content/blog/zh/a.md', '/repo/docs/a.md'])(
     '%s は対象の外',
     (path) => {
       expect(lineBreakLocaleOf(path)).toBeNull();
@@ -169,12 +166,6 @@ describe('rehypeLineBreaks', () => {
     const heading = findAll(tree, (node) => node.tagName === 'h2')[0];
     expect(findAll(heading, (node) => node.properties?.className?.toString().includes('lb-clause')).length).toBe(2);
     expect(findAll(tree, (node) => node.properties?.className?.toString().includes('lb-sentence'))).toHaveLength(0);
-  });
-
-  it('中国語も文と塊に分ける', () => {
-    const tree = render('必要な情報は電子カルテにある。書式もある。', '/repo/src/content/blog/zh/a.md');
-    expect(findAll(tree, (node) => node.properties?.className?.toString().includes('lb-sentence')).length).toBeGreaterThanOrEqual(2);
-    expect(textContent(tree)).toBe('必要な情報は電子カルテにある。書式もある。');
   });
 
   // li は、直下の文だけを持つ時は li 自身を包み、中に p や入れ子の list を持つ時は li を包まず

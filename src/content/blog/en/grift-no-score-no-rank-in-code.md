@@ -11,7 +11,7 @@ tags: ["Grift", "OSS", "CLI", "git", "設計"]
 lang: "en"
 featured: false
 isDraft: false
-translationSourceHash: "a4f1e0d54ebc897cb5d03c3e4638f4ee95a1186614d552ad4af7870ba227abda"
+translationSourceHash: "ea2869e901643eb323659ce0fdf4578decbd9cebe58bdd6feec2e40a8a83db27"
 translatedAt: "2026-10-26T13:30:36.391Z"
 translationModel: "gemini-3.8-flash"
 ---

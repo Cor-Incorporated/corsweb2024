@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { Locale } from './i18n';
 
-const ALL_LOCALES: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const ALL_LOCALES: readonly Locale[] = ['ja', 'en'];
 
 /**
  * ブログの一覧 / タグ / カテゴリのインデックスページで、言語切替が「同一の翻訳ページ」へ

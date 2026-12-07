@@ -3,7 +3,7 @@
 // ja は外さない（ja の 5 ページ src/pages/industries/*.astro は ProposalPage だけを描く）。
 import type { Locale } from '../../utils/i18n';
 
-export const PROPOSAL_LOCALES: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+export const PROPOSAL_LOCALES: readonly Locale[] = ['ja', 'en'];
 
 export function isProposalLocale(locale: string): locale is Locale {
   return (PROPOSAL_LOCALES as readonly string[]).includes(locale);

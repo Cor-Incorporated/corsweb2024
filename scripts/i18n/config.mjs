@@ -7,14 +7,11 @@
 import { z } from 'astro/zod';
 
 export const SOURCE_LANG = 'ja';
-export const TARGET_LANGS = Object.freeze(['en', 'zh', 'ko', 'es']);
+export const TARGET_LANGS = Object.freeze(['en']);
 export const CONTENT_ROOT = 'src/content';
 
 export const LANGUAGE_NAMES = Object.freeze({
   en: 'English',
-  zh: 'Simplified Chinese (简体中文)',
-  ko: 'Korean (한국어)',
-  es: 'Spanish (Español)',
 });
 
 /**

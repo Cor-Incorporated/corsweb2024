@@ -5,9 +5,6 @@ import { expect, test } from '@playwright/test';
 const POSTS = [
   { path: '/blog/complete-markdown-guide/', name: '寺田 康佑', profile: '/about/#founder-story' },
   { path: '/en/blog/complete-markdown-guide/', name: 'Kousuke Terada', profile: '/en/about/#founder-story' },
-  { path: '/zh/blog/complete-markdown-guide/', name: '寺田 康佑', profile: '/zh/about/#founder-story' },
-  { path: '/ko/blog/complete-markdown-guide/', name: '데라다 코스케', profile: '/ko/about/#founder-story' },
-  { path: '/es/blog/complete-markdown-guide/', name: 'Kousuke Terada', profile: '/es/about/#founder-story' },
 ];
 
 for (const post of POSTS) {

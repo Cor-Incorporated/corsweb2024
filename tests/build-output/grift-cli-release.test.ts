@@ -14,7 +14,7 @@ const release = JSON.parse(readFileSync(path.resolve('src/config/grift-cli-relea
 };
 
 describe('dist の Grift CLI の版', () => {
-  it.each(['', 'en', 'zh', 'ko', 'es'])('Grift事例のヘッダーから公開版の変更点を確認できる（%s）', (locale) => {
+  it.each(['', 'en'])('Grift事例のヘッダーから公開版の変更点を確認できる（%s）', (locale) => {
     const html = readFileSync(path.join(DIST_DIR, locale, 'works/grift/index.html'), 'utf8');
     const header = new JSDOM(html).window.document.querySelector('article header');
     const releaseUrl = 'https://github.com/Cor-Incorporated/grift-cli/releases/tag/v' + release.version;

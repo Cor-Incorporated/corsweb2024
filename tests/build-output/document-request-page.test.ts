@@ -122,7 +122,7 @@ describe('資料請求のページ', () => {
     expect(script).toContain('.delivered');
   });
 
-  it.each(['', 'en/', 'zh/', 'ko/', 'es/'])('%s会社概要から資料請求へ進める', (prefix) => {
+  it.each(['', 'en/'])('%s会社概要から資料請求へ進める', (prefix) => {
     expect(page(`${prefix}company/index.html`)).toContain(`href=/${prefix}contact/materials/`);
   });
 });

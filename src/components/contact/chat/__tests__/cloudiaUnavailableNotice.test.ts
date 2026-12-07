@@ -70,7 +70,8 @@ describe('Cloudia が開けないときの案内', () => {
 
   it('知らない言語は ja にする', () => {
     expect(unavailableLocale('fr')).toBe('ja');
-    expect(unavailableLocale('ko')).toBe('ko');
+    expect(unavailableLocale('ko')).toBe('ja'); // 公開をやめた言語も ja にする
+    expect(unavailableLocale('en')).toBe('en');
   });
 
   it('電話の文は、人が出る・折り返すと読める言い回しを使わない', () => {

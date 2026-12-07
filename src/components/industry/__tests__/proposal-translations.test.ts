@@ -8,12 +8,9 @@ import { PROPOSAL_LINKS } from '../proposal-links';
 import { PROPOSAL_LOCALES } from '../proposal-locales';
 import { assertProposalLinks, proposalPageSchema } from '../proposal-schema';
 import en from '../../../i18n/locales/en.json';
-import es from '../../../i18n/locales/es.json';
 import ja from '../../../i18n/locales/ja.json';
-import ko from '../../../i18n/locales/ko.json';
-import zh from '../../../i18n/locales/zh.json';
 
-const LOCALES = { ja, en, zh, ko, es } as const;
+const LOCALES = { ja, en } as const;
 type LocaleKey = keyof typeof LOCALES;
 const PAGE_KEYS = {
   medical: 'industryMedical',

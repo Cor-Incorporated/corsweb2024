@@ -4,7 +4,7 @@ ADR-0018（#329）で採用した Sveltia CMS の、編集者向けの使い方�
 
 - 管理画面: **https://cor-jp-cms-admin.web.app/** （公開サイトとは別の Firebase プロジェクト `cor-jp-cms-admin`。main からだけ配信）
 - 画面の名前: **Cor.株式会社 コンテンツ管理**（`app_title` と HTML のタイトル）。GitHub OAuth App の登録名は別の設定です。
-- 編集できるもの: ブログ・ニュース・実績の **日本語の記事だけ**（`src/content/{blog,news,cases}/ja/`）。英語・中国語・韓国語・スペイン語は、翻訳 CI が自動で作ります（ADR-0019）。
+- 編集できるもの: ブログ・ニュース・実績の **日本語の記事だけ**（`src/content/{blog,news,cases}/ja/`）。英語は、翻訳 CI が自動で作ります（ADR-0019）。
 - 仕組み: 保存すると GitHub に develop 宛の PR（プルリクエスト）ができ、「公開」でその PR が develop に取り込まれます。本番（cor-jp.com）には、次の develop → main のリリースで反映されます。
 - 前提の PR とマージ順: #329（ADR）→ #341（develop 宛 PR のプレビュー）→ #342（この CMS）。
 
@@ -118,7 +118,7 @@ PR のチェック（`content-safety.test.ts`）は、記事をサイトと同�
 |---|---|---|
 | レビューに送る | 保存後に出る確認で「**レビューを依頼**」（あとからでも、記事のステータスを「レビュー中」に変更） | PR にラベル `sveltia-cms/pending_review` が付く |
 | プレビューを見る | 保存から数分後、「プレビューを確認中」が「**プレビューを見る**」に変わったら押す（#341 のマージ後） | PR ごとのプレビューサイト（Firebase、30 日で失効）で記事が開く |
-| 翻訳が付く | 何もしなくてよい（#339 のマージ後） | 翻訳 CI が同じ PR に英・中・韓・西のファイルを追加する。このコミットのあとはチェックが自動では始まらないので、**terisuke か cloudia-Cor** が PR の画面の「Approve workflows to run」で承認する（PR のコメントとメールで知らせる） |
+| 翻訳が付く | 何もしなくてよい（#339 のマージ後） | 翻訳 CI が同じ PR に英語のファイルを追加する。このコミットのあとはチェックが自動では始まらないので、**terisuke か cloudia-Cor** が PR の画面の「Approve workflows to run」で承認する（PR のコメントとメールで知らせる） |
 | チェックを待つ | PR の必須チェック 3 本（`h5-admission`・`verify`・`Chromium visual text audit`）が緑になるまで待つ（visual text audit は約 13 分） | 緑になるまで develop に取り込めない。チェックと翻訳の検査がすべて終わると、PR のコメントとメールで結果（「公開できます」か「チェックが失敗しました」）を知らせる |
 | 公開 | **terisuke か cloudia-Cor** がステータスを「**公開可**」にして「**エントリーを公開**」 | PR が develop に merge commit で取り込まれ、作業ブランチ（`cms/<コレクション>/<スラッグ>`）は削除される |
 

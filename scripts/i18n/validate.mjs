@@ -62,18 +62,17 @@ const KIND_LABELS = {
 export const MAX_JAPANESE_RATIO = Object.freeze({ body: 0.1, fields: 0.3 });
 
 const JAPANESE_SCRIPT_RE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/gu;
-const KANA_RE = /[\p{Script=Hiragana}\p{Script=Katakana}]/gu;
 const LETTER_RE = /\p{L}/gu;
 const FENCE_LINE_RE = /^(?:[ \t]*>)*[ \t]*(`{3,}|~{3,})/m;
 
 /**
- * 文字（\p{L}）のうち日本語の文字の割合。zh は漢字を使うので仮名だけを数える。
+ * 文字（\p{L}）のうち日本語の文字の割合。
  */
-export function japaneseRatio(text, lang) {
+export function japaneseRatio(text) {
   const stripped = stripTokens(text);
   const letters = (stripped.match(LETTER_RE) ?? []).length;
   if (letters === 0) return 0;
-  const japanese = (stripped.match(lang === 'zh' ? KANA_RE : JAPANESE_SCRIPT_RE) ?? []).length;
+  const japanese = (stripped.match(JAPANESE_SCRIPT_RE) ?? []).length;
   return japanese / letters;
 }
 
@@ -187,7 +186,7 @@ export function checkBodyOutput({ output, finishReason, protectedText, store, so
     return { ok: false, errors: [...finishReasonErrors(finishReason), '翻訳結果が空です'] };
   const errors = [...finishReasonErrors(finishReason), ...checkTokens(text, protectedText)];
   if (FENCE_LINE_RE.test(text)) errors.push('翻訳結果に元の文書に無いコードフェンスがあります');
-  const ratio = japaneseRatio(text, lang);
+  const ratio = japaneseRatio(text);
   if (ratio > MAX_JAPANESE_RATIO.body)
     errors.push(`日本語が残っています（割合 ${ratio.toFixed(2)}）`);
   if (errors.length > 0) return { ok: false, errors };
@@ -309,7 +308,7 @@ export function checkFieldsOutput({ output, finishReason, input, lang }) {
   }
   if (errors.length > 0) return { ok: false, errors };
   const joined = expectedKeys.flatMap((k) => parsed[k]).join('\n');
-  const ratio = japaneseRatio(joined, lang);
+  const ratio = japaneseRatio(joined);
   if (ratio > MAX_JAPANESE_RATIO.fields)
     return { ok: false, errors: [`日本語が残っています（割合 ${ratio.toFixed(2)}）`] };
   const finish = (text) => normalizeNames(text.trim(), lang);

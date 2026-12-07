@@ -20,7 +20,7 @@ function routeBatches(routes: readonly string[], size: number): string[][] {
   return batches;
 }
 
-const LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const LOCALES = ['ja', 'en'] as const;
 const MIN_TARGET_PX = 44;
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] as const;
@@ -158,9 +158,6 @@ test.describe('keyboard focus visibility', () => {
   const skipLabels: Record<(typeof LOCALES)[number], string> = {
     ja: '本文へ移動',
     en: 'Skip to main content',
-    zh: '跳至主要内容',
-    ko: '본문으로 이동',
-    es: 'Saltar al contenido principal',
   };
 
   for (const locale of LOCALES) {

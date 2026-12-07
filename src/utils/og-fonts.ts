@@ -39,10 +39,8 @@ export function ogFontFiles(script: OgFontScript) {
   });
 }
 
-/** 記事 slug の先頭（ja/zh/ko/en/es）から、その画像で使うフォントを決める。ページ画像は ja。 */
+/** 記事 slug の先頭（ja/en）から、その画像で使うフォントを決める。ページ画像は ja。 */
 export function ogFontScriptForSlug(slug: string): OgFontScript {
   const locale = slug.split('/')[0];
-  if (locale === 'zh') return 'sc';
-  if (locale === 'ko') return 'kr';
   return 'jp';
 }

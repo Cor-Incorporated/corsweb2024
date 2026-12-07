@@ -13,7 +13,7 @@
  */
 export const CLOUDIA_UNAVAILABLE_PHONE_VISIBLE: boolean = false;
 
-export const UNAVAILABLE_LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+export const UNAVAILABLE_LOCALES = ['ja', 'en'] as const;
 export type UnavailableLocale = (typeof UNAVAILABLE_LOCALES)[number];
 
 export interface UnavailableCopy {
@@ -43,26 +43,5 @@ export const CLOUDIA_UNAVAILABLE_COPY: Record<UnavailableLocale, UnavailableCopy
     unavailable: 'The AI chat cannot be reached right now. Please try again in a little while.',
     phoneLead: 'You can also contact us by phone (an AI voice assistant answers).',
     phoneLabel: 'Phone',
-  },
-  zh: {
-    frameFailed: '无法在此窗口中打开聊天。请在单独的页面中重新打开。',
-    openSeparately: '在单独的页面中打开聊天',
-    unavailable: '目前无法使用 AI 聊天。请稍后再试。',
-    phoneLead: '您也可以通过电话咨询（由 AI 语音应答）。',
-    phoneLabel: '电话',
-  },
-  ko: {
-    frameFailed: '이 창에서 채팅을 열 수 없습니다. 별도 페이지에서 다시 열어 주세요.',
-    openSeparately: '별도 페이지에서 채팅 열기',
-    unavailable: '현재 AI 채팅을 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
-    phoneLead: '전화로도 문의하실 수 있습니다(AI 음성이 응대합니다).',
-    phoneLabel: '전화',
-  },
-  es: {
-    frameFailed: 'No se pudo abrir el chat en este panel. Vuelva a abrirlo en una página aparte.',
-    openSeparately: 'Abrir el chat en una página aparte',
-    unavailable: 'El chat con IA no está disponible en este momento. Vuelva a intentarlo en un rato.',
-    phoneLead: 'También puede contactarnos por teléfono (responde un asistente de voz con IA).',
-    phoneLabel: 'Teléfono',
   },
 };

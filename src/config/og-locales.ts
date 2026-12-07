@@ -4,7 +4,4 @@ import type { Locale } from '../utils/i18n';
 export const OG_LOCALES = {
   ja: 'ja_JP',
   en: 'en_US',
-  zh: 'zh_CN',
-  ko: 'ko_KR',
-  es: 'es_ES',
 } as const satisfies Record<Locale, string>;

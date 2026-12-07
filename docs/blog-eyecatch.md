@@ -12,7 +12,7 @@ ja の記事 1 本に、Gemini の画像生成でアイキャッチ（記事ペ�
 | 項目 | 値 |
 |---|---|
 | 作業する場所 | リポジトリの根（`package.json` がある所）。worktree でもよい |
-| 記事 | `src/content/blog/ja/<slug>.md`。`en/zh/ko/es` は翻訳 CI のものなので受け付けない |
+| 記事 | `src/content/blog/ja/<slug>.md`。`en` は翻訳 CI のものなので受け付けない |
 | 鍵の環境変数 | `GEMINI_API_KEY`（生成のときだけ必要。`--dry-run` と `--pick` は不要） |
 | 鍵の取り出し方 | `bwenv get NFC_GEMINI_API_KEY`（社内の環境変数の一覧から取り出す。手順は `~/Developer/AGENTS.md`） |
 

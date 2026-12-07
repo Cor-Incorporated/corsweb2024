@@ -8,7 +8,7 @@ source: "Grift"
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "212b639c64ecc34de6dab7f45e1a53da368609ce7e719b0e7f83922d6e663b8a"
+translationSourceHash: "a136fcae84fe3e44bccde2a557bc8b4e65450e9c1bd24664529a6fcf352b913b"
 translatedAt: "2026-11-12T07:06:38.167Z"
 translationModel: "gemini-3.8-flash + codex-editorial-update"
 ---

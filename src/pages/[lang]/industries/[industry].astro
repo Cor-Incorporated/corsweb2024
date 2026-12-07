@@ -13,7 +13,7 @@ import { getTranslations, type Locale } from '../../../utils/i18n';
 // ja はルート直下 (/industries/*) の薄いページが担当。ここは非ja の言語ルートを生成する。
 // PROPOSAL_LOCALES に在る言語は #525 の本文の訳（ProposalPage）、無い言語は旧い本文（*Body.astro）を描く。
 export function getStaticPaths() {
-  const langs = ['en', 'zh', 'ko', 'es'];
+  const langs = ['en'];
   const industries = ['medical', 'shigyo', 'construction', 'manufacturing', 'education'];
   return langs.flatMap((lang) =>
     industries.map((industry) => ({ params: { lang, industry } })),
@@ -46,7 +46,7 @@ const useProposal = isProposalLocale(lang as string);
 <Layout
   description={meta.description}
   title={meta.title}
-  availableLocales={['ja', 'en', 'zh', 'ko', 'es']}
+  availableLocales={['ja', 'en']}
 >
   {useProposal ? <ProposalPage industry={industry as IndustrySlug} /> : <Body />}
 </Layout>

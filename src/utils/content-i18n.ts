@@ -4,10 +4,10 @@ import type { Locale } from './i18n';
 // Astro の slug には言語ディレクトリが含まれる（例: `ja/grift`）ため、公開 URL に使う際は
 // 接頭辞を外す必要がある。ここに集約しておき、各ルートでの書き方のブレを防ぐ。
 
-export const LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+export const LOCALES = ['ja', 'en'] as const;
 
-// ja はルート直下（/works, /news）が担当するため、[lang] ルートが生成するのはこの4言語。
-export const NON_JA_LOCALES = ['en', 'zh', 'ko', 'es'] as const;
+// ja はルート直下（/works, /news）が担当するため、[lang] ルートが生成するのは en だけ。
+export const NON_JA_LOCALES = ['en'] as const;
 
 export type NonJaLocale = (typeof NON_JA_LOCALES)[number];
 
@@ -15,9 +15,6 @@ export type NonJaLocale = (typeof NON_JA_LOCALES)[number];
 export const DATE_LOCALES: Record<Locale, string> = {
   ja: 'ja-JP',
   en: 'en-US',
-  zh: 'zh-CN',
-  ko: 'ko-KR',
-  es: 'es-ES',
 };
 
 const LANG_PREFIX_RE = new RegExp(`^(${LOCALES.join('|')})/`);

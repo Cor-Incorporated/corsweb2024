@@ -29,7 +29,7 @@ type HastNode = {
 };
 type AstroVFile = { path?: string; history?: string[] };
 
-const LOCALES: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: readonly Locale[] = ['ja', 'en'];
 // source の前半は、そのページの URL の区切り（ブログ /blog、実績 /works、お知らせ /news）にそろえる。
 // 実績の記事の CTA（src/components/works/CaseArticle.astro）の source も works/<slug>。
 const SOURCE_PREFIX: Readonly<Record<string, string>> = { blog: 'blog', cases: 'works', news: 'news' };

@@ -559,7 +559,7 @@ describe('document request intake', () => {
     expect(config).toContain(`export const DOCUMENT_REQUEST_VERSION = '${DOCUMENT_REQUEST_VERSION}';`);
     const site = readFileSync(resolve(root, 'src/config/site.ts'), 'utf8');
     expect(site).toContain(`'${DOCUMENT_DECK_URL}'`);
-    for (const locale of ['ja', 'en', 'zh', 'ko', 'es'] as const) {
+    for (const locale of ['ja', 'en'] as const) {
       const json = JSON.parse(readFileSync(resolve(root, `src/i18n/locales/${locale}.json`), 'utf8')) as {
         documentRequest: DocumentRequestCopy;
       };
@@ -568,7 +568,7 @@ describe('document request intake', () => {
       expect(json.documentRequest.notifyPending).toBe(DOCUMENT_REQUEST_COPY[locale].notifyPending);
       expect(json.documentRequest.errorConsent).toBe(DOCUMENT_REQUEST_COPY[locale].errorConsent);
       expect(json.documentRequest.deckNote).toBe(DOCUMENT_REQUEST_COPY[locale].deckNote);
-      expect(json.documentRequest.success).not.toMatch(/送付しました|already sent|已寄出|보냈습니다|ya se envió/i);
+      expect(json.documentRequest.success).not.toMatch(/送付しました|already sent/i);
     }
   });
 });

@@ -18,7 +18,7 @@ import { CONTACT_INTENTS } from '../site';
 import { OG_PAGES } from '../../utils/og-svg';
 import { getTranslations, type Locale } from '../../utils/i18n';
 
-const LOCALES: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: readonly Locale[] = ['ja', 'en'];
 // workers/contact-chat/src/validate.ts の MAX_SOURCE_LEN（これより長い source は切り詰められる）
 const MAX_SOURCE_LEN = 100;
 
@@ -70,7 +70,7 @@ describe('SERVICE_PAGES（正本）', () => {
     const page = SERVICE_PAGES[0];
     expect(getServiceBasePath(page)).toBe(`/services/${page.slug}`);
     expect(getServiceUrl(page, 'ja')).toBe(`/services/${page.slug}`);
-    expect(getServiceUrl(page, 'ko')).toBe(`/ko/services/${page.slug}`);
+    expect(getServiceUrl(page, 'en')).toBe(`/en/services/${page.slug}`);
   });
 
   it('CTA の source は contact-chat が切り詰めない長さ', () => {

@@ -4,7 +4,7 @@ test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 840 } });
 
 test('メール保護による置換後も開示窓口を本文から読める', async ({ page }) => {
   const address = 'company@cor-jp.com';
-  for (const prefix of ['', '/en', '/zh', '/ko', '/es']) {
+  for (const prefix of ['', '/en']) {
     const path = prefix + '/privacy/';
     await page.route('**' + path, async (route) => {
       const response = await route.fetch();

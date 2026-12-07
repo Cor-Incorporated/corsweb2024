@@ -10,7 +10,7 @@ import { ORGANIZATION_NAMES } from '../../config/organization';
 interface Props {
   availableLocales?: readonly Locale[];
 }
-const { availableLocales = ['ja', 'en', 'zh', 'ko', 'es'] } = Astro.props;
+const { availableLocales = ['ja', 'en'] } = Astro.props;
 
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
@@ -120,28 +120,19 @@ const desktopNav = desktopEntries.map((entry): DesktopEntry =>
 );
 
 // 言語切替（プルダウン）: 各言語の遷移先URLを現在パスから算出し、一覧から直接選べるようにする。
-const localeOrder = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const localeOrder = ['ja', 'en'] as const;
 const langNames: Record<string, string> = {
   ja: '日本語',
   en: 'English',
-  zh: '中文',
-  ko: '한국어',
-  es: 'Español',
 };
 const langFlags: Record<string, string> = {
   ja: '🇯🇵',
   en: '🇺🇸',
-  zh: '🇨🇳',
-  ko: '🇰🇷',
-  es: '🇪🇸',
 };
 // 言語の pill に見せる短い名前（🇯🇵 JA ▾ の「JA」）。読み上げは sr-only の文にも這わせる。
 const langShort: Record<string, string> = {
   ja: 'JA',
   en: 'EN',
-  zh: 'ZH',
-  ko: 'KO',
-  es: 'ES',
 };
 // 現在パスから locale プレフィックスを除いた基準パス（例: /en/about → /about）。
 const langBasePath = Astro.url.pathname.replace(/^\/(en|zh|ko|es)(?=\/|$)/, '') || '/';

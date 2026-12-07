@@ -76,9 +76,9 @@ collections:
   - name: blog
     label: ブログ
     label_singular: ブログ記事
-    description: 日本語の記事だけを編集します。英語・中国語・韓国語・スペイン語は、翻訳 CI（#339 のマージ後）がレビューに送った PR に自動で追加します。
+    description: 日本語の記事だけを編集します。英語は、翻訳 CI（#339 のマージ後）がレビューに送った PR に自動で追加します。
     icon: article
-    # CMS が書くのは ja だけ。en / zh / ko / es は翻訳 CI（ADR-0019）の専有。
+    # CMS が書くのは ja だけ。en は翻訳 CI（ADR-0019）の専有。
     folder: src/content/blog/ja
     extension: md
     format: yaml-frontmatter

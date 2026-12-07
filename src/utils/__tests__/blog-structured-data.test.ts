@@ -12,7 +12,7 @@ import type { Locale } from '../i18n';
 const url = (locale: Locale, slug = 'post') =>
   locale === 'ja' ? `https://cor-jp.com/blog/${slug}/` : `https://cor-jp.com/${locale}/blog/${slug}/`;
 
-// 5 言語それぞれの「翻訳あり / なし」の全組み合わせ（空集合を除く 31 通り）
+// 2 言語それぞれの「翻訳あり / なし」の全組み合わせ（空集合を除く 3 通り）
 const subsets: Locale[][] = [];
 for (let mask = 1; mask < 1 << BLOG_LOCALE_ORDER.length; mask += 1) {
   subsets.push(BLOG_LOCALE_ORDER.filter((_, i) => mask & (1 << i)));
@@ -29,8 +29,8 @@ describe('buildBlogHreflang: 真理値表（言語 × 翻訳の有無）', () =>
   });
 
   it('is independent of which language version renders it (reciprocal alternates)', () => {
-    const shuffled: Locale[] = ['es', 'ja', 'ko'];
-    expect(buildBlogHreflang('post', shuffled)).toEqual(buildBlogHreflang('post', ['ja', 'ko', 'es']));
+    const shuffled: Locale[] = ['en', 'ja'];
+    expect(buildBlogHreflang('post', shuffled)).toEqual(buildBlogHreflang('post', ['ja', 'en']));
   });
 
   it('returns nothing when no language version exists', () => {
@@ -42,9 +42,6 @@ describe('buildBlogBreadcrumbJsonLd', () => {
   it.each([
     ['ja', 'ホーム', 'https://cor-jp.com/', 'ブログ', 'https://cor-jp.com/blog/'],
     ['en', 'Home', 'https://cor-jp.com/en/', 'Blog', 'https://cor-jp.com/en/blog/'],
-    ['zh', '首页', 'https://cor-jp.com/zh/', '博客', 'https://cor-jp.com/zh/blog/'],
-    ['ko', '홈', 'https://cor-jp.com/ko/', '블로그', 'https://cor-jp.com/ko/blog/'],
-    ['es', 'Inicio', 'https://cor-jp.com/es/', 'Blog', 'https://cor-jp.com/es/blog/'],
   ] as const)('%s uses locale URLs and labels', (locale, home, homeUrl, blog, blogUrl) => {
     const items = buildBlogBreadcrumbJsonLd(locale, 'T').itemListElement as Record<string, unknown>[];
     expect(items.map((item) => [item.name, item.item])).toEqual([
@@ -56,16 +53,14 @@ describe('buildBlogBreadcrumbJsonLd', () => {
 });
 
 describe('countContentWords', () => {
-  it('counts characters for Japanese and Chinese, ignoring code, URLs and markup', () => {
+  it('counts characters for Japanese, ignoring code, URLs and markup', () => {
     const markdown = '# 見出し\n\n本文です。**強調**と[リンク](https://example.com)。\n\n```js\nconst x = 1;\n```\n\nhttps://cor-jp.com/\n\n`inline`';
     // 見出し(3) + 本文です(4) + 強調(2) + と(1) + リンク(3) = 13
     expect(countContentWords(markdown, 'ja')).toBe(13);
-    expect(countContentWords('你好，世界', 'zh')).toBe(4);
   });
 
-  it('counts space-separated words for en / es / ko', () => {
+  it('counts space-separated words for en', () => {
     expect(countContentWords('## Title here\n\nThis is *a* test — with [a link](https://x.y).', 'en')).toBe(9);
-    expect(countContentWords('안녕하세요 세계 여러분', 'ko')).toBe(3);
   });
 });
 
@@ -78,8 +73,8 @@ describe('buildBlogArticleJsonLd', () => {
     pubDate: new Date('2025-01-21T00:00:00Z'),
     category: 'ai',
     tags: ['a'],
-    locale: 'zh' as const,
-    pageUrl: 'https://cor-jp.com/zh/blog/post/',
+    locale: 'en' as const,
+    pageUrl: 'https://cor-jp.com/en/blog/post/',
   };
 
   it('references the Organization by @id and drops articleBody', () => {

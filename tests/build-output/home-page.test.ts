@@ -7,13 +7,10 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import jaJson from '../../src/i18n/locales/ja.json';
 import enJson from '../../src/i18n/locales/en.json';
-import zhJson from '../../src/i18n/locales/zh.json';
-import koJson from '../../src/i18n/locales/ko.json';
-import esJson from '../../src/i18n/locales/es.json';
 import { INDUSTRY_SLUGS, industryPagePath } from '../../src/config/industry-context';
 
 const DIST_DIR = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
-const LOCALES = { ja: jaJson, en: enJson, zh: zhJson, ko: koJson, es: esJson } as const;
+const LOCALES = { ja: jaJson, en: enJson } as const;
 type LocaleKey = keyof typeof LOCALES;
 const LOCALE_KEYS = Object.keys(LOCALES) as LocaleKey[];
 const FIRST_SCREEN_JARGON = /LLM|PoC|RAG|Grift/;

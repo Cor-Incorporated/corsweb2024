@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { INDUSTRY_SLUGS } from '../../../config/industry-context';
 import { industryInquiryHref } from '../proposal-links';
 
-const LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const LOCALES = ['ja', 'en'] as const;
 const CASES = LOCALES.flatMap((locale) => INDUSTRY_SLUGS.map((slug) => ({ locale, slug })));
 
 describe('industryInquiryHref', () => {

@@ -28,22 +28,4 @@ export const LAUNCHER_COPY = {
     close: 'Close',
     closeLauncher: 'Close contact',
   },
-  zh: {
-    label: '通过 AI 聊天联系我们',
-    title: '通过 AI 聊天联系我们',
-    close: '关闭',
-    closeLauncher: '关闭联系窗口',
-  },
-  ko: {
-    label: 'AI 채팅으로 문의하기',
-    title: 'AI 채팅으로 문의하기',
-    close: '닫기',
-    closeLauncher: '문의 닫기',
-  },
-  es: {
-    label: 'Contacto por chat con IA',
-    title: 'Contacto por chat con IA',
-    close: 'Cerrar',
-    closeLauncher: 'Cerrar contacto',
-  },
 } as const satisfies Record<Locale, LauncherCopy>;
