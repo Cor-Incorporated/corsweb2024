@@ -4,7 +4,7 @@
  * KOUSUKE_TERADA。著者ボックス・About・Person の JSON-LD が読む）を照合する。
  * - names: どれかの言語が食い違うと、両側の値を出して落ちる
  * - alternateNames: 正本に載っている別表記は、どれも用語集が扱える（ja の文字は翻訳前にトークンにし、
- *   ローマ字は訳の後に正式表記へそろえる。翻訳先は en だけなので、ハングルなど他の文字の別表記は扱えない＝載せると落ちる）。新しい別表記を正本だけに足すと落ちる
+ *   ローマ字は訳の後に正式表記へそろえる。ハングルの別名は構造化データだけが使い、翻訳先は en だけなので用語集は扱わない）。新しい別表記を正本だけに足すと落ちる
  */
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -31,6 +31,7 @@ describe(`代表の氏名: scripts/i18n/glossary.mjs ↔ ${SOURCE_OF_TRUTH}（�
   const handles = new Set(KOUSUKE_TERADA.handles.map((h) => h.toLowerCase()));
   const alternates = KOUSUKE_TERADA.alternateNames.filter((n) => !handles.has(n.toLowerCase()));
   const isJapaneseScript = (name) => /[\p{Script=Han}\p{Script=Katakana}]/u.test(name);
+  const isHangul = (name) => /\p{Script=Hangul}/u.test(name);
 
   it.each(alternates)('alternateNames の「%s」を用語集が扱える', (name) => {
     if (isJapaneseScript(name)) {
@@ -38,6 +39,8 @@ describe(`代表の氏名: scripts/i18n/glossary.mjs ↔ ${SOURCE_OF_TRUTH}（�
       expect([...name.matchAll(SOURCE_FOUNDER_PATTERN)].map((m) => m[0])).toEqual([name]);
       return;
     }
+    // ハングルの別名は、構造化データだけが使う。翻訳先は en だけなので、用語集は扱わない（訳に現れない）
+    if (isHangul(name)) return;
     // 訳に現れる表記（翻訳先は en だけ）: en の正式表記にそろう
     expect(normalizeFounderNames(name, 'en'), `${SOURCE_OF_TRUTH} の alternateNames`).toBe(
       FOUNDER_NAMES.en

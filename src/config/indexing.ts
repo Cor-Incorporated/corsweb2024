@@ -8,7 +8,7 @@
 
 import { DISALLOWED_PATHS } from './robots';
 
-const LOCALE_PREFIX = '(?:/(?:en|zh|ko|es))?';
+const LOCALE_PREFIX = '(?:/en)?';
 
 /** 検索結果に出す価値が無い（薄い・重複・利用者向けでない）ページ。noindex, follow にする。 */
 const NOINDEX_PATTERNS: readonly RegExp[] = [

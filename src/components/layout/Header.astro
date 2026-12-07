@@ -124,24 +124,15 @@ const localeOrder = ['ja', 'en'] as const;
 const langNames: Record<string, string> = {
   ja: '日本語',
   en: 'English',
-  zh: '中文',
-  ko: '한국어',
-  es: 'Español',
 };
 const langFlags: Record<string, string> = {
   ja: '🇯🇵',
   en: '🇺🇸',
-  zh: '🇨🇳',
-  ko: '🇰🇷',
-  es: '🇪🇸',
 };
 // 言語の pill に見せる短い名前（🇯🇵 JA ▾ の「JA」）。読み上げは sr-only の文にも這わせる。
 const langShort: Record<string, string> = {
   ja: 'JA',
   en: 'EN',
-  zh: 'ZH',
-  ko: 'KO',
-  es: 'ES',
 };
 // 現在パスから locale プレフィックスを除いた基準パス（例: /en/about → /about）。
 const langBasePath = Astro.url.pathname.replace(/^\/(en|zh|ko|es)(?=\/|$)/, '') || '/';

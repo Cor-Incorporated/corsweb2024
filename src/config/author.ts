@@ -7,6 +7,7 @@
  * - 日本語名「寺田 康佑」/ 役職: privacy.businessTable・security.basicPolicy.signatureName（2 言語）
  * - 英字名「Kousuke Terada」: i18n teamData.name（2 言語）。Git の作者名 "Terada Kousuke"、LinkedIn / Facebook の
  *   URL（kousuketerada / kousuke.terada）とも一致するため、en/es の "Kosuke" 表記はこちらに統一した
+ * - 韓国語表記「데라다 코스케」: 構造化データの別名として残す（韓国語の page は廃止したが、過去の表記と同一人物であることを示す別名は変えない）
  * - 写真 /assets/k-terada.avif（Person.image）と紹介文: i18n teamData（紹介文は teamData の id で引く）。
  *   著者ボックスは 64px 表示のため、同じ写真を 128×128 に縮小した avatar（/assets/k-terada-128.avif）を使う
  * - ハンドル「Terisuke」: 全記事の frontmatter author。X アカウント cor_terisuke
@@ -51,7 +52,7 @@ export const KOUSUKE_TERADA: AuthorProfile = {
     en: 'Representative Director',
   },
   // 'Kosuke Terada' は統一前の旧表記。過去の言及と同一人物であることを示すため別名として残す
-  alternateNames: ['寺田康佑', '寺田 康佑', 'テラダコウスケ', 'Kousuke Terada', 'Kosuke Terada', 'terisuke'],
+  alternateNames: ['寺田康佑', '寺田 康佑', 'テラダコウスケ', 'Kousuke Terada', 'Kosuke Terada', '데라다 코스케', 'terisuke'],
   image: '/assets/k-terada.avif',
   avatar: '/assets/k-terada-128.avif',
   profilePath: '/about/#founder-story',
