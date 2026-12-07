@@ -1,6 +1,6 @@
 # Cor.inc Corporate Website
 
-A corporate website with extreme loading speed optimization. Achieves loading speeds equal to or faster than Hiroshi Abe's homepage. Features an integrated AI-driven blog system with automated Japanese to English, Chinese, Korean, and Spanish translation.
+A corporate website with extreme loading speed optimization. Achieves loading speeds equal to or faster than Hiroshi Abe's homepage. Features an integrated AI-driven blog system with automated Japanese-to-English translation.
 
 ## 🚀 Demo
 

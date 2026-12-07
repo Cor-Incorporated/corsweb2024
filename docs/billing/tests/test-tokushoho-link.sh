@@ -32,30 +32,22 @@ check() {
     return 1
   fi
   printf 'ok: 特商法ページの月額 %s 円（税別）は plans.json の basic と一致\n' "$amount"
-  check_locales "$amount" "$page" || return 1
+  check_english_price "$amount" "$page" || return 1
   check_cancellation "$plans" "$page"
 }
 
-# en / zh / ko / es の同じページ（src/pages/<lang>/legal/tokushoho.astro）の月額だけを見る。
+# 英語のページ（src/pages/en/legal/tokushoho.astro）の月額だけを見る。
 # 解約条件と、日本法・日本語版が正本の注記は見ていない（ja の解約条件だけを check_cancellation が見る）
-check_locales() {
-  local amount="$1" page="$2" dir lang file want
-  dir="$(dirname "$page")"
-  for lang in en zh ko es; do
-    file="$dir/../$lang/legal/tokushoho.astro"
-    case "$lang" in
-      en) want="JPY&nbsp;${amount} per month" ;;
-      zh) want="每月&nbsp;${amount}&nbsp;日元" ;;
-      ko) want="월&nbsp;${amount}&nbsp;엔" ;;
-      es) want="${amount//,/.}&nbsp;JPY al mes" ;;
-    esac
-    [ -f "$file" ] || { printf 'NG: %s が無い\n' "$file"; return 1; }
-    if ! grep -qF "$want" "$file"; then
-      printf 'NG: %s の月額に「%s」が無い（plans.json の basic は %s 円・税別）\n' "$lang" "$want" "$amount"
-      return 1
-    fi
-  done
-  printf 'ok: en / zh / ko / es の月額も plans.json の basic と一致\n'
+check_english_price() {
+  local amount="$1" page="$2" file want
+  file="$(dirname "$page")/../en/legal/tokushoho.astro"
+  want="JPY&nbsp;${amount} per month"
+  [ -f "$file" ] || { printf 'NG: %s が無い\n' "$file"; return 1; }
+  if ! grep -qF "$want" "$file"; then
+    printf 'NG: en の月額に「%s」が無い（plans.json の basic は %s 円・税別）\n' "$want" "$amount"
+    return 1
+  fi
+  printf 'ok: en の月額も plans.json の basic と一致\n'
 }
 
 # 解約の条件: ページの終了日の書き方・「返金いたしません」と plans.json の cancellation
