@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildSystemPrompt, getProvider } from '../llm';
+import { SYSTEM_PROMPT, buildSystemPrompt, getProvider } from '../llm';
 import type { ChatMessage, Env } from '../types';
 import { MAX_MESSAGE_LEN, MAX_MESSAGES } from '../validate';
 
@@ -288,5 +288,61 @@ describe('mode prompt', () => {
     expect(prompt).toContain('希望日または掲載締切');
     expect(prompt).toContain('有料スポンサー、謝礼、制作費、業務発注');
     expect(prompt).toContain('依頼を受諾したとは断定しません');
+  });
+});
+
+const ITEM_5_LINE = '  5) timing, and whether the visitor is aware of the guideline investment (pre-study and assessment JPY 300,000 (excluding tax), up to one month; self-running foundation build (pilot production rollout) from JPY 3,700,000 (excluding tax), up to three months)';
+const ITEM_8 = '8) whether a decision-maker can join the first conversation';
+const ITEM_9 = '9) whether someone inside the company can be assigned to carry the work';
+const HANDOFF_WITHOUT_ANSWERS = [
+  'Ask about 5), 8) and 9) once each, briefly.',
+  'If the visitor does not answer or prefers not to say, accept it, do not ask again, and continue to the handoff.',
+  'Never block or delay the handoff because these answers are missing.',
+] as const;
+
+/** 項目 9 より後に、答えが無くても引き継ぎを続ける 3 文がこの順で含まれる。 */
+function expectHandoffContinuesWhenAnswersMissing(prompt: string): void {
+  const item9At = prompt.indexOf(ITEM_9);
+  expect(item9At).toBeGreaterThanOrEqual(0);
+  let searchFrom = item9At + ITEM_9.length;
+  for (const sentence of HANDOFF_WITHOUT_ANSWERS) {
+    expect(prompt).toContain(sentence);
+    const at = prompt.indexOf(sentence, searchFrom);
+    expect(at).toBeGreaterThanOrEqual(searchFrom);
+    searchFrom = at + sentence.length;
+  }
+}
+
+describe('聞き取り 5・8・9 は無くても引き継ぎを止めない', () => {
+  it('項目 5 にガイドライン投資の価格が入っている', () => {
+    expect(SYSTEM_PROMPT).toContain(ITEM_5_LINE);
+    expect(SYSTEM_PROMPT).toContain('pre-study and assessment JPY 300,000 (excluding tax), up to one month');
+    expect(SYSTEM_PROMPT).toContain('self-running foundation build (pilot production rollout) from JPY 3,700,000 (excluding tax), up to three months');
+  });
+
+  it('項目 8 と項目 9 の聞き取りがある', () => {
+    expect(SYSTEM_PROMPT).toContain(ITEM_8);
+    expect(SYSTEM_PROMPT).toContain(ITEM_9);
+  });
+
+  it('答えが無くても引き継ぎを続ける 3 文が項目 9 より後にこの順である', () => {
+    expectHandoffContinuesWhenAnswersMissing(SYSTEM_PROMPT);
+    expect(buildSystemPrompt()).toContain(HANDOFF_WITHOUT_ANSWERS[0]);
+    expect(buildSystemPrompt()).toContain(HANDOFF_WITHOUT_ANSWERS[1]);
+    expect(buildSystemPrompt()).toContain(HANDOFF_WITHOUT_ANSWERS[2]);
+  });
+
+  it('初回会話を選考と呼ばず、断る客の類型を並べない', () => {
+    expect(SYSTEM_PROMPT).toContain('Do not describe the first conversation as a screening');
+    expect(SYSTEM_PROMPT).toContain('do not list types of clients Cor. declines');
+  });
+
+  it('Never block or delay の文を除くと引き継ぎ継続の検査が落ちる', () => {
+    const sentence = HANDOFF_WITHOUT_ANSWERS[2];
+    expect(SYSTEM_PROMPT).toContain(sentence);
+    const stripped = SYSTEM_PROMPT.replace(sentence, '');
+    expect(stripped).not.toBe(SYSTEM_PROMPT);
+    expect(stripped).not.toContain(sentence);
+    expect(() => expectHandoffContinuesWhenAnswersMissing(stripped)).toThrow(/Never block or delay the handoff/);
   });
 });

@@ -35,7 +35,7 @@ function firstSentence(text: string, locale: 'ja' | 'en'): string {
 }
 
 /** この fixture の実測値。Cloudia の repo の同じ fixture とは、両方の sha256 を並べて照合する。 */
-const FIXTURE_SHA256 = 'feb97ff829cea79b018dbe9e258d3c4f5f031b81f49849b29de365f4f5208d2e';
+const FIXTURE_SHA256 = 'c3b3be34267a9b6bc3fb90283f9a4da7104dbf61fddc6c38be8c7e910f43e30f';
 
 describe('industry-reception-v1 の fixture', () => {
   it('file の生バイトの sha256 が、この PR の fixture の実測値と一致する（書式の 1 バイトでも落ちる）', () => {

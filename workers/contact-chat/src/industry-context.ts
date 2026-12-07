@@ -17,10 +17,10 @@ export const INDUSTRY_COPY_STATUS = {
 } as const satisfies Record<ChatLocale, string>;
 
 export const INDUSTRY_ENTRY_SOURCES = [
+  'industry-manufacturing',
   'industry-medical',
   'industry-shigyo',
   'industry-construction',
-  'industry-manufacturing',
   'industry-education',
 ] as const;
 
