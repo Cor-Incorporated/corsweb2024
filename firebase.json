@@ -84,43 +84,43 @@
         "type": 301
       },
       {
-        "source": "/zh/:s0/index.html",
-        "destination": "/en/:s0/",
+        "source": "/zh/:a/index.html",
+        "destination": "/en/:a/",
         "type": 301
       },
       {
-        "source": "/zh/:s0/:s1/index.html",
-        "destination": "/en/:s0/:s1/",
+        "source": "/zh/:a/:b/index.html",
+        "destination": "/en/:a/:b/",
         "type": 301
       },
       {
-        "source": "/zh/:s0/:s1/:s2/index.html",
-        "destination": "/en/:s0/:s1/:s2/",
+        "source": "/zh/:a/:b/:c/index.html",
+        "destination": "/en/:a/:b/:c/",
         "type": 301
       },
       {
-        "source": "/zh/:s0/:s1/:s2/:s3/index.html",
-        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "source": "/zh/:a/:b/:c/:d/index.html",
+        "destination": "/en/:a/:b/:c/:d/",
         "type": 301
       },
       {
-        "source": "/zh/:s0",
-        "destination": "/en/:s0/",
+        "source": "/zh/:a",
+        "destination": "/en/:a/",
         "type": 301
       },
       {
-        "source": "/zh/:s0/:s1",
-        "destination": "/en/:s0/:s1/",
+        "source": "/zh/:a/:b",
+        "destination": "/en/:a/:b/",
         "type": 301
       },
       {
-        "source": "/zh/:s0/:s1/:s2",
-        "destination": "/en/:s0/:s1/:s2/",
+        "source": "/zh/:a/:b/:c",
+        "destination": "/en/:a/:b/:c/",
         "type": 301
       },
       {
-        "source": "/zh/:s0/:s1/:s2/:s3",
-        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "source": "/zh/:a/:b/:c/:d",
+        "destination": "/en/:a/:b/:c/:d/",
         "type": 301
       },
       {
@@ -159,43 +159,43 @@
         "type": 301
       },
       {
-        "source": "/ko/:s0/index.html",
-        "destination": "/en/:s0/",
+        "source": "/ko/:a/index.html",
+        "destination": "/en/:a/",
         "type": 301
       },
       {
-        "source": "/ko/:s0/:s1/index.html",
-        "destination": "/en/:s0/:s1/",
+        "source": "/ko/:a/:b/index.html",
+        "destination": "/en/:a/:b/",
         "type": 301
       },
       {
-        "source": "/ko/:s0/:s1/:s2/index.html",
-        "destination": "/en/:s0/:s1/:s2/",
+        "source": "/ko/:a/:b/:c/index.html",
+        "destination": "/en/:a/:b/:c/",
         "type": 301
       },
       {
-        "source": "/ko/:s0/:s1/:s2/:s3/index.html",
-        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "source": "/ko/:a/:b/:c/:d/index.html",
+        "destination": "/en/:a/:b/:c/:d/",
         "type": 301
       },
       {
-        "source": "/ko/:s0",
-        "destination": "/en/:s0/",
+        "source": "/ko/:a",
+        "destination": "/en/:a/",
         "type": 301
       },
       {
-        "source": "/ko/:s0/:s1",
-        "destination": "/en/:s0/:s1/",
+        "source": "/ko/:a/:b",
+        "destination": "/en/:a/:b/",
         "type": 301
       },
       {
-        "source": "/ko/:s0/:s1/:s2",
-        "destination": "/en/:s0/:s1/:s2/",
+        "source": "/ko/:a/:b/:c",
+        "destination": "/en/:a/:b/:c/",
         "type": 301
       },
       {
-        "source": "/ko/:s0/:s1/:s2/:s3",
-        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "source": "/ko/:a/:b/:c/:d",
+        "destination": "/en/:a/:b/:c/:d/",
         "type": 301
       },
       {
@@ -234,43 +234,43 @@
         "type": 301
       },
       {
-        "source": "/es/:s0/index.html",
-        "destination": "/en/:s0/",
+        "source": "/es/:a/index.html",
+        "destination": "/en/:a/",
         "type": 301
       },
       {
-        "source": "/es/:s0/:s1/index.html",
-        "destination": "/en/:s0/:s1/",
+        "source": "/es/:a/:b/index.html",
+        "destination": "/en/:a/:b/",
         "type": 301
       },
       {
-        "source": "/es/:s0/:s1/:s2/index.html",
-        "destination": "/en/:s0/:s1/:s2/",
+        "source": "/es/:a/:b/:c/index.html",
+        "destination": "/en/:a/:b/:c/",
         "type": 301
       },
       {
-        "source": "/es/:s0/:s1/:s2/:s3/index.html",
-        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "source": "/es/:a/:b/:c/:d/index.html",
+        "destination": "/en/:a/:b/:c/:d/",
         "type": 301
       },
       {
-        "source": "/es/:s0",
-        "destination": "/en/:s0/",
+        "source": "/es/:a",
+        "destination": "/en/:a/",
         "type": 301
       },
       {
-        "source": "/es/:s0/:s1",
-        "destination": "/en/:s0/:s1/",
+        "source": "/es/:a/:b",
+        "destination": "/en/:a/:b/",
         "type": 301
       },
       {
-        "source": "/es/:s0/:s1/:s2",
-        "destination": "/en/:s0/:s1/:s2/",
+        "source": "/es/:a/:b/:c",
+        "destination": "/en/:a/:b/:c/",
         "type": 301
       },
       {
-        "source": "/es/:s0/:s1/:s2/:s3",
-        "destination": "/en/:s0/:s1/:s2/:s3/",
+        "source": "/es/:a/:b/:c/:d",
+        "destination": "/en/:a/:b/:c/:d/",
         "type": 301
       }
     ],
