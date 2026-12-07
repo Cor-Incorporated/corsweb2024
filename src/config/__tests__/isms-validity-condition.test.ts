@@ -9,25 +9,34 @@ import { describe, expect, it } from 'vitest';
 import en from '../../i18n/locales/en.json';
 import ja from '../../i18n/locales/ja.json';
 
-type Locale = { proof: { items: { body: string }[] }; companyPage: { securityBody: string }; faq: { questions: { answer: string }[] } };
+type Locale = { proof: { items: { body: string }[] }; companyPage: { securityBody: string }; faq: { questions: { question: string; answer: string }[] } };
+
+const ISMS_FAQ_QUESTIONS = {
+  ja: 'セキュリティやプライバシーはどのように扱いますか？',
+  en: 'How are security and privacy handled?',
+  zh: '安全和隐私是如何处理的？',
+  ko: '보안과 개인정보는 어떻게 다루어지나요?',
+  es: '¿Cómo se manejan la seguridad y la privacidad?',
+};
 
 // 有効期間の文と、同じ文の中の条件（ja は facts.json の validity_condition と同じ文言）
-const LOCALES: [string, Locale, RegExp, RegExp][] = [
+const LOCALES: [keyof typeof ISMS_FAQ_QUESTIONS, Locale, RegExp, RegExp][] = [
   ['ja', ja as Locale, /有効期間は2026年11月7日から2029年11月7日までです。/, /有効期間中の維持審査にて登録の継続が認められる限り有効です。/],
   ['en', en as Locale, /valid from November 7, 2026 to November 7, 2029\./, /remains valid as long as continued registration is confirmed at the surveillance audits during the validity period\./],
 ];
 
-function validityStrings(locale: Locale): [string, string][] {
+function validityStrings(lang: keyof typeof ISMS_FAQ_QUESTIONS, locale: Locale): [string, string][] {
+  const faq = locale.faq.questions.find(({ question }) => question === ISMS_FAQ_QUESTIONS[lang]);
   return [
     ['proof.items.2.body', locale.proof.items[2].body],
     ['companyPage.securityBody', locale.companyPage.securityBody],
-    ['faq.questions.5.answer', locale.faq.questions[5].answer],
+    ['faq.securityAndPrivacy.answer', faq?.answer ?? ''],
   ];
 }
 
 describe('ISMS の有効期間の文は、有効の条件つきで書く（2 言語）', () => {
   for (const [lang, locale, period, condition] of LOCALES) {
-    for (const [key, text] of validityStrings(locale)) {
+    for (const [key, text] of validityStrings(lang, locale)) {
       it(`${lang} ${key}: 期限の文の直後に、維持審査の条件がある`, () => {
         const periodAt = text.search(period);
         const conditionAt = text.search(condition);

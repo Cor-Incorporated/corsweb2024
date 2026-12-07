@@ -24,10 +24,10 @@
     "titleSuffix": " | Cor.Inc. News"
   },
   "homeHero": {
-    "kicker": "Building with you, beyond what you imagined.",
-    "title": "<span class='nowrap'>AI for the front lines,</span><br />ready to use with confidence.",
-    "subtitle": "Reviewing contracts, answering inquiries, finding things in internal documents. <br class='sm:hidden' />Cor.Inc., based in Fukuoka, checks where AI can help, even in work that handles information you can't send outside, and works with you from design through operations.<br />When it's right, we'll even propose <em>not</em> building yet.",
-    "primaryCta": "Discuss a confidential-data AI assessment",
+    "kicker": "Based in Fukuoka, we support small and medium-sized businesses across Japan in developing in-house capabilities, starting with manufacturing.",
+    "title": "<span class='nowrap'>We answer your resolve and guide you to run on your own.</span><br /><span class='nowrap'>Cor., the development firm for in-house enablement.</span>",
+    "subtitle": "Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment.<br />We enable your team to use information that cannot leave the company, such as contracts and inspection records, in a secure in-house environment (local AI, etc.).<br />We step away when you can operate independently.",
+    "primaryCta": "Contact us",
     "secondaryCta": "See our work",
     "trustBadges": [
       {
@@ -36,7 +36,7 @@
       },
       {
         "id": "engineer-cafe",
-        "label": "Developed and operates Engineer Cafe's multilingual AI reception"
+        "label": "Developed Engineer Cafe's multilingual AI reception"
       },
       {
         "id": "fukuoka",
@@ -51,8 +51,13 @@
   },
   "homeChallenges": {
     "eyebrow": "Your challenges",
-    "title": "Let's sort out stuck work, starting from why it stopped.",
+    "title": "What you can discuss with us about in-house enablement and systems development",
     "items": [
+      {
+        "title": "We need to find inspection records and drawings without sending them outside the company",
+        "description": "We organize records scattered across Excel and personal computers and build an internal desk that answers questions about procedures and quality records.",
+        "link": "/industries/manufacturing"
+      },
       {
         "title": "Use AI without sending confidential data outside",
         "description": "We design how to choose between AI that keeps information in-house and AI tools your company has approved, based on how important the information is.",
@@ -79,8 +84,8 @@
         "link": "/industries/construction"
       },
       {
-        "title": "Run AI-assisted development in-house",
-        "description": "From shaping how you use AI to internal training and how you run development, we work alongside your team.",
+        "title": "We want to run development in-house",
+        "description": "We review operations and assess existing systems, train staff, and establish development practices together. We step away once you can operate independently.",
         "link": "/blog/ai-driven-development-workflow"
       }
     ]
@@ -115,18 +120,18 @@
   },
   "proof": {
     "eyebrow": "Proof",
-    "title": "Our track record and safeguards, in a form you can check.",
+    "title": "Examples of data preparation and AI reception development",
     "description": "Each case page walks through the problem, design, build, and operation in order.",
     "items": [
       {
         "id": "engineer-cafe",
         "title": "Engineer Cafe's multilingual AI reception",
-        "body": "For Engineer Cafe in Fukuoka City, we developed Engineer Cafe Navigator, a multilingual voice AI reception system, and published it as open source (in live operation)."
+        "body": "For Engineer Cafe in Fukuoka City, we developed Engineer Cafe Navigator, a multilingual voice AI reception system, and published it as open source."
       },
       {
         "id": "legacy-migration",
-        "title": "Moving a core system run for about 25 years to the cloud",
-        "body": "Starting with research that separates facts from assumptions, we are moving an educational institution's core database to the cloud in stages."
+        "title": "Vocational school core data migration",
+        "body": "Under the lead development contractor, we spent about eight months on the data platform of a vocational school core data migration, organizing scattered data and consolidating it in the cloud."
       },
       {
         "id": "isms",
@@ -143,7 +148,7 @@
   },
   "securityTrust": {
     "eyebrow": "Security",
-    "title": "We address the worries of handling confidential data through design.",
+    "title": "Protect what must be protected, faithfully.",
     "description": "Input data, access rights, operation logs, human approval, deletion rules, and who is responsible for operations. We settle each worry about handling confidential data in the design, one by one.",
     "items": [
       "We review contracts, AI, personal information, and ISMS operations together with our retained legal counsel. The ISMS scope is “Contract development and operation of software.”",
@@ -154,19 +159,19 @@
   },
   "finalCta": {
     "title": "Start by checking the information you handle.",
-    "description": "From sorting out the problem to building and running AI, we work with you end to end as an AI implementation company in Fukuoka.",
+    "description": "Our CEO works with you from reviewing operations to building with your staff and handing over.",
     "items": [
       {
         "intent": "confidential-ai-assessment",
-        "label": "Discuss a confidential-data AI assessment",
-        "audience": "If your requirements aren't set yet",
-        "price": "Around ¥100k - ¥300k"
+        "label": "Contact us",
+        "audience": "For those who want to start by reviewing operations and deciding whether to build",
+        "price": "¥300k (excl. tax, up to 1 month)"
       },
       {
         "intent": "local-llm-poc",
-        "label": "Discuss a local LLM / secure AI PoC",
-        "audience": "If you want to try AI with data that can't go outside",
-        "price": "From ¥3M for 3 months"
+        "label": "Ask about local AI",
+        "audience": "For those who need to handle data that cannot leave the company with AI that runs in-house",
+        "price": "From ¥3.7M (excl. tax, up to 3 months)"
       },
       {
         "intent": "grift-team-beta",
@@ -176,12 +181,14 @@
       }
     ],
     "founderLead": "Using technology to carry what words alone can't. Why we started Cor.Inc. is told in our founder's story.",
-    "founderCta": "Read the founder's story"
+    "founderCta": "Read the founder's story",
+    "promiseLead": "As we ask clients to invest and make decisions, Cor. accepts four commitments: proposing when to build nothing and showing facts in an MVP, having the CEO work alongside clients from start to finish, starting production with one workflow, and handing over the entire way of working.",
+    "promiseCta": "Read our four commitments"
   },
   "homeIndustries": {
     "eyebrow": "By industry",
-    "title": "Every industry gets stuck for different reasons.",
-    "description": "How data is handled, how work flows, and how decisions are made all differ from one workplace to another. Before we start building, we sort out how to proceed with you.",
+    "title": "Focused on manufacturing, with support for healthcare, professional services, construction, and education",
+    "description": "Across industries, we help clients build the capabilities to operate independently. Data handling, workflows and decision criteria differ at each workplace. We start by working out how to proceed together.",
     "rows": [
       {
         "industry": "Healthcare",
@@ -255,7 +262,7 @@
         },
         {
           "challenge": "Information security and confidential data",
-          "service": "Local LLM & secure AI",
+          "service": "Secure in-house environment that keeps data inside the company (local AI, etc.)",
           "description": "We think through AI environments that keep your data in, plus tool selection and operational design matched to sensitivity, together with you."
         },
         {
@@ -272,10 +279,10 @@
     },
     "cta": {
       "title": "Start by framing how to use AI on confidential data.",
-      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local LLM that keeps your data in-house.",
-      "primary": "Discuss a confidential-data AI assessment",
-      "secondary": "Discuss a local LLM / secure AI PoC",
-      "note": "Costs vary depending on the problem and scope. Our estimates make the assumptions, risks, and scope of work clear; the formal price and schedule are confirmed after requirements review."
+      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
+      "primary": "Contact us",
+      "secondary": "Ask about local AI",
+      "note": "Indicative fees: pre-study and assessment, ¥300,000 (excluding tax), up to one month. Self-running foundation build (pilot production rollout), from ¥3,700,000 (excluding tax), up to three months. Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
     },
     "proposal": {
       "eyebrow": "Medical & Healthcare",
@@ -294,7 +301,7 @@
           "p": "Hospital directors and management are of course welcome to consult us, as are directors of nursing, nurse managers, directors of pharmacy, and staff in IT and administrative departments."
         },
         {
-          "p": "Cor. helps from the very first step: looking into your current data and the way work is done. Which tasks to reduce, and which judgments stay with people. From sorting that out to designing and implementing the setup, we move forward together."
+          "p": "Cor. starts by reviewing your current data and workflows. Together we identify which tasks to reduce and which decisions people should make, then design and implement the system."
         }
       ],
       "sections": [
@@ -303,7 +310,7 @@
             "title": "ISMS certified",
             "body": [
               {
-                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope of registration is “Contract development and operation of software”."
+                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope is “Contract development and operation of software”."
               },
               {
                 "p": "Initial registration date: November 7, 2026. Registration number: JP26/00000364.",
@@ -439,7 +446,7 @@
           "h3": "Before buying equipment, we check what will be used and how much"
         },
         {
-          "p": "Cor. has the technology to build a local LLM into systems on consumer PCs. A local LLM is generative AI that runs on your own PCs, in-hospital servers or similar hardware."
+          "p": "Cor. has the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-hospital servers or similar hardware."
         },
         {
           "p": "We check the amount of data, the number of people using it at the same time, and the response speed needed, and work out the setup. As part of that, we judge whether your current equipment can be used or whether more needs to be prepared."
@@ -457,7 +464,7 @@
           "h3": "At the first meeting, we hear what you want to do and what is holding it up"
         },
         {
-          "p": "The meeting is planned to take about one hour. We ask what you want to do, what is already under way, and what difficulties you face in moving forward."
+          "p": "We ask what you want to do, what is already under way, and what difficulties you face in moving forward."
         },
         {
           "p": "We sort out what is essential and what you would like to have if possible, and present a rough plan of what to look into next."
@@ -466,7 +473,7 @@
           "h3": "We look into your data and work within the agreed scope"
         },
         {
-          "p": "If you are satisfied with the direction, we move on to an NDA and a contract for the investigation."
+          "p": "If you are satisfied with the direction, we move on to an NDA and a contract for pre-study and assessment (¥300k, excl. tax, up to 1 month)."
         },
         {
           "p": "Through interviews with the people involved and other means, we find out who uses which records, for what purpose and how often. Where needed, we also discuss site visits."
@@ -478,7 +485,7 @@
           "p": "When there are several options, we present them in a form that is easy to compare within the hospital, from a bare-minimum setup to one that covers the whole. If something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If we judge that it can be implemented in a short time, we can also consider a contract that covers both the investigation and building an MVP, after confirming cost and scope. An MVP is a system with the minimum features needed."
+          "p": "If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
         },
         {
           "p": "Uses involving diagnosis or treatment need to be checked, depending on their intended purpose and risk, for matters such as whether they count as a medical device under the Pharmaceuticals and Medical Devices Act (PMD Act). Our policy of having professionals review and decide is one thing; the system's legal status is another, and we confirm each separately.",
@@ -594,7 +601,7 @@
       "items": [
         {
           "title": "We help you run an initial screening of standard, boilerplate clauses",
-          "service": "Local LLM & secure AI",
+          "service": "Secure in-house environment that keeps data inside the company (local AI, etc.)",
           "description": "Building on your own templates and review criteria, we support a setup that quickly flags risk clauses and special terms — helping ease the burden of that first read-through by eye."
         },
         {
@@ -616,10 +623,10 @@
     },
     "cta": {
       "title": "Start by framing how to use AI on confidential data.",
-      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local LLM that keeps your data in-house.",
-      "primary": "Discuss a confidential-data AI assessment",
-      "secondary": "Discuss a local LLM / secure AI PoC",
-      "note": "Costs vary depending on the problem and scope. Our estimates make the assumptions, risks, and scope of work clear; the formal price and schedule are confirmed after requirements review."
+      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
+      "primary": "Contact us",
+      "secondary": "Ask about local AI",
+      "note": "Indicative fees: pre-study and assessment, ¥300,000 (excluding tax), up to one month. Self-running foundation build (pilot production rollout), from ¥3,700,000 (excluding tax), up to three months. Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
     },
     "proposal": {
       "eyebrow": "Professional Services",
@@ -647,7 +654,7 @@
             "title": "ISMS certified",
             "body": [
               {
-                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope of registration is “Contract development and operation of software”."
+                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope is “Contract development and operation of software”."
               },
               {
                 "p": "Initial registration date: November 7, 2026. Registration number: JP26/00000364.",
@@ -768,7 +775,7 @@
           "p": "Use an existing service, or build something to fit your firm? Run it in your own environment, or use the cloud? We consider each of these."
         },
         {
-          "p": "Cor. has the technology to build a local LLM into systems on consumer PCs. A local LLM is generative AI that runs on your own PCs, in-office servers or similar hardware."
+          "p": "Cor. has the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-office servers or similar hardware."
         },
         {
           "p": "The equipment you need depends on the volume of documents, the number of people using it at the same time, and the response speed you need. Before buying any equipment, let's check how much can be done with what you have now."
@@ -804,16 +811,16 @@
           "h2": "From the first meeting to investigation and build."
         },
         {
-          "p": "The first meeting is planned to take about one hour. We ask what you want to do, what is already under way, and what is holding you back right now. We sort out what is essential and what you would like to have if possible, and present a rough plan of what to look into next."
+          "p": "We ask what you want to do, what is already under way, and what is holding you back right now. We sort out what is essential and what you would like to have if possible, and present a rough plan of what to look into next."
         },
         {
-          "p": "If you are satisfied with the direction, we move on to an NDA and a contract for the investigation. We look into where documents are kept and how they are used, and where needed, discuss interviews with your staff and site visits."
+          "p": "If you are satisfied with the direction, we move on to an NDA and a contract for pre-study and assessment (¥300k, excl. tax, up to 1 month). We look into where documents are kept and how they are used, and where needed, discuss interviews with your staff and site visits."
         },
         {
           "p": "After the investigation, we propose the preparation needed and a build plan. If there are several options, we lay them out so they can be compared, from a minimal setup to one that covers the whole. If something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If we judge that it can be implemented in a short time, we can also consider a contract that covers both the investigation and building an MVP, after confirming cost and scope. An MVP is a system with the minimum features needed."
+          "p": "If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
         },
         {
           "p": "Cor. takes charge of everything from infrastructure and data foundations to sorting out requirements and development. We learn your firm's terminology and formats, and how professional judgments are made, by asking the people who actually do the work."
@@ -928,17 +935,17 @@
         },
         {
           "title": "Structuring on-site know-how and building a skill-assist environment",
-          "service": "Local LLM & secure AI",
+          "service": "Secure in-house environment that keeps data inside the company (local AI, etc.)",
           "description": "We organize veterans' work videos, past construction records, and trouble-response logs into a form AI can learn from easily. We support a setup where younger workers, when they hit a question on site, can draw on the organization's knowledge base."
         }
       ]
     },
     "cta": {
       "title": "Start by framing how to use AI on confidential data.",
-      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local LLM that keeps your data in-house.",
-      "primary": "Discuss a confidential-data AI assessment",
-      "secondary": "Discuss a local LLM / secure AI PoC",
-      "note": "Costs vary depending on the problem and scope. Our estimates make the assumptions, risks, and scope of work clear; the formal price and schedule are confirmed after requirements review."
+      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
+      "primary": "Contact us",
+      "secondary": "Ask about local AI",
+      "note": "Indicative fees: pre-study and assessment, ¥300,000 (excluding tax), up to one month. Self-running foundation build (pilot production rollout), from ¥3,700,000 (excluding tax), up to three months. Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
     },
     "proposal": {
       "eyebrow": "Construction",
@@ -966,7 +973,7 @@
             "title": "ISMS certified",
             "body": [
               {
-                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope of registration is “Contract development and operation of software”."
+                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope is “Contract development and operation of software”."
               },
               {
                 "p": "Initial registration date: November 7, 2026. Registration number: JP26/00000364.",
@@ -1102,7 +1109,7 @@
           "p": "Before adding new devices or apps, we check with you what is in use now and where people are passing information on again by hand."
         },
         {
-          "p": "The devices people operate and the place where AI runs are each chosen to fit the work. For example, a setup in which smartphones are used on site and AI processing happens on PCs or servers in your office. Cor. handles everything from infrastructure and data foundations to sorting out requirements and development, including building a local LLM into systems on consumer PCs."
+          "p": "The devices people operate and the place where AI runs are each chosen to fit the work. For example, a setup in which smartphones are used on site and AI processing happens on PCs or servers in your office. Cor. handles everything from infrastructure and data foundations to sorting out requirements and development, including building a local AI into systems on consumer PCs."
         },
         {
           "p": "The equipment and connection methods needed are decided based on the information handled, the number of users, the processing speed required, and network conditions at the site."
@@ -1117,10 +1124,10 @@
           "h2": "We start by looking at the documents you use most."
         },
         {
-          "p": "The first meeting is planned to take about one hour. We ask what you want to do, what is already under way and what is holding you back right now, and present a rough plan of what to look into next."
+          "p": "We ask what you want to do, what is already under way and what is holding you back right now, and present a rough plan of what to look into next."
         },
         {
-          "p": "If you are satisfied with the direction, we move on to an NDA and a contract for the investigation. We first look at the documents you use most and the forms that are exceptions, and decide the scope to tackle first."
+          "p": "If you are satisfied with the direction, we move on to an NDA and a contract for pre-study and assessment (¥300k, excl. tax, up to 1 month). We first look at the documents you use most and the forms that are exceptions, and decide the scope to tackle first."
         },
         {
           "p": "After the investigation, we propose the preparation needed and a build plan. Start with a minimal setup, or also cover related tasks? If there are options, we lay them out for comparison, and if something is hard to achieve, we tell you frankly."
@@ -1247,7 +1254,7 @@
         },
         {
           "title": "Putting machining know-how into words and an environment younger workers can draw on",
-          "service": "Local LLM & secure AI",
+          "service": "Secure in-house environment that keeps data inside the company (local AI, etc.)",
           "description": "We organize skilled workers' work records and procedures into a form AI can learn from easily. We support a setup that keeps on-site confidential information in, letting younger workers draw on the organization's knowledge when a question comes up."
         },
         {
@@ -1264,10 +1271,10 @@
     },
     "cta": {
       "title": "Start by framing how to use AI on confidential data.",
-      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local LLM that keeps your data in-house.",
-      "primary": "Discuss a confidential-data AI assessment",
-      "secondary": "Discuss a local LLM / secure AI PoC",
-      "note": "Costs vary depending on the problem and scope. Our estimates make the assumptions, risks, and scope of work clear; the formal price and schedule are confirmed after requirements review."
+      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
+      "primary": "Contact us",
+      "secondary": "Ask about local AI",
+      "note": "Indicative fees: pre-study and assessment, ¥300,000 (excluding tax), up to one month. Self-running foundation build (pilot production rollout), from ¥3,700,000 (excluding tax), up to three months. Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
     },
     "proposal": {
       "eyebrow": "Manufacturing",
@@ -1286,7 +1293,7 @@
           "p": "Cor. combines images, video, audio and existing records to put shop-floor knowledge into a form AI can work with. From how to collect the information needed to a system the next person can refer to while working, we design and implement it with you."
         },
         {
-          "p": "Presidents of manufacturing companies, plant managers, and people in production engineering, maintenance and other roles who want to advance skills transfer or the use of AI on the shop floor are welcome to consult us."
+          "p": "We welcome inquiries from manufacturing executives, plant managers, production engineering and maintenance staff, and others serious about passing on skills and developing internal owners."
         }
       ],
       "sections": [
@@ -1295,7 +1302,7 @@
             "title": "ISMS certified",
             "body": [
               {
-                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope of registration is “Contract development and operation of software”."
+                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope is “Contract development and operation of software”."
               },
               {
                 "p": "Initial registration date: November 7, 2026. Registration number: JP26/00000364.",
@@ -1337,10 +1344,10 @@
           "p": "Cor. has worked with manufacturers of smart devices in Japan and abroad to develop software that captures information from the field. Besides PCs and smartphones, we treat smart glasses, smart cameras, smartwatches and similar devices as options depending on the use."
         },
         {
-          "h3": "We are currently co-developing with a smart glasses manufacturer."
+          "h3": "We are developing software for factory smart glasses."
         },
         {
-          "p": "We are currently working with the manufacturer to develop smart glasses that read text and convey it by voice for people with visual impairments."
+          "p": "We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
         },
         {
           "p": "What we deal with in this development, too, is the chain from receiving information from the field, to processing it with AI, to returning it to the user. We will apply that experience to designing systems that gather and make use of the information needed on the factory floor."
@@ -1426,19 +1433,40 @@
           "p": "Whether the knowledge has been passed on is checked by whether the next person can reach the information they need and understand the clues behind the judgment. Taking into account the burden on those who record and the time mentors spend checking, we keep adjusting it into a form that can be sustained."
         },
         {
+          "h2": "For small and medium-sized manufacturers with 30 to 300 employees"
+        },
+        {
+          "p": "We primarily work with small and medium-sized manufacturers with 30 to 300 employees, especially in Kyushu and western Japan. This includes metalworking, precision machinery, parts manufacturing and assembly. Inspection records, instrument readings, drawings and processing conditions are knowledge that cannot leave the company. Even without internal IT staff today, we can work together if management commits to investment and developing internal owners."
+        },
+        {
+          "h2": "The first step is an inquiry desk that runs inside the company"
+        },
+        {
+          "p": "For the first workflow, we work with your staff to organize records scattered across Excel and personal computers. As the Self-running foundation build (pilot production rollout), we put an internal inquiry desk into production to answer questions about manuals, rules and quality records. It runs in an in-house environment that keeps data within the company."
+        },
+        {
+          "p": "For subsequent expansion, we can propose small on-site devices that automatically read instruments and records, or factory smart glasses for recording and checking information as workers use their hands."
+        },
+        {
+          "h2": "Developing internal owners and handing over"
+        },
+        {
+          "p": "We start by reviewing workflows and organizing data, and use an MVP to check the facts when needed. As the first workflow goes into production, we develop one or two internal owners. We hand over operating rules, including how responsibilities are divided and who checks the AI, and step away once your company can operate independently."
+        },
+        {
           "h2": "Start with one task you want to preserve."
         },
         {
-          "p": "The first meeting is planned to take about one hour. We ask what you want to do, what is currently under way and what is holding you back right now, and present a rough plan of what to look into next."
+          "p": "We ask what you want to do, what is currently under way and what is holding you back right now, and present a rough plan of what to look into next."
         },
         {
-          "p": "If you are satisfied with the direction, we move on to a non-disclosure agreement (NDA) and a contract for the investigation. We pick one task you want to preserve or one situation that is causing trouble, and sort out the existing records, the equipment used on the floor, and the points to confirm with experienced workers."
+          "p": "If you are satisfied with the direction, we move on to a non-disclosure agreement (NDA) and a contract for pre-study and assessment (¥300k, excl. tax, up to 1 month). We pick one task you want to preserve or one situation that is causing trouble, and sort out the existing records, the equipment used on the floor, and the points to confirm with experienced workers."
         },
         {
           "p": "When filming or recording audio, we confirm with you the purpose and scope, how it is explained to those involved, who can view it, how long it is kept, and how any information sent outside is handled."
         },
         {
-          "p": "Cor. handles device integration, infrastructure and data foundations, sorting out requirements and development, including building a local LLM into systems on consumer PCs. Whether to process in-house or use the cloud is also considered based on the information involved and the conditions on site."
+          "p": "Cor. handles device integration, infrastructure and data foundations, sorting out requirements and development, including building a local AI into systems on consumer PCs. Whether to process in-house or use the cloud is also considered based on the information involved and the conditions on site."
         },
         {
           "p": "After the investigation, we propose feasible options, such as starting with a minimal setup or also covering related tasks. If we judge that it can be implemented in a short time, we can also consider combining the investigation with building a system with the minimum features needed, after confirming cost and scope."
@@ -1557,7 +1585,7 @@
         },
         {
           "title": "Building support for compiling and drafting surveys and reports",
-          "service": "Local LLM & secure AI",
+          "service": "Secure in-house environment that keeps data inside the company (local AI, etc.)",
           "description": "We help you explore an environment that keeps student information in while making it easier to compile data and draft the skeleton of reports."
         },
         {
@@ -1569,43 +1597,43 @@
     },
     "cta": {
       "title": "Start by framing how to use AI on confidential data.",
-      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local LLM that keeps your data in-house.",
-      "primary": "Discuss a confidential-data AI assessment",
-      "secondary": "Discuss a local LLM / secure AI PoC",
-      "note": "Costs vary depending on the problem and scope. Our estimates make the assumptions, risks, and scope of work clear; the formal price and schedule are confirmed after requirements review."
+      "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
+      "primary": "Contact us",
+      "secondary": "Ask about local AI",
+      "note": "Indicative fees: pre-study and assessment, ¥300,000 (excluding tax), up to one month. Self-running foundation build (pilot production rollout), from ¥3,700,000 (excluding tax), up to three months. Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
     },
     "proposal": {
       "eyebrow": "Education",
       "title": "AI adoption support for schools and universities, starting with data integration for school administration and academic affairs.",
       "lead": [
         {
-          "p": "Six months left until the teacher's retirement. We did not learn this until our first visit to the school after the contract was signed."
+          "p": "In a vocational school core data migration, the first thing we dealt with was scattered data."
         }
       ],
       "sections": [
         {
           "founder": {
-            "h2": "I, too, had overlooked the possibility that things had not been properly aligned.",
+            "h2": "Before AI, the data needed to be brought together.",
             "byline": "Kousuke Terada, Representative Director, Cor.Inc.",
             "bylineAt": "top",
             "body": [
               {
-                "p": "This happened some time ago, when Cor. was commissioned by a prime contractor and took part in developing a system for the teachers, staff and students of a vocational school."
+                "p": "This was when Cor. was engaged by a lead development contractor to work on a vocational school core data migration."
               },
               {
-                "p": "On our first visit after the contract was signed, I heard that the teacher who ran the school's internal database would reach retirement age and retire in six months. Nothing had been done to prepare for it, and if things stayed as they were, school operations themselves could be affected."
+                "p": "The project began with a consultation about renewing the academic system and using AI, but its data was spread across long-running databases, Access, FileMaker and Excel macros."
               },
               {
-                "p": "Information such as students, courses and timetables was kept in an internal database that had been in use for many years. The teacher entered data into it directly, while other teachers and administrative staff, to make up for how hard it was to use, kept their own separate records in Access or FileMaker."
+                "p": "Cor. handled the data platform as a second-tier subcontractor under the lead developer, including database migration, design and preparation."
               },
               {
-                "p": "Between the prime contractor and the school, requirements definition and alignment had not progressed far enough. And I, too, had overlooked that possibility."
+                "p": "Before discussing the system to build, we first had to establish where the data was and in what form."
               },
               {
-                "p": "From there, the implementation plan changed again and again. We started by putting the data foundation in order, and on this project spent about six months consolidating the data into a database on Google Cloud."
+                "p": "We began with the data platform and took about eight months to consolidate the scattered data in a cloud database. We also delivered decision records (ADRs) and handover materials."
               },
               {
-                "p": "The system people talk about wanting to build and what is really needed on the ground may not line up. Not checking that enough was also my own failing."
+                "p": "Was the proposed system aligned with what people on the ground really needed? Looking back, I should have checked much earlier."
               },
               {
                 "p": "Because of this experience, at Cor. we want to start by looking into and sorting out the current situation together with you, even when the consultation is about AI that uses a school's internal data."
@@ -1618,7 +1646,7 @@
             "title": "ISMS certified",
             "body": [
               {
-                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope of registration is “Contract development and operation of software”."
+                "p": "Cor.Inc. is certified to ISO/IEC 27001:2022, the international standard for information security management systems (ISMS). The scope is “Contract development and operation of software”."
               },
               {
                 "p": "Initial registration date: November 7, 2026. Registration number: JP26/00000364."
@@ -1669,7 +1697,7 @@
           "h3": "“Then what should we start with, and what do we need to prepare?”"
         },
         {
-          "p": "We confirm the goal and the data available, and decide the scope of the investigation and what to implement. The first meeting is planned to take about one hour, and we present a rough plan of what to look into next."
+          "p": "We confirm the goal and the data available, and decide the scope of the investigation and what to implement. In the first meeting, we present a rough plan of what to look into next."
         },
         {
           "h2": "AI adoption may sound the same, but what needs checking differs."
@@ -1729,7 +1757,7 @@
           "h2": "We think about equipment after confirming the work you want to do."
         },
         {
-          "p": "Cor. has the technology to build a local LLM (generative AI that runs on your own PC or similar hardware) into systems on consumer PCs. We can handle everything end to end, from infrastructure and data foundations to sorting out requirements and development."
+          "p": "Cor. has the technology to build a local AI (AI that runs on an in-house PC or similar hardware) into systems on consumer PCs. We can handle everything end to end, from infrastructure and data foundations to sorting out requirements and development."
         },
         {
           "p": "We check the work involved, the amount of data and the number of people using it at the same time, and consider the setup you need. As part of that, we also consider whether your current equipment can be used or whether more needs to be prepared. Even when it runs on campus, we check permissions, external communication and storage locations against the school's rules."
@@ -1747,7 +1775,7 @@
           "h3": "We decide what will be shared and where the work will be done"
         },
         {
-          "p": "If the first meeting leaves you satisfied with the direction, we move on to a non-disclosure agreement (NDA) and a contract for the investigation. Actual data is shared only after the NDA is signed and we have agreed on what may be shared and used, and where it will be handled."
+          "p": "If the first meeting leaves you satisfied with the direction, we move on to a non-disclosure agreement (NDA) and a contract for pre-study and assessment (¥300k, excl. tax, up to 1 month). Actual data is shared only after the NDA is signed and we have agreed on what may be shared and used, and where it will be handled."
         },
         {
           "p": "We decide where to work from among the school's Google Drive, OneDrive or local environment, or an environment on Cor.'s side that we have agreed on. We also discuss how to proceed from the second meeting onward, including site visits."
@@ -1768,7 +1796,7 @@
           "p": "When there are several options, we present them in tiers (for example, best / better / good), from a full setup to a minimal one. We use whatever format is easiest for the school, such as Google Docs or Word documents. If the options are limited, or something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If we can judge at the first meeting that a short implementation is feasible, we can also consider a contract that covers both the investigation and building an MVP (a system with the minimum features needed), after confirming the additional cost and scope. In that case, we discuss delivering a working MVP in place of a minimal-setup plan."
+          "p": "If the initial meeting shows that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
         },
         {
           "p": "The role Cor. wants to play is something like a long-term planning partner and a development company for your AI project, rolled into one. If we are going to build a system, we want it to be used on the ground for a long time. So please let us think it through with you, even before anything has taken shape."
@@ -1831,9 +1859,9 @@
         "note": "* Under NDA, the client name, product name, and some specifications are presented in abstracted form."
       },
       {
-        "name": "Cloud migration of a legacy core system, aligned with existing workflows",
+        "name": "Vocational school core data migration (data platform)",
         "tag": "Core system renewal",
-        "description": "Support for migrating from an aging on-premises environment to a cloud environment designed with operation in mind. Challenge: the existing workflows had grown complex, and a straightforward move to the cloud was expected to cause confusion on site. Design & implementation: before migrating, we put the operational issues on site into words and organized them, removed unnecessary functions, and then designed and built the cloud architecture. Operation: we clarified the scope of responsibility to check during operation and established maintenance and operation flows the team can follow without hesitation.",
+        "description": "Under the lead development contractor, we spent approximately eight months migrating, designing and preparing the data platform. We organized scattered data, migrated it to the cloud, and delivered decision records (ADRs) and handover documentation.",
         "href": "/works/legacy-core-system-cloud-migration",
         "nda": true,
         "note": "* For confidentiality reasons, we withhold information that could identify the project."
@@ -1849,26 +1877,26 @@
     ]
   },
   "services2026": {
-    "title": "Five pillars that make AI ready to use with confidence.",
+    "title": "Five Cor. businesses built around in-house enablement",
     "items": [
       {
         "name": "Grift",
         "description": "Our own product that extracts verifiable facts from an engineer's development record. It assigns no scores and gives the same result no matter who runs it. Sales teams at recruiting agencies and SES companies can use it to explain why they recommend a candidate, backed by evidence. Hiring teams at companies that build their own software can use the records a candidate chooses to share to see what their work has actually involved."
       },
       {
-        "name": "Local LLM & Secure AI | Use generative AI without sending your data outside.",
-        "description": "We build AI environments that can handle information that is hard to hand to external AI, such as contracts and customer data — including the design of internal rules, permissions, and logs. We choose between cloud AI and local LLMs according to how sensitive the information is."
+        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI) | Use AI while keeping data inside the company.",
+        "description": "For information that is difficult to share outside the company, such as contracts and customer information, we help you create an AI environment that runs internally. We establish internal rules, permissions, logs, responsibilities and procedures for checking the AI. We use cloud AI and local AI according to information sensitivity."
       },
       {
-        "name": "Hardware AI | Using AI to make up for limited vision.",
-        "description": "Together with a development partner, we are developing smart glasses for people with visual impairments. We are preparing a field trial together with users."
+        "name": "Smart Glasses for Factories | Keep a record of what workers do with their hands.",
+        "description": "We are developing software for factory smart glasses. We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
       },
       {
-        "name": "AI Contract Development & Adoption Support | Don't stop at PoC.",
-        "description": "We work with you end to end — from framing the problem to design, implementation, and operations. Using generative AI, RAG, AI agents, image and audio processing, and more, we help you build AI systems that fit into day-to-day work, including AI usage policies and internal rules."
+        "name": "In-House Enablement and Contract Development | Build and keep going.",
+        "description": "We work alongside you from reviewing operations and assessing existing systems through design, implementation and operation, leaving the methods and know-how in-house. If existing systems or SaaS are sufficient, we propose using them without building a new system."
       },
       {
-        "name": "Education & Community | Growing the number of people who build AI in Fukuoka.",
+        "name": "Education and Local Community | Growing the number of people who build AI in Fukuoka.",
         "description": "Through teaching at a vocational school (planned from April 2027), our work as an education partner for an international programming certification, and preparations for a generative AI exhibition in Fukuoka (being planned with Engineer Cafe), we help grow the number of people who drive AI in Kyushu."
       }
     ]
@@ -1887,7 +1915,7 @@
     "grift": "Grift",
     "services": "Services",
     "serviceAssessment": "Confidential-data AI assessment",
-    "serviceLocalLlm": "Local LLM / secure AI PoC",
+    "serviceLocalLlm": "Self-running foundation build (pilot production rollout)",
     "serviceAiDev": "AI platform & contract development",
     "industries": "Industries",
     "consult": "Contact Us",
@@ -1896,12 +1924,12 @@
   "contact": {
     "heading": {
       "title": "Tell us what is stuck.",
-      "description": "No fixed requirements needed. Share the issue, constraints, or idea; we reply within 3 business days."
+      "description": "We take inquiries about developing in-house capabilities, reviewing business systems, Grift, and training. We accept inquiries 24 hours a day. We read every inquiry within one business day and contact first those that match our support criteria. We may refrain from replying to sales solicitations or to inquiries that lack concrete plans."
     },
     "form": {
-      "title": "Feel free to contact us!",
-      "description1": "After reviewing your inquiry, our representative will contact you within 3 business days. Please wait a moment.",
-      "description2": "If you do not receive a reply within the above period, there may be a transmission problem. We apologize for the inconvenience, but please contact us again.",
+      "title": "Tell us about your inquiry",
+      "description1": "Tell us your goal and what is holding you back.",
+      "description2": "We accept inquiries 24 hours a day. We read every inquiry within one business day and contact first those that match our support criteria. We may refrain from replying to sales solicitations or to inquiries that lack concrete plans.",
       "fields": {
         "name": "Your name",
         "email": "Email",
@@ -1910,7 +1938,7 @@
         "consultationOptions": [
           "Confidential-data AI assessment",
           "Grift",
-          "Local LLM / secure AI",
+          "Secure in-house environment (local AI, etc.)",
           "AI contract development / adoption support",
           "AI training / speaker request",
           "Other"
@@ -1973,8 +2001,8 @@
   "contactChat": {
     "heading": "Chat with our AI assistant",
     "intro": "Tell us about your inquiry in the chat. Our AI will help organise the details and connect you with the right person.",
-    "piiNotice": "Please do not enter personal information such as your name or contact details in the chat. We will ask for your contact details only in the final form.",
-    "greeting": "Hello! I'm Cor.inc's AI assistant. How can we help you today? Feel free to describe your inquiry.",
+    "piiNotice": "This chat uses an external AI model. Please do not enter personal information or confidential company information. To ask about a secure in-house environment that keeps data inside the company (local AI, etc.), use the contact form above.",
+    "greeting": "Hello, I'm Cor.Inc.'s AI assistant. How can I help? Tell me your goal and what is holding you back.",
     "placeholder": "Type a message…",
     "send": "Send",
     "sending": "Sending…",
@@ -2001,7 +2029,7 @@
       "submitting": "Sending…",
       "required": "This field is required"
     },
-    "success": "Thank you. We've received your inquiry and will get back to you within 3 business days.",
+    "success": "We have received your inquiry. We read every inquiry within one business day and contact first those that match our support criteria. We may refrain from replying to sales solicitations or to inquiries that lack concrete plans. Please check the automated reply sent to the email address you entered.",
     "submitError": "Submission failed. Please wait a moment and try again."
   },
   "footer": {
@@ -2023,16 +2051,16 @@
     },
     "commonLinksLabel": "Common links",
     "sitesLabel": "Sites",
-    "description": "Cor.Inc. is a Fukuoka-based AI implementation company built around local LLMs, our own product Grift, and AI contract development — and we also help create opportunities for learning and community in the region."
+    "description": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We help small and medium-sized businesses, including manufacturers, operate their systems and data independently, then step away. We also develop our own products."
   },
   "header": {
     "skipToContent": "Skip to main content",
-    "mobileMenuDescription": "Cor.Inc. is an AI implementation company based in Fukuoka. Our work centers on local LLMs and secure AI, our own product Grift, and AI contract development and adoption support, and we are also working on hardware AI and on creating opportunities for learning and community in the region."
+    "mobileMenuDescription": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We help small and medium-sized businesses, including manufacturers, operate their systems and data independently, then step away. We also develop our own products."
   },
   "aboutPage": {
     "kicker": "About Cor.Inc.",
     "title": "Chasing \"Kyousou.\"",
-    "lead": "Cor.Inc. is an AI implementation company based in Fukuoka. Our work centers on local LLMs that keep confidential data in-house, Grift — our own product that produces verifiable evidence — and contract development from design through operations, and we also help create opportunities for learning and community in the region. We listen closely to the real voices on the ground — \"we want to do it, but it isn't moving forward\" — and rather than treating AI as the goal, we offer technology as a means of solving real business problems.",
+    "lead": "Cor.Inc. is a development firm specializing in in-house enablement. Our CEO works alongside clients from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away once the client can operate independently. We treat AI as one means to achieve independent operation.",
     "kyousouTitle": "What \"Kyousou\" means.",
     "kyousouLead": "AI and systems create value only when they are used on the ground. That is why we are not simply order-takers who build whatever we are told. We face the challenge alongside our customers as equals, and when systematization is not the best path, we honestly suggest that it may be better not to build yet. We value the spirit of \"Kyousou\" — co-creating essential problem-solving together.",
     "kyousou": [
@@ -2059,30 +2087,26 @@
     ],
     "kyousouAxis": "\"Kyousou\" is the implementation mindset that turns differences into outcomes.",
     "whyFocusTitle": "To go beyond the walls that stall real work.",
-    "whyFocusBody": "Confidential information that is hard to hand to external AI, and the substance of an engineer's work that résumés and interviews alone can't reveal. Real workplaces have walls that generic cloud AI alone cannot solve. To clear away this practical uncertainty and these black boxes, we focus on secure AI infrastructure designed starting from how data is handled, and on Grift, which extracts verifiable facts from git history.",
+    "whyFocusBody": "Confidential information is often hard to share with external AI, and résumés and interviews alone tell you little about how an engineer works. Some workplace problems cannot be solved by general-purpose cloud AI alone. To reduce that uncertainty, Cor. focuses on secure in-house environments that keep data inside the company (local AI, etc.) and Grift, which extracts verifiable facts from git history.",
     "mvvTitle": "Mission / Vision / Values",
-    "mission": "Through \"Kyousou,\" unlock the potential of makers and their businesses.",
-    "vision": "Build a society where differences in values lead not to division, but to better implementation.",
+    "mission": "Placing AI and data, which take no sides, in between, we create a world where people and organizations can steer by their own will.",
+    "vision": "A society where people and organizations that take on responsibility themselves and challenge the future can keep making their next move without hesitation, with facts as their weapon.",
     "values": [
       {
-        "title": "Co-creation without pandering",
-        "description": "We don't build relationships based only on going along with the other side. We ask candidly, push back when needed, and search for a better answer."
+        "title": "Design for self-reliance",
+        "description": "We do not build systems meant to create dependence. We let go once clients can choose by their own will and run things with their own hands."
       },
       {
-        "title": "Speak through proof",
-        "description": "We don't stop at ideas alone. We show it through code, products, operations, and numbers."
+        "title": "Put facts in between",
+        "description": "Not surface-level words, differences in position, or the seller's convenience, but objective grounds such as data and working systems, to find the move that truly needs to be made."
       },
       {
-        "title": "Balance freedom and responsibility",
-        "description": "We don't bind people's abilities, and we protect the information that must be protected. We design comfort and trust at the same time."
+        "title": "Bring a committed vision down to reality",
+        "description": "We grasp the aspirations of people who have resolved to change, across the walls of industry and technology, and turn them into something that truly works on site."
       },
       {
-        "title": "Sharpen our differences together",
-        "description": "We turn differences in cognitive traits, expertise, and values into outcomes rather than compromise."
-      },
-      {
-        "title": "Unlock makers' true ability",
-        "description": "We use AI not as a tool to replace people, but as an extension that lets people bring out their true strength."
+        "title": "Protect what must be protected, faithfully",
+        "description": "We never carelessly let go of the knowledge and data built up over time, and protect them in a secure environment as assets that belong to that company alone."
       }
     ],
     "founderTitle": "Founder's Story",
@@ -2111,15 +2135,15 @@
       },
       {
         "when": "After graduating",
-        "what": "Worked for about four years at a musical instrument maker, promoting instruments and making proposals to schools, while still performing"
+        "what": "Works in technical sales at a musical instrument maker (April 2014 to March 2021), promoting instruments and making proposals to schools. Continues performing."
       },
       {
         "when": "Age 28",
         "what": "Diagnosed with ASD (autism spectrum disorder)"
       },
       {
-        "when": "2020",
-        "what": "Lost my performing work in the pandemic and joined Recruit, selling job advertising to businesses"
+        "when": "After the instrument maker",
+        "what": "Joins Recruit after losing performance work during the pandemic. Develops internal apps to improve operations alongside corporate sales."
       },
       {
         "when": "At Recruit",
@@ -2146,6 +2170,10 @@
         "what": "Released Grift CLI as open source (MIT License). Cor.Inc. was selected for Fukuoka's 100 Representative Companies 2026-2027 and completed the ISO/IEC 27001 stage 2 audit in October"
       },
       {
+        "when": "November 2026",
+        "what": "Obtains ISO/IEC 27001:2022 (ISMS) certification for contracted software development and operation"
+      },
+      {
         "when": "From April 2027",
         "what": "Scheduled to teach at a vocational school"
       }
@@ -2163,8 +2191,8 @@
       "Wasn't there a more natural way for feelings to get through? I had been asking that since I was a child."
     ],
     "founderStoryCta": "Read the rest of the story",
-    "teamTitle": "Meet our team",
-    "teamBody": "From articulating challenges to designing and implementing secure AI infrastructure, to building operational frameworks. Members with distinct expertise engage honestly with the concerns of customers who are not familiar with engineering, supporting them end-to-end.",
+    "teamTitle": "Our CEO works with you from planning to in-house operation.",
+    "teamBody": "For direct engagements, our CEO, Terada, works alongside you from planning through development and in-house operation without subcontracting. He does the work himself and is responsible for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
     "founderYoutubeTitle": "From the Founder",
     "founderYoutubeDescription": "Delivering video content on technology and business strategy. Sharing AI use cases and behind-the-scenes product development insights.",
     "founderYoutubeMessages": {
@@ -2183,23 +2211,31 @@
     "questions": [
       {
         "question": "What can we consult Cor.Inc. about?",
-        "answer": "Our business has five pillars: Grift, local LLM & secure AI, hardware AI, AI contract development & adoption support, and education & community. For AI adoption and development, you can consult us end to end — from framing the problem through design, implementation, and operations. Some of our hardware AI (smart glasses) and education & community work is still in preparation or planned."
+        "answer": "You can ask us about Grift, our own product, or talk with us about secure in-house environments that keep data inside the company (including local AI), smart glasses for factories, in-house enablement and contract development, or education and local community. For in-house enablement, our CEO works alongside you from reviewing operations and assessing existing systems through training staff and setting up your secure in-house environment. We step away when you can operate independently."
       },
       {
         "question": "What is the first step in introducing AI?",
-        "answer": "The first decision is not which AI model to use. It is clarifying which data can be processed, which requires anonymization, and which must be kept in-house or in a local LLM. At Cor.Inc., we design input boundaries, permissions, logs, human approvals, and operational responsibilities first."
+        "answer": "We start by reviewing operations and assessing scattered data. We distinguish what existing systems or SaaS can handle from what needs to be built. Where no build is needed, we tell you that a new system is unnecessary. When needed, we create a working MVP (a prototype for assessment) to check the facts. If we proceed, we focus on the first workflow, agree how to measure the impact, and build it with your staff."
       },
       {
-        "question": "How do you choose between Cloud AI and Local LLM?",
-        "answer": "Cloud AI is ideal for public data or general writing. However, for sensitive documents like contracts, customer logs, and internal knowledge, we consider secure in-house environments or Local LLMs. Rather than dismissing Cloud AI, we utilize both based on data confidentiality and requirements."
+        "question": "How do you choose between Cloud AI and local AI?",
+        "answer": "We choose according to information sensitivity. We use cloud AI for general tasks and local AI for confidential data that is difficult to send to an external AI, such as contracts and customer information. We design each approach so the information can be used in everyday work."
       },
       {
         "question": "What does the Confidential Data AI Assessment include?",
-        "answer": "We conduct workflow interviews, inventory tasks for AI adaptation, classify data, separate cloud vs. local processing, analyze security risks, and draft a PoC strategy. The estimated cost is ¥100k - ¥300k."
+        "answer": "We assess how you can use AI with the confidential data you already hold and what work it might make more efficient. We start with how the data should be handled and propose a secure AI environment for your workflows."
       },
       {
-        "question": "What is the duration and cost for a Local LLM or AI Infrastructure PoC?",
-        "answer": "It varies with the problem you want to solve and the scope, but as a general guide:\n• Confidential Data AI Assessment: around ¥100k - ¥300k\n• Local LLM / AI Infrastructure PoC: from ¥3M for 3 months\n• Production build and operations/maintenance: quoted individually based on requirements\nOur quotes make the assumptions, risks, and scope of work clear."
+        "question": "What are the approximate fees and timelines?",
+        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300,000 (excluding tax), up to one month\n• Self-running foundation build (pilot production rollout): from ¥3,700,000 (excluding tax), up to three months\n• Company-wide rollout and expansion: individual quotation\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build is capped at three months. An extension requires a separate contract."
+      },
+      {
+        "question": "How do we go from an inquiry to rollout?",
+        "answer": "We read every inquiry within one business day and contact first those that match our support criteria. After the first conversation, we review workflows and assess data in the pre-study to decide whether to build. If needed, we build a working MVP (a prototype for assessment) to verify the facts. In the Self-running foundation build (pilot production rollout), we focus on one workflow, agree first on how to measure results, and build a production system with your staff. In Company-wide rollout and expansion, we extend to other teams and workflows, establish operating rules and hand them over to your staff. We step away once you can operate independently."
+      },
+      {
+        "question": "Can you run a proof of concept (PoC) for us?",
+        "answer": "We do not run throwaway proof-of-concept (PoC) projects. During the pre-study and assessment, we build a working MVP (a prototype for assessment) when needed to check the facts. Only if both sides conclude that a build is needed do we start with the Self-running foundation build (pilot production rollout), putting one workflow into production."
       },
       {
         "question": "How are security and privacy handled?",
@@ -2248,7 +2284,7 @@
     },
     "industryMedical": {
       "title": "AI for medical institutions: nursing records, referrals | Cor.Inc.",
-      "description": "For referral letters, nursing and medication summaries: Cor. reviews patient data handling and EMR formats, then designs and builds with you, including local LLM options."
+      "description": "For referral letters, nursing and medication summaries: Cor. reviews patient data handling and EMR formats, then designs and builds with you, including local AI options."
     },
     "industryShigyo": {
       "title": "AI for licensed professional firms: drafting answers | Cor.Inc.",
@@ -2259,26 +2295,26 @@
       "description": "Same details entered for each prime contractor? Cor. helps you gradually automate re-keying and drafting of daily reports and documents, with human checks and approval."
     },
     "industryManufacturing": {
-      "title": "AI for skills transfer in manufacturing | Cor.Inc.",
-      "description": "What did the veteran look at, and how did they decide? Cor. organizes images, video, audio and records for AI, turning them into knowledge the next person can use."
+      "title": "In-house enablement for manufacturers | Keep inspection records, drawings and skills in-house | Cor.Inc.",
+      "description": "In-house enablement for small and medium-sized manufacturers, primarily in Kyushu and western Japan. We make confidential knowledge such as inspection records, drawings and processing conditions usable in an environment that runs in-house. We develop internal owners and step away when the company can operate independently."
     },
     "industryEducation": {
       "title": "Data integration and AI for schools and universities | Cor.Inc.",
-      "description": "Drawing on a vocational school project, Cor. supports AI adoption in schools, from a survey of the current situation to internal data, system links and local LLMs."
+      "description": "Drawing on our experience managing the data platform for a vocational school core data migration, we support AI adoption in schools starting with a review of current conditions. We work with you on organizing school data, integrating existing systems and implementing local AI."
     },
     "home": {
-      "title": "AI Development and Generative AI Adoption in Fukuoka | Cor.Inc. (Local LLM, Grift)",
-      "description": "Cor.Inc. is an AI implementation company in Fukuoka. Our business has five pillars: Grift, local LLM & secure AI, hardware AI, AI contract development & adoption support, and education & community. We support you from design through operations so you can use AI without sending confidential data outside. When it's right, we'll even propose not building yet.",
-      "ogTitle": "AI for the front lines, ready to use with confidence. | Cor.Inc.",
-      "ogDescription": "A Fukuoka-based AI implementation company with five business pillars: Grift, local LLM & secure AI, hardware AI, AI contract development & adoption support, and education & community. You can consult us even before your AI or system requirements are settled."
+      "title": "Cor., the development firm for in-house enablement | For manufacturers and other SMEs across Japan from Fukuoka | Cor.Inc.",
+      "description": "Cor.Inc. is a Fukuoka-based development firm specializing in in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away once you can operate independently. From Fukuoka, we support small and medium-sized businesses across Japan, including manufacturers.",
+      "ogTitle": "We answer your resolve and guide you to run on your own. Cor., the development firm for in-house enablement. | Cor.Inc.",
+      "ogDescription": "Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away when you can operate independently. We are a Fukuoka-based development firm serving all of Japan."
     },
     "about": {
       "title": "About | Cor.Inc.",
-      "description": "Cor.Inc. is an AI implementation company in Fukuoka. Our business has five pillars: Grift, local LLM & secure AI, hardware AI, AI contract development & adoption support, and education & community. We work with you end to end, from framing the problem through design, implementation, and operations. Learn about our \"Kyousou\" approach and our implementation capabilities."
+      "description": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Read our mission, vision and values, Cor.'s four commitments, and the CEO's story."
     },
     "contact": {
       "title": "Contact | Cor.Inc.",
-      "description": "Contact our team to learn more about how we can help you."
+      "description": "Contact Cor.Inc. We accept inquiries 24 hours a day. We read every inquiry within one business day and contact first those that match our support criteria. We may refrain from replying to sales solicitations or to inquiries that lack concrete plans."
     },
     "privacy": {
       "title": "Privacy policy | Cor.Inc.",
@@ -2286,7 +2322,7 @@
     },
     "security": {
       "title": "Security | Cor.Inc.",
-      "description": "Cor.Inc.'s security policy as a partner handling confidential-data AI and local LLMs: designing input data and permissions, human approval processes, retention and deletion rules, and the ISO/IEC 27001:2022 (ISMS) certification we obtained."
+      "description": "Information security at Cor.Inc., a partner for building in-house capabilities with information that must stay inside the company. We cover input and permission design, human approval, retention and deletion, and ISO/IEC 27001:2022 (ISMS) certification for contracted software development and operation."
     },
     "news": {
       "title": "News | Cor.Inc.",
@@ -2294,7 +2330,7 @@
     },
     "works": {
       "title": "Works | Cor.Inc.",
-      "description": "Case studies from Cor.Inc.: business challenges we solved in Grift, local LLM & secure AI, and AI contract development & adoption support, presented through the problem, design, implementation, and operations. We work with you starting from information design, before AI is even used."
+      "description": "Case studies from Cor.Inc.: business challenges we solved in Grift, secure in-house environments that keep data inside the company (including local AI), and AI contract development & adoption support, presented through the problem, design, implementation, and operations. We work with you starting from information design, before AI is even used."
     },
     "press": {
       "title": "Press releases | Cor.Inc.",
@@ -2302,19 +2338,19 @@
     },
     "company": {
       "title": "Company Profile | Cor.Inc.",
-      "description": "Company profile of Cor.Inc. (Fukuoka City): address, founding date, representative, business areas (Grift, local LLM & secure AI, hardware AI, AI contract development & adoption support, education & community), our information security efforts, and our selection as one of Fukuoka's 100 Representative Companies."
+      "description": "Company profile of Cor.Inc. (Fukuoka City), covering location, establishment, capital, director, team, activities and information security."
     },
     "serviceAssessment": {
       "title": "Confidential-data AI assessment | Cor.Inc.",
-      "description": "For teams unsure whether contracts or customer data can go to an external AI. Our confidential-data AI assessment doesn't jump into building: it starts by taking stock of your work, classifying your data and sorting out the risks, and gives you the material to decide whether to move on to a PoC."
+      "description": "If you are unsure whether you can share contracts or customer information with external AI, the confidential-data AI assessment starts with reviewing operations, classifying data and assessing risks. We give you the information you need to decide whether to build a new system."
     },
     "serviceLocalLlm": {
-      "title": "Local LLM / secure AI PoC | Cor.Inc.",
-      "description": "A three-month PoC that checks whether a local LLM really works for tasks whose confidential data can't go to an external AI. Rather than a working demo, it gives you the material to decide whether to go to production. Cloud AI and local LLMs are used according to how sensitive the information is."
+      "title": "Self-running foundation build (pilot production rollout) | Cor.Inc.",
+      "description": "When the pre-study and assessment confirms a clear need, we run the first workflow in production through a pilot rollout. In up to three months, we work with your internal owners to set up a secure in-house environment that keeps data inside the company (local AI, etc.) and establish operating rules."
     },
     "serviceAiDev": {
       "title": "AI platform & contract development | Cor.Inc.",
-      "description": "AI contract development that stays with you end to end, from framing the problem through design, implementation and operations. Using generative AI, AI that answers from your internal documents (RAG), AI agents, and image and audio processing, we build AI systems that fit into day-to-day work. When it makes sense, we also suggest not building anything yet."
+      "description": "Contract development from defining the problem through design, implementation and operation, leaving the methods in-house. We use generative AI, AI that answers from internal material (RAG), AI agents, and image and audio processing."
     }
   },
   "privacy": {
@@ -2569,7 +2605,7 @@
   "security": {
     "title": "Security",
     "tagline": "Build freely. Protect responsibly.",
-    "lead": "Cor. Inc. is building out its information security program to balance the speed of AI development with the responsibility of protecting our customers' valuable information. While maintaining a local-first environment where developers can be highly productive, we operate a combination of sensitivity-based access controls, approved AI tools, minimal security logging, and an incident response framework.",
+    "lead": "As a development firm that helps build secure in-house environments that keep data inside the company (local AI, etc.), Cor.Inc. takes practical concerns seriously. By clarifying the problem and choosing appropriate tools, we define responsibilities for operation. We address both technical and organizational aspects to reduce uncertainty when clients operate systems in their work.",
     "basicPolicy": {
       "title": "Information Security Basic Policy",
       "note": "The Japanese version is the authoritative text. This English translation is provided for convenience.",
@@ -2615,7 +2651,7 @@
       "isms": "In November 2026, Cor.Inc. obtained ISO/IEC 27001:2022 (ISMS) certification for the scope “Contract development and operation of software.” The certification body is SGS Japan (SGS), and the registration number is JP26/00000364. The certification is valid from November 7, 2026 to November 7, 2029. It remains valid as long as continued registration is confirmed at the surveillance audits during the validity period. Through continuous strengthening of our framework, we fulfill our responsibility to protect our customers' information."
     },
     "aiTitle": "AI Usage Policy",
-    "aiDescription": "Cor. actively leverages AI tools for our work. At the same time, when handling customer confidential data, personal information, source code, training data, and the like, we use AI tools under contracts and configurations that prevent training use, company accounts, or approved environments. AI outputs are verified by people and used only after confirming rights, accuracy, and safety.",
+    "aiDescription": "We use cloud AI or local AI according to information sensitivity. For external AI, we check the terms, data retention settings, whether data is used for training, and access permissions. We define how it may be used based on the information involved.",
     "tableTitle": "Initiatives",
     "tableHead": {
       "area": "Area",
@@ -2644,7 +2680,7 @@
         "state": "Operational readiness in progress"
       },
       {
-        "area": "Local LLM",
+        "area": "Local AI (in-house environment)",
         "effort": "Supporting AI use that avoids unnecessarily exposing confidential information externally",
         "state": "Applied per engagement"
       },
@@ -2662,8 +2698,8 @@
     "governanceTitle": "Building Our Framework",
     "governanceDescription": "In November 2026, Cor.Inc. obtained ISO/IEC 27001:2022 (ISMS) certification for the scope “Contract development and operation of software.” The certification body is SGS Japan (SGS), and the registration number is JP26/00000364. The certification is valid from November 7, 2026 to November 7, 2029. It remains valid as long as continued registration is confirmed at the surveillance audits during the validity period. Through continuous strengthening of our framework, we fulfill our responsibility to protect our customers' information.",
     "ctas": {
-      "primary": "Discuss a confidential-data AI assessment",
-      "secondary": "Talk to us",
+      "primary": "Contact us",
+      "secondary": "Ask about local AI",
       "tertiary": "Privacy Policy"
     }
   },
@@ -2675,17 +2711,17 @@
     },
     "contact": {
       "heading": "Before you reach out",
-      "lead": "Feel free to tell us what you have in mind — we're happy to help.",
+      "lead": "Take a look at Cor.'s work as well.",
       "ctaLabel": "Get in touch"
     },
     "security": {
-      "heading": "If it feels like something you can trust us with, why not start with a conversation?",
-      "ctaLabel": "Discuss a confidential-data AI assessment"
+      "heading": "If the way we protect information works for you, send us the details of your inquiry.",
+      "ctaLabel": "Contact us"
     },
     "works": {
       "heading": "See something that resonates?",
       "lead": "Let us think through your challenges together.",
-      "ctaLabel": "Discuss a confidential-data AI assessment"
+      "ctaLabel": "Contact us"
     }
   },
   "press": {
@@ -2708,15 +2744,15 @@
     "categories": {
       "grift": "Grift",
       "confidential-ai": "Confidential-data AI",
-      "local-llm": "Local LLM",
+      "local-llm": "Local AI",
       "ai-contract": "AI contract development",
       "tech-culture": "Tech culture"
     },
     "ctas": {
       "grift": "Try Grift in your company",
-      "confidential-ai": "Discuss a confidential-data AI assessment",
-      "local-llm": "Discuss a local LLM / AI platform PoC",
-      "ai-contract": "Discuss AI contract development",
+      "confidential-ai": "Contact us",
+      "local-llm": "Contact us",
+      "ai-contract": "Contact us",
       "techCultureAbout": "About the company",
       "techCultureContact": "Contact"
     },
@@ -2729,8 +2765,8 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Company Profile",
-    "lead": "Cor.Inc. is an AI implementation company based in Fukuoka. Our business has five pillars: Grift, local LLM & secure AI, hardware AI, AI contract development & adoption support, and education & community. Grift is our own product that extracts verifiable facts from engineers' git history. Some of our hardware AI and education & community work is still in preparation or planned.",
-    "asOf": "As of October 20, 2026",
+    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We develop our own product, Grift, help build secure in-house environments that keep data inside the company (including local AI), and develop our own software for smart glasses for factories. Our work spans in-house enablement and contract development as well as education and local community. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and setting up your secure in-house environment. We step away once you can operate independently.",
+    "asOf": "As of December 6, 2026",
     "profileTitle": "Basic Information",
     "profile": [
       {
@@ -2739,11 +2775,23 @@
       },
       {
         "label": "Founded",
-        "value": "December 2023"
+        "value": "December 19, 2023"
+      },
+      {
+        "label": "Capital",
+        "value": "¥1,000,000"
+      },
+      {
+        "label": "Fiscal year end",
+        "value": "End of November"
       },
       {
         "label": "Representative",
         "value": "Representative Director Kousuke Terada"
+      },
+      {
+        "label": "Team",
+        "value": "One representative director. The director handles direct engagements from start to finish without subcontracting. We work with our legal counsel on contracts and legal matters."
       },
       {
         "label": "Address",
@@ -2751,7 +2799,7 @@
       },
       {
         "label": "Business",
-        "value": "Planning, requirements definition, development, and operation of AI solutions (Grift, local LLM & secure AI, hardware AI, AI contract development & adoption support, and education & community)"
+        "value": "Grift (our own product); secure in-house environments that keep data inside the company (including local AI); smart glasses for factories (our own software); in-house enablement and contract development (review of operations and assessment of existing systems, staff training, secure environment setup, and software development and operations under contract); education and local community; corporate training and technical advisory."
       },
       {
         "label": "Corporate number",
@@ -2763,15 +2811,15 @@
       },
       {
         "label": "Service area",
-        "value": "Based in Fukuoka, serving all of Japan (online consultations are also available)"
+        "value": "Based in Fukuoka, serving all of Japan (with a focus on Kyushu and western Japan, and nationwide online support)."
       },
       {
         "label": "Contact",
-        "value": "Please reach us through our contact page (AI reception \"Cloudia\")."
+        "value": "Please contact us through our inquiry page (Cloudia AI reception). We accept inquiries 24 hours a day. We read every inquiry within one business day and contact first those that match our support criteria. We may refrain from replying to sales solicitations or to inquiries that lack concrete plans."
       }
     ],
-    "businessTitle": "Business Pillars",
-    "businessLead": "All five pillars serve one aim: \"AI for the front lines, ready to use with confidence.\" Here is each one, including where it stands today.",
+    "businessTitle": "Five businesses",
+    "businessLead": "All five businesses focus on in-house enablement so clients can operate independently. We also show the status of each business.",
     "business": [
       {
         "name": "Grift",
@@ -2780,25 +2828,25 @@
         "status": "The CLI is available free of charge under the MIT License. We are preparing trials for recruiting agencies, SES (IT staffing) companies and companies that build their own software."
       },
       {
-        "name": "Local LLM & Secure AI",
-        "tagline": "Use generative AI without sending your data outside.",
-        "description": "We build AI environments that can handle information that is hard to hand to external AI, such as contracts and customer data — including the design of internal rules, permissions, and logs.",
-        "status": "We offer the Confidential Data AI Assessment and Local LLM / AI Infrastructure PoCs, and we continue to validate our local LLM infrastructure in-house."
+        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI)",
+        "tagline": "Use AI while keeping data inside the company.",
+        "description": "For information that is difficult to share outside the company, such as contracts and customer information, we help you create an AI environment that runs in-house. We also design the internal rules, permissions and logs.",
+        "status": "We provide pre-study and assessment and the Self-running foundation build (pilot production rollout). We continue evaluating local AI internally."
       },
       {
-        "name": "Hardware AI",
-        "tagline": "Using AI to make up for limited vision.",
-        "description": "Together with a development partner, we are developing smart glasses for people with visual impairments.",
-        "status": "We are preparing a field trial together with users."
+        "name": "Smart Glasses for Factories",
+        "tagline": "Keep a record of what workers do with their hands.",
+        "description": "We are developing software for factory smart glasses.",
+        "status": "We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
       },
       {
-        "name": "AI Contract Development & Adoption Support",
-        "tagline": "Don't stop at PoC.",
-        "description": "We work with you end to end — from framing the problem to design, implementation, and operations.",
-        "status": "We provide ongoing support for development with generative AI, RAG, AI agents, and more, from design through operations."
+        "name": "In-House Enablement and Contract Development",
+        "tagline": "Build and keep going.",
+        "description": "We work alongside you from reviewing operations and assessing existing systems through design, implementation and operation, and leave the methods inside the company.",
+        "status": "We support reviewing operations, training staff and building secure in-house environments from planning through handover."
       },
       {
-        "name": "Education & Community",
+        "name": "Education and Local Community",
         "tagline": "Growing the number of people who build AI in Fukuoka.",
         "description": "Through teaching at a vocational school, our work as an education partner for an international programming certification, and preparations for a generative AI exhibition in Fukuoka, we help grow the number of people who drive AI in Kyushu.",
         "status": "The education partner agreement has been signed. Teaching is planned from April 2027, and the exhibition is being planned with Engineer Cafe."
@@ -2809,7 +2857,7 @@
     "securityLink": "See our security policy",
     "recognitionTitle": "Recognition & Community Ties",
     "fukuoka100Body": "We were selected for Made In Local's \"Fukuoka's 100 Representative Companies 2026-2027.\"",
-    "engineerCafeBody": "For Engineer Cafe in Fukuoka City, we developed Engineer Cafe Navigator, a multilingual voice AI reception system, and published it as open source (in live operation).",
+    "engineerCafeBody": "For Engineer Cafe in Fukuoka City, we developed Engineer Cafe Navigator, a multilingual voice AI reception system, and published it as open source.",
     "engineerCafeLink": "Read the case study",
     "linksTitle": "Related Pages",
     "links": {
@@ -2819,14 +2867,42 @@
       "news": "News",
       "legal": "Legal Notice (Specified Commercial Transactions Act)"
     },
-    "cta": "Contact"
+    "cta": "Contact",
+    "fit": {
+      "title": "Who we work with",
+      "lead": "We work with executives and decision-makers who, on their own responsibility and judgment, are serious about investing in the future they envision and in developing the people who will carry the work inside their company."
+    },
+    "promise": {
+      "title": "Cor.'s four commitments",
+      "subtitle": "(Proof of capability and integrity)",
+      "lead": "As we ask clients to invest and make decisions, Cor. takes on four commitments.",
+      "items": [
+        {
+          "title": "Put facts before short-term sales by proposing when to build nothing and showing an MVP",
+          "body": "If the pre-study shows that making full use of existing systems or SaaS is sufficient, we clearly say that a new system is unnecessary to avoid needless investment. When we judge it necessary for technical assessment or agreement, we show the facts by building a working MVP (a prototype for assessment) alongside written materials."
+        },
+        {
+          "title": "The CEO implements the work throughout, without passing it off to subcontractors or junior staff",
+          "body": "We never send a senior salesperson only to hand the project to someone else after signing. For direct engagements, the CEO connects management, operations and technology, doing the work personally through to the end."
+        },
+        {
+          "title": "Pilot production rollout and audit-level quality, with real operation from the start and no half-finished PoC",
+          "body": "We skip disposable proof-of-concept (PoC) projects. Once both sides determine the build is needed, we begin the pilot rollout in production with the first workflow. With our record of integrating about 5.86 million rows with zero errors and an ISMS (ISO/IEC 27001) certified management system, we agree on impact measures before starting and demonstrate the results in real operation."
+        },
+        {
+          "title": "Build no black boxes and hand over the entire way of working",
+          "body": "We give up retention through maintenance contracts and hand over design thinking, architectural decision records (ADRs) and operating rules to internal owners. We enable clients to operate on their own and step away."
+        }
+      ],
+      "note": "Under the lead development contractor, we handled the data platform as a second-tier subcontractor for a vocational school's core-data migration and migrated approximately 5.86 million rows with zero errors."
+    }
   },
   "servicePages": {
     "common": {
       "termsTitle": "Terms used on this page",
       "stepsTitle": "How we proceed",
       "costTitle": "Cost",
-      "costNote": "Costs vary depending on the problem and scope. Our estimates make the assumptions, risks, and scope of work clear; the formal price and schedule are confirmed after requirements review.",
+      "costNote": "Indicative fees: pre-study and assessment, ¥300,000 (excluding tax), up to one month. Self-running foundation build (pilot production rollout), from ¥3,700,000 (excluding tax), up to three months. Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements.",
       "relatedWorksTitle": "Related work and case studies",
       "allWorksLabel": "See all work and case studies",
       "industriesTitle": "Common themes by industry",
@@ -2845,12 +2921,12 @@
           "description": "Generative AI provided by an outside vendor. What you enter is sent outside your company."
         },
         {
-          "term": "Local LLM",
+          "term": "Local AI",
           "description": "Generative AI that runs in your own environment, without sending data outside your company."
         },
         {
-          "term": "PoC",
-          "description": "Proof of concept: a small trial before production to check that something works."
+          "term": "MVP",
+          "description": "A working prototype that we build when we judge it necessary for assessment. It is for assessment only, outside production use and delivery."
         }
       ],
       "situations": {
@@ -2877,8 +2953,8 @@
             "description": "We sort the data you handle by how confidential it is."
           },
           {
-            "title": "Separating cloud AI and local LLM use",
-            "description": "We separate what may go to an external cloud AI from what should stay with a local LLM."
+            "title": "Separating cloud AI and local AI use",
+            "description": "We separate what may go to an external cloud AI from what should stay with a local AI."
           },
           {
             "title": "Sorting out risks",
@@ -2886,7 +2962,7 @@
           },
           {
             "title": "Setting a direction",
-            "description": "We set a direction on whether to move on to a PoC."
+            "description": "We plan whether to proceed to the Self-running foundation build (pilot production rollout). When needed, we build a working MVP (a prototype for assessment) to check the facts."
           }
         ]
       },
@@ -2897,87 +2973,87 @@
           "An inventory of tasks that are candidates for AI",
           "Your data classified, with how to handle each kind",
           "Risks and how to address them",
-          "A proposed direction if you move on to a PoC"
+          "A draft plan for proceeding to the Self-running foundation build (pilot production rollout)"
         ]
       },
       "next": {
         "title": "Choosing what comes next",
         "items": [
-          "Move on to a local LLM / AI infrastructure PoC",
-          "Move on to a small-scale production build",
+          "Proceed to the Self-running foundation build (pilot production rollout)",
+          "Keep using existing systems or SaaS without developing a new system",
           "Decide not to build anything yet"
         ],
         "note": "The assessment may conclude that it is better not to build yet. We tell you that conclusion plainly too. Whichever you choose, the assessment is designed to give you the material to decide your next step."
       },
-      "ctaLabel": "Discuss a confidential-data AI assessment"
+      "ctaLabel": "Contact us"
     },
     "serviceLocalLlm": {
-      "catch": "We check whether generative AI can work even for tasks with information you can't send outside.",
-      "lead": "You have work that involves confidential data, so you can't send everything to a cloud AI. Yet you can't tell on your own whether a local LLM would really work for your business. Starting from there, this PoC gathers in three months the material you need to decide whether to go to production.",
+      "catch": "Start by putting one workflow into production.",
+      "lead": "We do not run throwaway proof-of-concept (PoC) projects. Only when both sides confirm the need during the pre-study and assessment do we build a production system for the first high-priority workflow, in up to three months. We agree on how to measure the impact at the outset, and our CEO builds it with one or two internal owners.",
       "terms": [
         {
-          "term": "Local LLM",
+          "term": "Local AI",
           "description": "Generative AI that runs in your own environment, without sending data outside your company."
         },
         {
-          "term": "Secure AI",
-          "description": "An AI environment built to handle information that is hard to give to an external AI, including the design of internal rules, permissions and logs."
+          "term": "Secure in-house environment",
+          "description": "An AI environment that runs entirely within your company for information that is difficult to share externally. We set up internal rules, access permissions and logs."
         },
         {
-          "term": "PoC",
-          "description": "Proof of concept: a small trial before production to check that something works."
+          "term": "Pilot production rollout",
+          "description": "A rollout that starts by putting a single workflow into production."
         }
       ],
       "situations": {
-        "title": "Is this where you are stuck?",
+        "title": "What to check before using AI in your production workflows",
         "items": [
           "You have confidential data, so you can't send it all to a cloud AI.",
-          "You can't judge in-house whether a local LLM would really work for your business.",
-          "With no internal rules, every trial ends at the PoC stage."
+          "You can't judge in-house whether a local AI would really work for your business.",
+          "Without internal rules, what we build fails to become part of daily work."
         ]
       },
       "steps": {
-        "lead": "Over three months, we proceed as follows. We don't bet on either cloud AI or a local LLM; the design assumes using each according to how sensitive the information is.",
+        "lead": "We proceed as follows over up to three months. We design for the use of cloud AI or local AI according to information sensitivity.",
         "items": [
           {
             "title": "Defining the target work",
-            "description": "We narrow down the work the PoC covers. If you have results from a confidential-data AI assessment, we set the scope based on them."
+            "description": "We decide which workflow will go into production first. We define its scope using the findings of the pre-study and assessment."
           },
           {
             "title": "Designing how data is handled",
             "description": "We design where to draw the line on information given to AI (input boundaries), access rights, operation logs, and human approval."
           },
           {
-            "title": "Building a test environment",
-            "description": "We build an environment for trying things out before production."
+            "title": "Build the production environment",
+            "description": "We work with the internal owners to build the production environment for the first workflow."
           },
           {
-            "title": "Setting and measuring evaluation criteria",
-            "description": "We decide what counts as usable, then actually measure it."
+            "title": "Agree how to measure impact and measure it",
+            "description": "We agree up front on what counts as impact and measure it in practice."
           },
           {
-            "title": "Deciding on production",
-            "description": "We decide whether to go to production."
+            "title": "Operating rules and handover",
+            "description": "We define who is responsible for what and how to check the AI in operation, and hand that over to internal owners."
           }
         ]
       },
       "results": {
-        "title": "What you have after the PoC",
-        "lead": "The goal is not a working demo but having the material in place to decide whether to go to production. Building something is not the goal in itself."
+        "title": "What you have after the foundation build",
+        "lead": "We aim for one workflow running in production, where your internal owners can keep operating and improving it, rather than just a working demo."
       },
       "next": {
-        "title": "After the PoC",
+        "title": "How to proceed afterward",
         "items": [
-          "If it goes well, you move on to a production build and operations/maintenance (quoted individually based on requirements).",
-          "If not, we believe a decision of \"not now\" is also something you can take away as a result of the PoC."
+          "To extend to other departments or workflows, proceed to Company-wide rollout and expansion. We provide an individual quotation based on requirements.",
+          "If one workflow is enough, your team keeps operating it in-house and Cor. steps away."
         ],
-        "note": "Cor. keeps testing local LLMs and applies that experience to the design of each PoC."
+        "note": "Cor. continues to evaluate local AI and applies what it learns to production builds."
       },
-      "ctaLabel": "Discuss a local LLM / secure AI PoC"
+      "ctaLabel": "Contact us"
     },
     "serviceAiDev": {
-      "catch": "We don't stop at a trial; we build AI into your day-to-day work.",
-      "lead": "We work with you end to end — from framing the problem to design, implementation, and operations. Using generative AI, RAG, AI agents, image and audio processing, and more, we help you build AI systems that fit into day-to-day work, including AI usage policies and internal rules.",
+      "catch": "We integrate AI into real workflows and support its use beyond the build.",
+      "lead": "We work alongside you from defining the problem through design, implementation and operation, leaving the methods and know-how in-house. We use generative AI, RAG, AI agents, image and audio processing and other methods to build systems that fit into real workflows.",
       "terms": [
         {
           "term": "RAG",
@@ -2988,8 +3064,8 @@
           "description": "AI that runs autonomously."
         },
         {
-          "term": "PoC",
-          "description": "Proof of concept: a small trial before production to check that something works."
+          "term": "Pilot production rollout",
+          "description": "A rollout that starts by putting a single workflow into production."
         }
       ],
       "situations": {
@@ -3022,12 +3098,12 @@
             "description": "We build it as an AI system that works in daily operations, including billing, automated testing and release."
           },
           {
-            "title": "Operations",
-            "description": "We stay with you through operations after release, including monitoring."
+            "title": "Operation and handover",
+            "description": "We prepare post-launch operations, including monitoring. We define responsibilities and how to check the AI in operation, and hand over to your staff."
           }
         ]
       },
-      "ctaLabel": "Discuss AI platform & contract development"
+      "ctaLabel": "Contact us"
     }
   }
 }

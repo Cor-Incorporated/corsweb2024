@@ -23,11 +23,11 @@ export interface BlogOgInput {
 export const OG_PAGES: OgPage[] = [
   {
     slug: 'home',
-    title: 'AIを、安心して使える形で現場へ。',
-    subtitle: 'ローカルLLM・Grift・AI受託開発・教育と地域',
+    title: '覚悟に応え、自走へ導く。',
+    subtitle: '内製化支援の開発ファーム、Cor.',
   },
-  { slug: 'about', title: 'Cor.株式会社について', subtitle: '「きょうそう」を追い続ける' },
-  { slug: 'company', title: '会社概要', subtitle: '福岡のAI実装会社・Cor.株式会社' },
+  { slug: 'about', title: 'Cor.株式会社について', subtitle: 'ミッション・ビジョン・バリューと代表の歩み' },
+  { slug: 'company', title: '会社概要', subtitle: '内製化支援の開発ファーム・Cor.株式会社' },
   {
     slug: 'works',
     title: '実績・事例',
@@ -39,7 +39,7 @@ export const OG_PAGES: OgPage[] = [
     title: 'セキュリティ',
     subtitle: 'ローカルファースト・機密度ティア・ISMS運用',
   },
-  { slug: 'contact', title: 'お問い合わせ', subtitle: 'ご相談・お見積もりはお気軽に' },
+  { slug: 'contact', title: 'お問い合わせ', subtitle: '支援基準に合致するご相談へ優先して連絡し、返信を差し控える場合があります' },
   { slug: 'privacy', title: 'プライバシーポリシー', subtitle: '個人情報保護方針' },
   // サービスのページ（ADR-0024）。ページ名と一言は ja の locale と同じ文言（ほかのページと同じく、画像は ja だけ）
   ...SERVICE_PAGES.map((page) => ({

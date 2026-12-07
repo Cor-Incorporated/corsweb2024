@@ -122,8 +122,8 @@ const QUESTION: Record<IndustrySlug, Record<IntentGroup, Record<ChatLocale, stri
       en: 'For a confidential-data assessment, name the work that handles information that must stay inside.',
     },
     local: {
-      ja: '手元の機械で試す相談として、試したい作業を、作業の名前だけで教えてください。',
-      en: 'For a trial on equipment you control, name only the kind of work you want to try.',
+      ja: '社内で完結する環境で動かす相談として、AIに任せたい作業を、作業の名前だけで教えてください。',
+      en: 'For a build that runs inside your own environment, name only the kind of work you want AI to handle.',
     },
     build: {
       ja: '繰り返している作業を一緒に見る相談として、その作業の名前だけを教えてください。',
@@ -152,8 +152,8 @@ const QUESTION: Record<IndustrySlug, Record<IntentGroup, Record<ChatLocale, stri
       en: 'For a confidential-data assessment, name the work that handles documents that must stay inside.',
     },
     local: {
-      ja: '手元の機械で試す相談として、試したい業務を、業務の名前だけで教えてください。',
-      en: 'For a trial on equipment you control, name only the kind of professional work.',
+      ja: '社内で完結する環境で動かす相談として、AIに任せたい業務を、業務の名前だけで教えてください。',
+      en: 'For a build that runs inside your own environment, name only the kind of professional work you want AI to handle.',
     },
     build: {
       ja: '繰り返している業務を一緒に見る相談として、その業務の名前だけを教えてください。',
@@ -182,8 +182,8 @@ const QUESTION: Record<IndustrySlug, Record<IntentGroup, Record<ChatLocale, stri
       en: 'For a confidential-data assessment, name only the kind of site work.',
     },
     local: {
-      ja: '手元の機械で試す相談として、試したい作業を、作業の名前だけで教えてください。',
-      en: 'For a trial on equipment you control, name only the kind of site work.',
+      ja: '社内で完結する環境で動かす相談として、AIに任せたい作業を、作業の名前だけで教えてください。',
+      en: 'For a build that runs inside your own environment, name only the kind of site work you want AI to handle.',
     },
     build: {
       ja: '繰り返している作業を一緒に見る相談として、その作業の名前だけを教えてください。',
@@ -212,8 +212,8 @@ const QUESTION: Record<IndustrySlug, Record<IntentGroup, Record<ChatLocale, stri
       en: 'For a confidential-data assessment, name only the kind of factory work.',
     },
     local: {
-      ja: '手元の機械で試す相談として、試したい作業を、作業の名前だけで教えてください。',
-      en: 'For a trial on equipment you control, name only the kind of factory work.',
+      ja: '社内で完結する環境で動かす相談として、AIに任せたい作業を、作業の名前だけで教えてください。',
+      en: 'For a build that runs inside your own environment, name only the kind of factory work you want AI to handle.',
     },
     build: {
       ja: '繰り返している作業を一緒に見る相談として、その作業の名前だけを教えてください。',
@@ -242,8 +242,8 @@ const QUESTION: Record<IndustrySlug, Record<IntentGroup, Record<ChatLocale, stri
       en: 'For a confidential-data assessment, name only the kind of staff task.',
     },
     local: {
-      ja: '手元の機械で試す相談として、試したい事務を、事務の名前だけで教えてください。',
-      en: 'For a trial on equipment you control, name only the kind of staff task.',
+      ja: '社内で完結する環境で動かす相談として、AIに任せたい事務を、事務の名前だけで教えてください。',
+      en: 'For a build that runs inside your own environment, name only the kind of staff task you want AI to handle.',
     },
     build: {
       ja: '繰り返している事務を一緒に見る相談として、その事務の名前だけを教えてください。',

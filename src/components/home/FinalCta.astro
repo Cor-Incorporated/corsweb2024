@@ -1,6 +1,6 @@
 ---
 import { getFounderStoryLink } from '../../utils/founder-story';
-import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
 import { getContactUrl, getGriftUrl, isContactIntent } from '../../config/site';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
@@ -51,6 +51,15 @@ const founderStory = await getFounderStoryLink(currentLocale);
           ))
         }
       </ul>
+      <div class="max-w-2xl space-y-3">
+        <LbText class="text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70 sm:text-base" text={t.finalCta.promiseLead} />
+        <a
+          href={`${getLocalizedUrl('/company/', currentLocale)}#promise`}
+          class="inline-flex min-h-11 items-center rounded font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          {t.finalCta.promiseCta}
+        </a>
+      </div>
       <div class="flex flex-col gap-3 border-t border-primary-900/10 pt-6 dark:border-primary-300/10 sm:flex-row sm:items-center sm:justify-between">
         <LbText class="max-w-[40em] text-pretty text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70 sm:text-base" text={t.finalCta.founderLead} />
         <a

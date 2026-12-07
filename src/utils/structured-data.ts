@@ -65,7 +65,8 @@ export function buildOrganizationJsonLd(locale: Locale): JsonLd {
       postalCode: '810-0001',
       addressCountry: 'JP',
     },
-    foundingDate: '2023-12',
+    foundingDate: '2023-12-19',
+    slogan: getTranslations(locale).homeHero.title.replace(/<br\s*\/?>/g, locale === 'ja' || locale === 'zh' ? '' : ' ').replace(/<[^>]+>/g, ''),
     award: '福岡を代表する企業100選 2026-2027（Made In Local）',
     sameAs: [...ORGANIZATION_SAME_AS],
     // 代表者の事実は config/author.ts が正本（記事ページの Person ノードと同じ @id）
