@@ -9,6 +9,46 @@
     ],
     "redirects": [
       {
+        "source": "/zh/_t1/:a",
+        "destination": "/en/:a/",
+        "type": 302
+      },
+      {
+        "source": "/zh/_t2/:a",
+        "destination": "/en/:a",
+        "type": 302
+      },
+      {
+        "source": "/zh/_t3/:s0",
+        "destination": "/en/:s0",
+        "type": 302
+      },
+      {
+        "source": "/zh/_t4/:s0",
+        "destination": "/en/:s0/",
+        "type": 302
+      },
+      {
+        "source": "/zh/_t5/:a/:b",
+        "destination": "/en/:a/:b/",
+        "type": 302
+      },
+      {
+        "source": "/zh/_t6/:a*",
+        "destination": "/en/:a/",
+        "type": 302
+      },
+      {
+        "source": "/zh/_t7/**",
+        "destination": "/en/about/",
+        "type": 302
+      },
+      {
+        "source": "/zh/_t8/:a",
+        "destination": "/en/:a/index.html",
+        "type": 302
+      },
+      {
         "source": "/pricing",
         "destination": "/works",
         "type": 301
