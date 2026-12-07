@@ -20,7 +20,7 @@ name: Translate content (i18n)
 #   translate は GEMINI_API_KEY があり、同一リポジトリの PR で、head が develop / main / master でなく、
 #   翻訳コミット（github-actions[bot] の push）の実行でないときだけ、PR で変更された記事を `--write --since <base>` で処理する（1 回あたり I18N_MAX_ITEMS=500 件まで。
 #   2026-10-23 に全記事を推敲したとき、20 件の上限で PR ごとの翻訳が止まり、手作業のバックフィルが要った。
-#   代表の依頼で、全記事（今は 31 本 × 1 言語 = 31 件）を 1 回で訳せるようバックフィルと同じ値にした）。
+#   代表の依頼で、全記事（今は ja 41 本・en の訳 40 本）を 1 回で訳せるようバックフィルと同じ値にした）。
 #   i18n-check は translate / push の後に走る。push した場合は新しい HEAD 側の実行に検査を委ねて成功で終える。
 #   push に使うトークン:
 #     - 既定: GITHUB_TOKEN。GITHUB_TOKEN による PR 更新で作られる pull_request の実行は「承認待ち」になる
@@ -56,7 +56,7 @@ on:
         type: string
         default: ''
       langs:
-        description: '対象言語（en,zh,ko,es をカンマ区切り。空 = 全部）'
+        description: '対象言語（en をカンマ区切り。空 = 全部。今は en だけ）'
         type: string
         default: ''
       only:
