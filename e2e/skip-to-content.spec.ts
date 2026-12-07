@@ -3,9 +3,6 @@ import { expect, test } from '@playwright/test';
 const labels = {
   ja: '本文へ移動',
   en: 'Skip to main content',
-  zh: '跳至主要内容',
-  ko: '본문으로 이동',
-  es: 'Saltar al contenido principal',
 };
 
 test('相談の代替ページにも本文がひとつある', async ({ page }) => {

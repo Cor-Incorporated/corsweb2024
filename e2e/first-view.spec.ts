@@ -42,14 +42,14 @@ const LOCALES = ['ja', 'en'] as const;
 type Locale = (typeof LOCALES)[number];
 
 // ブラウザの枠とタスクバーを引いたパソコンの窓（画面の解像度から 111〜135px 引いた高さ）。入口が 5 つとも入る
-// 言語だけを見る。en・es は説明の文と主ボタンの文が長く、1366×657・1280×665 では入らない。1280×609（1280×720 の
+// 言語だけを見る。en は説明の文と主ボタンの文が長く、1366×657・1280×665 では入らない。1280×609（1280×720 の
 // 画面の窓）は、どの言語も入らないので対象にしない。
 const WINDOWS = [
   { name: 'win-1920x953', width: 1920, height: 953, mobile: false, locales: LOCALES },
   { name: 'win-1536x730', width: 1536, height: 730, mobile: false, locales: LOCALES },
   { name: 'win-1440x789', width: 1440, height: 789, mobile: false, locales: LOCALES },
-  { name: 'win-1366x657', width: 1366, height: 657, mobile: false, locales: ['ja', 'zh', 'ko'] },
-  { name: 'win-1280x665', width: 1280, height: 665, mobile: false, locales: ['ja', 'zh', 'ko'] },
+  { name: 'win-1366x657', width: 1366, height: 657, mobile: false, locales: ['ja'] },
+  { name: 'win-1280x665', width: 1280, height: 665, mobile: false, locales: ['ja'] },
 ] as const;
 
 const OUT_DIR = path.resolve(process.env.FIRST_VIEW_OUT_DIR ?? 'test-results/first-view');
