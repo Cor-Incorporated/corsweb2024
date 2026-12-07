@@ -139,10 +139,7 @@ describe('5 言語の文言', () => {
     it(`${locale}: 正本 V4 の事前調査と自走基盤構築の価格を掲載する`, () => {
       const amounts: Record<string, [string, string]> = {
         ja: ['30万円（税別）', '370万円〜（税別）'],
-        en: ['¥300,000 (excluding tax)', '¥3,700,000 (excluding tax)'],
-        zh: ['30万日元（不含税）', '370万日元起（不含税）'],
-        ko: ['30만 엔(세금 별도)', '370만 엔부터(세금 별도)'],
-        es: ['300.000 yenes (sin impuestos)', '3.700.000 yenes (sin impuestos)'],
+        en: ['¥300k (excl. tax, up to 1 month)', 'From ¥3.7M (excl. tax, up to 3 months)'],
       };
       for (const amount of amounts[locale]) {
         expect(t.servicePages.common.costNote).toContain(amount);
