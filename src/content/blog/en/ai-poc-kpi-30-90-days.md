@@ -10,7 +10,7 @@ tags: ["PoC", "KPI", "AI導入"]
 lang: "en"
 featured: false
 isDraft: false
-translationSourceHash: "dd52515e1da3b823c6281a8cfca2833db714d3d866d8899f322d3e1ba6a483af"
+translationSourceHash: "f46bea7a373bff19789ba9901f4c68a97e6ce706e32665206c4439952b312443"
 translatedAt: "2026-10-23T05:20:40.592Z"
 translationModel: "gemini-3.8-flash"
 ---
@@ -51,7 +51,7 @@ At the 30-day mark, rather than seeking a perfect ROI, the goal is to determine 
 - Risk Management: Whether rules are in place for incorrect answers, information leaks, rights, and customer-facing explanations.
 - Next-Phase Investment: How much will be invested after the PoC, and what specific outcomes will be targeted.
 
-If these decisions cannot be made within 90 days, the PoC's initial design was flawed. AI implementation is not about building something that works; it is about building the rationale to continue. In our custom AI development, AI advisory and training, and local LLM / secure AI implementation services, Cor.Inc. designs PoCs not as mere technical tests, but as validations directly tied to business results.
+If these decisions cannot be made within 90 days, the PoC's initial design was flawed. AI implementation is not about building something that works; it is about building the rationale to continue. At Cor.Inc., we do not conduct disposable PoCs (proofs of concept); only when upfront assessments and evaluations determine that it is genuinely necessary do we partner with you, starting right from putting that first workflow into live production.
 
 ## Frequently Asked Questions
 

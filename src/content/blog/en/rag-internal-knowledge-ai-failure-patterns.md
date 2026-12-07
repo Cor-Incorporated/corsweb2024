@@ -10,7 +10,7 @@ tags: ["RAG", "社内ナレッジ", "AI導入"]
 lang: "en"
 featured: false
 isDraft: false
-translationSourceHash: "f2a31a68ae6f6d1f830985f2139118b8946a054624a5113be6d95f876eeac97d"
+translationSourceHash: "03191c8e07d5b367fc4c2953012c95a68e351d12e581c6c436e7657051acdb86"
 translatedAt: "2026-10-23T06:16:43.606Z"
 translationModel: "gemini-3.8-flash"
 ---
@@ -23,7 +23,7 @@ At Cor.Inc., we believe that the first thing to look at when implementing RAG is
 >
 > - In the DX Trends 2025 report by IPA, issues regarding the understanding of benefits and risks, establishing governance rules and standards, and literacy gaps related to believing incorrect answers are highlighted as challenges Japanese enterprises face when utilizing generative AI.
 > - OWASP lists Overreliance as an LLM risk, pointing out that failing to critically assess LLM outputs affects decision-making and legal liability.
-> - On the Cor. website, local LLMs and secure AI are described as keeping confidential data from unnecessarily leaving the organization and designing AI operations based on data sensitivity tiers.
+> - Cor.'s website states that as a secure internal environment (such as local AI) that keeps data from leaving the company, it designs systems to prevent confidential data from being unnecessarily sent outside and to choose the right AI depending on confidentiality levels.
 
 ## Failure Reason 1: Internal Documents Are Outdated or Duplicated
 
@@ -43,7 +43,7 @@ Evaluating internal knowledge AI requires more than just assessing whether answe
 
 Instead of ending a PoC with "this seems usable," it is necessary to determine which tasks will be reduced by how many minutes, which inquiries will be cut by how many cases, and which departments will roll out to production before conducting validations.
 
-If you are looking to introduce internal document search or RAG but have concerns about document organization, permissions management, or evaluation metrics, you should begin with operational workflow design before selecting technologies. Cor.Inc. supports implementation, including local LLMs and secure AI.
+If you are looking to introduce internal document search or RAG but have concerns about document organization, permissions management, or evaluation metrics, you should begin with operational workflow design before selecting technologies. At Cor.Inc., as part of our in-house development support, we work alongside you through every step, including the construction of secure internal environments (such as local AI) that keep data strictly on-premises.
 
 ## Frequently Asked Questions
 

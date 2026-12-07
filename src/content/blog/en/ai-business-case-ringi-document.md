@@ -11,7 +11,7 @@ tags: ["稟議", "費用対効果", "AI導入"]
 lang: "en"
 featured: false
 isDraft: false
-translationSourceHash: "29ef0f3e93e446d17a788bbfeed88aa5253376a2e167d514062604997ae4a760"
+translationSourceHash: "7fd35fdce81f6ec0dfbb0dd3ac258d5d27ba885b7ffab2c834d2d7e1ce71f7cb"
 translatedAt: "2026-10-29T05:20:00.000Z"
 translationModel: "manual-i18n-sync"
 ---
@@ -25,7 +25,7 @@ The first edition of this article introduced the Grift estimation-support web ap
 
 The service page is [AI infrastructure and contract development](/services/ai-development/).
 
-Inquiries start from [contact](/contact?intent=contract-dev). That entrance is separate from a Grift trial (PoC).
+Inquiries start from [contact](/contact?intent=contract-dev). This is a different entry point from consultations regarding pilot adoptions of Grift.
 
 At Cor.Inc., we believe that approval request documents for AI adoption should not start with "Here is what AI can do." What should be written first is the operational challenge to solve, the scope, the expected impact, the risks, and the decision deadline. In internal explanations for AI adoption, it is also crucial to provide the rationale behind the costs and person-hours.
 
@@ -56,7 +56,7 @@ In estimation workflows, for example, it not only shortens preparation time, but
 
 The more eager a project lead is to get AI adoption approved, the less they want to write about risks. However, decision-makers are most likely to stop proposals where the risks are invisible. Information management, incorrect responses, permissions, logs, customer explanations, and internal training should be written down upfront.
 
-In an approval request for AI adoption, it is crucial not to hide risks, but to demonstrate how they will be managed. Cor.'s security policy also outlines an approach that combines confidentiality tiers, approved AI tools, minimal security logs, and an incident response structure in its operations. At Cor.Inc., we support everything from AI adoption assistance to the design of local LLMs and secure AI.
+In an approval request for AI adoption, it is crucial not to hide risks, but to demonstrate how they will be managed. Cor.'s security policy also outlines an approach that combines confidentiality tiers, approved AI tools, minimal security logs, and an incident response structure in its operations. At Cor.Inc., as in-house development support, we work alongside you from reviewing business processes through building a secure internal environment that does not send data outside (such as local AI).
 
 ## Frequently Asked Questions
 
