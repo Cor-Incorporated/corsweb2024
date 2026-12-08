@@ -1,11 +1,11 @@
 ---
-title: "Vocational School Core Data Migration: Managing and Handing Over the Data Infrastructure"
-description: "A case study of managing the data infrastructure for approximately 8 months under a prime contractor during a core data migration for a vocational school."
+title: "Core Data Migration for a Vocational School — Managing and Handing Over the Data Infrastructure"
+description: "A case study on a core data migration for a vocational school, where we were responsible for the data infrastructure for approximately 8 months under the development company serving as the prime contractor."
 category: "ai-contract"
 tags: ["Cloud Migration", "Core System", "PostgreSQL", "Data Migration"]
 publishedAt: 2026-07-02
 updatedAt: 2026-12-06
-summary: "As a secondary contractor, we managed the data infrastructure (database migration, design, and organization) for approximately 8 months during a vocational school's core data migration. Starting with an investigation that separated facts from hypotheses, we migrated the data to the cloud."
+summary: "As a second-tier subcontractor, we were responsible for the data infrastructure (database migration, design, and preparation) for approximately 8 months during a vocational school's core data migration. Beginning with an investigation that separated facts from hypotheses, we migrated the data to the cloud."
 securityNote: "Due to an NDA, identifying details such as client and system names have been abstracted in this case study."
 isDraft: false
 featured: false
@@ -17,7 +17,7 @@ translationModel: "gemini-3.8-flash"
 
 ## Challenges
 
-In a project that began with consultations on modernizing an academic affairs system and leveraging AI at a vocational school, years of data had accumulated across multiple SQL Server databases, FileMaker, and Excel macros. Foreign key constraints were not defined, and data consistency was maintained purely through operational logic on the application side. Cor. determined that simply copying this data over would risk failing to transfer years of tacit operational knowledge, potentially causing chaos for on-site staff.
+At a vocational school, a project began with a consultation on modernizing the academic affairs system and using AI. Years of data had accumulated across multiple SQL Server databases, FileMaker, Excel macros, and other sources. Foreign key constraints were not defined, and data integrity relied entirely on application-level operations. Cor. recognized that simply transferring this data carried the risk of losing years of tacit knowledge and causing confusion on the ground.
 
 ## Approach
 
@@ -33,6 +33,6 @@ Based on the structure uncovered during the investigation, we redesigned the sch
 
 ## Results
 
-Cor. was responsible for the data platform (database migration, design, and organization). By sorting facts from hypotheses before beginning design work, consistency that had previously relied on tacit knowledge was made visible. After completing approximately eight months of assigned work, we delivered Architecture Decision Records (ADR) along with a complete set of handover documentation. Another team developed an application on top of the database designed by Cor., which was released in its minimum configuration in September 2026.
+Cor. was responsible for the data infrastructure (database migration, design, and preparation). By sorting facts from hypotheses before starting the design, integrity that had previously relied on tacit knowledge was made visible. After approximately 8 months of work, Cor. delivered the decision records (ADRs) and a complete set of handover materials. Another team developed an application on the database designed by Cor. The application was released in a minimal configuration in September 2026.
 
-As the team responsible for the data platform (secondary contractor), Cor. migrated 30 tables and approximately 5.86 million rows with zero errors. The character encoding was converted to UTF-8, and 54 out of 73 foreign key constraints were restored. We consolidated data for approximately 7,000 students, about 4.5 million attendance records, and roughly 134,000 grade records, and also built a read-only lookup application that supports searches by multinational names.
+As the second-tier subcontractor responsible for the data infrastructure, Cor. migrated 30 tables and approximately 5.86 million rows with zero errors. We changed the character encoding to UTF-8 and restored 54 of 73 foreign key constraints. We consolidated data for approximately 7,000 students, along with about 4.5 million attendance records and about 134,000 grade records. We also built a read-only lookup application that supports searches by multinational names.

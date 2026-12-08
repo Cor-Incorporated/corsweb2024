@@ -5,7 +5,7 @@ category: "ai-contract"
 tags: ["Voice AI", "Multi-Agent", "RAG", "OSS", "Multilingual Support"]
 publishedAt: 2026-07-02
 updatedAt: 2026-10-23
-summary: "We developed a multilingual voice AI agent that supports reception at Fukuoka City's Engineer Cafe using a multi-agent architecture, and released it as OSS under the ISC License."
+summary: "We developed a multilingual voice AI agent with a multi-agent architecture to support the reception desk at Engineer Cafe in Fukuoka City, releasing it as open-source software under the ISC license."
 isDraft: false
 featured: true
 lang: "en"
@@ -20,7 +20,7 @@ Engineer Cafe in Fukuoka City welcomes a diverse range of visitors from both Jap
 
 ## Approach
 
-From the start, Cor. decided against an architecture that simply passes questions directly to a single LLM and returns the response. Instead, we designed a system where specialized agents are divided by role—such as general guidance, business hours, events, and conversation memory—coordinated by a routing agent. By avoiding an uncurated, end-to-end approach and establishing an architecture where each agent's decisions can be traced, we believed we could systematically build up both multilingual support and guidance accuracy. At the same time, with the aim of giving back to society the systems refined through real-world use, we decided to release the project as open-source software (OSS under the ISC license).
+From the start, Cor. decided against an architecture that simply passes questions directly to a single LLM and returns the response. Instead, we designed a system where specialized agents are divided by role—such as general guidance, business hours, events, and conversation memory—coordinated by a routing agent. By avoiding an uncurated, end-to-end approach and establishing an architecture where each agent's decisions can be traced, we believed we could systematically build up both multilingual support and guidance accuracy. In addition, with the intention of giving back to society mechanisms refined through real-world use, we established a policy to release the project as open-source software (ISC License).
 
 ## Implementation
 
@@ -32,4 +32,4 @@ The frontend was built with Next.js 15, providing a kiosk-style UI featuring a 3
 
 ## Results
 
-With Engineer Cafe Navigator, visitors can now ask about facility information, opening hours, and event details in multiple languages. The project scale stands at 182,368 lines of code, 1,506 commits, and 8 contributors (including official Engineer Cafe staff; actual Git metrics as of June 2026), with Cor. contributing 87.7% (actual Git metrics). By releasing it as open-source software, we established a structure where continuous improvements are made, including contributions from the community. Rather than stopping at simply creating a working prototype, implementing a production-grade architecture covering routing, retrieval, and evaluation has led to its current stable performance.
+Engineer Cafe Navigator allows visitors to ask about facility information, operating hours, and event schedules in multiple languages. The project scale stands at 182,368 lines of code, 1,506 commits, and 8 contributors (including official Engineer Cafe staff; actual Git metrics as of June 2026), with Cor. contributing 87.7% (actual Git metrics). By releasing it as open-source software, we established a structure where continuous improvements are made, including contributions from the community. Rather than stopping at simply creating a working prototype, implementing a production-grade architecture covering routing, retrieval, and evaluation has led to its current stable performance.

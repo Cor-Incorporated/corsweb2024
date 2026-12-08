@@ -358,6 +358,57 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
       .sort((a, b) => lower.indexOf(a) - lower.indexOf(b));
   };
 
+  // 文に出る柱の名前を、出現順の添字にする。大小は区別しない（pillarsInTextOrder と同じ）。
+  // ある柱の名前が別の柱の名前の部分文字列なら、長い名前を先に消してから短い名前を探す。
+  const pillarIndexesInText = (text: string, names: string[]): number[] => {
+    const lowerNames = names.map((name) => name.toLowerCase());
+    const isSubstring = lowerNames.some((name, index) =>
+      lowerNames.some(
+        (other, otherIndex) => otherIndex !== index && name.length > 0 && other.includes(name),
+      ),
+    );
+    if (!isSubstring) {
+      return pillarsInTextOrder(text, lowerNames).map((name) => lowerNames.indexOf(name));
+    }
+    const longestFirst = lowerNames
+      .map((name, index) => ({ name, index }))
+      .sort((a, b) => b.name.length - a.name.length || a.index - b.index);
+    const found = longestFirst.reduce<{ masked: string; hits: { index: number; at: number }[] }>(
+      (state, { name, index }) => {
+        if (name.length === 0) return state;
+        const at = state.masked.indexOf(name);
+        if (at < 0) return state;
+        return {
+          masked: state.masked.split(name).join('\u0000'.repeat(name.length)),
+          hits: [...state.hits, { index, at }],
+        };
+      },
+      { masked: text.toLowerCase(), hits: [] },
+    );
+    return [...found.hits].sort((a, b) => a.at - b.at).map((hit) => hit.index);
+  };
+
+  const pillarWording = (locale: Locale) => {
+    const t = getTranslations(locale);
+    const businessLabels = {
+      en: 'Business',
+      zh: '业务内容',
+      ko: '사업 내용',
+      es: 'Actividad',
+    } as const;
+    const businessLabel = locale === 'ja' ? '事業内容' : businessLabels[locale];
+    return {
+      'faq.questions[0].answer': t.faq.questions[0].answer,
+      'meta.company.description': t.meta.company.description,
+      'meta.home.description': t.meta.home.description,
+      'meta.home.ogDescription': t.meta.home.ogDescription,
+      'meta.about.description': t.meta.about.description,
+      'companyPage.profile.business.value':
+        t.companyPage.profile.find(({ label }) => label === businessLabel)?.value ?? '',
+      'companyPage.lead': t.companyPage.lead,
+    };
+  };
+
   // 実績（src/content/cases/ja/*.md の category）と柱（companyPage.business の添字）の対応。
   const CASE_CATEGORY_PILLAR: Record<string, number> = {
     grift: 0,
@@ -391,33 +442,17 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
   };
 
   it.each(LOCALES)('locale %s uses the expected wording in the FAQ, meta and company profile', (locale) => {
-    const t = getTranslations(locale);
-    const names = pillarNames(locale).map((name) => name.toLowerCase());
-    const businessLabels = {
-      en: 'Business',
-      zh: '业务内容',
-      ko: '사업 내용',
-      es: 'Actividad',
-    };
-    const texts = {
-      'faq.questions[0].answer': t.faq.questions[0].answer,
-      'meta.company.description': t.meta.company.description,
-      'meta.home.description': t.meta.home.description,
-      'meta.home.ogDescription': t.meta.home.ogDescription,
-      'meta.about.description': t.meta.about.description,
-      'companyPage.profile.business.value': locale === 'ja'
-        ? t.companyPage.profile.find(({ label }) => label === '事業内容')?.value ?? ''
-        : t.companyPage.profile.find(({ label }) => label === businessLabels[locale])?.value ?? '',
-      'companyPage.lead': t.companyPage.lead,
-    };
+    const texts = pillarWording(locale);
+    const jaTexts = pillarWording('ja');
     for (const [key, text] of Object.entries(texts)) {
       if (locale === 'ja') {
         expect(text, `${locale} ${key}`).toEqual(japaneseCopy[key]);
       } else {
-        const mentioned = pillarsInTextOrder(text, names);
-        // 出てくる柱の名前だけを見る。正本の並びの部分列なら通り、出てこない名前は許す。
-        const expected = names.filter((name) => mentioned.includes(name));
-        expect(mentioned, `${locale} ${key}`).toEqual(expected);
+        // 同じ key について、en の文に出る柱の添字の並びが ja の並びと一致する。
+        // 名前の出ない key（meta を含む）は、ja も en も空の並びで一致する。
+        expect(pillarIndexesInText(text, pillarNames(locale)), `${locale} ${key}`).toEqual(
+          pillarIndexesInText(jaTexts[key], pillarNames('ja')),
+        );
       }
     }
   });
