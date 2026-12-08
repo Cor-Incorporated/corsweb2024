@@ -37,4 +37,4 @@ Based on what was organized in the pre-study and assessment, we decide which ope
 
 ## Deliverables
 
-At the end of the period of up to three months, your first operation runs in production and your in-house owners can keep operating and improving it. To extend to other departments or operations, we move on to company-wide rollout and expansion (quoted individually based on requirements). Cor. keeps validating local AI and applies that accumulated experience to production builds as well. The fee is from JPY 3,700,000 (excluding tax), for a period of up to three months.
+At the end of the period of up to three months, your first operation runs in production and your in-house owners can keep operating and improving it. To extend to other departments or operations, we move on to company-wide rollout and expansion (quoted individually based on requirements). Cor. keeps validating local AI and applies that accumulated experience to production builds as well. Fee: From ¥3.7M (excl. tax, up to 3 months).
