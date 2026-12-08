@@ -68,7 +68,7 @@ ${serviceLines}
 - [ニュース](${site}/news/)
 - [ブログ](${site}/blog/)
 - [業種別の相談](${site}${consultation})
-- English: ${site}/en/ ・ 中文: ${site}/zh/ ・ 한국어: ${site}/ko/ ・ Español: ${site}/es/
+- English: ${site}/en/
 
 ## 関連サイト・一次情報
 

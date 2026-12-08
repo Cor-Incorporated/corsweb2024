@@ -40,7 +40,6 @@ describe('localizeEntries', () => {
     entry('ja/alpha', 'ja', 'アルファ'),
     entry('ja/beta', 'ja', 'ベータ'),
     entry('en/alpha', 'en', 'Alpha'),
-    entry('zh/beta', 'zh', '贝塔'),
   ];
 
   it('returns only the ja entries for locale ja', () => {
@@ -52,13 +51,14 @@ describe('localizeEntries', () => {
   });
 
   it('falls back to ja for every untranslated entry', () => {
-    // ko の翻訳は1件も無い → 全件 ja のまま。件数が減らないことが URL パリティの前提。
-    expect(localizeEntries(all, 'ko').map((e) => e.slug)).toEqual(['ja/alpha', 'ja/beta']);
+    // en の翻訳が1件も無い → 全件 ja のまま。件数が減らないことが URL パリティの前提。
+    const withoutEn = all.filter((e) => !e.slug.startsWith('en/'));
+    expect(localizeEntries(withoutEn, 'en').map((e) => e.slug)).toEqual(['ja/alpha', 'ja/beta']);
   });
 
   it('never borrows a translation from a different locale', () => {
-    // zh 版 beta が存在しても en の一覧に混ざってはいけない。
-    const titles = localizeEntries(all, 'en').map((e) => e.data.title);
+    // 公開しなくなった言語（zh）の beta が残っていても en の一覧に混ざってはいけない。
+    const titles = localizeEntries([...all, entry('zh/beta', 'zh', '贝塔')], 'en').map((e) => e.data.title);
     expect(titles).not.toContain('贝塔');
   });
 

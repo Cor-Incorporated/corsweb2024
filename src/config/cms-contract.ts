@@ -554,7 +554,7 @@ export const cmsCollections: readonly CmsCollection[] = [
     label: 'ブログ',
     labelSingular: 'ブログ記事',
     description:
-      '日本語の記事だけを編集します。英語・中国語・韓国語・スペイン語は、翻訳 CI（#339 のマージ後）がレビューに送った PR に自動で追加します。',
+      '日本語の記事だけを編集します。英語は、翻訳 CI（#339 のマージ後）がレビューに送った PR に自動で追加します。',
     icon: 'article',
     folder: 'src/content/blog/ja',
     previewPath: '/blog/{{slug}}/',

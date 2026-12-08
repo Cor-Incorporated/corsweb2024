@@ -3,9 +3,6 @@ import { expect, test } from '@playwright/test';
 const publishedAnchors = {
   ja: '阿部寛のホームページに挑み続けたらすごいhpができた話',
   en: 'how-constantly-taking-on-hiroshi-abes-homepage-led-to-an-incredible-website',
-  zh: '不断挑战阿部宽的个人主页最终打造出一个惊人网站的故事',
-  ko: '아베-히로시의-홈페이지에-끊임없이-도전했더니-엄청난-홈페이지가-완성된-이야기',
-  es: 'la-historia-de-cómo-creé-un-sitio-web-increíble-tras-desafiar-continuamente-la-página-web-de-hiroshi-abe',
 };
 
 for (const [locale, anchor] of Object.entries(publishedAnchors)) {

@@ -12,9 +12,6 @@ import {
 } from '../i18n';
 import jaJson from '../../i18n/locales/ja.json';
 import enJson from '../../i18n/locales/en.json';
-import zhJson from '../../i18n/locales/zh.json';
-import koJson from '../../i18n/locales/ko.json';
-import esJson from '../../i18n/locales/es.json';
 
 const makeUrl = (pathname: string): URL => new URL(`https://example.com${pathname}`);
 
@@ -30,9 +27,6 @@ describe('getCurrentLocale', () => {
 
   it.each([
     ['/en', 'en'],
-    ['/zh', 'zh'],
-    ['/ko', 'ko'],
-    ['/es', 'es'],
   ] as const)('detects bare prefix %s as %s', (pathname, expected) => {
     expect(getCurrentLocale(makeUrl(pathname))).toBe(expected);
   });
@@ -40,11 +34,14 @@ describe('getCurrentLocale', () => {
   it.each([
     ['/en/', 'en'],
     ['/en/blog', 'en'],
-    ['/zh/about', 'zh'],
-    ['/ko/contact', 'ko'],
-    ['/es/blog/post', 'es'],
   ] as const)('detects prefixed sub-path %s as %s', (pathname, expected) => {
     expect(getCurrentLocale(makeUrl(pathname))).toBe(expected);
+  });
+
+  it('treats the retired /zh, /ko and /es prefixes as "ja" (those languages are no longer published)', () => {
+    expect(getCurrentLocale(makeUrl('/zh'))).toBe('ja');
+    expect(getCurrentLocale(makeUrl('/ko/contact'))).toBe('ja');
+    expect(getCurrentLocale(makeUrl('/es/blog/post'))).toBe('ja');
   });
 
   it('treats a false prefix like /english as "ja" (word boundary required)', () => {
@@ -69,22 +66,17 @@ describe('getLocalizedUrl', () => {
 
   it.each([
     ['/about', 'en', '/en/about'],
-    ['/blog/post', 'zh', '/zh/blog/post'],
-    ['/contact', 'ko', '/ko/contact'],
-    ['/services', 'es', '/es/services'],
+    ['/blog/post', 'en', '/en/blog/post'],
   ] as const)('prefixes %s for locale %s', (path, locale, expected) => {
     expect(getLocalizedUrl(path, locale)).toBe(expected);
   });
 
   it('maps root "/" to the bare locale prefix (no trailing slash)', () => {
     expect(getLocalizedUrl('/', 'en')).toBe('/en');
-    expect(getLocalizedUrl('/', 'zh')).toBe('/zh');
-    expect(getLocalizedUrl('/', 'ko')).toBe('/ko');
-    expect(getLocalizedUrl('/', 'es')).toBe('/es');
   });
 
   it('round-trips with getCurrentLocale for root and non-root paths', () => {
-    for (const locale of ['en', 'zh', 'ko', 'es'] as const) {
+    for (const locale of ['en'] as const) {
       for (const path of ['/', '/blog']) {
         const localized = getLocalizedUrl(path, locale);
         expect(getCurrentLocale(makeUrl(localized))).toBe(locale);
@@ -94,18 +86,15 @@ describe('getLocalizedUrl', () => {
 });
 
 describe('getOtherLocale', () => {
-  it('cycles through the locale order ja -> en -> zh -> ko -> es -> ja', () => {
+  it('cycles through the locale order ja -> en -> ja', () => {
     expect(getOtherLocale('ja')).toBe('en');
-    expect(getOtherLocale('en')).toBe('zh');
-    expect(getOtherLocale('zh')).toBe('ko');
-    expect(getOtherLocale('ko')).toBe('es');
-    expect(getOtherLocale('es')).toBe('ja');
+    expect(getOtherLocale('en')).toBe('ja');
   });
 
   it('visits every locale exactly once over a full cycle', () => {
     const visited: Locale[] = [];
     let current: Locale = 'ja';
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < LOCALES.length; i++) {
       current = getOtherLocale(current);
       visited.push(current);
     }
@@ -146,7 +135,7 @@ describe('emphasizeKyousou', () => {
   });
 });
 
-const LOCALES: Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: Locale[] = ['ja', 'en'];
 
 describe('getTranslations / getJaTranslations', () => {
   it.each(LOCALES)('returns a non-empty object for locale %s', (locale) => {
@@ -156,7 +145,7 @@ describe('getTranslations / getJaTranslations', () => {
     expect(Object.keys(t).length).toBeGreaterThan(0);
   });
 
-  it('returns identical top-level keys across all five locales', () => {
+  it('returns identical top-level keys across both locales', () => {
     const reference = Object.keys(getTranslations('ja')).sort();
     for (const locale of LOCALES) {
       expect(Object.keys(getTranslations(locale)).sort()).toEqual(reference);
@@ -169,13 +158,10 @@ describe('getTranslations / getJaTranslations', () => {
 
   it('wires each locale to its own JSON module (no cross-wiring)', () => {
     // Assert identity against the directly-imported JSON so that a mistake like
-    // returning en for zh/ko in the translations map is caught. Object identity
+    // returning ja for en in the translations map is caught. Object identity
     // (toBe) fails if a locale is pointed at the wrong module.
     expect(getTranslations('ja')).toBe(jaJson);
     expect(getTranslations('en')).toBe(enJson);
-    expect(getTranslations('zh')).toBe(zhJson);
-    expect(getTranslations('ko')).toBe(koJson);
-    expect(getTranslations('es')).toBe(esJson);
     expect(getJaTranslations()).toBe(jaJson);
   });
 });
@@ -231,34 +217,6 @@ function arrayLengths(locale: Locale): Map<string, number> {
 }
 
 describe('locale JSON key-structure consistency (regression guard M-2)', () => {
-  // Compare the translated locales AGAINST en as the reference. en itself is
-  // excluded to avoid an en-vs-en self-comparison tautology.
-  const TRANSLATED: Locale[] = ['zh', 'ko', 'es'];
-
-  it.each(TRANSLATED)(
-    'locale %s has the exact same index-aware key set as en',
-    (locale) => {
-      const en = keySet('en');
-      const target = keySet(locale);
-      const missing = [...en].filter((k) => !target.has(k));
-      const extra = [...target].filter((k) => !en.has(k));
-      expect(missing).toEqual([]);
-      expect(extra).toEqual([]);
-    },
-  );
-
-  it.each(TRANSLATED)(
-    'locale %s has the same array lengths as en at every path',
-    (locale) => {
-      const en = arrayLengths('en');
-      const target = arrayLengths(locale);
-      expect([...target.keys()].sort()).toEqual([...en.keys()].sort());
-      for (const [path, length] of en) {
-        expect(target.get(path)).toBe(length);
-      }
-    },
-  );
-
   it('has no index-aware key that en carries but ja lacks', () => {
     const en = keySet('en');
     const ja = keySet('ja');
@@ -468,9 +426,6 @@ describe('industry pages share one support heading and intro, and the 伴走 wor
   const BANSO_WORDING: Record<Locale, string> = {
     ja: '伴走します。',
     en: 'walks with you',
-    zh: '陪伴你',
-    ko: '함께 달립니다',
-    es: 'te acompaña',
   };
 
   it.each(LOCALES)('locale %s uses the same support.eyebrow, title and intro on every industry page', (locale) => {
@@ -504,15 +459,12 @@ describe('industry pages share one support heading and intro, and the 伴走 wor
 });
 
 // ADR-0022 の改訂（2026-10-26）: Grift の対象は「人材紹介会社・SES の営業」と「自社開発企業の採用担当」。
-// Grift の対象を書く文は、5 言語とも採用担当を含める。Grift の利用規範（grift-cli の docs/norms.md）は
+// Grift の対象を書く文は、2 言語とも採用担当を含める。Grift の利用規範（grift-cli の docs/norms.md）は
 // 順位・合否を出す利用を非準拠にしているので、ja の文に「合否」「選考」を書かない。
 describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () => {
   const IN_HOUSE_HIRING: Record<Locale, string> = {
     ja: '自社開発企業',
     en: 'build their own software',
-    zh: '自主开发软件',
-    ko: '자체 개발 기업',
-    es: 'desarrollan su propio software',
   };
   const griftAudienceTexts = (locale: Locale) => {
     const t = getTranslations(locale);
@@ -548,7 +500,7 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   });
 
   it.each(LOCALES)('locale %s labels the Grift entry for both placing and hiring', (locale) => {
-    const marker: Record<Locale, string> = { ja: '紹介や採用', en: 'place or hire', zh: '介绍或招聘', ko: '소개나 채용', es: 'presentan o contratan' };
+    const marker: Record<Locale, string> = { ja: '紹介や採用', en: 'place or hire' };
     const audience = getTranslations(locale).finalCta.items[2].audience;
     expect(audience, `${locale} finalCta.items[2].audience`).toContain(marker[locale]);
   });
@@ -561,18 +513,15 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   });
 });
 
-// 法人番号と適格請求書発行事業者の登録番号は、会社概要の同じ表に 5 言語とも同じ値で載せる。
+// 法人番号と適格請求書発行事業者の登録番号は、会社概要の同じ表に 2 言語とも同じ値で載せる。
 // 値は 1 か所ずつ。片方の locale だけ直すと、どの locale の・期待の値と実際の値が違うかで落ちる。
 describe('company profile lists the corporate number and the qualified invoice issuer registration number', () => {
   const CORPORATE_NUMBER = '6290001104162';
   const INVOICE_REGISTRATION_NUMBER = 'T6290001104162';
-  // 足す位置の目印にする「事業内容」の項目名。5 言語とも今の label をそのまま使う。
+  // 足す位置の目印にする「事業内容」の項目名。2 言語とも今の label をそのまま使う。
   const BUSINESS_LABEL: Record<Locale, string> = {
     ja: '事業内容',
     en: 'Business',
-    zh: '业务内容',
-    ko: '사업 내용',
-    es: 'Actividad',
   };
 
   it.each(LOCALES)('locale %s places both company IDs once, after the business item', (locale) => {

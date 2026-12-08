@@ -444,21 +444,22 @@ describe(
       Array.from({ length: 8 }, (_, i) => [`src/content/blog/en/p${i}.md`, article(`P${i}`)])
     );
 
-    it('削除は翻訳ファイル数 × 25%（最低 4 件）まで: 8 件中 4 件は適用、5 件は拒否', async () => {
+    it('削除は翻訳ファイル数 × 25%（最低 1 件）まで: 8 件中 2 件は適用、3 件は拒否', async () => {
       const remove = (n) => async (repo) => {
         for (let i = 0; i < n; i += 1)
           await unlink(path.join(repo, `src/content/blog/en/p${i}.md`));
       };
-      const four = runVerify(await craftPatch(remove(4), EIGHT));
-      expect(four.code, four.output).toBe(0);
-      expect(four.staged).toHaveLength(4);
+      // 翻訳先は en だけ: 上限 = max(8 × 25% = 2, MIN_DELETE_ALLOWANCE 1) = 2 件
+      const two = runVerify(await craftPatch(remove(2), EIGHT));
+      expect(two.code, two.output).toBe(0);
+      expect(two.staged).toHaveLength(2);
       await removeTempDir(tmp);
-      const five = runVerify(await craftPatch(remove(5), EIGHT));
-      expect(five.code, five.output).toBe(1);
-      expect(five.output).toContain(
-        '削除が多すぎるため適用しません（5 件 / 翻訳 8 件、上限 4 件）'
+      const three = runVerify(await craftPatch(remove(3), EIGHT));
+      expect(three.code, three.output).toBe(1);
+      expect(three.output).toContain(
+        '削除が多すぎるため適用しません（3 件 / 翻訳 8 件、上限 2 件）'
       );
-      expect(five.staged).toEqual([]);
+      expect(three.staged).toEqual([]);
     });
   }
 );

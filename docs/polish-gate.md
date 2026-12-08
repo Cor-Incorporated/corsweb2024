@@ -77,5 +77,5 @@ npm run polish -- learn --file src/content/blog/ja/<slug>.md --approved --note '
 ## やらないこと
 
 - 公開サイトの原稿を、この手順の説明のために追加しない
-- en / zh / ko / es を手で直さない
+- en を手で直さない
 - CMS の画面に、推敲ボタンを足さない（ADR-0018 の第 1 段階では、管理画面に AI を入れない）

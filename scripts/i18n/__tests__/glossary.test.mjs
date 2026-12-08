@@ -19,13 +19,10 @@ import {
 import { expandTokens, protect, restore } from '../markdown.mjs';
 
 describe('ORGANIZATION_NAMES（ADR-0007 の正式表記）', () => {
-  it('ja / zh は Cor.株式会社、ko は Cor.주식회사、en / es は Cor.Inc.', () => {
+  it('ja は Cor.株式会社、en は Cor.Inc.', () => {
     expect(ORGANIZATION_NAMES).toEqual({
       ja: 'Cor.株式会社',
-      zh: 'Cor.株式会社',
-      ko: 'Cor.주식회사',
       en: 'Cor.Inc.',
-      es: 'Cor.Inc.',
     });
     expect(() => organizationName('fr')).toThrow(/未定義/);
   });
@@ -79,16 +76,13 @@ describe('protect / restore: 社名はトークン ⟦N…⟧ にし、翻訳先
     expect(restore(text, store, 'en')).toBe(
       '## 導入はCor.Inc.へ\n\n[Cor.Inc.公式サイト](https://cor-jp.com) と `Cor.株式会社` と https://www.youtube.com/@Cor.Incorporated'
     );
-    expect(expandTokens(text, store, 'ko')).toContain('## 導入はCor.주식회사へ');
+    expect(expandTokens(text, store, 'ja')).toContain('## 導入はCor.株式会社へ');
   });
 });
 
 describe('normalizeOrganizationNames（モデルが書いた表記ゆれをそろえる）', () => {
   it.each([
     ['en', 'Contact Cor. Inc. today.', 'Contact Cor.Inc. today.'],
-    ['es', 'Contacte a Cor., Inc.', 'Contacte a Cor.Inc.'],
-    ['zh', '联系 Cor. Inc.', '联系 Cor.株式会社'],
-    ['ko', 'Cor. 주식회사로 문의', 'Cor.주식회사로 문의'],
     ['en', 'Cor.Inc. stays', 'Cor.Inc. stays'],
   ])('%s: %s', (lang, text, expected) => {
     expect(normalizeOrganizationNames(text, lang)).toBe(expected);
@@ -102,13 +96,10 @@ describe('normalizeOrganizationNames（モデルが書いた表記ゆれをそ�
 });
 
 describe('FOUNDER_NAMES（代表の氏名の正式表記。正本は src/config/author.ts）', () => {
-  it('ja / zh は 寺田 康佑、ko は 데라다 코스케、en / es は Kousuke Terada', () => {
+  it('ja は 寺田 康佑、en は Kousuke Terada', () => {
     expect(FOUNDER_NAMES).toEqual({
       ja: '寺田 康佑',
-      zh: '寺田 康佑',
-      ko: '데라다 코스케',
       en: 'Kousuke Terada',
-      es: 'Kousuke Terada',
     });
     expect(() => founderName('fr')).toThrow(/未定義/);
   });
@@ -155,27 +146,18 @@ describe('protect / restore: 代表の氏名はトークン ⟦F…⟧ にし、
     expect(restore(text, store, 'en')).toBe(
       '## Kousuke Teradaのプロフィール\n\n[Kousuke Teradaの記事](https://note.com/cor_instrument) と `寺田康佑`'
     );
-    expect(expandTokens(text, store, 'ko')).toContain('## 데라다 코스케のプロフィール');
-    expect(expandTokens(text, store, 'zh')).toContain('## 寺田 康佑のプロフィール');
+    expect(expandTokens(text, store, 'ja')).toContain('## 寺田 康佑のプロフィール');
   });
 });
 
-describe('normalizeFounderNames（モデルが書いた表記ゆれを、同じ文字の種類の正式表記にそろえる）', () => {
+describe('normalizeFounderNames（モデルが書いた表記ゆれを、en の正式表記にそろえる）', () => {
   it.each([
     ['en', 'Kosuke Terada founded it.', 'Kousuke Terada founded it.'],
-    ['es', 'Kōsuke Terada fundó', 'Kousuke Terada fundó'],
     ['en', 'Terada Kousuke', 'Kousuke Terada'],
     ['en', 'Terada, Kosuke', 'Kousuke Terada'],
     ['en', 'Kousuke Terada stays', 'Kousuke Terada stays'],
-    ['ko', '테라다 코스케는', '데라다 코스케는'],
-    ['ko', '데라다코스케', '데라다 코스케'],
-    ['ko', '테라다 코우스케', '데라다 코스케'],
     // 前にローマ字の名前がある「姓, 名」は書き換えない（2 人の名前が混ざる）。後ろの「名 姓」だけをそろえる
     ['en', 'Nagisa Terada, Kosuke Terada', 'Nagisa Terada, Kousuke Terada'],
-    ['zh', '寺田康佑', '寺田 康佑'],
-    // ローマ字はローマ字のまま正式表記へ（ko / zh の訳でも、文字の種類をまたいで書き換えない）
-    ['ko', 'Kosuke Terada', 'Kousuke Terada'],
-    ['zh', 'Kosuke Terada', 'Kousuke Terada'],
   ])('%s: %s', (lang, text, expected) => {
     expect(normalizeFounderNames(text, lang)).toBe(expected);
   });

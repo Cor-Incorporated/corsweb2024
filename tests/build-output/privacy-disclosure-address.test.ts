@@ -6,7 +6,7 @@ import { expect, it } from 'vitest';
 const dist = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
 const address = 'company@cor-jp.com';
 
-it.each(['', 'en', 'zh', 'ko', 'es'])('%s 開示窓口をメール復号スクリプトなしでも読める', (locale) => {
+it.each(['', 'en'])('%s 開示窓口をメール復号スクリプトなしでも読める', (locale) => {
   const html = readFileSync(path.join(dist, locale, 'privacy/index.html'), 'utf8');
   const document = new JSDOM(html).window.document;
   const fallback = Array.from(document.querySelectorAll('main table td noscript'))

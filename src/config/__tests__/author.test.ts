@@ -9,7 +9,7 @@ import type { Locale } from '../../utils/i18n';
 import { buildOrganizationJsonLd } from '../../utils/structured-data';
 import { authorBio, authorProfileUrl, buildPersonJsonLd, findAuthor, KOUSUKE_TERADA } from '../author';
 
-const LOCALES: Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: Locale[] = ['ja', 'en'];
 
 describe('findAuthor', () => {
   it.each(['Terisuke', 'terisuke', ' TERISUKE '])('resolves the frontmatter handle %j', (handle) => {

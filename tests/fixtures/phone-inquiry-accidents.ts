@@ -1,6 +1,7 @@
 // #323 背景 1 の事故入力: PR #324（commit ad40cd6）が削除した、電話での受付・連絡を案内する実際の文言。
 // 句レベルの判定（PHONE_INQUIRY_PHRASE_PATTERNS）がこれらを必ず拾うことを、ユニットテストと dist の
 // 注入テストの両方で固定する。現行の文言ではない（現行サイトに戻ってはならない入力）。
+import type { RetiredLocale } from '../../src/config/contact-guards';
 import type { Locale } from '../../src/utils/i18n';
 
 type PhoneInquiryAccident = {
@@ -34,4 +35,4 @@ export const PHONE_INQUIRY_ACCIDENTS = {
       'Las reclamaciones y consultas relativas al tratamiento de información personal también se atienden a través de Cloudia (chat con IA) o por teléfono en nuestra página de contacto.',
     calendarNote: '* Si no encuentra un horario adecuado, contáctenos por teléfono.',
   },
-} as const satisfies Record<Locale, PhoneInquiryAccident>;
+} as const satisfies Record<Locale | RetiredLocale, PhoneInquiryAccident>;

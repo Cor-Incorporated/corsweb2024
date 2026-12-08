@@ -1,6 +1,6 @@
 name: Translate content (i18n)
 
-# ja（src/content/<collection>/ja/*.md）を正本に、en/zh/ko/es を Gemini で差分翻訳する。
+# ja（src/content/<collection>/ja/*.md）を正本に、en を Gemini で差分翻訳する。
 # 設計: docs/adr/ADR-0019-i18n-auto-translation.md / 運用: docs/i18n-translation.md
 #
 # ■ 信頼境界（書き込みトークンと、信頼しないコードを同じジョブに置かない）
@@ -20,7 +20,7 @@ name: Translate content (i18n)
 #   translate は GEMINI_API_KEY があり、同一リポジトリの PR で、head が develop / main / master でなく、
 #   翻訳コミット（github-actions[bot] の push）の実行でないときだけ、PR で変更された記事を `--write --since <base>` で処理する（1 回あたり I18N_MAX_ITEMS=500 件まで。
 #   2026-10-23 に全記事を推敲したとき、20 件の上限で PR ごとの翻訳が止まり、手作業のバックフィルが要った。
-#   代表の依頼で、全記事（今は 31 本 × 4 言語 = 124 件）を 1 回で訳せるようバックフィルと同じ値にした）。
+#   代表の依頼で、全記事（今は ja 41 本・en の訳 40 本）を 1 回で訳せるようバックフィルと同じ値にした）。
 #   i18n-check は translate / push の後に走る。push した場合は新しい HEAD 側の実行に検査を委ねて成功で終える。
 #   push に使うトークン:
 #     - 既定: GITHUB_TOKEN。GITHUB_TOKEN による PR 更新で作られる pull_request の実行は「承認待ち」になる
@@ -56,7 +56,7 @@ on:
         type: string
         default: ''
       langs:
-        description: '対象言語（en,zh,ko,es をカンマ区切り。空 = 全部）'
+        description: '対象言語（en をカンマ区切り。空 = 全部。今は en だけ）'
         type: string
         default: ''
       only:
@@ -86,13 +86,13 @@ env:
   # 翻訳が変更してよいパス（push ジョブがパッチを適用する前に照合する）。
   # scripts/i18n/config.mjs の COLLECTIONS / TARGET_LANGS と plan.mjs の SLUG_RE から機械的に決まる値で、
   # scripts/i18n/__tests__/workflow-link.test.mjs が両者の一致を検査する。
-  ALLOWED_CHANGE_RE: '^src/content/(blog|cases|news)/(en|zh|ko|es)/[A-Za-z0-9][A-Za-z0-9._-]*\.md$'
+  ALLOWED_CHANGE_RE: '^src/content/(blog|cases|news)/(en)/[A-Za-z0-9][A-Za-z0-9._-]*\.md$'
   PATCH_ARTIFACT: i18n-translation-patch
   MAX_PATCH_BYTES: '5000000'
-  # push ジョブで 1 回に削除してよい翻訳ファイルの上限: 翻訳ファイル数 × 25%（最低 4 件 = 記事 1 本分）。
+  # push ジョブで 1 回に削除してよい翻訳ファイルの上限: 翻訳ファイル数 × 25%（最低 1 件 = 記事 1 本分）。
   # scripts/i18n の I18N_MAX_PRUNE_RATIO の既定値と対象言語数と同じ値（workflow-link.test.mjs が照合する）。
   MAX_DELETE_PERCENT: '25'
-  MIN_DELETE_ALLOWANCE: '4'
+  MIN_DELETE_ALLOWANCE: '1'
 
 jobs:
   translate:

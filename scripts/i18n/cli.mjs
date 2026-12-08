@@ -24,7 +24,7 @@ export const USAGE = `使い方: node scripts/i18n/translate-content.mjs [モー
 
 オプション
   --collections blog,cases,news   対象コレクション（既定: 全部）
-  --langs en,zh,ko,es             対象言語（既定: 全部）
+  --langs en                      対象言語（既定: 全部）
   --only <slug>[,<collection>/<slug>...]  対象記事を絞る
   --since <git-ref>               <git-ref>...HEAD で変更された記事だけに絞る（PR 用。--only と併用不可）
   --retranslate-untracked         --write で untracked も再翻訳する（既定は触らない）

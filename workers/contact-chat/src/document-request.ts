@@ -115,7 +115,7 @@ export function decideDocumentNotice(
   return createdAt >= releasedAt ? 'send' : 'hold';
 }
 
-/** 担当の返信の言語。ja は日本語、それ以外は英語。zh / ko / es で母語の返信は約束しない。 */
+/** 担当の返信の言語。ja は日本語、それ以外は英語。 */
 export function documentReplyLanguage(locale: string): '日本語' | 'English' {
   return locale === '' || locale === 'ja' ? '日本語' : 'English';
 }

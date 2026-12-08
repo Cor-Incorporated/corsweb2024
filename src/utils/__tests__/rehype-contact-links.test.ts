@@ -35,9 +35,9 @@ const parse = (href: string) => {
 describe('contactLinkContextOf: content の file の path から、言語と source', () => {
   it.each([
     ['/repo/src/content/blog/ja/some-post.md', { locale: 'ja', source: 'blog/some-post' }],
-    ['/repo/src/content/blog/es/some-post.md', { locale: 'es', source: 'blog/some-post' }],
-    ['/repo/src/content/cases/zh/grift.md', { locale: 'zh', source: 'works/grift' }],
-    ['/repo/src/content/news/ko/2026-11-01-note.mdx', { locale: 'ko', source: 'news/2026-11-01-note' }],
+    ['/repo/src/content/blog/en/some-post.md', { locale: 'en', source: 'blog/some-post' }],
+    ['/repo/src/content/cases/en/grift.md', { locale: 'en', source: 'works/grift' }],
+    ['/repo/src/content/news/en/2026-11-01-note.mdx', { locale: 'en', source: 'news/2026-11-01-note' }],
   ])('%s', (filePath, expected) => {
     expect(contactLinkContextOf(filePath)).toEqual(expected);
   });
@@ -46,6 +46,7 @@ describe('contactLinkContextOf: content の file の path から、言語と sou
     ['src/content の外', '/repo/src/pages/about.md'],
     ['知らない collection', '/repo/src/content/drafts/ja/x.md'],
     ['知らない言語', '/repo/src/content/blog/fr/x.md'],
+    ['公開をやめた言語（zh）', '/repo/src/content/blog/zh/x.md'],
     ['path が無い', undefined],
   ])('%s は null（書き換えない）', (_label, filePath) => {
     expect(contactLinkContextOf(filePath)).toBeNull();
@@ -58,7 +59,6 @@ describe('rewriteContactHref: 同じ site の問い合わせページだけを�
     '/contact/',
     '/contact/index.html',
     '/en/contact',
-    '/zh/contact/',
     'https://cor-jp.com/contact',
     '/contact#form',
   ])('%s → 記事と同じ言語の業種一覧', (href) => {
@@ -79,7 +79,7 @@ describe('rewriteContactHref: 同じ site の問い合わせページだけを�
 
   it('言語はその記事の file の言語（ja の記事は ja、訳の記事はその言語）', () => {
     expect(rewriteContactHref('/contact', { locale: 'ja', source: 'blog/x' })).toBe('/contact/chat/?source=blog%2Fx&locale=ja');
-    expect(rewriteContactHref('/contact', { locale: 'ko', source: 'blog/x' })).toBe('/contact/chat/?source=blog%2Fx&locale=ko');
+    expect(rewriteContactHref('/contact', { locale: 'en', source: 'blog/x' })).toBe('/contact/chat/?source=blog%2Fx&locale=en');
   });
 
   it.each([
@@ -145,14 +145,14 @@ describe('rehypeContactLinks: file の path で言語を決める', () => {
 
   it('訳の記事は、その言語で書き換える', () => {
     const node = tree();
-    rehypeContactLinks()(node, { path: '/repo/src/content/blog/zh/some-post.md' });
-    expect(hrefOf(node)).toBe('/contact/chat/?source=blog%2Fsome-post&locale=zh');
+    rehypeContactLinks()(node, { path: '/repo/src/content/blog/en/some-post.md' });
+    expect(hrefOf(node)).toBe('/contact/chat/?source=blog%2Fsome-post&locale=en');
   });
 
   it('path が history にしか無くても読む', () => {
     const node = tree();
-    rehypeContactLinks()(node, { history: ['/repo/src/content/blog/es/some-post.md'] });
-    expect(hrefOf(node)).toBe('/contact/chat/?source=blog%2Fsome-post&locale=es');
+    rehypeContactLinks()(node, { history: ['/repo/src/content/blog/en/some-post.md'] });
+    expect(hrefOf(node)).toBe('/contact/chat/?source=blog%2Fsome-post&locale=en');
   });
 
   it('src/content の外の file は変えない', () => {
@@ -166,7 +166,7 @@ describe('rehypeContactLinks: file の path で言語を決める', () => {
     process.env.PUBLIC_CLOUDIA_CONTACT_PRIMARY_ENABLED = 'false';
     try {
       const node = tree();
-      rehypeContactLinks()(node, { path: '/repo/src/content/blog/ko/some-post.md' });
+      rehypeContactLinks()(node, { path: '/repo/src/content/blog/en/some-post.md' });
       expect(hrefOf(node)).toBe('/contact');
     } finally {
       if (before === undefined) delete process.env.PUBLIC_CLOUDIA_CONTACT_PRIMARY_ENABLED;

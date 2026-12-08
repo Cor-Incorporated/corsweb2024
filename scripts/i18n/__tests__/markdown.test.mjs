@@ -82,11 +82,12 @@ describe('protect / restore', () => {
   it('round-trips every existing content file in src/content (all collections and languages)', () => {
     const root = path.resolve(import.meta.dirname, '../../../src/content');
     const files = ['blog', 'cases', 'news'].flatMap((c) =>
-      ['ja', 'en', 'zh', 'ko', 'es'].flatMap((l) =>
+      ['ja', 'en'].flatMap((l) =>
         readdirSync(path.join(root, c, l)).map((f) => path.join(root, c, l, f))
       )
     );
-    expect(files.length).toBeGreaterThan(90);
+    // ja と en の 2 言語だけ（5 言語だった頃の下限 90 の約 4 割）。件数がこれを割るなら読み込み漏れを疑う
+    expect(files.length).toBeGreaterThan(40);
     for (const file of files) {
       const core = bodyCore(parseDocument(readFileSync(file, 'utf8')).body);
       const { text, back } = roundTrip(core);

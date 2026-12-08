@@ -48,13 +48,11 @@ describe('getGriftUrl / getContactUrl (ADR-0010)', () => {
     expect(getContactUrl('en', { intent: 'local-llm-poc' })).toBe(
       '/contact/chat/?intent=local-llm-poc&locale=en',
     );
-    expect(getContactUrl('zh', { source: 'footer' })).toBe('/contact/chat/?source=footer&locale=zh');
-    expect(getContactUrl('ko')).toBe('/contact/chat/?locale=ko');
     // source の「/」も壊さずに運ぶ（ブログの記事の blog/<slug>）
-    const url = new URL(getContactUrl('es', { intent: 'contract-dev', source: 'blog/some-post' }), 'https://example.test');
+    const url = new URL(getContactUrl('en', { intent: 'contract-dev', source: 'blog/some-post' }), 'https://example.test');
     expect(url.pathname).toBe('/contact/chat/');
     expect(url.searchParams.get('source')).toBe('blog/some-post');
-    expect(url.searchParams.get('locale')).toBe('es');
+    expect(url.searchParams.get('locale')).toBe('en');
     expect(url.searchParams.has('embed')).toBe(false);
   });
 
@@ -73,7 +71,6 @@ describe('getGriftUrl / getContactUrl (ADR-0010)', () => {
       '/contact?intent=confidential-ai-assessment&source=header',
     );
     expect(getContactUrl('en', { source: 'footer' })).toBe('/en/contact?source=footer');
-    expect(getContactUrl('zh')).toBe('/zh/contact');
   });
 
   // 同じ旗を src/config/contact.ts（問い合わせページの出し分け）と site.ts（入口の行き先）が別々に読む。
@@ -102,15 +99,12 @@ describe('getGriftUrl / getContactUrl (ADR-0010)', () => {
     const { getContactCalendarUrl } = await loadSite();
     expect(getContactCalendarUrl('ja')).toBe('/company/?source=footer-calendar#contact-calendar');
     expect(getContactCalendarUrl('en')).toBe('/en/company/?source=footer-calendar#contact-calendar');
-    expect(getContactCalendarUrl('zh')).toBe('/zh/company/?source=footer-calendar#contact-calendar');
-    expect(getContactCalendarUrl('ko')).toBe('/ko/company/?source=footer-calendar#contact-calendar');
-    expect(getContactCalendarUrl('es')).toBe('/es/company/?source=footer-calendar#contact-calendar');
   });
 
   it.each(['true', 'false'])('getContactCalendarUrl は、旗が %s のときカレンダーのあるページを指す', async (value) => {
     vi.stubEnv('PUBLIC_CLOUDIA_CONTACT_PRIMARY_ENABLED', value);
     const { getContactCalendarUrl } = await loadSite();
-    expect(getContactCalendarUrl('ko')).toBe(`/ko/${value === 'false' ? 'contact' : 'company'}/?source=footer-calendar#contact-calendar`);
+    expect(getContactCalendarUrl('en')).toBe(`/en/${value === 'false' ? 'contact' : 'company'}/?source=footer-calendar#contact-calendar`);
   });
 
   it('resolveExternalHref rewrites grift sentinel and absolute griftai URLs', async () => {

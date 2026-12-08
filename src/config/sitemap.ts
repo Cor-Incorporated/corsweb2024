@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 
-export const BLOG_LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+export const BLOG_LOCALES = ['ja', 'en'] as const;
 
 /** ブログ記事の公開 URL パス（src/pages/{,<lang>/}blog/[...slug].astro と同じ規則）。 */
 export function blogPostPath(lang: string, slug: string): string {

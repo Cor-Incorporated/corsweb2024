@@ -208,7 +208,7 @@ describe('資料請求の元のページ（どのページから来たか）', (
     expect(body.pagePath).not.toContain('#');
   });
 
-  it.each(['', '/en', '/zh', '/ko', '/es'].flatMap((prefix) =>
+  it.each(['', '/en'].flatMap((prefix) =>
     ['/company/', ...INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
   ))('公開ページ %s の標準パスを送る', (path) => {
     expect(mount({ referrer: ORIGIN + path }).pathInput?.value).toBe(path);

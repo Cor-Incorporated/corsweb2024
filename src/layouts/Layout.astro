@@ -40,7 +40,7 @@ interface Props {
   analytics?: boolean;
 }
 
-const ALL_LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const ALL_LOCALES = ['ja', 'en'] as const;
 
 const { description, title, availableLocales = ALL_LOCALES, ogImage: ogImageProp, ogType = 'website', publishedTime, modifiedTime, ogTitle, ogDescription, cloudiaLauncher = true, analytics = true } = Astro.props;
 const socialTitle = ogTitle || title;

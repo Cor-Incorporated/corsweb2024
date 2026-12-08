@@ -2,14 +2,11 @@
 // 見るもの: 5 言語とも切り出せて、切り出しても文面が変わらず、語は privacyLink と同じ（大文字小文字を除く）。
 import { describe, expect, it } from 'vitest';
 import en from '../../i18n/locales/en.json';
-import es from '../../i18n/locales/es.json';
 import ja from '../../i18n/locales/ja.json';
-import ko from '../../i18n/locales/ko.json';
-import zh from '../../i18n/locales/zh.json';
 import { splitConsentAtPolicy } from '../consent-link';
 
 type DocumentRequestCopy = { privacyLink: string; consent: string };
-const LOCALES: Record<string, { documentRequest: DocumentRequestCopy }> = { ja, en, zh, ko, es };
+const LOCALES: Record<string, { documentRequest: DocumentRequestCopy }> = { ja, en };
 
 describe('splitConsentAtPolicy', () => {
   it('finds the policy term in the consent of every language without changing the text', () => {

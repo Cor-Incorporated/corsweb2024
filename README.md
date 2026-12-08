@@ -1,6 +1,6 @@
 # Cor.inc Corporate Website
 
-高速化を極限まで追求したコーポレートサイト。阿部寛のホームページと同等かそれ以上の読み込み速度を実現。AI駆動のブログシステムを統合し、日本語から英語・中国語・韓国語・スペイン語への自動翻訳機能を提供。
+高速化を極限まで追求したコーポレートサイト。阿部寛のホームページと同等かそれ以上の読み込み速度を実現。AI駆動のブログシステムを統合し、日本語から英語への自動翻訳機能を提供。
 
 ## 🚀 デモ
 
@@ -22,7 +22,7 @@
 - **Styling**: Tailwind CSS + @tailwindcss/typography
 - **Hosting**: Firebase Hosting
 - **Language**: TypeScript
-- **i18n**: 5言語対応（日本語、英語、中国語、韓国語、スペイン語）
+- **i18n**: 2言語対応（日本語、英語）
 - **AI Translation**: Gemini API（`@google/genai`、既定モデル `gemini-3.8-flash`）を CI で実行（[docs/i18n-translation.md](docs/i18n-translation.md)）
 - **Content Management**: Astro Content Collections with Zod
 - **YouTube Integration**: YouTube Data API v3 for dynamic video content
@@ -30,7 +30,7 @@
 ## 🤖 新機能: AI駆動ブログシステム
 
 ### 自動翻訳機能
-- **日本語だけ書けば 5 言語が揃う**: `src/content/{blog,news,cases}/ja` を編集した PR で、CI が英語・中国語・韓国語・スペイン語を自動翻訳してコミット（他言語は CI が専有）
+- **日本語だけ書けば 2 言語が揃う**: `src/content/{blog,news,cases}/ja` を編集した PR で、CI が英語を自動翻訳してコミット（英語は CI が専有）
 - **差分翻訳**: ja の翻訳対象部分のハッシュ（`translationSourceHash`）で、未翻訳・古い翻訳だけを翻訳
 - **壊さない検証**: コード・URL・数式・画像パスを保護し、見出し・リンク・画像などの構造とスキーマを検証。違反した翻訳は書き込まない
 - 詳細: [docs/i18n-translation.md](docs/i18n-translation.md) / [ADR-0019](docs/adr/ADR-0019-i18n-auto-translation.md)
@@ -54,7 +54,7 @@ npm run i18n:translate -- --dry-run
 # 不足・古い翻訳を翻訳して書き込む（GEMINI_API_KEY が必要。.env は自動では読まない）
 node --env-file=.env scripts/i18n/translate-content.mjs --write
 # 1 記事・特定言語だけ
-node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your-post --langs zh
+node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your-post --langs en
 ```
 
 通常は PR 上の CI（`.github/workflows/translate-content.yml`）が自動で翻訳するため、手元での実行は不要です。
@@ -102,7 +102,7 @@ node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your
 - **構造化データ**: JSON-LDで企業情報を提供（会社名バリエーション含む）
 - **メタタグ最適化**: Open Graph、Twitter Card対応
 - **Sitemap自動生成**: @astrojs/sitemapで検索エンジン最適化
-- **多言語対応**: 5言語でSEO最適化（日本語、英語、中国語、韓国語、スペイン語）
+- **多言語対応**: 2言語でSEO最適化（日本語、英語）
 - **ブログSEO**: 自動OGP画像、hreflangタグ、パンくずリスト
 
 ## 🛠️ 開発環境
@@ -147,10 +147,7 @@ src/
 ├── content/         # コンテンツコレクション
 │   └── blog/
 │       ├── ja/      # 日本語ブログ記事（ソース）
-│       ├── en/      # 英語ブログ記事（自動翻訳）
-│       ├── zh/      # 中国語ブログ記事（自動翻訳）
-│       ├── ko/      # 韓国語ブログ記事（自動翻訳）
-│       └── es/      # スペイン語ブログ記事（自動翻訶）
+│       └── en/      # 英語ブログ記事（自動翻訳）
 ├── i18n/           # 多言語対応ファイル
 ├── layouts/        # レイアウトコンポーネント
 ├── pages/          # ルーティングページ
@@ -158,14 +155,14 @@ src/
 └── types/          # TypeScript型定義
 
 scripts/            # 自動化スクリプト
-└── i18n/           # ja → en/zh/ko/es の差分翻訳・検証（translate-content.mjs）
+└── i18n/           # ja → en の差分翻訳・検証（translate-content.mjs）
 ```
 
 ## 📝 ブログ投稿の流れ
 
 1. **日本語記事作成**: `/src/content/blog/ja/` に Markdown ファイルを作成
 2. **リッチコンテンツ活用**: リンクカード、数式、コードハイライトを活用
-3. **PR を作成**: CI が en/zh/ko/es を自動翻訳して同じ PR にコミット（`i18n-check` で欠けを検査）
+3. **PR を作成**: CI が en を自動翻訳して同じ PR にコミット（`i18n-check` で欠けを検査）
 4. **内容確認**: PR の差分で各言語の訳を確認（訳を直したいときは ja 側の表現を調整）
 5. **デプロイ**: Firebase Hosting に自動デプロイ
 

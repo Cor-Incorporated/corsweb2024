@@ -16,7 +16,7 @@ if (CONTACT_CALENDAR_VISIBLE) {
   for (const [key, value] of new URLSearchParams(import.meta.env.PUBLIC_GCAL_PARAMS || '')) {
     if (!params.has(key)) params.set(key, value);
   }
-  if (!params.has('hl')) params.set('hl', currentLocale === 'zh' ? 'zh-CN' : currentLocale);
+  if (!params.has('hl')) params.set('hl', currentLocale);
 }
 
 const calendarFrame = (mode: 'AGENDA' | 'MONTH') => {

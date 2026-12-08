@@ -55,7 +55,7 @@ HP本体（静的・Firebase）には一切触れず、`cor-jp.com/api/contact/*
   - `formToken` があるときは、同じトークンと同じ内容の再送だけを 1 件にまとめる。再送は同じ受付番号（202）。別のトークンなら、同じ日・メール・業種・資料・版でも別の受付。同じトークンでも内容が違えば別の受付にして、先の申込者の受付番号は返さない。鍵はトークンと内容の HMAC（`PII_HMAC_KEY`）で、平文は保存しない。形が違うトークンは 400 `invalid`（「無い」扱いにして従来の規則でまとめ直さないため）。
   - `formToken` がないとき（JS 無しのフォーム送信、既存の API クライアント）は、同じ日（東京の暦日）・メール・資料・版・業種で 1 件。メールは問い合わせの HMAC と同じく小文字にしてから鍵にする。再送か新たな依頼かは区別できない。業種が違えば別の受付。旧い鍵（メール・資料・日。業種を含まない）で保存された行は、業種が同じで版が未記録のときだけ同じ受付として返す。
   - 画面のトークンは表示のたびに発行する。静的な HTML には置かない（ビルドした瞬間に全員共通になるため）。JS 無しではトークンを作れないので、上の「ないとき」の規則になる。
-- `entry_path` には、同じ origin にある会社情報・5業種の各5言語の標準パスだけを記録する。query と hash は省き、対象外や不明の参照元は空にする。資料ID は `document_id`、版は `document_version`（migration 0011）。現行の公開スライドは同じURLで中身が変わるため、新規受付の版は空。版を設定できるのは、配布する実物が固定URLまたは配布元の不変revisionで特定でき、フォームと受付で同じ版を確認できる場合。既存の版付き受付は書き換えない。0011 が未適用でも受付は止まらない。
+- `entry_path` には、同じ origin にある会社情報・5業種の各2言語の標準パスだけを記録する。query と hash は省き、対象外や不明の参照元は空にする。資料ID は `document_id`、版は `document_version`（migration 0011）。現行の公開スライドは同じURLで中身が変わるため、新規受付の版は空。版を設定できるのは、配布する実物が固定URLまたは配布元の不変revisionで特定でき、フォームと受付で同じ版を確認できる場合。既存の版付き受付は書き換えない。0011 が未適用でも受付は止まらない。
   - 元のページが分かるのは、資料請求のページを通常のページ読み込みで開いたときだけ。View Transitions のページ内遷移で開いたときは `document.referrer` が初回の読み込みのまま残るため、画面は空を送る。JS 無しも空。
 - この POST は他の `/api/contact/*` と同じく、`Origin` が `cor-jp.com` か `www.cor-jp.com` のときだけ通る。別サイトのブラウザ投稿は 403。Origin が無い POST も 403。クッキーは使わないので CSRF nonce は置かない。Turnstile は非JSの送信を止めるので置かない。
 - Queue へ出すのは `{ submissionId, messageType: "internal" }` だけ。氏名やメールは載せない。登録に失敗しても保存は残し、応答は `status: "stored"` と `notification: "pending"`。
@@ -145,7 +145,10 @@ npx wrangler tail cor-contact-chat --format pretty | grep --line-buffered daily_
 | `VERTEX_GATEWAY_SECRET` | Vertex時必須 | Gatewayリクエスト署名用HMAC secret |
 | `ANTHROPIC_API_KEY` | Anthropic時必須 | ロールバック用Claude API key |
 | `RESEND_API_KEY` | `/submit` で必須 | Resend のAPIキー。未設定なら `/submit` を **503（fail closed）** |
+| `CONTACT_NOTICE_EXTRA_TO` | 任意 | 社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定、または有効な宛先が 1 件も無いときは何も送らない（不正な項目は捨て、有効な宛先にだけ送る）。元の To・CC・reply_to には足さない。対象は問い合わせの社内向けの知らせだけで、**資料請求の通知と、問い合わせ者本人への受付確認には送らない** |
 | `TURNSTILE_SECRET` | 置かない | Cloudflare Turnstile。**`/submit` のみ**（`/chat` では検証しない＝トークン単回使用のため）。**Cloudia がトークンを送るまで未設定のままにする。** 未設定なら検証スキップ（turnstile のみ fail open）。設定するとトークンの無い送信は 400 になる |
+
+追加の宛先の 1 通は、元の知らせが受理された後にだけ送り、失敗しても元の知らせの結果は変わらない（ログは固定の語 `extra_notice_send_failed` だけ）。
 
 ### 通知Outbox
 

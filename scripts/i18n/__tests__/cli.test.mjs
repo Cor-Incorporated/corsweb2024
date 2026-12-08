@@ -42,13 +42,13 @@ describe('i18n CLI', () => {
     repo = await createTempRepo({ 'blog/ja/alpha.md': JA_BLOG, 'news/ja/beta.md': JA_NEWS });
     const check = await cli(['--check']);
     expect(check.code).toBe(1);
-    expect(check.out.text()).toContain('[missing] 8 件');
-    expect(check.out.text()).toContain('blog/alpha → en, zh, ko, es');
+    expect(check.out.text()).toContain('[missing] 2 件');
+    expect(check.out.text()).toContain('blog/alpha → en');
 
     const write = await cli(['--write']);
     expect(write.code).toBe(0);
-    expect(existsSync(file('blog/es/alpha.md'))).toBe(true);
-    expect(parseDocument(readFileSync(file('news/zh/beta.md'), 'utf8')).data.lang).toBe('zh');
+    expect(existsSync(file('blog/en/alpha.md'))).toBe(true);
+    expect(parseDocument(readFileSync(file('news/en/beta.md'), 'utf8')).data.lang).toBe('en');
 
     const again = await cli(['--check']);
     expect(again.code).toBe(0);
@@ -201,7 +201,7 @@ describe('i18n CLI', () => {
     const runGit = () => 'M\0src/content/blog/ja/alpha.md\0';
     const result = await cli(['--check', '--since', 'origin/develop'], { runGit });
     expect(result.code).toBe(1);
-    expect(result.out.text()).toContain('blog/alpha → en, zh, ko, es');
+    expect(result.out.text()).toContain('blog/alpha → en');
     expect(result.out.text()).not.toContain('blog/other');
   });
 

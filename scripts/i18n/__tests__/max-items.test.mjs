@@ -32,13 +32,14 @@ describe('L5: 1 回の翻訳件数の上限', () => {
   });
 
   it('既定の上限は 20 件', async () => {
+    // 翻訳先は en だけなので、記事 1 本 = 1 件。上限 20 件を超えるよう 21 本置く
     const files = Object.fromEntries(
-      Array.from({ length: 6 }, (_, i) => [`blog/ja/p${i}.md`, JA_BLOG])
+      Array.from({ length: 21 }, (_, i) => [`blog/ja/p${i}.md`, JA_BLOG])
     );
     repo = await createTempRepo(files);
     const result = await runCli(repo.root, ['--write']);
     expect(result.code).toBe(1);
-    expect(result.out.text()).toContain('翻訳が必要な件数 24 件が上限 20 件');
+    expect(result.out.text()).toContain('翻訳が必要な件数 21 件が上限 20 件');
   });
 });
 

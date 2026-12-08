@@ -6,13 +6,10 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import jaJson from '../../i18n/locales/ja.json';
 import enJson from '../../i18n/locales/en.json';
-import zhJson from '../../i18n/locales/zh.json';
-import koJson from '../../i18n/locales/ko.json';
-import esJson from '../../i18n/locales/es.json';
 import { isContactIntent } from '../../config/site';
 
 const ROOT = path.resolve(__dirname, '../../..');
-const LOCALES = { ja: jaJson, en: enJson, zh: zhJson, ko: koJson, es: esJson } as const;
+const LOCALES = { ja: jaJson, en: enJson } as const;
 type LocaleKey = keyof typeof LOCALES;
 const LOCALE_KEYS = Object.keys(LOCALES) as LocaleKey[];
 

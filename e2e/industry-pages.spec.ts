@@ -5,7 +5,7 @@
 // 実行: npx playwright test e2e/industry-pages.spec.ts --project=chromium
 import { expect, test } from '@playwright/test';
 
-const LOCALES = ['ja', 'en', 'zh', 'ko', 'es'] as const;
+const LOCALES = ['ja', 'en'] as const;
 const SLUGS = ['medical', 'shigyo', 'construction', 'manufacturing', 'education'] as const;
 const VIEWPORTS = [
   { name: '375x812', width: 375, height: 812 },

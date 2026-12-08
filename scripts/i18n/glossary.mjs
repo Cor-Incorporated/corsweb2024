@@ -21,10 +21,7 @@
 
 export const ORGANIZATION_NAMES = Object.freeze({
   ja: 'Cor.株式会社',
-  zh: 'Cor.株式会社',
-  ko: 'Cor.주식회사',
   en: 'Cor.Inc.',
-  es: 'Cor.Inc.',
 });
 
 // 「Cor.」単独（ブランド名）や「Cor.Incorporated」（YouTube のハンドル）は社名の表記ゆれとして扱わない。
@@ -87,10 +84,7 @@ export function normalizeOrganizationNames(text, lang) {
 
 export const FOUNDER_NAMES = Object.freeze({
   ja: '寺田 康佑',
-  zh: '寺田 康佑',
-  ko: '데라다 코스케',
   en: 'Kousuke Terada',
-  es: 'Kousuke Terada',
 });
 
 export function founderName(lang) {
@@ -113,15 +107,12 @@ const LATIN_FOUNDER_RE = new RegExp(
   String.raw`(?<![A-Za-z])(?:${GIVEN_LATIN}[ \u00a0]Terada|(?<![A-Z][a-z]+[ \u00a0])Terada,?[ \u00a0]${GIVEN_LATIN})(?![A-Za-z])`,
   'g'
 );
-// 데라다 / 테라다、코스케 / 코우스케 / 고스케（間の空白は無くてもよい）。韓国語は名前の直後に助詞が続くので後ろは区切らない
-const HANGUL_FOUNDER_RE = /[데테]라다 ?[코고]우?스케/g;
-const KANJI_FOUNDER_RE = /寺田[ \u3000]?康佑/g;
 const isLatin = (text) => /^[A-Za-z]/.test(text);
 
 /**
  * モデルの出力にある代表の氏名の表記ゆれを、同じ文字の種類の正式表記にそろえる（URL・トークンの中は触らない）。
- * 文字の種類はまたがない: ローマ字はローマ字（en / es はその言語の表記、ko / zh の訳の中では en の表記）、
- * ハングルは ko、漢字は zh の正式表記にする。「寺田 康佑（Kousuke Terada）」のような併記を壊さないため。
+ * 翻訳先は en だけなので、ローマ字の表記ゆれを en の正式表記にそろえる。
+ * 「寺田 康佑（Kousuke Terada）」のような併記は、ja の表記を触らないので壊れない。
  */
 export function normalizeFounderNames(text, lang) {
   const own = founderName(lang);
@@ -129,8 +120,6 @@ export function normalizeFounderNames(text, lang) {
   return outsideUntouchable(text, (part) =>
     part
       .replace(LATIN_FOUNDER_RE, latin)
-      .replace(HANGUL_FOUNDER_RE, founderName('ko'))
-      .replace(KANJI_FOUNDER_RE, founderName('zh'))
   );
 }
 

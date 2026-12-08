@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const locale of ['ja', 'en', 'zh', 'ko', 'es']) {
+for (const locale of ['ja', 'en']) {
   test(`${locale}のニュースと報道向けページは本文ランドマークを各1つ持つ`, async ({ page, browserName }) => {
     const prefix = locale === 'ja' ? '' : '/' + locale;
     const news = prefix + '/news/';

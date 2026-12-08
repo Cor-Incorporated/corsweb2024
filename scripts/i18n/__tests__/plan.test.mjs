@@ -94,18 +94,19 @@ describe('buildPlan (filesystem)', () => {
   it('lists missing translations per language and orphans whose ja was deleted', async () => {
     repo = await createTempRepo({
       'blog/ja/alpha.md': JA_BLOG,
+      'blog/ja/beta.md': JA_BLOG,
       'blog/en/alpha.md': JA_BLOG.replace('lang: "ja"', 'lang: "en"'),
       'blog/en/deleted-in-ja.md': JA_BLOG.replace('lang: "ja"', 'lang: "en"'),
     });
     const { items, sourceCounts } = await buildPlan({
       root: repo.root,
       collections: ['blog'],
-      langs: ['en', 'zh'],
+      langs: ['en'],
       only: null,
     });
     const view = items.map((i) => `${i.slug}:${i.lang}:${i.status}`).sort();
-    expect(view).toEqual(['alpha:en:untracked', 'alpha:zh:missing', 'deleted-in-ja:en:orphan']);
-    expect(sourceCounts).toEqual({ blog: 1 });
+    expect(view).toEqual(['alpha:en:untracked', 'beta:en:missing', 'deleted-in-ja:en:orphan']);
+    expect(sourceCounts).toEqual({ blog: 2 });
   });
 
   it('limits the plan with only (slug or collection/slug)', async () => {
@@ -128,7 +129,7 @@ describe('--since targets', () => {
     const targets = targetsFromPaths([
       'src/content/blog/ja/alpha.md',
       'src/content/blog/en/alpha.md',
-      'src/content/cases/zh/grift.md',
+      'src/content/cases/en/grift.md',
       'src/content/config.ts',
       'src/content/unknown/ja/x.md',
       'README.md',

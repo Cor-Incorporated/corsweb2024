@@ -96,7 +96,7 @@ export const getCategoryConfig = (categoryId: string): CategoryConfig | undefine
   return BLOG_CATEGORIES.find(cat => cat.id === categoryId);
 };
 
-export const getCategoryLabel = (categoryId: string, lang: 'ja' | 'en' | 'zh' | 'ko' | 'es'): string => {
+export const getCategoryLabel = (categoryId: string, lang: 'ja' | 'en'): string => {
   const config = getCategoryConfig(categoryId);
   return config?.label[lang] || config?.label.en || categoryId;
 };
@@ -105,7 +105,7 @@ export const getCategoryIds = (): string[] => {
   return BLOG_CATEGORIES.map(cat => cat.id);
 };
 
-export const getCategoryDescription = (categoryId: string, lang: 'ja' | 'en' | 'zh' | 'ko' | 'es'): string | undefined => {
+export const getCategoryDescription = (categoryId: string, lang: 'ja' | 'en'): string | undefined => {
   const config = getCategoryConfig(categoryId);
   return config?.description?.[lang] || config?.description?.en;
 };

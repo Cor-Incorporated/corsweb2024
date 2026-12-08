@@ -1,9 +1,9 @@
-# コンテンツ自動翻訳（ja → en / zh / ko / es）
+# コンテンツ自動翻訳（ja → en）
 
-ブログ・ニュース・実績（`src/content/{blog,news,cases}`）は **日本語（ja）だけを書けば、英語・中国語（簡体）・韓国語・スペイン語が CI で自動的に揃う** 仕組みになっています。設計判断は [ADR-0019](./adr/ADR-0019-i18n-auto-translation.md)。
+ブログ・ニュース・実績（`src/content/{blog,news,cases}`）は **日本語（ja）だけを書けば、英語が CI で自動的に揃う** 仕組みになっています。設計判断は [ADR-0019](./adr/ADR-0019-i18n-auto-translation.md)。
 
 - 人（CMS）が編集するのは `src/content/<collection>/ja/*.md` だけ
-- `en / zh / ko / es` のファイルは翻訳 CI が生成・更新・削除する（手で直した場合も、ja が次に変わった時点で上書きされる）
+- `en` のファイルは翻訳 CI が生成・更新・削除する（手で直した場合も、ja が次に変わった時点で上書きされる）
 - 翻訳は Gemini API（`@google/genai`、既定モデル `gemini-3.8-flash`）で行い、**検証に 1 つでも落ちた翻訳は書き込まない**（品質より「壊さない」を優先）
 
 ## 1. 全体の流れ
@@ -21,7 +21,7 @@ push ジョブ … パッチの変更先を検査してから、bot コミット
 i18n-check ジョブ … 翻訳の欠け・古さを検査（翻訳コミットを積んだ場合は、その新しいコミットで検査）
    │
    ▼
-人: PR の差分（ja と各言語）を確認してマージ → 5 言語が揃った状態で公開
+人: PR の差分（ja と各言語）を確認してマージ → 2 言語が揃った状態で公開
 ```
 
 ## 2. 何を訳し、何をコピーするか
@@ -79,31 +79,30 @@ API に送る前に、訳してはいけない部分をプレースホルダ（`
 
 - ブロック: フェンスコード（```` ``` ```` / `~~~`、コメントも訳さない）、`$$` 数式、HTML ブロック・コメント、URL だけの行（リンクカード）、参照リンク定義
 - インライン: インラインコード、`$...$` 数式、`<https://...>`、インライン HTML、リンクと画像の**宛先**（リンクテキスト・alt・`"title"` は訳す。例: `![説明](/img.avif "タイトル")` はパスだけを保護）、脚注、`{#id}`、本文中の URL
-- 社名: 「Cor.株式会社」とその表記ゆれ（「Cor.inc」「Cor.Inc.」「Cor. Inc.」「株式会社Cor.」「コー株式会社」など。ja の本文と frontmatter の両方）を `⟦N0⟧` にしてモデルに渡さず、翻訳後に**翻訳先言語の正式表記**に置き換える。モデルが自分で書いた表記ゆれ（「Cor.」を「Cor. Inc.」に広げた等）も正式表記にそろえる。en / es の正式表記「Cor.Inc.」は「.」で終わるので、文末の社名に付いた「.」は重ねない（「Cor.Inc..」にしない。省略記号の「...」は残す）。「Cor.」単独（ブランド名）、コード・URL の中（例: `@Cor.Incorporated`）はそのまま
-- 代表の氏名: 「寺田康佑」「寺田 康佑」「テラダコウスケ」など（漢字とカタカナ。ja の本文と frontmatter の両方）を `⟦F0⟧` にしてモデルに渡さず、翻訳後に**翻訳先言語の正式表記**に置き換える。名字だけ（「寺田」）は別の人のこともあるので扱わない。モデルが自分で書いた表記ゆれ（「Kosuke Terada」「테라다 코스케」など）は、ローマ字ならローマ字の正式表記に、ハングルならハングルの正式表記にそろえる。文字の種類をまたいで書き換えないのは、「寺田 康佑（Kousuke Terada）」のような併記を壊さないため。PR #405 の訳で、en / es が「Kosuke Terada」、ko が「테라다 코스케」になったため足した
+- 社名: 「Cor.株式会社」とその表記ゆれ（「Cor.inc」「Cor.Inc.」「Cor. Inc.」「株式会社Cor.」「コー株式会社」など。ja の本文と frontmatter の両方）を `⟦N0⟧` にしてモデルに渡さず、翻訳後に**翻訳先言語の正式表記**に置き換える。モデルが自分で書いた表記ゆれ（「Cor.」を「Cor. Inc.」に広げた等）も正式表記にそろえる。en の正式表記「Cor.Inc.」は「.」で終わるので、文末の社名に付いた「.」は重ねない（「Cor.Inc..」にしない。省略記号の「...」は残す）。「Cor.」単独（ブランド名）、コード・URL の中（例: `@Cor.Incorporated`）はそのまま
+- 代表の氏名（漢字とカタカナ）は ja の本文と frontmatter で `⟦F0⟧` に置き換え、翻訳後に**英語の正式表記**に戻す。名字だけの表記はトークン化の対象外。訳文に出たローマ字の表記ゆれは、英語の正式表記にそろえる。
 
-| 言語 | ja / zh | ko | en / es |
-|---|---|---|---|
-| 社名の正式表記（ADR-0007） | `Cor.株式会社` | `Cor.주식회사` | `Cor.Inc.` |
-| 代表の氏名の正式表記 | `寺田 康佑` | `데라다 코스케` | `Kousuke Terada` |
+| 言語 | ja | en |
+|---|---|---|
+| 社名の正式表記（ADR-0007） | `Cor.株式会社` | `Cor.Inc.` |
+| 代表の氏名の正式表記 | `寺田 康佑` | `Kousuke Terada` |
 
-用語集は [`scripts/i18n/glossary.mjs`](../scripts/i18n/glossary.mjs)。正本は `src/config/organization.ts` の `ORGANIZATION_NAMES`（PR #335）で、同じ値にしてあります。両者は `scripts/i18n/__tests__/organization-link.test.mjs` が照合します（片方だけ変えると両側の値を出して落ちる。正本がまだ無い間は理由を出して skip し、#335 がマージされた時点から強制される）。代表の氏名は `src/config/author.ts` の `KOUSUKE_TERADA.names` が正本で、`scripts/i18n/__tests__/founder-link.test.mjs` が照合します。`names` は片方だけ変えると両側の値を出して落ち、`alternateNames` に別表記を足したときは、用語集がその表記を扱えないと落ちます。
+用語集は [`scripts/i18n/glossary.mjs`](../scripts/i18n/glossary.mjs)。正本は `src/config/organization.ts` の `ORGANIZATION_NAMES`（PR #335）で、同じ値にしてあります。両者は `scripts/i18n/__tests__/organization-link.test.mjs` が照合します（片方だけ変えると両側の値を出して落ちる。正本がまだ無い間は理由を出して skip し、#335 がマージされた時点から強制される）。代表の氏名は `src/config/author.ts` の `KOUSUKE_TERADA.names` が正本で、`scripts/i18n/__tests__/founder-link.test.mjs` が照合します。`names` は片方だけ変えると両側の値を出して落ち、`alternateNames` に別表記を足したときは、用語集がその表記を扱えないと落ちます。構造化データで使うハングルの別名とアカウント名は照合の対象外です。ハングルの別名は用語集で置き換えません。
 
 Grift の用語: Grift の記事（ja の frontmatter の `tags` に「Grift」がある記事）では、Grift の用語も `⟦G0⟧` にしてモデルに渡さず、翻訳後に**翻訳先言語の正式表記**に置き換えます。モデルには、どのトークンがどの語になるかだけを伝えます（冠詞・助詞を選ぶため）。2026-10-26 に「定着率」を「コードの新しさ」に改めたとき、翻訳 CI が en を「Code freshness」と訳し、grift-cli の英語の文書（Code recency）とずれたため足しました（同じ「テスト併修率」も、en で記事ごとに 3 通りに訳されていた）。
 
-| ja（正本: griftai の `src/config/tep.ts`） | en（正本: grift-cli の docs） | es | ko | zh |
-|---|---|---|---|---|
-| 検査値 | observed values | valores de inspección | 검사값 | 检查值 |
-| テスト併修率 | test co-change | tasa de modificación conjunta de pruebas | 테스트 동시 수정률 | 测试伴随修改率 |
-| 手戻り率 | corrective rework | tasa de retrabajo | 재작업률 | 返工率 |
-| 磨き直し | path retouch | retoque | 재접촉 | 修缮重触 |
-| コードの新しさ | Code recency | （未決: en の表記を使う） | （未決: en の表記を使う） | （未決: en の表記を使う） |
-| 作業領域 | work surface | áreas de trabajo | 작업 영역 | 工作领域 |
-| 変更リズム | change rhythm | ritmo de cambios | 변경 리듬 | 变更节奏 |
-| 検証の形 | verification profile | forma de verificación | 검증 형태 | 验证形态 |
+| ja（正本: griftai の `src/config/tep.ts`） | en（正本: grift-cli の docs） |
+|---|---|
+| 検査値 | observed values |
+| テスト併修率 | test co-change |
+| 手戻り率 | corrective rework |
+| 磨き直し | path retouch |
+| コードの新しさ | Code recency |
+| 作業領域 | work surface |
+| 変更リズム | change rhythm |
+| 検証の形 | verification profile |
 
-- en は grift-cli の英語の語です（`docs/en/metrics-guide.md` の表の Site term と survival の節、`docs/metrics-guide.md` の対応表の CLI の語）。en / es は文の途中の形で持ち、行の頭・表のセルの頭・文末の句読点の後（en はコロンの後も）でだけ 1 文字目を大文字にします。大文字で持つ語（Code recency）は文の途中でも大文字のままです
-- es / ko / zh には正本がありません。事例ページ（`cases/grift`）の対応表と本文の訳（2026-10-26 時点の翻訳 CI の訳）を固定しました。「コードの新しさ」の ko「코드의 신선도」・zh「代码新鲜度」は freshness の意味で、「定着率」を改めたときに退けた読みなので固定せず、（未決）として en の表記を使います
+- en は grift-cli の英語の語です（`docs/en/metrics-guide.md` の表の Site term と survival の節、`docs/metrics-guide.md` の対応表の CLI の語）。en は文の途中の形で持ち、行の頭・表のセルの頭・文末の句読点の後（en はコロンの後も）でだけ 1 文字目を大文字にします。大文字で持つ語（Code recency）は文の途中でも大文字のままです
 - Grift の記事以外では固定しません（「作業領域」「検査値」などは一般の言葉としても使うため）。Grift の記事かどうかは `tags` で決め、本文に「Grift」が出るかでは決めません（記事の末尾の事業の一覧で Grift に触れるだけの記事まで当たるため。2026-10-27 に改めた）。Grift の記事を書くときは `tags` に「Grift」を付けてください（完全一致で、大文字・小文字も区別します。「grift」「Grift CLI」は当たりません）。`grift-terms-link.test.mjs` は、タイトルに「Grift」がある記事に tag が無いときと、tag が無いのに「Grift」と用語が両方出る記事があるときに落ちます。後者が一般の意味で用語を使う記事なら、テストの `UNTAGGED_WITH_TERMS` に理由と一緒に足してください
 - 「検証の形式」「作業領域内」のように後ろに漢字・カタカナが続くものは、どの語も用語として扱いません。「磨き直した」「磨き直して」「磨き直します」のような動詞の活用は「磨き直し」でだけ外します（「作業領域までを見る」「検査値または」の「作業領域」「検査値」は用語のまま）
 - モデルが自分で書いた訳語はそろえません（言い換えに際限が無いため）。トークンが全部・1 回ずつ残っていることを検証で確かめます
@@ -113,7 +112,7 @@ Grift の用語: Grift の記事（ja の frontmatter の `tags` に「Grift」�
 表を変えた PR での訳の付け直し（2026-10-26 にこの手順で付け直した: run 40331030446 → 翻訳コミット 4a536d6、16 ファイル）。PR のブランチを checkout した worktree で実行します。
 
 ```bash
-npm run i18n:check   # stale になった記事を確かめる（値を変えた用語を含む記事が、4 言語ずつ stale になる）
+npm run i18n:check   # stale になった記事を確かめる（値を変えた用語を含む記事が、en の分だけ stale になる）
 branch="$(git branch --show-current)"
 url="$(gh workflow run translate-content.yml -R Cor-Incorporated/corsweb2024 --ref "$branch" -f mode=translate 2>&1 | grep -oE 'https://github.com/[^ ]+/actions/runs/[0-9]+')"
 run="${url##*/}"
@@ -132,7 +131,7 @@ title と本文の見出しの一致: ja で frontmatter の `title` と本文�
 - プレースホルダ（社名の `⟦N…⟧`、代表の氏名の `⟦F…⟧`、Grift の用語の `⟦G…⟧` を含む。frontmatter はフィールドごと）が全部・1 回ずつ・壊れずに残っている／ブロックは単独行のまま
 - 見出し（レベル別の数）、コードブロック（数と内容が完全一致）、リンク・画像の宛先、数式、HTML、リンクカード、表の行数と各行（見出し行・区切り行・本文の行）のセルの数、空行で区切られたブロック（段落・リスト・表など）の数、リスト項目の数が ja と一致（段落 1 つ・リスト項目 1 つの欠落や、2 段落の結合も落とす）
 - リンク・画像などの行き先（リンク・画像の宛先、URL、参照リンクのラベル、脚注、リンクカード行、`href` / `src` を持つインライン HTML）のプレースホルダの出現順が、見出し・表のセル・リスト項目・段落ごとに ja と一致（行き先だけを入れ替えた訳や、行き先を別のリスト項目へ移した訳を落とす。訳では語順が変わるのでラベルとは照合しない）。2026-09-28 時点の実記事で確かめた結果: 全 95 本の往復で拒否 0 件、既存の翻訳 70 組（PR #344 の実 Gemini 訳を含む）で、行き先を持つ単位 154 個のうち順序が ja と違うものは 0 個
-- 日本語が残っていない（本文は日本語文字が 10% 以下、frontmatter は 30% 以下。zh は仮名だけで判定）
+- 文字のうち、ひらがな・カタカナ・漢字が占める割合は本文で 10% 以下、frontmatter の翻訳欄で 30% 以下。ハングルは日本語の文字に数えない（`scripts/i18n/validate.mjs`）
 - frontmatter が `src/content/config.ts` と同じ制約（Zod ミラー `scripts/i18n/schema.mjs`）を満たし、`lang` と来歴が正しい
 - 書き込む直前に、生成したファイルを読み戻して状態が `ok` になること
 
@@ -147,7 +146,7 @@ node scripts/i18n/translate-content.mjs --check --since origin/develop          
 ```
 
 - `npm run i18n:translate` は `.env` を自動では読みません。ローカルで翻訳するときは `node --env-file=.env ...` で起動するか、シェルで `GEMINI_API_KEY` を設定してください。
-- オプション: `--collections blog,cases,news` / `--langs en,zh,ko,es` / `--only <slug>` または `<collection>/<slug>`（カンマ区切り）/ `--since <git-ref>`（`--only` と併用不可）/ `--retranslate-untracked` / `--prune-untracked`（来歴の無い orphan も削除）/ `--force-adopt`（`--adopt` で、ja が翻訳より後に変わった記事も採用）/ `--dry-run` / `--root <dir>`。
+- オプション: `--collections blog,cases,news` / `--langs en` / `--only <slug>` または `<collection>/<slug>`（カンマ区切り）/ `--since <git-ref>`（`--only` と併用不可）/ `--retranslate-untracked` / `--prune-untracked`（来歴の無い orphan も削除）/ `--force-adopt`（`--adopt` で、ja が翻訳より後に変わった記事も採用）/ `--dry-run` / `--root <dir>`。
 
 | 環境変数 | 必須 | 既定値 | 意味 |
 |---|---|---|---|
@@ -180,9 +179,9 @@ node scripts/i18n/translate-content.mjs --check --since origin/develop          
 
 push ジョブがパッチを適用する条件（1 つでも外れたら何も適用・push しない）:
 
-- 変更パスがすべて `src/content/<collection>/{en,zh,ko,es}/<slug>.md`（ワークフローの `ALLOWED_CHANGE_RE`。`scripts/i18n/config.mjs` と一致することをテストで照合）
+- 変更パスがすべて `src/content/<collection>/en/<slug>.md`（ワークフローの `ALLOWED_CHANGE_RE`。`scripts/i18n/config.mjs` と一致することをテストで照合）
 - 通常ファイル（mode 100644）の変更・作成・削除だけ（シンボリックリンク・実行権限・改名、git がバイナリとして書いたパッチは拒否。テキストのハンクに NUL を入れたパッチはここではテキスト扱いになるので、下の適用後の検査で拒否する）。パッチは改名を検出しない形（`--no-renames`）で作るので、ja の改名に伴う「旧 slug の翻訳の削除＋新 slug の追加」はそのまま通る
-- 削除は翻訳ファイル数 × 25%（最低 4 件）まで（`MAX_DELETE_PERCENT` / `MIN_DELETE_ALLOWANCE`。翻訳スクリプトの既定値と同じことをテストで照合）
+- 削除は翻訳ファイル数 × 25%（最低 1 件）まで（`MAX_DELETE_PERCENT` / `MIN_DELETE_ALLOWANCE`。翻訳スクリプトの既定値と同じことをテストで照合）
 - パッチが 5 MB 以下で、そのまま当たる（`git apply --check`）
 - 適用した後、実際に stage された内容を 1 行ずつ照合する（`git diff --cached --raw --no-renames`）: 状態は追加・変更・削除だけ、モードは 100644 だけ、パスは上と同じ。保護パスからの改名は「保護パスの削除」として拒否し、既存のシンボリックリンクの中身の差し替えも拒否する
 - 追加・変更した `.md` が NUL を含まず、1 行目が厳密に `---`（Astro が使う gray-matter は `---js` の frontmatter を JavaScript として評価するため。NUL は 1 行目より先に見る: bash の `read` は NUL を捨てるので、`---\0` の行も `---` に見える）
@@ -192,7 +191,7 @@ push ジョブがパッチを適用する条件（1 つでも外れたら何も�
 ### pull_request（`src/content/**`・`scripts/i18n/**`・このワークフローを変更した PR）
 
 1. **translate**（`GEMINI_API_KEY` があり、同一リポジトリの PR で、head が develop / main / master でなく、翻訳コミット〔`github-actions[bot]` の push〕の実行でないとき。翻訳コミットの実行は approve-checks が承認するので、そこで訳すと「翻訳 → push → 承認」が人の手を通らずに繰り返されうる）
-   - `--write --since <base>` で **PR で変更された記事だけ**を翻訳・同期・削除（削除は PR で ja を削除した記事の、来歴つき翻訳だけ。1 回あたり `I18N_MAX_ITEMS=500` 件まで。全記事 × 4 言語より大きくしてあり、`required-check-approval.test.mjs` が照合する。2026-10-23 までは 20 件で、全記事を直す PR では手作業のバックフィルが要った）
+   - `--write --since <base>` で **PR で変更された記事だけ**を翻訳・同期・削除（削除は PR で ja を削除した記事の、来歴つき翻訳だけ。1 回あたり `I18N_MAX_ITEMS=500` 件まで。全記事 × 1 言語（en）より大きくしてあり、`required-check-approval.test.mjs` が照合する。2026-10-23 までは 20 件で、全記事を直す PR では手作業のバックフィルが要った）
    - 一部の記事が失敗しても成功分はパッチに含め、終了コードを translate-result に渡す
 2. **push**（パッチがあるとき）: 上の条件で検査して適用し、`github-actions[bot]` 名義でコミットして PR の head ブランチへ push（PR に新しいコミットが積まれていた場合は push せず、新しいコミットの実行に任せる）
 3. **approve-checks**（GITHUB_TOKEN で push したとき）: 翻訳コミットで承認待ち（`action_required`）になった pull_request の実行を、同じ GITHUB_TOKEN で承認する。人が承認しなくても、必須チェックがそろって merge できる（2026-10-25 から）
@@ -253,7 +252,7 @@ git push
 |---|---|---|---|
 | `mode` | はい | `translate` | `translate` = 翻訳して `chore/i18n-backfill-<YYYYMMDD>` を push（`I18N_MAX_ITEMS=500`）/ `adopt` = 既存翻訳を採用して `chore/i18n-adopt-<YYYYMMDD>` を push / `check` = 検査のみ。translate / adopt も translate ジョブ（読み取りのみ）→ push ジョブ（検査して push）の 2 段で動く |
 | `collections` | いいえ | 空（全部） | `blog,cases,news` のカンマ区切り |
-| `langs` | いいえ | 空（全部） | `en,zh,ko,es` のカンマ区切り |
+| `langs` | いいえ | 空（全部） | `en`（カンマ区切り。今は en だけ） |
 | `only` | いいえ | 空（全記事） | `slug` または `collection/slug` のカンマ区切り |
 | `retranslate_untracked` | いいえ | `false` | `untracked` も再翻訳する（mode=translate のみ） |
 | `since` | いいえ | 空 | mode=check のとき、この SHA からの差分に含まれる記事だけを検査する。通常は空のまま |
@@ -343,7 +342,7 @@ PR #339 の時点の `npm run i18n:check`: `missing=40`（blog 10 本 × 4 言�
 | `PR #N に新しいコミット（…）が積まれたので、翻訳コミット … の実行は承認しません` | approve-checks が承認する前に、人が PR に新しいコミットを push した | 何もしない。新しいコミットの実行が、翻訳と検査をやり直す |
 | `PR #N の head のコミットを取得できませんでした` | approve-checks が PR の情報（`pulls/<番号>`）を読めなかった（GitHub の障害や、ジョブの権限を変えたときなど。原因は同じステップのログに出る gh のエラー） | 6 章の「承認の手順」で人が承認する |
 | 翻訳前のコミットの「Translate content (i18n)」が「取り消し」（approve-checks のジョブも「取り消し」になることがある） | approve-checks が最後に承認した、翻訳コミットの同じワークフローの実行が、concurrency で取り消した | 何もしない。approve-checks のログに「承認待ちの実行を承認しました」が出ていれば、承認は済んでいる。i18n-check は翻訳コミットの実行で動く |
-| `翻訳が必要な件数 N 件が上限 500 件（I18N_MAX_ITEMS）を超えたため、何も変更せずに中止しました` | 1 つの PR・1 回の実行で翻訳する記事が多すぎる（全記事 × 4 言語を超えることはないので、設定や記事の数の異常を疑う） | 記事を分けて PR を出す。意図した一括翻訳なら、上限を見直す PR（`required-check-approval.test.mjs` が全記事の件数と照合する）を出す |
+| `翻訳が必要な件数 N 件が上限 500 件（I18N_MAX_ITEMS）を超えたため、何も変更せずに中止しました` | 1 つの PR・1 回の実行で翻訳する記事が多すぎる（全記事 × 1 言語（en）を超えることはないので、設定や記事の数の異常を疑う） | 記事を分けて PR を出す。意図した一括翻訳なら、上限を見直す PR（`required-check-approval.test.mjs` が全記事の件数と照合する）を出す |
 | `--only に該当する記事がありません: blog/xxx` | slug の打ち間違い、または `--collections` / `--langs` と矛盾 | `ls src/content/<collection>/ja` でファイル名（拡張子なし）を確認 |
 | `--only と --since は同時に指定できません` など | 引数の誤り | `--help` を参照 |
 
@@ -371,6 +370,6 @@ git pull --rebase
 - コードブロック内のコメントは訳しません（保護を優先）。HTML ブロック（`<details>` 等）の中身も訳しません。
 - 参照リンクの定義行（`[ref]: https://... "title"`）は行ごと保護するため、その title は訳しません（本文中のインラインのリンク・画像の title は訳します）。
 - 機械翻訳の品質は人のレビューで担保します（PR の差分で確認）。対外表現ガードレール（ADR-0007）の機械検査は日本語向けのため、訳文での「主張の強まり」はプロンプトで禁止したうえで、人が確認してください。
-- この仕組みより前の翻訳（`untracked`、`--adopt` で採用したもの）は、社名が「Cor. Inc.」などの旧表記のまま残っています（2026-09-28 時点で「Cor. Inc.」は en 7 箇所（3 ファイル）・es 4 箇所（1 ファイル）。確認: `grep -c 'Cor\. Inc\.' src/content/*/{en,es}/*.md`）。再翻訳（`--retranslate-untracked`）するか手で直すまで変わりません。手で直す場合は、8 章の手順 2（adopt）の後に行ってください（adopt は本文を直さず来歴だけを付けます。社名の表記だけの変更は adopt の判定では訳し直しとみなしませんが、先に adopt しておけば判定に関わりません。Issue #350）。
+- この仕組みより前の翻訳（`untracked`、`--adopt` で採用したもの）は、社名が「Cor. Inc.」などの旧表記のまま残っています（2026-09-28 時点で「Cor. Inc.」は en 7 箇所（3 ファイル）。確認: `grep -c 'Cor\. Inc\.' src/content/*/en/*.md`）。再翻訳（`--retranslate-untracked`）するか手で直すまで変わりません。手で直す場合は、8 章の手順 2（adopt）の後に行ってください（adopt は本文を直さず来歴だけを付けます。社名の表記だけの変更は adopt の判定では訳し直しとみなしませんが、先に adopt しておけば判定に関わりません。Issue #350）。
 - hreflang（翻訳の有無に応じた代替ページ指定）は別レーンで対応します。
 - Sveltia CMS を導入する際は、コレクションのフォルダを `src/content/<collection>/ja` に限定してください（他言語は CI 専有）。

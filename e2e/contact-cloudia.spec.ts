@@ -4,7 +4,7 @@ import { CLOUDIA_UNAVAILABLE_COPY } from '../src/components/contact/chat/cloudia
 const query = '?intent=grift-team-beta&source=grift-lp-hero&utm_source=grift&utm_medium=cta';
 
 test.describe('Cloudia contact routing', () => {
-  for (const locale of ['ja', 'en', 'zh', 'ko', 'es']) {
+  for (const locale of ['ja', 'en']) {
     for (const width of [320, 1280]) {
       test(`retires the general contact screen and keeps dedicated links (${locale}, ${width}px)`, async ({ page }) => {
         const prefix = locale === 'ja' ? '' : `/${locale}`;
@@ -52,9 +52,6 @@ test.describe('Cloudia contact routing', () => {
   for (const [locale, label] of [
     ['ja', 'AIチャットで問い合わせる'],
     ['en', 'Contact via AI chat'],
-    ['zh', '通过 AI 聊天联系我们'],
-    ['ko', 'AI 채팅으로 문의하기'],
-    ['es', 'Contacto por chat con IA'],
   ]) {
     test(`opens the general chat launcher on the initial page load (${locale})`, async ({ page }) => {
       const prefix = locale === 'ja' ? '' : `/${locale}`;
@@ -114,11 +111,11 @@ test.describe('Cloudia contact routing', () => {
   test('offers localized chat when JavaScript is unavailable', async ({ browser, baseURL }) => {
     const noJs = await browser.newPage({ javaScriptEnabled: false });
     try {
-      await noJs.goto(new URL('/es/contact/?intent=grift-team-beta', baseURL).href);
-      const chat = noJs.getByRole('link', { name: 'Contacto por chat con IA', exact: true }).first();
-      await expect(chat).toHaveAttribute('href', '/contact/chat/?source=contact-legacy&locale=es');
+      await noJs.goto(new URL('/en/contact/?intent=grift-team-beta', baseURL).href);
+      const chat = noJs.getByRole('link', { name: 'Contact via AI chat', exact: true }).first();
+      await expect(chat).toHaveAttribute('href', '/contact/chat/?source=contact-legacy&locale=en');
       await chat.click();
-      await expect(noJs).toHaveURL(/\/contact\/chat\/\?source=contact-legacy&locale=es$/);
+      await expect(noJs).toHaveURL(/\/contact\/chat\/\?source=contact-legacy&locale=en$/);
     } finally {
       await noJs.close();
     }
@@ -277,23 +274,6 @@ test.describe('Cloudia contact routing', () => {
     await expect(openButton).toHaveAttribute('aria-expanded', 'false');
     await expect(openButton).toBeFocused();
   });
-
-  // zh・ko・es のページには、以前は英語の案内とボタンが出ていた。各言語で出ることを固定する。
-  for (const { lang, launcher, close, closeLauncher } of [
-    { lang: 'zh', launcher: '通过 AI 聊天联系我们', close: '关闭', closeLauncher: '关闭联系窗口' },
-    { lang: 'ko', launcher: 'AI 채팅으로 문의하기', close: '닫기', closeLauncher: '문의 닫기' },
-    { lang: 'es', launcher: 'Contacto por chat con IA', close: 'Cerrar', closeLauncher: 'Cerrar contacto' },
-  ]) {
-    test(`shows the launcher in the page language (${lang})`, async ({ page }) => {
-      await page.goto(`/${lang}/${query}`);
-
-      const openButton = page.locator('#cloudia-launcher-open');
-      await expect(openButton).toHaveText(launcher);
-      await openButton.click();
-      await expect(openButton).toHaveText(closeLauncher);
-      await expect(page.locator('#cloudia-launcher-close')).toHaveAttribute('aria-label', close);
-    });
-  }
 
   test('fits a mobile safe-area viewport without horizontal scrolling', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -682,7 +662,7 @@ test.describe('Cloudia が開けないときの文を読み上げに届ける', 
 // 浮きボタンの逃げ道は locale の query を付けて、単独の /contact/chat/ を開く。Cloudia が配られていないときに出る
 // 代わりのページも、その言語の終わりの文を出す（静的な build では query を読めないので、ページの script が替える）。
 test.describe('/contact/chat/ の代わりのページの言語', () => {
-  for (const locale of ['en', 'zh', 'ko', 'es'] as const) {
+  for (const locale of ['en'] as const) {
     test(`locale=${locale} で、その言語の終わりの文を出す`, async ({ page }) => {
       await page.goto(`/contact/chat/?source=industry-medical&locale=${locale}`);
       const unavailablePage = page.locator('[data-cloudia-unavailable-page]');

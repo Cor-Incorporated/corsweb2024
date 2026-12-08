@@ -18,7 +18,6 @@ const LP_ROUTES = [
   '/blog/',
 ] as const;
 
-const LP_ZH_ROUTES = ['/zh/'] as const;
 
 const LP_VIEWPORTS = [
   { name: 'desktop-1440', width: 1440, height: 900 },
@@ -57,7 +56,7 @@ test('LP headings and sentences break at meaning boundaries (LP line breaks)', a
   for (const viewport of LP_VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-    for (const route of [...LP_ROUTES, ...LP_ZH_ROUTES]) {
+    for (const route of LP_ROUTES) {
       await settlePage(page, route);
       await page.evaluate(installLineBreakProbe);
       const issues = await page.evaluate(() => {
@@ -157,7 +156,7 @@ test('LP pages have no horizontal overflow on mobile (LP line breaks)', async ({
   await page.setViewportSize({ width: 390, height: 844 });
   const failures: string[] = [];
 
-  for (const route of [...LP_ROUTES, ...LP_ZH_ROUTES]) {
+  for (const route of LP_ROUTES) {
     await settlePage(page, route);
     const issues = await page.evaluate(() => {
       const failures: string[] = [];

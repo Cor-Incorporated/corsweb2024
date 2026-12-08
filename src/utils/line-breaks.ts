@@ -18,7 +18,7 @@ export type InlineClause = InlinePart[];
 /** 文。中に塊を持つ。 */
 export type InlineSentence = InlineClause[];
 
-const CJK_LOCALES = new Set(['ja', 'zh']);
+const CJK_LOCALES = new Set(['ja']);
 const SENTENCE_END = new Set(['。', '！', '？']);
 const OPENING = new Set(['（', '(', '「', '『', '【', '〔', '［', '[']);
 const CLOSING = new Set(['」', '』', '）', ')']);
@@ -102,7 +102,6 @@ function mergeShortLead(text: string, ends: number[]): number[] {
 function clauseEnds(text: string, locale: string, suppressInsideBrackets = true): number[] {
   const language = languageOf(locale);
   if (language === 'ja') return mergeShortLead(text, afterDelimiter(text, ['、'], suppressInsideBrackets));
-  if (language === 'zh') return mergeShortLead(text, afterDelimiter(text, ['，', '、'], suppressInsideBrackets));
   return afterDelimiter(text, [', ', ': ', ' — '], suppressInsideBrackets);
 }
 

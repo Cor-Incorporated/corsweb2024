@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { BLOG_CATEGORIES } from '../../src/config/categories';
 
 const dist = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
-const locales = ['ja', 'en', 'zh', 'ko', 'es'];
+const locales = ['ja', 'en'];
 
 describe('ブログのカテゴリーのページ送り', () => {
   for (const locale of locales) {

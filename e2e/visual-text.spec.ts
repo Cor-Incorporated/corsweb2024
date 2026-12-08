@@ -18,9 +18,6 @@ const EVIDENCE_SCREENSHOT_ROOT = path.join(OUTPUT_ROOT, 'evidence');
 const EVIDENCE_SCREENSHOT_ROUTES = new Set([
   '/',
   '/en',
-  '/zh',
-  '/ko',
-  '/es',
   '/news',
   '/news/news-static-v1',
   '/blog/ai-development-estimate-knowledge-asset',
@@ -51,27 +48,6 @@ const FALLBACK_ROUTES = [
   '/en/privacy',
   '/en/legal/tokushoho',
   '/en/blog',
-  '/zh',
-  '/zh/about',
-  '/zh/contact',
-  '/zh/security',
-  '/zh/privacy',
-  '/zh/legal/tokushoho',
-  '/zh/blog',
-  '/ko',
-  '/ko/about',
-  '/ko/contact',
-  '/ko/security',
-  '/ko/privacy',
-  '/ko/legal/tokushoho',
-  '/ko/blog',
-  '/es',
-  '/es/about',
-  '/es/contact',
-  '/es/security',
-  '/es/privacy',
-  '/es/legal/tokushoho',
-  '/es/blog',
 ];
 
 type AuditIssue = {
@@ -580,7 +556,6 @@ test('page-internal links point to an id on the same page', async ({ page }) => 
 // 構造の selector で除く（数や割合では決めない）。
 const MARKDOWN_BODY_ROUTES = [
   { route: '/blog/ai-development-estimate-knowledge-asset/', label: 'blog ja' },
-  { route: '/zh/blog/ai-development-estimate-knowledge-asset/', label: 'blog zh' },
   { route: '/news/news-static-v1/', label: 'news ja' },
   { route: '/works/grift/', label: 'works ja' },
 ] as const;
@@ -631,7 +606,7 @@ test('markdown body paragraphs carry line-break marks (line breaks)', async ({ p
 
 test('Markdown task checkboxes share a line with the first letter of their label', async ({ page }) => {
   test.setTimeout(90_000);
-  for (const locale of ['', '/zh', '/en', '/es', '/ko']) {
+  for (const locale of ['', '/en']) {
     for (const slug of ['complete-markdown-guide', 'codex-mcp-troubleshooting']) {
       await page.goto(`${locale}/blog/${slug}/`);
       await page.evaluate(() => document.fonts.ready);
@@ -662,7 +637,7 @@ test('Markdown task checkboxes share a line with the first letter of their label
 });
 
 test('Markdown heading permalinks have names without repeating their headings', async ({ page }) => {
-  for (const prefix of ['', '/en', '/zh', '/ko', '/es']) {
+  for (const prefix of ['', '/en']) {
     await page.goto(`${prefix}/blog/abe-hiroshi-website-challenge/`);
     const links = page.locator('main a.heading-link');
     test.expect(await links.count()).toBeGreaterThan(0);
@@ -691,7 +666,7 @@ test('markdown heading permalinks keep their names in the Chrome accessibility t
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Accessibility.enable');
 
-  for (const prefix of ['', '/en', '/zh', '/ko', '/es']) {
+  for (const prefix of ['', '/en']) {
     const route = `${prefix}/blog/abe-hiroshi-website-challenge/`;
     await page.goto(route, { waitUntil: 'load', timeout: 60_000 });
 
@@ -1475,8 +1450,8 @@ test('production pages do not have hard responsive text failures', async ({ page
 
 test('privacy and security list markers stay alongside the first sentence', async ({ page }) => {
   const routes = [
-    '/privacy/', '/en/privacy/', '/zh/privacy/', '/ko/privacy/', '/es/privacy/',
-    '/en/security/', '/zh/security/', '/ko/security/', '/es/security/',
+    '/privacy/', '/en/privacy/',
+    '/en/security/',
   ];
   const layouts = [
     { width: 1280, zoom: 1 },
@@ -1522,7 +1497,7 @@ test('privacy and security list markers stay alongside the first sentence', asyn
 });
 
 test('privacy links can receive keyboard focus without the mobile launcher covering them', async ({ page }) => {
-  const routes = ['/privacy/', '/en/privacy/', '/zh/privacy/', '/ko/privacy/', '/es/privacy/'];
+  const routes = ['/privacy/', '/en/privacy/'];
   await page.setViewportSize({ width: 320, height: 650 });
 
   for (const route of routes) {

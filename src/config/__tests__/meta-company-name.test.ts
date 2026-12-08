@@ -5,10 +5,7 @@
 // description も英語だった。ビルド結果の <title> は tests/build-output/company-name.test.ts で見る。
 import { describe, expect, it } from 'vitest';
 import enJson from '../../i18n/locales/en.json';
-import esJson from '../../i18n/locales/es.json';
 import jaJson from '../../i18n/locales/ja.json';
-import koJson from '../../i18n/locales/ko.json';
-import zhJson from '../../i18n/locales/zh.json';
 import { ORGANIZATION_NAMES } from '../organization';
 
 type MetaEntry = { title?: unknown; description?: unknown };
@@ -16,9 +13,6 @@ type MetaEntry = { title?: unknown; description?: unknown };
 const LOCALE_META = {
   ja: jaJson.meta,
   en: enJson.meta,
-  zh: zhJson.meta,
-  ko: koJson.meta,
-  es: esJson.meta,
 } as Record<keyof typeof ORGANIZATION_NAMES, Record<string, MetaEntry>>;
 
 const JAPANESE = /[぀-ヿ一-鿿]/;

@@ -41,6 +41,6 @@ GA4 のタグは、View Transitions でページを移っても 1 回しか読�
 - ADR-0004（`docs/adr/ADR-0004-analytics-cloudflare-clarity.md`）は、代替案の欄で「GA4 をベースにする案」を採らないとしている。
 - このブランチの GA4 はベースではない。Cloudflare Web Analytics と Clarity に足す計測で、ADR の「決定」の欄にはまだ書かれていない。**ADR-0004 の改訂は別の変更が要る（未実施）。**
 - プライバシーポリシーは「Cookie等の利用及びアクセス解析ツール」の項で、Clarity と Cloudflare Web Analytics を名指しで開示している（`src/i18n/locales/ja.json` の 543 行目前後）。Google Analytics の記載は ja・en とも 0 件。
-- **5 言語のポリシーへの開示が merge されるまで、本番で `PUBLIC_GA4_ID` を設定しない。** コードは ID が未設定なら何も出さない。この PR を merge しても、variable を設定するまで本番は変わらない。
+- **2 言語のポリシーへの開示が merge されるまで、本番で `PUBLIC_GA4_ID` を設定しない。** コードは ID が未設定なら何も出さない。この PR を merge しても、variable を設定するまで本番は変わらない。
 - 同意導線（バナー、Consent API）はない。ADR-0004 は Clarity について、同意導線を設けない判断をしている。GA4 にその判断を広げるかは、ADR の改訂で決める。このブランチでは決めていない。
 - 本番の判定の仕方が、2 つのサイトで違う。griftai.org は実行時にホスト名で判定し、cor-jp.com はビルド時の `PUBLIC_SITE_ENV` で判定する。サイトの作りが違うためで、条件の中身（本番だけ）は同じ。

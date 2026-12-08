@@ -14,7 +14,7 @@ import type { ArticleCitation } from './remark-article-sources';
 import type { Locale } from './i18n';
 import type { JsonLd } from './structured-data';
 
-export const BLOG_LOCALE_ORDER: readonly Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+export const BLOG_LOCALE_ORDER: readonly Locale[] = ['ja', 'en'];
 
 export type HreflangLink = { hreflang: string; href: string };
 
@@ -32,9 +32,6 @@ export function buildBlogHreflang(slug: string, availableLocales: readonly Local
 const BREADCRUMB_LABELS: Record<Locale, { home: string; blog: string }> = {
   ja: { home: 'ホーム', blog: 'ブログ' },
   en: { home: 'Home', blog: 'Blog' },
-  zh: { home: '首页', blog: '博客' },
-  ko: { home: '홈', blog: '블로그' },
-  es: { home: 'Inicio', blog: 'Blog' },
 };
 
 export function buildBlogBreadcrumbJsonLd(locale: Locale, title: string): JsonLd {
@@ -63,7 +60,7 @@ export function countContentWords(markdown: string, locale: Locale): number {
     .replace(/https?:\/\/\S+/g, ' ')
     .replace(/^\s{0,3}(?:#{1,6}|>|[-*+]|\d+\.)\s+/gm, ' ')
     .replace(/[*_~|]/g, ' ');
-  if (locale === 'ja' || locale === 'zh') {
+  if (locale === 'ja') {
     return (text.match(/[\p{L}\p{N}]/gu) ?? []).length;
   }
   return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;

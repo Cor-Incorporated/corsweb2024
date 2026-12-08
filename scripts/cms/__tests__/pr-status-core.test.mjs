@@ -128,7 +128,7 @@ describe('computeState: 失敗と公開できる', () => {
   it('書式だけ直した記事（PR の差分は ja だけで、翻訳は作り直されない）でも、i18n-check が通れば翻訳はそろっている', () => {
     const result = stateOf({ files: [{ filename: 'src/content/blog/ja/existing-post.md' }] });
     expect(result.translation).toBe('ok');
-    expect(renderComment({ result, sha: SHA, isDraft: false })).toContain('英・中・韓・西の 4 言語がそろっていて');
+    expect(renderComment({ result, sha: SHA, isDraft: false })).toContain('英の 1 言語がそろっていて');
   });
 
   it('手で動かした mode=check（言語や記事を絞れる）の i18n-check は使わない。PR の実行の失敗を上書きしない', () => {

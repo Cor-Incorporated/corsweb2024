@@ -12,7 +12,7 @@ import { ORGANIZATION_NAMES } from '../../src/config/organization';
 const DIST_DIR = path.resolve(process.env.CONTACT_GUARD_DIST_DIR || 'dist');
 // 古い表記。大文字小文字を区別する（英語の正式な表記は「Cor.Inc.」）
 const OLD_NAMES = /Cor\.inc|Cor Inc\.|Cor株式会社/;
-const NON_JA = ['en', 'zh', 'ko', 'es'] as const;
+const NON_JA = ['en'] as const;
 type Locale = keyof typeof ORGANIZATION_NAMES;
 
 function htmlFiles(dir: string): string[] {

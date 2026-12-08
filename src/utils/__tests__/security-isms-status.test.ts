@@ -6,40 +6,28 @@
 import { describe, expect, it } from 'vitest';
 import { getTranslations, type Locale } from '../i18n';
 
-const LOCALES: Locale[] = ['ja', 'en', 'zh', 'ko', 'es'];
+const LOCALES: Locale[] = ['ja', 'en'];
 
 // 取得の前の書き方（登録の見込み・第2段階審査）を、言語ごとに表す語
 const BEFORE_CERTIFICATION: Record<Locale, RegExp> = {
   ja: /見込|第2段階|審査を終え/,
   en: /expect|stage 2/i,
-  zh: /预计|第二阶段/,
-  ko: /예상|전망|2단계/,
-  es: /prev(?:emos|isto|ista)|etapa 2/i,
 };
 
 // 認証の対象範囲（「ソフトウエアの受託開発および運用」）の各言語の表記
 const SCOPE: Record<Locale, string> = {
   ja: 'ソフトウエアの受託開発および運用',
   en: 'Contract development and operation of software',
-  zh: '软件的受托开发及运营',
-  ko: '소프트웨어의 수탁 개발 및 운영',
-  es: 'Desarrollo y operación de software por encargo',
 };
 
 // 有効期間の文と、有効の条件の文（各言語）。ja は有効期間中の維持審査にて登録の継続が認められる限り有効
 const VALIDITY_PERIOD: Record<Locale, RegExp> = {
   ja: /有効期間は2026年11月7日から2029年11月7日までです。/,
   en: /valid from November 7, 2026 to November 7, 2029\./,
-  zh: /有效期为2026年11月7日至2029年11月7日。/,
-  ko: /유효 기간은 2026년 11월 7일부터 2029년 11월 7일까지입니다\./,
-  es: /válida del 7 de noviembre de 2026 al 7 de noviembre de 2029\./,
 };
 const VALIDITY_CONDITION: Record<Locale, RegExp> = {
   ja: /有効期間中の維持審査にて登録の継続が認められる限り有効です。/,
   en: /remains valid as long as continued registration is confirmed at the surveillance audits during the validity period\./,
-  zh: /只要在有效期内的监督审核中确认继续注册，认证即保持有效。/,
-  ko: /유효 기간 중의 사후심사에서 등록의 계속이 인정되는 한 유효합니다\./,
-  es: /Se mantiene vigente mientras la continuidad del registro se confirme en las auditorías de seguimiento realizadas durante el período de vigencia\./,
 };
 
 function securityIsmsTexts(locale: Locale): Record<string, string> {
