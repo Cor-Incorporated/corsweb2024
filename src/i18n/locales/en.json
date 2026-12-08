@@ -1133,7 +1133,7 @@
           "p": "After the investigation, we propose the preparation needed and a build plan. Start with a minimal setup, or also cover related tasks? If there are options, we lay them out for comparison, and if something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If we judge that it can be implemented in a short time, we can also consider combining the investigation with building a system with the minimum features needed, after confirming cost and scope."
+          "p": "If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
         },
         {
           "p": "We don't stop once it is built. Together we check whether the re-keying effort has gone down, whether things are easy to check, and whether the input and preparation burden on site has grown."
@@ -1469,7 +1469,7 @@
           "p": "Cor. handles device integration, infrastructure and data foundations, sorting out requirements and development, including building a local AI into systems on consumer PCs. Whether to process in-house or use the cloud is also considered based on the information involved and the conditions on site."
         },
         {
-          "p": "After the investigation, we propose feasible options, such as starting with a minimal setup or also covering related tasks. If we judge that it can be implemented in a short time, we can also consider combining the investigation with building a system with the minimum features needed, after confirming cost and scope."
+          "p": "After the investigation, we propose feasible options, such as starting with a minimal setup or also covering related tasks. If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
         },
         {
           "founder": {
@@ -2228,11 +2228,15 @@
       },
       {
         "question": "What does the Confidential Data AI Assessment include?",
-        "answer": "We assess how you can use AI with the confidential data you already hold and what work it might make more efficient. We start with how the data should be handled and propose a secure AI environment for your workflows."
+        "answer": "We assess how you can use AI with the confidential data you already hold and what work it might make more efficient. We start with how the data should be handled and propose a secure AI environment for your workflows.",
+        "linkHref": "/en/works/confidential-data-ai-assessment",
+        "linkLabel": "See how the assessment works"
       },
       {
         "question": "What are the approximate fees and timelines?",
-        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300k (excl. tax, up to 1 month)\n• Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months)\n• Company-wide rollout and expansion: individual quotation\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build is capped at three months. An extension requires a separate contract."
+        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300k (excl. tax, up to 1 month)\n• Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months)\n• Company-wide rollout and expansion: individual quotation\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build is capped at three months. An extension requires a separate contract.",
+        "linkHref": "/en/works/local-llm-poc",
+        "linkLabel": "See how the foundation build works"
       },
       {
         "question": "How do we go from an inquiry to rollout?",
@@ -2248,7 +2252,9 @@
       },
       {
         "question": "What is Grift?",
-        "answer": "Grift is our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores or rankings and uses no AI (LLM) for measurement, so it gives the same result no matter who runs it, and whoever receives the output can verify it. Only when the person has named their own identity and a consent record exists does the report open with short sentences in Japanese on how that person's recorded work was done and with questions worth asking in an interview. The sentences themselves are not checked by verification; what can be verified are the numbers behind them. The CLI is published free of charge as open source under the MIT License, and we are accepting inquiries about trials that help sales teams at recruiting agencies and SES (IT staffing) companies explain why they recommend a candidate, backed by evidence, and help hiring teams at companies that build their own software see, from the records a candidate chooses to share, what their work has actually involved."
+        "answer": "Grift is our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores or rankings and uses no AI (LLM) for measurement, so it gives the same result no matter who runs it, and whoever receives the output can verify it. Only when the person has named their own identity and a consent record exists does the report open with short sentences in Japanese on how that person's recorded work was done and with questions worth asking in an interview. The sentences themselves are not checked by verification; what can be verified are the numbers behind them. The CLI is published free of charge as open source under the MIT License, and we are accepting inquiries about trials that help sales teams at recruiting agencies and SES (IT staffing) companies explain why they recommend a candidate, backed by evidence, and help hiring teams at companies that build their own software see, from the records a candidate chooses to share, what their work has actually involved.",
+        "linkHref": "/en/works/grift",
+        "linkLabel": "See how Grift was developed"
       }
     ]
   },
@@ -2315,7 +2321,7 @@
     },
     "about": {
       "title": "About | Cor.Inc.",
-      "description": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Read our mission, vision and values, Cor.'s four commitments, and the CEO's story."
+      "description": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Read our mission, vision and values, the CEO's story, and our team."
     },
     "contact": {
       "title": "Contact | Cor.Inc.",

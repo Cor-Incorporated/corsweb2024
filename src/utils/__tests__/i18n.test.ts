@@ -226,6 +226,22 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
     expect(enNotJa).toEqual([]);
   });
 
+  it('gives every FAQ question the same link in ja and en (ja → en direction)', () => {
+    // en → ja だけを見る上の検査では、ja にあって en に無い linkHref を落とせない。
+    // 設問ごとに、リンクの有無が同じで、en の行き先が ja の行き先に /en を付けた形であることを見る。
+    const ja = getTranslations('ja').faq.questions as Array<{ linkHref?: string; linkLabel?: string }>;
+    const en = getTranslations('en').faq.questions as Array<{ linkHref?: string; linkLabel?: string }>;
+    expect(en).toHaveLength(ja.length);
+    ja.forEach((question, index) => {
+      const target = en[index];
+      expect(Boolean(target.linkHref), `faq.questions[${index}] linkHref (ja=${question.linkHref}, en=${target.linkHref})`).toBe(
+        Boolean(question.linkHref),
+      );
+      expect(Boolean(target.linkLabel), `faq.questions[${index}] linkLabel`).toBe(Boolean(question.linkLabel));
+      if (question.linkHref) expect(target.linkHref).toBe(`/en${question.linkHref}`);
+    });
+  });
+
   it('gives works.items the same length in every locale', () => {
     const jaLength = arrayLengths('ja').get('works.items');
     expect(jaLength).toBe(7);
@@ -430,13 +446,13 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     expect(names).toEqual(pillarNames(locale));
   });
 
-  // V-006, V-019, V-033, V-035, V-041, V-044 specify the Japanese copy verbatim.
+  // The Japanese copy below is fixed word for word; a change must be a decision, not a side effect.
   const japaneseCopy: Record<string, string> = {
     'faq.questions[0].answer': '内製化支援のご相談をお受けしています。業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、自社で自走できるようになったら手を離します。受託開発や、自社プロダクトのGrift、工場向けスマートグラスについてもご相談いただけます。',
     'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、体制、事業内容、情報セキュリティの状況を載せています。',
     'meta.home.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、お客さまが自社で自走できるようになったら手を離します。製造業をはじめとする中小企業を、福岡から全国に支援しています。',
     'meta.home.ogDescription': '業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、自社で自走できるようになったら手を離します。福岡発・全国対応の開発ファームです。',
-    'meta.about.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。ミッション・ビジョン・バリュー、Cor.が負う4つの責任、代表の歩みを載せています。',
+    'meta.about.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。ミッション・ビジョン・バリュー、代表の歩み、チームを載せています。',
     'companyPage.profile.business.value': '内製化支援（業務の見直しと既存システムの見極め、社員の教育、セキュアな社内環境の構築）、ソフトウエアの受託開発および運用、自社プロダクト（Grift、工場向けスマートグラスのソフトウェア）の開発、企業研修・技術顧問',
     'companyPage.lead': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、お客さまが自社で自走できるようになったら手を離します。自社プロダクトとして、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
   };
@@ -468,7 +484,7 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     const names = pillarNames(locale).map((name) => name.toLowerCase());
     const description = getTranslations(locale).meta.works.description;
     if (locale === 'ja') {
-      // V-083 (Appendix A-1, L431) retains this name in the works description.
+      // The works description keeps this name on purpose (the old name of pillar 4).
       expect(description, locale).toEqual('Cor.株式会社の実績紹介。Grift、社外に出さないセキュアな社内環境（ローカルAI等）、AI受託開発・導入支援の分野で業務課題を解決した事例を、課題・設計・実装・運用の軸で掲載しています。AIを使う前の情報設計から伴走します。');
       names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI受託開発・導入支援'.toLowerCase();
     } else if (locale === 'en') {

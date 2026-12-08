@@ -136,7 +136,7 @@ describe('5 言語の文言', () => {
       }
     });
 
-    it(`${locale}: 正本 V4 の事前調査と自走基盤構築の価格を掲載する`, () => {
+    it(`${locale}: 事前調査と自走基盤構築の価格を掲載する`, () => {
       const amounts: Record<string, [string, string]> = {
         ja: ['30万円（税別）', '370万円〜（税別）'],
         en: ['¥300k (excl. tax, up to 1 month)', 'From ¥3.7M (excl. tax, up to 3 months)'],
