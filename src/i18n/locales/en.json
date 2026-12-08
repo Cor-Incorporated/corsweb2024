@@ -26,7 +26,7 @@
   "homeHero": {
     "kicker": "Based in Fukuoka, we support small and medium-sized businesses across Japan in developing in-house capabilities, starting with manufacturing.",
     "title": "<span class='nowrap'>We answer your resolve and guide you to run on your own.</span><br /><span class='nowrap'>Cor., the development firm for in-house enablement.</span>",
-    "subtitle": "Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment.<br />We enable your team to use information that cannot leave the company, such as contracts and inspection records, in a secure in-house environment (local AI, etc.).<br />We step away when you can operate independently.",
+    "subtitle": "A dedicated engineer works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment.<br />We enable your team to use information that cannot leave the company, such as contracts and inspection records, in a secure in-house environment (local AI, etc.).<br />We step away when you can operate independently.",
     "primaryCta": "Contact us",
     "secondaryCta": "See our work",
     "trustBadges": [
@@ -159,7 +159,7 @@
   },
   "finalCta": {
     "title": "Start by checking the information you handle.",
-    "description": "Our CEO works with you from reviewing operations to building with your staff and handing over.",
+    "description": "A dedicated engineer works with you from reviewing operations to building with your staff and handing over.",
     "items": [
       {
         "intent": "confidential-ai-assessment",
@@ -182,7 +182,7 @@
     ],
     "founderLead": "Using technology to carry what words alone can't. Why we started Cor.Inc. is told in our founder's story.",
     "founderCta": "Read the founder's story",
-    "promiseLead": "As we ask clients to invest and make decisions, Cor. accepts four commitments: proposing when to build nothing and showing facts in an MVP, having the CEO work alongside clients from start to finish, starting production with one workflow, and handing over the entire way of working.",
+    "promiseLead": "As we ask clients to invest and make decisions, Cor. accepts four commitments: proposing when to build nothing and showing facts in an MVP, having a dedicated engineer work alongside clients from start to finish, starting production with one workflow, and handing over the entire way of working.",
     "promiseCta": "Read our four commitments"
   },
   "homeIndustries": {
@@ -2196,7 +2196,7 @@
       "Wasn't there a more natural way for feelings to get through? I had been asking that since I was a child."
     ],
     "founderStoryCta": "Read the rest of the story",
-    "teamTitle": "Our CEO works with you from planning to in-house operation.",
+    "teamTitle": "A dedicated engineer works with you from planning to in-house operation.",
     "teamBody": "For direct engagements, our CEO, Terada, works alongside you from planning through development and in-house operation without subcontracting. He does the work himself and is responsible for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
     "founderYoutubeTitle": "From the Founder",
     "founderYoutubeDescription": "Delivering video content on technology and business strategy. Sharing AI use cases and behind-the-scenes product development insights.",
