@@ -8,7 +8,7 @@ import Fukuoka100Emblem from '../common/Fukuoka100Emblem.astro';
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
 
-// 最初の画面には、使う技術や製品名（ローカルLLM・PoC・Grift など）を出さず、改善できる業務と
+// 最初の画面には、使う技術や製品名（ローカルAI・自走基盤構築・Grift など）を出さず、改善できる業務と
 // 信頼の材料（審査・実績・選出）を置く（#414、2026-10-26 の社内レビュー）。文言の検査は
 // src/utils/__tests__/home-page.test.ts。
 // trustBadges の id ごとのリンク先。id は全言語で同じ並び（同じテストで照合する）。

@@ -9,7 +9,7 @@ const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
 
 // 締め（docs/story-spine.md の場面 5）。見出しは全ページ共通の締めの一文で、home-page.test.ts が
-// story-spine.md と照合する。入口は読み手の状況ごとに 3 つ（ADR-0011 の有料入口。無料相談は主にしない）。
+// story-spine.md と照合する。入口は読み手の状況ごとに 3 つ（ADR-0011 の有料入口）。
 // 以前の「目的に合わせてご相談ください」（ServiceCtas）をここにまとめた。
 const items = t.finalCta.items.map((item) => {
   if (!isContactIntent(item.intent)) throw new Error(`finalCta.items: unknown intent "${item.intent}" (${currentLocale})`);
