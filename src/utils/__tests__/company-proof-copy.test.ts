@@ -112,4 +112,12 @@ describe('Japanese company and product copy', () => {
   ] as const)('[%s] retains the required wording', (_number, actual, expected) => {
     expect(actual).toContain(expected);
   });
+
+  it('introduces the representative with the named instrument maker and an unnamed staffing company', () => {
+    expect(ja.aboutPage.founderLead).toContain(
+      '株式会社ヤマハミュージックジャパンで技術営業、人材サービス企業で法人営業と業務改善アプリの内製を経験したのち、AIエンジニアとして',
+    );
+    // 紹介の文（ja.json 全体）に、人材の会社の社名は出さない。
+    expect(JSON.stringify(ja)).not.toContain('リクルート');
+  });
 });

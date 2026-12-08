@@ -1763,7 +1763,7 @@
           "p": "We check the work involved, the amount of data and the number of people using it at the same time, and consider the setup you need. As part of that, we also consider whether your current equipment can be used or whether more needs to be prepared. Even when it runs on campus, we check permissions, external communication and storage locations against the school's rules."
         },
         {
-          "p": "Terada also has experience selling online advertising at Recruit. Listening to wishes that have not yet taken shape and turning them into concrete actions: that experience also feeds into how we run consultations."
+          "p": "Terada also has experience in corporate sales at a staffing services company. Listening to wishes that have not yet taken shape and turning them into concrete actions: that experience also feeds into how we run consultations."
         },
         {
           "p": "We learn the terminology and practices specific to your school by asking your teachers and staff. The people who know the work and Cor., in charge of technology and data foundations, aim for the same goal."
@@ -2115,7 +2115,7 @@
       }
     ],
     "founderTitle": "Founder's Story",
-    "founderLead": "I'm a former trumpet player. After working in sales at a musical instrument maker and at Recruit, I founded Cor.Inc. as an engineer. I'm trying to use technology to carry what words alone can't.",
+    "founderLead": "I'm a former trumpet player. After working in technical sales at Yamaha Music Japan Co., Ltd. and in corporate sales at a staffing services company, where I also built internal apps to improve operations, I founded Cor.Inc. as an AI engineer. I'm trying to use technology to carry what words alone can't.",
     "founderValues": "I believe in taking responsibility, committing to a decision and choosing our own path. I work closely with decision-makers and companies that are ready to change, helping them build the ability to carry on independently.",
     "founderStrengths": "My background in music, sales and engineering helps me communicate across industries and build working systems myself.",
     "founderTimelineTitle": "My path so far",
@@ -2150,10 +2150,10 @@
       },
       {
         "when": "After the instrument maker",
-        "what": "Joins Recruit after losing performance work during the pandemic. Develops internal apps to improve operations alongside corporate sales."
+        "what": "Joins a staffing services company after losing performance work during the pandemic. Develops internal apps to improve operations alongside corporate sales."
       },
       {
-        "when": "At Recruit",
+        "when": "At the staffing services company",
         "what": "Discovered Python and the GPT-3 paper. Proposed an AI concierge to the company's new-business program and was turned down in the first round"
       },
       {
