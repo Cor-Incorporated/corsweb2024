@@ -53,7 +53,7 @@ describe('Japanese company and product copy', () => {
     [
       '85',
       legacyCase,
-      '25年分の学生約7,000名・出席約450万件・成績約13.4万件を統合し、自動件数照合・多国籍氏名検索・安全設計（最小権限・監査ログ）を構築。別チームによる新画面の稼働（2026年9月）を支えた。',
+      '25年分の学生約7,000名・出席約450万件・成績約13.4万件を統合し、自動件数照合・多国籍氏名検索・安全設計（最小権限・監査ログ）を構築。2026年9月に稼働した別チームの新画面を支えた。',
     ],
     [
       '88',
@@ -111,6 +111,11 @@ describe('Japanese company and product copy', () => {
     ['G15', griftCase, '正式版の価格は決定次第ご案内（現時点では個別相談）'],
   ] as const)('[%s] retains the required wording', (_number, actual, expected) => {
     expect(actual).toContain(expected);
+  });
+
+  it('keeps the "3 databases" figure of the works list on the linked case page', () => {
+    expect(ja.works.items[4].description).toContain('3つのDB');
+    expect(legacyCase).toContain('データベース3つ');
   });
 
   it('introduces the representative with the named instrument maker and an unnamed staffing company', () => {
