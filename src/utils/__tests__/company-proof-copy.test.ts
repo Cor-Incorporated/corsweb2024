@@ -82,7 +82,7 @@ describe('Japanese company and product copy', () => {
       manufacturing[11].p,
       '提携OEM工場からのハードウェア供給とCor.独自ソフトを組み合わせ、内製化支援の次の一手として提案。',
     ],
-    ['104', ja.companyPage.profile[4].value, '代表取締役 寺田康佑（ハンズオンAIエンジニア）'],
+    ['104', ja.aboutPage.founderRole, 'ハンズオンAIエンジニア'],
     [
       '106',
       ja.aboutPage.founderValues,

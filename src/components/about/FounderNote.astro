@@ -38,6 +38,9 @@ const story = await getFounderStoryLink(locale);
         <p class="text-base font-medium text-primary-950 dark:text-primary-200" data-testid="founder-byline">
           {founderByline}
         </p>
+        <p class="-mt-3 text-sm text-primary-950/70 dark:text-primary-200/70" data-testid="founder-role">
+          {t.aboutPage.founderRole}
+        </p>
         <LbText class="type-copy text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80" text={t.aboutPage.founderLead} />
         <LbText class="type-copy text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80" text={t.aboutPage.founderValues} />
         <LbText class="type-copy text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80" text={t.aboutPage.founderStrengths} />
