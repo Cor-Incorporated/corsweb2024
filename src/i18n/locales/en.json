@@ -1964,6 +1964,7 @@
     "title": "Request the company introduction",
     "lead": "The company introduction slides can be viewed without a request. This page records a request to send a copy. A record is not a delivery. How we send it, and how long we keep the record, is not decided.",
     "deckLink": "View without a request",
+    "pdfDownload": "Download the company profile (PDF, in Japanese)",
     "deckNote": "This link opens the public slides. It is separate from the request record.",
     "name": "Name",
     "email": "Email",
