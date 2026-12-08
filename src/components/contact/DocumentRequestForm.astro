@@ -50,6 +50,9 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
       <a class="underline" href={COMPANY_DECK_URL} target="_blank" rel="noopener noreferrer">{copy.deckLink}</a>
     </p>
     <p class="mt-1 text-sm text-primary-950/70 dark:text-primary-200/70">{copy.deckNote}</p>
+    <p class="mt-2 text-sm text-primary-950/80 dark:text-primary-200/80">
+      <a class="underline" href="/assets/cor-company-profile.pdf" download>{copy.pdfDownload}</a>
+    </p>
 
     <form
       class="mt-8 flex flex-col gap-4"

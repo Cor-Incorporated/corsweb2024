@@ -122,6 +122,23 @@ describe('資料請求のページ', () => {
     expect(script).toContain('.delivered');
   });
 
+  it.each([
+    ['', '会社紹介資料をダウンロード（PDF）'],
+    ['en/', 'Download the company profile (PDF, in Japanese)'],
+  ])('%sの資料請求ページに既存プレビューと直接ダウンロードがある', (prefix, label) => {
+    const html = page(`${prefix}contact/materials/index.html`);
+    expect(html).toContain('https://docs.google.com/presentation/d/1bl7eyuHc_pohcdyzWzOWibWisz-IQFe3/preview');
+    expect(html).toMatch(/<a(?=[^>]*\bhref="?\/assets\/cor-company-profile\.pdf"?(?:\s|>))(?=[^>]*\bdownload(?:\s|=|>))[^>]*>/);
+    expect(html).toContain(label);
+  });
+
+  it('配布するPDFは同じオリジンから原本と同じ内容で取得できる', () => {
+    const path = 'assets/cor-company-profile.pdf';
+    const pdf = readFileSync(resolve(dist, path));
+    expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(pdf.equals(readFileSync(resolve(__dirname, '../../public', path)))).toBe(true);
+  });
+
   it.each(['', 'en/'])('%s会社概要から資料請求へ進める', (prefix) => {
     expect(page(`${prefix}company/index.html`)).toContain(`href=/${prefix}contact/materials/`);
   });
