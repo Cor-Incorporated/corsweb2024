@@ -1,0 +1,26 @@
+---
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+import type { getTranslations } from '../../utils/i18n';
+
+interface Props {
+  engagement: ReturnType<typeof getTranslations>['companyPage']['engagement'];
+}
+
+const { engagement } = Astro.props;
+---
+
+<section id="engagement" aria-labelledby="company-engagement" class="mt-16 scroll-mt-24">
+  <LbHeading as="h2" id="company-engagement" class="type-heading text-xl font-medium sm:text-2xl" text={engagement.title} />
+  <ol class="mt-6 list-[decimal-leading-zero] space-y-6 ps-6">
+    {engagement.steps.map((step) => (
+      <li>
+        <LbHeading as="h3" class="text-base font-bold sm:text-lg" text={step.title} />
+        <LbText class="mt-2 text-base leading-relaxed" text={step.description} />
+      </li>
+    ))}
+  </ol>
+  <div class="mt-4 space-y-1 text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70">
+    {engagement.notes.map((note) => <p class="[text-wrap:pretty]">{note}</p>)}
+  </div>
+</section>

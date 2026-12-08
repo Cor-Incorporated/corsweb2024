@@ -57,6 +57,12 @@ describe('splitSentences', () => {
       expected: ['これは例です。)', '次の文です。'],
     },
     {
+      name: '句点の直後の脚注の印は前の文に付ける',
+      text: 'これは例です。※2次の文です。',
+      locale: 'ja',
+      expected: ['これは例です。※2', '次の文です。'],
+    },
+    {
       name: '英語の本文は分けない',
       text: 'Hello world. This is a test.',
       locale: 'en',
