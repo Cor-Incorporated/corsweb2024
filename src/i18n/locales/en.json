@@ -3000,6 +3000,7 @@
           "description": "About once a year, we measure results, discuss any concerns, and recommend what to do next, much like a regular checkup. We never lock you into a maintenance contract."
         }
       ],
+      "taxNote": "Amounts shown exclude tax.",
       "notes": [
         "*1 The pre-study MVP is a prototype we make only when we consider it necessary for the assessment. It is excluded from production use and from the deliverables.",
         "*2 The maximum duration is 3 months. Extensions or delays require a separate agreement."

@@ -3,12 +3,12 @@ import { companyStructureCopy, copyEntries, japaneseCompanyStructureCopy } from 
 import { getTranslations } from '../i18n';
 
 describe('会社の説明の翻訳文', () => {
-  it('ja は各キーに原文を含む', () => {
+  it('ja は各キーが原文と 1 字も違わない（部分一致ではなく完全一致）', () => {
     const actual = new Map(copyEntries(companyStructureCopy(getTranslations('ja'))));
     const expected = copyEntries(japaneseCompanyStructureCopy);
     expect([...actual.keys()].sort()).toEqual(expected.map(([key]) => key).sort());
     for (const [key, text] of expected) {
-      expect(actual.get(key), key).toContain(text);
+      expect(actual.get(key), key).toBe(text);
     }
   });
 

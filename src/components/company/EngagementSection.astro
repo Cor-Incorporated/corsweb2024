@@ -21,6 +21,7 @@ const { engagement } = Astro.props;
     ))}
   </ol>
   <div class="mt-4 space-y-1 text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70">
+    <p class="[text-wrap:pretty]">{engagement.taxNote}</p>
     {engagement.notes.map((note) => <p class="[text-wrap:pretty]">{note}</p>)}
   </div>
 </section>
