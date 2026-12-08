@@ -52,7 +52,7 @@ const founderStory = await getFounderStoryLink(currentLocale);
         }
       </ul>
       <div class="max-w-2xl space-y-3">
-        <LbText class="text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70 sm:text-base" text={t.finalCta.promiseLead} />
+        <LbText class="max-w-[40em] text-pretty text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70 sm:text-base" text={t.finalCta.promiseLead} />
         <a
           href={`${getLocalizedUrl('/company/', currentLocale)}#promise`}
           class="inline-flex min-h-11 items-center rounded font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
