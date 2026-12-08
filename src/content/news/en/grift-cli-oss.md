@@ -8,7 +8,7 @@ source: "Grift"
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "a136fcae84fe3e44bccde2a557bc8b4e65450e9c1bd24664529a6fcf352b913b"
+translationSourceHash: "896c21a22c439bb890f0fdc98e83588216ed5438f99c2420d3c3adebbff7f5f8"
 translatedAt: "2026-11-12T07:06:38.167Z"
 translationModel: "gemini-3.8-flash + codex-editorial-update"
 ---
@@ -43,4 +43,4 @@ grift verify
 
 Grift started in February 2026 as a web application supporting contract development estimates. In August 2026, we spun out the measurement functionality as a CLI, and in September, we discontinued the previous web application. Plans previously announced, such as Team Beta, were withdrawn in October 2026.
 
-Currently, we are accepting inquiries for pilot implementations (PoCs) to help staffing agency and SES sales representatives convey recommendation rationales backed by evidence, as well as to help recruiters at in-house development companies verify what kind of work candidates have done using records shared by the candidates themselves. For more details, please visit the [Grift Case Studies page](/works/grift).
+Currently, we are accepting inquiries for pilot implementations to help staffing agency and SES sales representatives convey recommendation rationales backed by evidence, as well as to help recruiters at in-house development companies verify what kind of work candidates have done using records shared by the candidates themselves. For more details, please visit the [Grift Case Studies page](/works/grift).

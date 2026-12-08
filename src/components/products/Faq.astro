@@ -8,7 +8,7 @@ import LbText from '../common/LbText.astro';
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
 
-// ja のみ linkHref/linkLabel を持つ設問がある。
+// linkHref/linkLabel を持つ設問がある（ja と en で同じ設問に付ける。照合: src/utils/__tests__/i18n.test.ts）。
 type FaqQuestion = {
   question: string;
   answer: string;

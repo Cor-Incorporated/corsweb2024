@@ -1,5 +1,5 @@
 ---
-title: "Grift — Resumes can be embellished. Evidence cannot. An OSS tool that extracts verifiable facts from git history"
+title: "Grift — An OSS tool that extracts verifiable facts from git history"
 description: "Grift, our proprietary product, extracts verifiable facts (observed values) rather than scores from an engineer's git history. Here, we share its architecture and the story behind shifting direction from an estimation support web app to an open-source CLI and recommendation support tool for staffing agencies and SES providers."
 category: "grift"
 tags: ["Grift", "OSS", "CLI", "git", "Staffing Agency", "SES", "Recruitment"]
@@ -9,7 +9,7 @@ summary: "Grift is our proprietary product that extracts verifiable facts from a
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "61e1bc8c907468e11ade72529f205f36654f4d231a092108e35875caf048cea5"
+translationSourceHash: "54786ed8d516b778df8a1055ebd97358e2e3d0ac889b34a6f65d714f6c293e6d"
 translatedAt: "2026-10-31T06:22:11.921Z"
 translationModel: "gemini-3.8-flash"
 ---
@@ -113,6 +113,6 @@ In [0.9.2](https://github.com/Cor-Incorporated/grift-cli/releases/tag/v0.9.2), r
 
 There are no new commands, and the non-output of scores, rankings, and pass/fail determinations remains unchanged. There are also no corrections modifying analysis values, but because the definition version was bumped, reports and alignments saved under 0.9.1 can no longer be recalculated using `grift verify` in 0.9.2 (exceptions, such as project reports created solely from requirements, can be found in the [migration notes](https://github.com/Cor-Incorporated/grift-cli/blob/v0.9.2/docs/migration-v092.md)).
 
-We are currently preparing pilot deployments (PoC) with recruitment agencies and SES companies to substantiate the rationale behind recommendations based on records run locally by the candidates themselves. We also welcome inquiries regarding pilot deployments (PoC) from hiring managers at in-house product development companies to verify what kind of work candidates have done from records shared by the candidates themselves. We aim to launch the official version in 2027 based on the results of these pilot deployments. Grift is also introduced at [griftai.org](https://griftai.org).
+We are currently preparing pilot deployments with recruitment agencies and SES companies to substantiate the rationale behind recommendations based on records run locally by the candidates themselves. We also welcome inquiries regarding pilot deployments from hiring managers at in-house product development companies to verify what kind of work candidates have done from records shared by the candidates themselves. We aim to launch the official version in 2027 based on the results of these pilot deployments. Grift is also introduced at [griftai.org](https://griftai.org).
 
 The philosophy behind Grift is also introduced in articles on [Qiita](https://qiita.com/terisuke/items/c6bb68b3af0db3d43bb1) and [note](https://note.com/cor_instrument/n/nd58ba0955317).

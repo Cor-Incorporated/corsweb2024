@@ -11,7 +11,7 @@ tags: ["見積もり", "受託開発", "Grift", "ナレッジ"]
 lang: "en"
 featured: false
 isDraft: false
-translationSourceHash: "f14b0407a5716bcca80ea70e6f3816f1bb5d02b5e4510dfd566ea394535b4a10"
+translationSourceHash: "54fd9961a8e3adc315fd55d633d30e2c5122cbfb1084b183e011211a3063db2f"
 translatedAt: "2026-10-29T05:20:00.000Z"
 translationModel: "manual-i18n-sync"
 ---
@@ -25,7 +25,7 @@ The first edition of this article introduced the Grift estimation-support web ap
 
 The service page is [AI infrastructure and contract development](/services/ai-development/).
 
-Inquiries start from [contact](/contact?intent=contract-dev). That entrance is separate from a Grift trial (PoC).
+Inquiries start from [contact](/contact?intent=contract-dev). This is a different point of contact from consultations regarding pilot implementations of Grift.
 
 At Cor.Inc., we believe that an estimate is not just a calculation of an amount, but a foundation for building trust with clients. The question is not whether a quote is cheap or expensive, but whether you can explain *why* it costs that much. If you cannot answer that, business negotiations turn into mere price haggling.
 
