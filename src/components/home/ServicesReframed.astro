@@ -10,12 +10,12 @@ const t = getTranslations(currentLocale);
 
 // services2026.items（全言語同一の並び＝事業の5本柱、ADR-0022）に対応する関連ページ。
 // サービスのページ（ADR-0024）と /company は各言語版があるため localize、Grift は env 経由（ADR-0010）。
-// ハードウェアAIは開発・実証の準備段階で紹介ページが無いため、リンクを付けない（null）。
+// 工場向けスマートグラスは開発・実証の準備段階で紹介ページが無いため、リンクを付けない（null）。
 const SERVICE_HREFS: (string | null)[] = [
   getGriftUrl('/', { intent: 'grift-team-beta', source: 'services-reframed' }), // Grift
   getServiceUrl(getServicePage('serviceLocalLlm'), currentLocale), // セキュアな社内環境（ローカルAI等） → 自走基盤構築のページ
-  null, // ハードウェアAI
-  getServiceUrl(getServicePage('serviceAiDev'), currentLocale), // AI受託開発・導入支援 → AI基盤構築・AI受託のページ
+  null, // 工場向けスマートグラス
+  getServiceUrl(getServicePage('serviceAiDev'), currentLocale), // 内製化支援・受託開発 → AI基盤構築・AI受託のページ
   getLocalizedUrl('/company', currentLocale), // 教育・地域 → 会社概要（事業の柱）
 ];
 // カード全体のリンクとは別に置く、同じ柱のもう 1 つの入口。セキュアな社内環境（ローカルAI等）の柱には、自走基盤構築の前の診断がある。
