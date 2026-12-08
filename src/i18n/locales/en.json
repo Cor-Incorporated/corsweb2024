@@ -1332,7 +1332,7 @@
           "p": "For example, record a single inspection or adjustment. Watch the footage with an experienced worker and briefly ask, “What were you checking here?” Compare it with existing daily reports and equipment records, and narrow down the clues worth keeping."
         },
         {
-          "h2": "Gathering information from the shop floor, in addition to input on PCs and smartphones."
+          "h2": "Collecting shop-floor data with edge devices alongside PC and smartphone input"
         },
         {
           "p": "Work that takes both hands. Moments when you can't easily step away from the equipment. Tasks where subtle changes are hard to describe once you write them up afterward."
@@ -1347,7 +1347,7 @@
           "h3": "We are developing software for factory smart glasses."
         },
         {
-          "p": "We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
+          "p": "To help manufacturers build more in-house capability, we propose combining hardware from partner OEM factories with software developed by Cor. The software captures workers’ hand movements and activities as records that can be checked later."
         },
         {
           "p": "What we deal with in this development, too, is the chain from receiving information from the field, to processing it with AI, to returning it to the user. We will apply that experience to designing systems that gather and make use of the information needed on the factory floor."
@@ -1436,16 +1436,16 @@
           "h2": "For small and medium-sized manufacturers with 30 to 300 employees"
         },
         {
-          "p": "We primarily work with small and medium-sized manufacturers with 30 to 300 employees, especially in Kyushu and western Japan. This includes metalworking, precision machinery, parts manufacturing and assembly. Inspection records, instrument readings, drawings and processing conditions are knowledge that cannot leave the company. Even without internal IT staff today, we can work together if management commits to investment and developing internal owners."
+          "p": "Our focus is manufacturers with 30 to 300 employees, particularly in Kyushu and western Japan. We work nationwide and also support healthcare, professional services, construction, education and other sectors. In manufacturing, we focus on small and medium-sized businesses in areas such as metalworking, precision machinery, parts manufacturing and assembly. We work alongside companies that need to keep knowledge assets in-house and whose leaders can commit to investing and training one or two staff members. Those assets can include inspection records, instrument readings, drawings and processing conditions. We can also work with companies that do not yet have in-house IT staff."
         },
         {
-          "h2": "The first step is an inquiry desk that runs inside the company"
+          "h2": "Internal help desk"
         },
         {
-          "p": "For the first workflow, we work with your staff to organize records scattered across Excel and personal computers. As the Self-running foundation build (pilot production rollout), we put an internal inquiry desk into production to answer questions about manuals, rules and quality records. It runs in an in-house environment that keeps data within the company."
+          "p": "For the first workflow in the pilot, we work with your staff to organize scattered data. We bring inspection records, drawings and quality records from Excel and individual computers into a shared system so managers and shop-floor staff can see the same facts. The first system we put into production during the pilot is an internal help desk that provides immediate answers about manuals, internal rules and quality records while keeping your data in-house."
         },
         {
-          "p": "For subsequent expansion, we can propose small on-site devices that automatically read instruments and records, or factory smart glasses for recording and checking information as workers use their hands."
+          "p": "We can expand the system to read instruments with compact devices and capture work at hand with factory smart glasses. We hand everything over in a form your team can maintain and modify. We can also propose ways to read instruments and records automatically in-house and let workers review records on their smart glasses."
         },
         {
           "h2": "Developing internal owners and handing over"
@@ -1613,7 +1613,7 @@
       "sections": [
         {
           "founder": {
-            "h2": "Before AI, the data needed to be brought together.",
+            "h2": "An AI consultation turned into a data preparation project. Bringing the facts together in one place laid the groundwork for everything that followed.",
             "byline": "Kousuke Terada, Representative Director, Cor.Inc.",
             "bylineAt": "top",
             "body": [
@@ -1621,7 +1621,7 @@
                 "p": "This was when Cor. was engaged by a lead development contractor to work on a vocational school core data migration."
               },
               {
-                "p": "The project began with a consultation about renewing the academic system and using AI, but its data was spread across long-running databases, Access, FileMaker and Excel macros."
+                "p": "The project began with a consultation about modernizing the academic system and using AI in the future. The school's data was scattered across long-running databases, Access, FileMaker, and Excel macros."
               },
               {
                 "p": "Cor. handled the data platform as a second-tier subcontractor under the lead developer, including database migration, design and preparation."
@@ -1861,7 +1861,7 @@
       {
         "name": "Vocational school core data migration (data platform)",
         "tag": "Core system renewal",
-        "description": "Under the lead development contractor, we spent approximately eight months migrating, designing and preparing the data platform. We organized scattered data, migrated it to the cloud, and delivered decision records (ADRs) and handover documentation.",
+        "description": "Over about eight months, we migrated, designed, and prepared the data platform as a second-tier subcontractor. Working under the lead developer, we organized scattered data and migrated three databases to cloud-hosted PostgreSQL, moving about 5.86 million rows across 30 tables with zero errors. We standardized the encoding to UTF-8 and delivered decision records (ADRs) and handover documentation.",
         "href": "/works/legacy-core-system-cloud-migration",
         "nda": true,
         "note": "* For confidentiality reasons, we withhold information that could identify the project."
@@ -1877,7 +1877,7 @@
       {
         "name": "Corporate training and technical advisory",
         "tag": "Training & technical advisory",
-        "description": "We take on local AI workshops, LLM courses for data analysis companies, training at a major manufacturer, and technical advisory for local AI meeting minutes that run on iPhone."
+        "description": "Training at a major manufacturer, local LLM workshops, LLM courses for data analysis companies, and technical advice on using on-device AI on iPhone to generate meeting minutes."
       }
     ]
   },
@@ -2116,6 +2116,8 @@
     ],
     "founderTitle": "Founder's Story",
     "founderLead": "I'm a former trumpet player. After working in sales at a musical instrument maker and at Recruit, I founded Cor.Inc. as an engineer. I'm trying to use technology to carry what words alone can't.",
+    "founderValues": "I believe in taking responsibility, committing to a decision and choosing our own path. I work closely with decision-makers and companies that are ready to change, helping them build the ability to carry on independently.",
+    "founderStrengths": "My background in music, sales and engineering helps me communicate across industries and build working systems myself.",
     "founderTimelineTitle": "My path so far",
     "founderTimeline": [
       {
@@ -2798,7 +2800,7 @@
       },
       {
         "label": "Representative",
-        "value": "Representative Director Kousuke Terada"
+        "value": "Representative Director Kousuke Terada (hands-on AI engineer)"
       },
       {
         "label": "Team",
@@ -2830,13 +2832,13 @@
       }
     ],
     "businessTitle": "Five businesses",
-    "businessLead": "All five businesses focus on in-house enablement so clients can operate independently. We also show the status of each business.",
+    "businessLead": "All five businesses focus on helping clients build in-house capabilities and operate independently. The list below also shows where each business stands. We have two products of our own: Grift and software for factory smart glasses. Both grew out of our belief that people can work from the same facts, and both are designed to keep sensitive information in-house.",
     "business": [
       {
         "name": "Grift",
         "tagline": "",
         "description": "Our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores and gives the same result no matter who runs it.",
-        "status": "The CLI is available free of charge under the MIT License. We are preparing trials for recruiting agencies, SES (IT staffing) companies and companies that build their own software."
+        "status": "The CLI is available free of charge under the MIT License. We are preparing trials for three groups. They are sales staff and coordinators at SES (IT staffing) and recruiting firms, hiring leads and engineering managers at companies that build their own software, and staff leading a move to in-house development."
       },
       {
         "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI)",
@@ -2846,7 +2848,7 @@
       },
       {
         "name": "Smart Glasses for Factories",
-        "tagline": "Keep a record of what workers do with their hands.",
+        "tagline": "Factory smart glasses that capture what happens on the shop floor",
         "description": "We are developing software for factory smart glasses.",
         "status": "We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
       },
@@ -2859,7 +2861,7 @@
       {
         "name": "Education and Local Community",
         "tagline": "Growing the number of people who build AI in Fukuoka.",
-        "description": "Through teaching at a vocational school, our work as an education partner for an international programming certification, and preparations for a generative AI exhibition in Fukuoka, we help grow the number of people who drive AI in Kyushu.",
+        "description": "We research local LLM inference clusters and test edge computing for robotics on Jetson Thor. We serve as an education partner for an international programming certification. We plan to start teaching at a vocational school in April 2027 and are preparing a generative AI exhibition in Fukuoka. Through our education and community work, we help more people in Kyushu build with AI.",
         "status": "The education partner agreement has been signed. Teaching is planned from April 2027, and the exhibition is being planned with Engineer Cafe."
       }
     ],
@@ -2868,7 +2870,7 @@
     "securityLink": "See our security policy",
     "recognitionTitle": "Recognition & Community Ties",
     "fukuoka100Body": "We were selected for Made In Local's \"Fukuoka's 100 Representative Companies 2026-2027.\"",
-    "engineerCafeBody": "For Engineer Cafe in Fukuoka City, we developed Engineer Cafe Navigator, a multilingual voice AI reception system, and published it as open source.",
+    "engineerCafeBody": "We developed an open-source multilingual voice guide for Fukuoka City’s Engineer Cafe, contributing 87.7% of the code. The AI reception system is available as Engineer Cafe Navigator.",
     "engineerCafeLink": "Read the case study",
     "linksTitle": "Related Pages",
     "links": {
