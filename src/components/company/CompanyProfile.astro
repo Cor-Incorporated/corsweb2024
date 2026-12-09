@@ -8,6 +8,8 @@ import Fukuoka100Emblem from '../common/Fukuoka100Emblem.astro';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
 import Calendar from '../contact/Calendar.astro';
+import EngagementSection from './EngagementSection.astro';
+import PromiseSection from './PromiseSection.astro';
 import { CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
 
 const currentLocale = getCurrentLocale(Astro.url);
@@ -92,6 +94,9 @@ const relatedLinks = [
       </a>
     </p>
   </section>
+
+  <PromiseSection fit={c.fit} promise={c.promise} />
+  <EngagementSection engagement={c.engagement} />
 
   <section aria-labelledby="company-recognition" class="mt-16">
     <LbHeading as="h2" id="company-recognition" class="type-heading text-xl font-medium sm:text-2xl" text={c.recognitionTitle} />

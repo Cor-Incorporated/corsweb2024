@@ -220,15 +220,31 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
   it('has no index-aware key that en carries but ja lacks', () => {
     const en = keySet('en');
     const ja = keySet('ja');
-    // かつて works.items は ja が `href`・非ja が `link` で、さらに非ja だけ7件目を持つという
-    // 食い違いがあった。#313 で全ロケールを `href` / 6件に統一したため、差分はゼロが正。
+    // かつて works.items は ja が `href`・非ja が `link` で、さらに非ja だけ件数が違うという
+    // 食い違いがあった。#313 でキーを `href` にそろえた。いまは両言語とも 7 件で、差分はゼロが正。
     const enNotJa = [...en].filter((k) => !ja.has(k)).sort();
     expect(enNotJa).toEqual([]);
   });
 
+  it('gives every FAQ question the same link in ja and en (ja → en direction)', () => {
+    // en → ja だけを見る上の検査では、ja にあって en に無い linkHref を落とせない。
+    // 設問ごとに、リンクの有無が同じで、en の行き先が ja の行き先に /en を付けた形であることを見る。
+    const ja = getTranslations('ja').faq.questions as Array<{ linkHref?: string; linkLabel?: string }>;
+    const en = getTranslations('en').faq.questions as Array<{ linkHref?: string; linkLabel?: string }>;
+    expect(en).toHaveLength(ja.length);
+    ja.forEach((question, index) => {
+      const target = en[index];
+      expect(Boolean(target.linkHref), `faq.questions[${index}] linkHref (ja=${question.linkHref}, en=${target.linkHref})`).toBe(
+        Boolean(question.linkHref),
+      );
+      expect(Boolean(target.linkLabel), `faq.questions[${index}] linkLabel`).toBe(Boolean(question.linkLabel));
+      if (question.linkHref) expect(target.linkHref).toBe(`/en${question.linkHref}`);
+    });
+  });
+
   it('gives works.items the same length in every locale', () => {
     const jaLength = arrayLengths('ja').get('works.items');
-    expect(jaLength).toBe(6);
+    expect(jaLength).toBe(7);
     for (const locale of LOCALES) {
       expect(arrayLengths(locale).get('works.items')).toBe(jaLength);
     }
@@ -236,6 +252,7 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
 
   it('uses the href key (not link) for every works.items entry in every locale', () => {
     // `link` が残っていると WorksIndex のフォールバック頼みになり、ロケール毎に挙動がぶれる。
+    // 末尾の研修・技術顧問は href を持たない。href があるのは先の 6 件だけ。
     for (const locale of LOCALES) {
       const keys = keySet(locale);
       expect([...keys].filter((k) => /^works\.items\[\d+\]\.link$/.test(k))).toEqual([]);
@@ -357,6 +374,57 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
       .sort((a, b) => lower.indexOf(a) - lower.indexOf(b));
   };
 
+  // 文に出る柱の名前を、出現順の添字にする。大小は区別しない（pillarsInTextOrder と同じ）。
+  // ある柱の名前が別の柱の名前の部分文字列なら、長い名前を先に消してから短い名前を探す。
+  const pillarIndexesInText = (text: string, names: string[]): number[] => {
+    const lowerNames = names.map((name) => name.toLowerCase());
+    const isSubstring = lowerNames.some((name, index) =>
+      lowerNames.some(
+        (other, otherIndex) => otherIndex !== index && name.length > 0 && other.includes(name),
+      ),
+    );
+    if (!isSubstring) {
+      return pillarsInTextOrder(text, lowerNames).map((name) => lowerNames.indexOf(name));
+    }
+    const longestFirst = lowerNames
+      .map((name, index) => ({ name, index }))
+      .sort((a, b) => b.name.length - a.name.length || a.index - b.index);
+    const found = longestFirst.reduce<{ masked: string; hits: { index: number; at: number }[] }>(
+      (state, { name, index }) => {
+        if (name.length === 0) return state;
+        const at = state.masked.indexOf(name);
+        if (at < 0) return state;
+        return {
+          masked: state.masked.split(name).join('\u0000'.repeat(name.length)),
+          hits: [...state.hits, { index, at }],
+        };
+      },
+      { masked: text.toLowerCase(), hits: [] },
+    );
+    return [...found.hits].sort((a, b) => a.at - b.at).map((hit) => hit.index);
+  };
+
+  const pillarWording = (locale: Locale) => {
+    const t = getTranslations(locale);
+    const businessLabels = {
+      en: 'Business',
+      zh: '业务内容',
+      ko: '사업 내용',
+      es: 'Actividad',
+    } as const;
+    const businessLabel = locale === 'ja' ? '事業内容' : businessLabels[locale];
+    return {
+      'faq.questions[0].answer': t.faq.questions[0].answer,
+      'meta.company.description': t.meta.company.description,
+      'meta.home.description': t.meta.home.description,
+      'meta.home.ogDescription': t.meta.home.ogDescription,
+      'meta.about.description': t.meta.about.description,
+      'companyPage.profile.business.value':
+        t.companyPage.profile.find(({ label }) => label === businessLabel)?.value ?? '',
+      'companyPage.lead': t.companyPage.lead,
+    };
+  };
+
   // 実績（src/content/cases/ja/*.md の category）と柱（companyPage.business の添字）の対応。
   const CASE_CATEGORY_PILLAR: Record<string, number> = {
     grift: 0,
@@ -378,20 +446,30 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     expect(names).toEqual(pillarNames(locale));
   });
 
-  it.each(LOCALES)('locale %s lists every pillar in order in the FAQ, meta, company profile and company lead', (locale) => {
-    const t = getTranslations(locale);
-    const names = pillarNames(locale).map((name) => name.toLowerCase());
-    const texts = {
-      'faq.questions[0].answer': t.faq.questions[0].answer,
-      'meta.company.description': t.meta.company.description,
-      'meta.home.description': t.meta.home.description,
-      'meta.home.ogDescription': t.meta.home.ogDescription,
-      'meta.about.description': t.meta.about.description,
-      'companyPage.profile[4].value': t.companyPage.profile[4].value,
-      'companyPage.lead': t.companyPage.lead,
-    };
+  // The Japanese copy below is fixed word for word; a change must be a decision, not a side effect.
+  const japaneseCopy: Record<string, string> = {
+    'faq.questions[0].answer': '内製化支援のご相談をお受けしています。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離します。受託開発や、自社プロダクトのGrift、工場向けスマートグラスについてもご相談いただけます。',
+    'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、体制、事業内容、情報セキュリティの状況を載せています。',
+    'meta.home.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離します。製造業をはじめとする中小企業を、福岡から全国に支援しています。',
+    'meta.home.ogDescription': '業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離します。福岡発・全国対応の開発ファームです。',
+    'meta.about.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。ミッション・ビジョン・バリュー、代表の歩み、チームを載せています。',
+    'companyPage.profile.business.value': '内製化支援（業務の見直しと既存システムの見極め、社員の教育、セキュアな社内環境の構築）、ソフトウエアの受託開発および運用、自社プロダクト（Grift、工場向けスマートグラスのソフトウェア）の開発、企業研修・技術顧問',
+    'companyPage.lead': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離します。自社プロダクトとして、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
+  };
+
+  it.each(LOCALES)('locale %s uses the expected wording in the FAQ, meta and company profile', (locale) => {
+    const texts = pillarWording(locale);
+    const jaTexts = pillarWording('ja');
     for (const [key, text] of Object.entries(texts)) {
-      expect(pillarsInTextOrder(text, names), `${locale} ${key}`).toEqual(names);
+      if (locale === 'ja') {
+        expect(text, `${locale} ${key}`).toEqual(japaneseCopy[key]);
+      } else {
+        // 同じ key について、en の文に出る柱の添字の並びが ja の並びと一致する。
+        // 名前の出ない key（meta を含む）は、ja も en も空の並びで一致する。
+        expect(pillarIndexesInText(text, pillarNames(locale)), `${locale} ${key}`).toEqual(
+          pillarIndexesInText(jaTexts[key], pillarNames('ja')),
+        );
+      }
     }
   });
 
@@ -404,8 +482,17 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     }
     const withCases = new Set(categories.map((category) => CASE_CATEGORY_PILLAR[category]));
     const names = pillarNames(locale).map((name) => name.toLowerCase());
+    const description = getTranslations(locale).meta.works.description;
+    if (locale === 'ja') {
+      // The works description keeps this name on purpose (the old name of pillar 4).
+      expect(description, locale).toEqual('Cor.株式会社の実績紹介。Grift、社外に出さないセキュアな社内環境（ローカルAI等）、AI受託開発・導入支援の分野で業務課題を解決した事例を、課題・設計・実装・運用の軸で掲載しています。AIを使う前の情報設計から伴走します。');
+      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI受託開発・導入支援'.toLowerCase();
+    } else if (locale === 'en') {
+      // The English works description retains the existing name for contract development and adoption support.
+      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI contract development & adoption support'.toLowerCase();
+    }
     const expected = names.filter((_, index) => withCases.has(index));
-    expect(pillarsInTextOrder(getTranslations(locale).meta.works.description, names), `${locale}`).toEqual(expected);
+    expect(pillarsInTextOrder(description, names), locale).toEqual(expected);
   });
 });
 
@@ -469,7 +556,7 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   const griftAudienceTexts = (locale: Locale) => {
     const t = getTranslations(locale);
     return {
-      'faq.questions[6].answer': t.faq.questions[6].answer,
+      'faq.questions[8].answer': t.faq.questions[8].answer,
       'griftBridge.description': t.griftBridge.description,
       'griftBridge.note': t.griftBridge.note,
       'services2026.items[0].description': t.services2026.items[0].description,
@@ -489,7 +576,7 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   it('says the hiring team reads only what the candidate shares (ja)', () => {
     const t = getJaTranslations();
     const hiringSentences = {
-      'faq.questions[6].answer': t.faq.questions[6].answer,
+      'faq.questions[8].answer': t.faq.questions[8].answer,
       'griftBridge.description': t.griftBridge.description,
       'services2026.items[0].description': t.services2026.items[0].description,
     };

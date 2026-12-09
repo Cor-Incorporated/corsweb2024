@@ -303,6 +303,15 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
         .motion-bg { animation: none !important; }
       }
 
+      /* 印刷と PDF 書き出し: 窓に入っていない塊も全部出す（一度も窓に入っていない塊は、動きを待つ間は透明のため） */
+      @media print {
+        html.js [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+
       /* TailwindのユーティリティクラスはHTMLのclass属性で指定、または@apply推奨 */
     </style>
 
@@ -343,7 +352,8 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
       //  - 下へのスクロールの途中でなければ、窓の中に在る要素はすぐ出す（読み込んだ時・上へ動いた時・一気に上へ
       //    移った時・字体で配置が変わった時）。窓が低いとき、ヒーローの主ボタンは下 12% に在り、これが無いと
       //    透明のまま残る。下へのスクロールで下 12% に残った要素も、上へ動いたら出す。
-      //  - 窓から出きったら隠す（次に入ったとき、また演出がかかる）。
+      //  - 一度出た要素は、窓から外れても出たままにする（隠れた窓や見えない tab・自動の撮影でも、出た字は消えない。
+      //    動きは、窓の下から初めて入るときの 1 回だけ）。
       // 隠れている間のずれと縮み。上の CSS（html.js [data-reveal].reveal-ready の transform）と同じ値にする。
       // 両方を src/utils/__tests__/layout-reveal.test.ts が読んで照らす。
       const REVEAL_SHIFT_REM = 2.5;
@@ -380,8 +390,8 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
         const onView = (entries: IntersectionObserverEntry[]) =>
           entries.forEach((entry) => {
             if (!entry.isIntersecting) {
+              // 窓から外れても is-visible は外さない（一度出た要素は出たまま）
               inView.delete(entry.target);
-              entry.target.classList.remove('is-visible');
               return;
             }
             inView.add(entry.target);

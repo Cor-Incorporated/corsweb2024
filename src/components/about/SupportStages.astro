@@ -1,0 +1,22 @@
+---
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+
+const { supportStages } = getTranslations(getCurrentLocale(Astro.url)).aboutPage;
+---
+
+<section id="support-stages" class="py-16 sm:py-20" aria-labelledby="support-stages-heading">
+  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
+    <LbHeading as="h2" id="support-stages-heading" class="type-heading text-xl font-medium sm:text-2xl" text={supportStages.title} />
+    <LbText class="mt-4 max-w-[40em] text-base leading-relaxed sm:text-lg" text={supportStages.lead} />
+    <ol role="list" class="numbered-steps numbered-steps-zero mt-6 space-y-6">
+      {supportStages.steps.map((step) => (
+        <li>
+          <LbHeading as="h3" class="text-lg font-medium" text={step.title} />
+          <LbText class="mt-2 max-w-[40em] text-base leading-relaxed sm:text-lg" text={step.description} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

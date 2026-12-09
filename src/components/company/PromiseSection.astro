@@ -1,0 +1,40 @@
+---
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+import type { getTranslations } from '../../utils/i18n';
+
+type CompanyPage = ReturnType<typeof getTranslations>['companyPage'];
+
+interface Props {
+  fit: CompanyPage['fit'];
+  promise: CompanyPage['promise'];
+}
+
+const { fit, promise } = Astro.props;
+---
+
+<section id="promise" aria-labelledby="company-promise" class="mt-16 scroll-mt-24">
+  <div class="mb-8">
+    <LbHeading as="h2" class="type-heading text-xl font-medium sm:text-2xl" text={fit.title} />
+    <LbText class="mt-4 text-base leading-relaxed sm:text-lg" text={fit.lead} />
+    <LbText class="mt-4 text-base leading-relaxed sm:text-lg" text={fit.declineLead} />
+    <LbHeading as="h3" id="company-decline" class="mt-6 text-lg font-medium" text={fit.declineTitle} />
+    <ul class="mt-3 list-disc space-y-2 ps-6">
+      {fit.declineItems.map((item) => (
+        <LbText as="li" class="text-base leading-relaxed" text={item} />
+      ))}
+    </ul>
+  </div>
+  <LbHeading as="h2" id="company-promise" class="type-heading text-xl font-medium sm:text-2xl" text={promise.title} />
+  <p class="mt-1 text-sm">{promise.subtitle}</p>
+  <LbText class="mt-4 text-base leading-relaxed sm:text-lg" text={promise.lead} />
+  <ol role="list" class="numbered-steps mt-6 space-y-6">
+    {promise.items.map((item, index) => (
+      <li>
+        <LbHeading as="h3" class="text-lg font-medium" text={item.title} />
+        <LbText class="mt-2 text-base leading-relaxed" text={item.body} />
+        {index === 2 && <p class="mt-2 text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70">{promise.note}</p>}
+      </li>
+    ))}
+  </ol>
+</section>

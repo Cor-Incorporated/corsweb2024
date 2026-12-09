@@ -15,7 +15,12 @@ const locale = getCurrentLocale(Astro.url);
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const html = groupClauses([{ text }], locale)
-  .map((clause) => `<span class="lb-clause">${clause.map((part) => escapeHtml(part.text)).join('')}</span>`)
+  .map(
+    (clause) =>
+      `<span class="lb-clause">${clause
+        .map((part) => (part.nowrap ? `<span class="lb-nb">${escapeHtml(part.text)}</span>` : escapeHtml(part.text)))
+        .join('')}</span>`,
+  )
   .join('');
 const classes = `${className ?? ''} lb-heading`.trim();
 ---

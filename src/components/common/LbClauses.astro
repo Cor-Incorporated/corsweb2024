@@ -24,7 +24,9 @@ const html = groupClauses(input, locale)
         .map((part) =>
           part.href
             ? `<a href="${escapeHtml(part.href)}"${part.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(part.text)}</a>`
-            : escapeHtml(part.text),
+            : part.nowrap
+              ? `<span class="lb-nb">${escapeHtml(part.text)}</span>`
+              : escapeHtml(part.text),
         )
         .join('')}</span>`,
   )

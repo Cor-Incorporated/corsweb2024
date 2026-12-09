@@ -38,10 +38,10 @@ export function sanitizeDocumentEntryPath(raw: unknown): string {
   return DOCUMENT_REQUEST_ENTRY_PATHS.includes(canonicalPath) ? canonicalPath : '';
 }
 export const DOCUMENT_REQUEST_INDUSTRIES = [
+  'manufacturing',
   'medical',
   'shigyo',
   'construction',
-  'manufacturing',
   'education',
 ] as const;
 export type DocumentRequestIndustry = (typeof DOCUMENT_REQUEST_INDUSTRIES)[number];

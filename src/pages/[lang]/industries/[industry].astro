@@ -14,7 +14,7 @@ import { getTranslations, type Locale } from '../../../utils/i18n';
 // PROPOSAL_LOCALES に在る言語は #525 の本文の訳（ProposalPage）、無い言語は旧い本文（*Body.astro）を描く。
 export function getStaticPaths() {
   const langs = ['en'];
-  const industries = ['medical', 'shigyo', 'construction', 'manufacturing', 'education'];
+  const industries = ['manufacturing', 'medical', 'shigyo', 'construction', 'education'];
   return langs.flatMap((lang) =>
     industries.map((industry) => ({ params: { lang, industry } })),
   );
@@ -24,17 +24,17 @@ const { lang, industry } = Astro.params;
 const t = getTranslations(lang as Locale);
 
 const bodies = {
+  manufacturing: ManufacturingBody,
   medical: MedicalBody,
   shigyo: ShigyoBody,
   construction: ConstructionBody,
-  manufacturing: ManufacturingBody,
   education: EducationBody,
 } as const;
 const metaKeys = {
+  manufacturing: 'industryManufacturing',
   medical: 'industryMedical',
   shigyo: 'industryShigyo',
   construction: 'industryConstruction',
-  manufacturing: 'industryManufacturing',
   education: 'industryEducation',
 } as const;
 

@@ -1,0 +1,29 @@
+---
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+
+const { approachComparison } = getTranslations(getCurrentLocale(Astro.url)).aboutPage;
+---
+
+<section id="approach-comparison" class="py-16 sm:py-20">
+  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
+    <ul class="grid gap-6 lg:grid-cols-3" role="list">
+      {approachComparison.columns.map((column, index) => (
+        <li
+          class:list={[
+            'min-w-0',
+            // Cor. の列（最後）だけ、事業の札・代表の札と同じ地を付けて、自社の列と見分けやすくする。
+            index === approachComparison.columns.length - 1 && 'rounded-3xl bg-primary-500/10 p-6 lg:-mt-6 dark:bg-primary-400/10',
+          ]}
+          data-testid={index === approachComparison.columns.length - 1 ? 'approach-own-column' : undefined}
+        >
+          <LbHeading as="h2" class="type-heading text-xl font-medium sm:text-2xl" text={column.title} />
+          <LbText class="mt-1 text-sm" text={column.subtitle} />
+          <LbText class="mt-4 max-w-[40em] text-base leading-relaxed sm:text-lg" text={column.description} />
+          <LbText class="mt-2 max-w-[40em] text-base leading-relaxed sm:text-lg" text={column.conclusion} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
