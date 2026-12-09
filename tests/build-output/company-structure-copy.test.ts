@@ -39,6 +39,21 @@ function expectOrder(container: Element, values: readonly string[]): void {
 
 describe.each(['ja', 'en'] as const)('ビルド済みの会社説明 (%s)', (locale) => {
   const t = getTranslations(locale);
+
+  it('番号つきの手順は、標準の番号ではなく 1 行目の横に置く番号（.numbered-steps）で描画する', () => {
+    // 題が折れると標準の番号（list marker）が途中の行の横に付くため（.numbered-steps の説明は content-width.css）
+    const about = readMain(locale, 'about');
+    const company = readMain(locale, 'company');
+    const lists = [
+      requireElement(about, '#structural-challenges ol'),
+      requireElement(about, '#support-stages ol'),
+      requireElement(company, '#promise ol'),
+      requireElement(company, '#engagement ol'),
+    ];
+    for (const list of lists) {
+      expect(list.classList.contains('numbered-steps'), `${list.closest('section')?.id} の ol に numbered-steps が無い`).toBe(true);
+    }
+  });
   const { aboutPage, companyPage } = locale === 'ja' ? japaneseCompanyStructureCopy : companyStructureCopy(t);
 
   it('About の各節に原文を描画し、WhyFocus と MVV の間に置く', () => {
