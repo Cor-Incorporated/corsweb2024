@@ -324,6 +324,13 @@ describe('聞き取りの 5・8・9: 投資の目安・決裁者の同席・社�
     }
   });
 
+  it('初回会話を選考と呼ばず、断る客の類型を並べない文は、3 つの聞き取りと切り離して残っている', () => {
+    expect(SYSTEM_PROMPT).toContain('Do not describe the first conversation as a screening');
+    expect(SYSTEM_PROMPT).toContain('do not list types of clients Cor. declines');
+    // 3 つの聞き取り（5 の投資の目安・8・9）とは別の、独立した 1 行であること
+    expect(SYSTEM_PROMPT).toContain('\nDo not describe the first conversation as a screening, and do not list types of clients Cor. declines.\n');
+  });
+
   it('答えが無い時に引き継ぎを止めない既存の文（発見元・連絡の理由）は残っている', () => {
     expect(SYSTEM_PROMPT).toContain('if the visitor declines, do not block the inquiry handoff');
   });
