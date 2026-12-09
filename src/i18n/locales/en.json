@@ -1964,6 +1964,7 @@
     "title": "Request the company introduction",
     "lead": "The company introduction slides can be viewed without a request. This page records a request to send a copy. A record is not a delivery. How we send it, and how long we keep the record, is not decided.",
     "deckLink": "View without a request",
+    "pdfDownload": "Download the company profile (PDF, in Japanese)",
     "deckNote": "This link opens the public slides. It is separate from the request record.",
     "name": "Name",
     "email": "Email",
@@ -2093,6 +2094,67 @@
     "kyousouAxis": "\"Kyousou\" is the implementation mindset that turns differences into outcomes.",
     "whyFocusTitle": "To go beyond the walls that stall real work.",
     "whyFocusBody": "Confidential information is often hard to share with external AI, and résumés and interviews alone tell you little about how an engineer works. Some workplace problems cannot be solved by general-purpose cloud AI alone. To reduce that uncertainty, Cor. focuses on secure in-house environments that keep data inside the company (local AI, etc.) and Grift, which extracts verifiable facts from git history.",
+    "structuralChallenges": {
+      "title": "Beyond an interest in AI, are you facing any of these structural challenges in management and day-to-day operations?",
+      "items": [
+        {
+          "title": "No clear picture of the future",
+          "description": "You want to transform your business but can't decide which workflows to review first or whether your existing systems are enough."
+        },
+        {
+          "title": "Data is scattered",
+          "description": "Records are scattered across Excel files and individual computers, so people in different roles and departments work from different figures and facts."
+        },
+        {
+          "title": "Confidential data has to stay in-house",
+          "description": "Important assets such as inspection records must stay inside the company, and concerns about data leaks make it hard to use them with cloud AI."
+        },
+        {
+          "title": "PoC fatigue and reliance on outsourcing",
+          "description": "Work keeps cycling through outsourcing and proofs of concept without taking hold in day-to-day operations. Every change continues to take time and money."
+        }
+      ]
+    },
+    "approachComparison": {
+      "columns": [
+        {
+          "title": "Traditional outsourced development",
+          "subtitle": "A build-and-deliver model",
+          "description": "PoCs with unclear goals tend to repeat, and maintenance contracts can lock you in.",
+          "conclusion": "You remain dependent on outside vendors. Your staff can't make fixes themselves, and every change continues to take time and money."
+        },
+        {
+          "title": "Existing SaaS and cloud AI",
+          "subtitle": "A model that gives you access to tools",
+          "description": "These tools are convenient and ready to use. Make full use of them wherever they meet your needs.",
+          "conclusion": "Some gaps remain. These tools can only go so far in handling confidential data or adapting to workflows unique to your company."
+        },
+        {
+          "title": "Cor. (in-house enablement)",
+          "subtitle": "Working alongside you from the build-or-use decision",
+          "description": "We assess impartially where existing SaaS is sufficient and what should be built in-house.",
+          "conclusion": "What we sell is the ability to operate independently. Starting with a pilot in production, we help your team build the skills to choose, build, and run systems in-house."
+        }
+      ]
+    },
+    "supportStages": {
+      "title": "Three stages of support for building in-house capability",
+      "lead": "We guide you to independent operation in three stages, without starting with a company-wide system. We assess what you need, put the first workflow into production, and then hand it over.",
+      "steps": [
+        {
+          "title": "Review and assess",
+          "description": "We inventory your workflows and assess your data. We determine where existing systems are sufficient and what needs to be built, using an MVP to check when needed. We develop a one- to three-year plan and train internal owners only when genuinely necessary."
+        },
+        {
+          "title": "Build together",
+          "description": "The first production pilot focuses on one high-priority workflow. We agree on how to measure its impact, and a dedicated engineer works with your staff to build a system that runs in production and leaves them with the know-how to build it."
+        },
+        {
+          "title": "Move to independent operation",
+          "description": "We set up and hand over a secure environment that runs entirely in-house, such as local AI, with operating rules that define responsibilities and how to check AI behavior. We expand to other workflows if needed, then step away entirely."
+        }
+      ]
+    },
     "mvvTitle": "Mission / Vision / Values",
     "mission": "Placing AI and data, which take no sides, in between, we create a world where people and organizations can steer by their own will.",
     "vision": "A society where people and organizations that take on responsibility themselves and challenge the future can keep making their next move without hesitation, with facts as their weapon.",
@@ -2881,7 +2943,15 @@
     "cta": "Contact",
     "fit": {
       "title": "Who we work with",
-      "lead": "We work exclusively with decision-makers who are committed to making changes. We spell out which engagements we decline and what we take responsibility for. We work with business leaders who take ownership of their decisions, invest in the future they envision and develop the people who will carry the work forward in-house."
+      "lead": "We work with executives and decision-makers who, on their own responsibility and judgment, are serious about investing in the future they envision and in developing the people who will carry the work inside their company.",
+      "declineLead": "We work only with decision-makers who are serious about transformation. We make clear when we decline an engagement and what responsibilities we take on as professionals.",
+      "declineTitle": "When we decline an engagement",
+      "declineItems": [
+        "The goal is only to gather information based on a vague desire for change, or to get free ideas.",
+        "The client overlooks the risks of investing and asks for unreasonable discounts or compromises that cut corners on quality or process.",
+        "The client expects us to handle everything in exchange for payment without assigning anyone in-house to own the work.",
+        "Someone with decision-making authority cannot take part in the conversation from the start."
+      ]
     },
     "promise": {
       "title": "Cor.'s four commitments",
@@ -2906,6 +2976,36 @@
         }
       ],
       "note": "Under the lead development contractor, we handled the data platform as a second-tier subcontractor for a vocational school's core-data migration and migrated approximately 5.86 million rows with zero errors."
+    },
+    "engagement": {
+      "title": "Engagement process and pricing",
+      "steps": [
+        {
+          "title": "Initial conversation (subject to review)",
+          "description": "We review your inquiry to see if it meets our criteria for working together. With decision-makers who are serious about transformation, we take the time for a thorough conversation without setting a time limit."
+        },
+        {
+          "title": "Pre-study and assessment: ¥300k (excl. tax, up to 1 month)",
+          "description": "When existing systems are enough, we recommend keeping them without introducing anything new. If we decide further validation is needed, we use a working MVP (a prototype for validation*1) to verify the facts."
+        },
+        {
+          "title": "Building the foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)",
+          "description": "We focus on one priority workflow. A dedicated engineer works with your in-house team to get your first system into production, set up a secure environment, and put what your team needs to operate independently in place within a short timeframe.*2"
+        },
+        {
+          "title": "Company-wide rollout and expansion: quoted individually",
+          "description": "We build on that foundation to roll out the system to more departments or workflows, or to add edge integrations. We step away after setting the operating rules and finishing the handover."
+        },
+        {
+          "title": "After handover: Advisory agreement",
+          "description": "About once a year, we measure results, discuss any concerns, and recommend what to do next, much like a regular checkup. We never lock you into a maintenance contract."
+        }
+      ],
+      "taxNote": "Amounts shown exclude tax.",
+      "notes": [
+        "*1 The pre-study MVP is a prototype we make only when we consider it necessary for the assessment. It is excluded from production use and from the deliverables.",
+        "*2 The maximum duration is 3 months. Extensions or delays require a separate agreement."
+      ]
     }
   },
   "servicePages": {

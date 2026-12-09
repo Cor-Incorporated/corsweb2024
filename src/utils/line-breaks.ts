@@ -1,7 +1,7 @@
 // 文と塊の区切りを、build の時に決める純粋な関数。
 // 決まりは docs/design/layout-rules.md の R1。文字は 1 字も変えず、元の文字を切り出すだけ。
 // - 日本語・中国語は「。」「！」「？」で文に分ける。括弧の中の句点では分けない。
-//   直後の閉じ括弧（」』）)）は前の文に付ける。
+//   直後の閉じ括弧（」』）)）と脚注の印は前の文に付ける。
 // - 日本語は「、」、中国語は「，」「、」の後で塊に分ける。丸括弧・角括弧の中の読点では分けない。
 //   5 字以下の出だしは次の塊と続ける。
 // - 英語などの題は「, 」「: 」「 — 」の後で塊に分ける。本文を分けるかは呼び出し側が決める。
@@ -42,7 +42,7 @@ export function isCjkLocale(locale: string): boolean {
   return CJK_LOCALES.has(languageOf(locale));
 }
 
-/** 文の終わりの直後（閉じ括弧を含む）の位置。括弧の中の句点は文の終わりにしない。 */
+/** 文の終わりの直後（閉じ括弧と脚注の印を含む）の位置。括弧の中の句点は文の終わりにしない。 */
 function sentenceEnds(text: string, locale: string): number[] {
   if (!isCjkLocale(locale)) return [];
   const ends: number[] = [];
@@ -52,6 +52,10 @@ function sentenceEnds(text: string, locale: string): number[] {
     if (SENTENCE_END.has(char) && depth === 0) {
       let end = i + 1;
       while (end < text.length && CLOSING.has(text[end])) end += 1;
+      if (text[end] === '※') {
+        const noteMarker = text.slice(end).match(/^※[0-9]+/);
+        if (noteMarker) end += noteMarker[0].length;
+      }
       ends.push(end);
       i = end - 1;
       continue;

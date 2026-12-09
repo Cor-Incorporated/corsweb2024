@@ -17,6 +17,13 @@ const { fit, promise } = Astro.props;
   <div class="mb-8">
     <LbHeading as="h2" class="type-heading text-xl font-medium sm:text-2xl" text={fit.title} />
     <LbText class="mt-4 text-base leading-relaxed sm:text-lg" text={fit.lead} />
+    <LbText class="mt-4 text-base leading-relaxed sm:text-lg" text={fit.declineLead} />
+    <LbHeading as="h3" id="company-decline" class="mt-6 text-lg font-medium" text={fit.declineTitle} />
+    <ul class="mt-3 list-disc space-y-2 ps-6">
+      {fit.declineItems.map((item) => (
+        <LbText as="li" class="text-base leading-relaxed" text={item} />
+      ))}
+    </ul>
   </div>
   <LbHeading as="h2" id="company-promise" class="type-heading text-xl font-medium sm:text-2xl" text={promise.title} />
   <p class="mt-1 text-sm">{promise.subtitle}</p>
