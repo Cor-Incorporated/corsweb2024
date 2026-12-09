@@ -75,6 +75,9 @@ describe('migration の列', () => {
     const assignmentColumn = new RegExp(`(?:^|,)\\s*${IDENT}\\s*=`, 'g');
     const written = Array.from(assignments.matchAll(assignmentColumn), (match) => unquote(match[1]));
 
+    // 両側が空でも Set は一致してしまう。先に、列の数（9）と、空でない事を確かめる。
+    expect(declared, `${file} が足す列が 9 個ではない [${declared.join(', ')}]`).toHaveLength(9);
+    expect(written, `recordModelUsage が書く列が 9 個ではない [${written.join(', ')}]`).toHaveLength(9);
     expect(new Set(written), `${file} [${declared.join(', ')}]\nrecordModelUsage [${written.join(', ')}]`)
       .toEqual(new Set(declared));
   });

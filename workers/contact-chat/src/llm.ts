@@ -138,7 +138,7 @@ interface VertexResponse {
 }
 
 function readTokenCount(value: unknown): number | undefined {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : undefined;
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 }
 
 function readModelUsage(metadata: unknown, maxTokensHit: boolean): ModelUsage | undefined {
