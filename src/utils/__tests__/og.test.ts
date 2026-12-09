@@ -7,6 +7,7 @@ import {
   buildBlogOgSvg,
   buildPageOgSvg,
   estimateOgCharWidth,
+  fitPageOgText,
   ogTextWidth,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
@@ -84,6 +85,37 @@ describe('OG image utilities', () => {
     expect(svg).toContain('Page &lt;Title&gt;');
     expect(svg).toContain('Subtitle &amp; detail');
     expect(svg).toContain('Noto Sans JP');
+  });
+
+  it.each(OG_PAGES)('keeps 80px margins on the $slug page', (page) => {
+    const svg = buildPageOgSvg(page);
+    const titleSize = Number(svg.match(/<text x="80" y="340"[^>]*font-size="(\d+)"/)?.[1]);
+    const subtitleSize = Number(svg.match(/<text x="80" y="420"[^>]*font-size="(\d+)"/)?.[1]);
+    const maxWidth = 1040;
+
+    for (const { text, size, defaultSize, minSize, bold } of [
+      { text: page.title, size: titleSize, defaultSize: 64, minSize: 48, bold: true },
+      { text: page.subtitle, size: subtitleSize, defaultSize: 30, minSize: 22, bold: false },
+    ]) {
+      expect(size).toBeGreaterThanOrEqual(minSize);
+      expect(ogTextWidth(text, size, bold)).toBeLessThanOrEqual(maxWidth);
+      if (ogTextWidth(text, defaultSize, bold) <= maxWidth) {
+        expect(size).toBe(defaultSize);
+      } else {
+        expect(size).toBeLessThan(defaultSize);
+        expect(ogTextWidth(text, size + 1, bold)).toBeGreaterThan(maxWidth);
+      }
+    }
+  });
+
+  it.each([
+    { label: 'title', defaultSize: 64, minSize: 48, bold: true },
+    { label: 'subtitle', defaultSize: 30, minSize: 22, bold: false },
+  ])('detects a $label that exceeds the width at its minimum font size', ({ defaultSize, minSize, bold }) => {
+    expect(fitPageOgText('あ'.repeat(48), defaultSize, minSize, bold)).toEqual({
+      fontSize: minSize,
+      fits: false,
+    });
   });
 
   it('uses the bundled font advance for ASCII and a full em for kana', () => {
