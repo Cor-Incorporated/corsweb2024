@@ -2258,7 +2258,7 @@
       "Wasn't there a more natural way for feelings to get through? I had been asking that since I was a child."
     ],
     "founderStoryCta": "Read the rest of the story",
-    "teamTitle": "A dedicated engineer works with you from planning to in-house operation.",
+    "teamTitle": "Our CEO, a dedicated engineer, works with you from planning to in-house operation.",
     "teamBody": "For direct engagements, our CEO, Terada, works alongside you from planning through development and in-house operation without subcontracting. He does the work himself and is responsible for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
     "founderYoutubeTitle": "From the Founder",
     "founderYoutubeDescription": "Delivering video content on technology and business strategy. Sharing AI use cases and behind-the-scenes product development insights.",
@@ -2296,7 +2296,7 @@
       },
       {
         "question": "What are the approximate fees and timelines?",
-        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300k (excl. tax, up to 1 month)\n• Build a foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)\n• Company-wide rollout and expansion: quoted individually\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build includes a pilot rollout in production.\n² The foundation build is capped at three months. Any extension or delay requires a separate contract.",
+        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300k (excl. tax, up to 1 month)\n• Build a foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)²\n• Company-wide rollout and expansion: quoted individually\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build includes a pilot rollout in production.\n² The foundation build is capped at three months. Any extension or delay requires a separate contract.",
         "linkHref": "/en/works/local-llm-poc",
         "linkLabel": "See how the foundation build works"
       },

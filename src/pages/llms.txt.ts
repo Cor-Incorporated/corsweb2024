@@ -14,7 +14,7 @@ import { getJaTranslations } from '../utils/i18n';
  * Grift CLI の版は正本（src/config/grift-cli.ts、ADR-0023）から入れ、行に公開日を書く。版だけが変わったときは
  * CONTENT_AS_OF を変えない。
  */
-const CONTENT_AS_OF = '2026-12-06';
+const CONTENT_AS_OF = '2026-12-09';
 
 export const GET: APIRoute = () => {
   const site = (import.meta.env.SITE || 'https://cor-jp.com').replace(/\/$/, '');
