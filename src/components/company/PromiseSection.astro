@@ -28,7 +28,7 @@ const { fit, promise } = Astro.props;
   <LbHeading as="h2" id="company-promise" class="type-heading text-xl font-medium sm:text-2xl" text={promise.title} />
   <p class="mt-1 text-sm">{promise.subtitle}</p>
   <LbText class="mt-4 text-base leading-relaxed sm:text-lg" text={promise.lead} />
-  <ol class="mt-6 list-decimal space-y-6 ps-6">
+  <ol role="list" class="numbered-steps mt-6 space-y-6">
     {promise.items.map((item, index) => (
       <li>
         <LbHeading as="h3" class="text-lg font-medium" text={item.title} />
