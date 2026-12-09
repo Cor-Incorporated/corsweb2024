@@ -20,7 +20,7 @@ const ENV = {
 } as unknown as Env;
 
 describe('コードが持つ呼び出し上限', () => {
-  it('Grift intent の会話は Grift を呼ばず、LLM の出力上限は 1024 token', async () => {
+  it('Grift intent の会話は Grift を呼ばず、LLM の出力上限は 4096 token', async () => {
     const urls: string[] = [];
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       urls.push(String(input));
@@ -45,7 +45,7 @@ describe('コードが持つ呼び出し上限', () => {
       }),
     }), ENV);
     expect(res.status).toBe(200);
-    expect(MAX_OUTPUT_TOKENS).toBe(1024);
+    expect(MAX_OUTPUT_TOKENS).toBe(4096);
     expect(GRIFT_HTTP_CALL_CAP).toBe(0);
     const griftCalls = urls.filter((url) => {
       const host = new URL(url).hostname;

@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SYSTEM_PROMPT, buildSystemPrompt, getProvider } from '../llm';
+import { MAX_OUTPUT_TOKENS, SYSTEM_PROMPT, buildSystemPrompt, getProvider } from '../llm';
 import type { ChatMessage, Env } from '../types';
 import { MAX_MESSAGE_LEN, MAX_MESSAGES } from '../validate';
 
@@ -31,7 +31,7 @@ describe('VertexGeminiProvider', () => {
     expect(body).toMatchObject({ project: 'cor-jp-web', location: 'global', model: 'gemini-4-hydrogen' });
     const { responseSchema, ...generationConfig } = body.generationConfig;
     expect(generationConfig).toEqual({
-      maxOutputTokens: 1024,
+      maxOutputTokens: 4096,
       responseMimeType: 'application/json',
       thinkingConfig: { thinkingLevel: 'LOW' },
     });
@@ -82,7 +82,7 @@ describe('VertexGeminiProvider', () => {
     expect(body.model).toBe('gemini-3.5-flash');
     const { responseSchema, ...generationConfig } = body.generationConfig;
     expect(generationConfig).toEqual({
-      maxOutputTokens: 1024,
+      maxOutputTokens: 4096,
       temperature: 0.3,
       responseMimeType: 'application/json',
     });
@@ -93,12 +93,12 @@ describe('VertexGeminiProvider', () => {
 
   it.each([
     ['明示した gemini-4-hydrogen', { VERTEX_MODEL: 'gemini-4-hydrogen' }, {
-      maxOutputTokens: 1024,
+      maxOutputTokens: 4096,
       responseMimeType: 'application/json',
       thinkingConfig: { thinkingLevel: 'LOW' },
     }],
     ['既定の gemini-3.5-flash', {}, {
-      maxOutputTokens: 1024,
+      maxOutputTokens: 4096,
       temperature: 0.3,
       responseMimeType: 'application/json',
     }],
@@ -333,5 +333,11 @@ describe('聞き取りの 5・8・9: 投資の目安・決裁者の同席・社�
 
   it('答えが無い時に引き継ぎを止めない既存の文（発見元・連絡の理由）は残っている', () => {
     expect(SYSTEM_PROMPT).toContain('if the visitor declines, do not block the inquiry handoff');
+  });
+});
+
+describe('出力の上限（打切りで 503 にならない余裕）', () => {
+  it('上限の定数は 4096（1024 に戻すと、返事と要約が少し長いだけで打切りになる）', () => {
+    expect(MAX_OUTPUT_TOKENS).toBe(4096);
   });
 });
