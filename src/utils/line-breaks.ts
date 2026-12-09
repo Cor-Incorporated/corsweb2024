@@ -5,11 +5,15 @@
 // - 日本語は「、」、中国語は「，」「、」の後で塊に分ける。丸括弧・角括弧の中の読点では分けない。
 //   5 字以下の出だしは次の塊と続ける。
 // - 英語などの題は「, 」「: 」「 — 」の後で塊に分ける。本文を分けるかは呼び出し側が決める。
+// - 日本語は、折ると読みにくい語（「約」と数字、「Cor.」と次の字、文末の「？」「！」の直前の 3 字までと閉じかぎ括弧）を
+//   nowrap の語として印を付ける（markNoBreak）。描画側が span.lb-nb で包み、折り返しの候補から外す。
 
 export type InlinePart = {
   text: string;
   href?: string;
   external?: boolean;
+  /** 途中で折らない語（描画側が span.lb-nb で包む）。文字は変えない。 */
+  nowrap?: boolean;
 };
 
 /** 読点までの塊。link は塊の途中で切らない。 */
@@ -195,7 +199,7 @@ export function groupSentences(parts: readonly InlinePart[], locale: string): In
   const sentences = groups(clean, snapCuts(clean, sentenceEnds(text, locale)));
   return sentences.map((sentence) => {
     const sentenceText = sentence.map((part) => part.text).join('');
-    return groups(sentence, snapCuts(sentence, clauseEnds(sentenceText, locale)));
+    return groups(sentence, snapCuts(sentence, clauseEnds(sentenceText, locale))).map((clause) => markNoBreak(clause, locale));
   });
 }
 
@@ -207,6 +211,38 @@ export function groupClauses(parts: readonly InlinePart[], locale: string): Inli
   if (!isCjkLocale(locale)) return groups(clean, snapCuts(clean, clauseEnds(text, locale)));
   return groups(clean, snapCuts(clean, sentenceEnds(text, locale))).flatMap((sentence) => {
     const sentenceText = sentence.map((part) => part.text).join('');
-    return groups(sentence, snapCuts(sentence, clauseEnds(sentenceText, locale, false)));
+    return groups(sentence, snapCuts(sentence, clauseEnds(sentenceText, locale, false))).map((clause) => markNoBreak(clause, locale));
   });
+}
+
+/**
+ * 途中で折らない語。日本語だけ。いずれも文字を切り出すだけで、変えない。
+ *  1. 「約」と数字（と、数字に続く万・千・億・小数点・カンマ・単位の字 1 つ。か月も 1 つ）: 「約8か月」「約586万行」「約7,000名」
+ *  2. 「Cor.」と、続くひらがな 2 字まで: 「Cor.では」（社名の「.」のあとで折れない）
+ *  3. 文末の「？」「！」の直前の 3 字までと閉じかぎ括弧: 「だっけ？」」（1 字と「？」だけが次の行に残らない）
+ */
+const NO_BREAK = /約[0-9０-９][0-9０-９,，.．]*[万千億百]?(?:か月|ヶ月|[行件名社人日年円倍割回個本枚台％%])?|Cor\.[ぁ-ん]{1,2}|[^、。！？]{1,3}[！？]」?/g;
+
+/**
+ * parts の中の、link でない文字列から、途中で折らない語を nowrap の part に切り出す。
+ * 日本語以外は parts をそのまま返す。連結した文字は元と同じ。
+ */
+export function markNoBreak(parts: readonly InlinePart[], locale: string): InlinePart[] {
+  if (!isCjkLocale(locale)) return parts.map((part) => ({ ...part }));
+  const result: InlinePart[] = [];
+  for (const part of parts) {
+    if (part.href || part.nowrap || !part.text) {
+      result.push({ ...part });
+      continue;
+    }
+    let last = 0;
+    for (const match of part.text.matchAll(NO_BREAK)) {
+      const start = match.index ?? 0;
+      if (start > last) result.push({ text: part.text.slice(last, start) });
+      result.push({ text: match[0], nowrap: true });
+      last = start + match[0].length;
+    }
+    if (last < part.text.length) result.push({ text: part.text.slice(last) });
+  }
+  return result;
 }

@@ -24,6 +24,10 @@ main .type-copy.text-balance {
   display: block;
 }
 
+.lb-nb {
+  white-space: nowrap;
+}
+
 .lb-clause {
   display: inline-block;
   max-width: 100%;

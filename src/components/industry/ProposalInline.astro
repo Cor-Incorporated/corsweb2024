@@ -5,7 +5,7 @@
 // 日本語の文の途中に空白が入らないよう、span の間には改行も空白も出さない（1 つの HTML 文字列にする）。
 import type { IndustrySlug } from '../../config/industry-context';
 import { getCurrentLocale } from '../../utils/i18n';
-import { groupClauses, groupSentences, isCjkLocale, type InlineClause } from '../../utils/line-breaks';
+import { groupClauses, groupSentences, isCjkLocale, type InlineClause, type InlinePart } from '../../utils/line-breaks';
 import { PROPOSAL_LINKS, isInternalHref, resolveProposalHref } from './proposal-links';
 import type { Rich } from './proposal-schema';
 
@@ -36,10 +36,12 @@ const linkClass =
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const renderPart = (part: (typeof parts)[number]) =>
+const renderPart = (part: InlinePart) =>
   part.href
     ? `<a href="${escapeHtml(part.href)}" class="${linkClass}"${part.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(part.text)}</a>`
-    : escapeHtml(part.text);
+    : part.nowrap
+      ? `<span class="lb-nb">${escapeHtml(part.text)}</span>`
+      : escapeHtml(part.text);
 const renderParts = (clause: InlineClause) => clause.map(renderPart).join('');
 const renderCites = () =>
   cites

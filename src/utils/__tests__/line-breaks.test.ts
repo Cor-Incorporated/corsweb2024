@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupClauses, groupSentences, splitClauses, splitSentences } from '../line-breaks';
+import { groupClauses, groupSentences, markNoBreak, splitClauses, splitSentences } from '../line-breaks';
 
 describe('splitSentences', () => {
   it.each([
@@ -262,5 +262,41 @@ describe('groupClauses', () => {
       '元請ごとの書式に、',
       '今ある情報をつなぐ。',
     ]);
+  });
+});
+
+describe('markNoBreak（途中で折らない語）', () => {
+  const nowrapOf = (text: string, locale = 'ja') =>
+    markNoBreak([{ text }], locale)
+      .filter((part) => part.nowrap)
+      .map((part) => part.text);
+  const joined = (text: string, locale = 'ja') =>
+    markNoBreak([{ text }], locale)
+      .map((part) => part.text)
+      .join('');
+
+  it.each([
+    ['約8か月かけて、散らばっていたデータをまとめました。', ['約8か月']],
+    ['約586万行のデータをエラー0件で移しました。', ['約586万行']],
+    ['学生約7,000名・出席約450万件・成績約13.4万件を統合し', ['約7,000名', '約450万件', '約13.4万件']],
+    ['この経験があるからこそ、Cor.では、学内データを使うAIの相談でも', ['Cor.では']],
+    ['「そもそも、どんなことがしたかったんだっけ？」', ['だっけ？」']],
+  ])('日本語: %s', (text, expected) => {
+    expect(nowrapOf(text)).toEqual(expected);
+    // 文字は 1 字も変えない
+    expect(joined(text)).toBe(text);
+  });
+
+  it('日本語以外と link は印を付けない', () => {
+    expect(nowrapOf('about 8 months and Cor.', 'en')).toEqual([]);
+    const parts = markNoBreak([{ text: '約8か月', href: '#link' }], 'ja');
+    expect(parts).toEqual([{ text: '約8か月', href: '#link' }]);
+  });
+
+  it('groupSentences は、塊の中の語に nowrap の印を付けて返す（連結した文字は元のまま）', () => {
+    const text = '約8か月かけて、データを移しました。';
+    const flat = groupSentences([{ text }], 'ja').flat(2);
+    expect(flat.map((part) => part.text).join('')).toBe(text);
+    expect(flat.filter((part) => part.nowrap).map((part) => part.text)).toEqual(['約8か月']);
   });
 });
