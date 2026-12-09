@@ -58,12 +58,13 @@ const RECORD_USAGE_SQL = `UPDATE chat_daily_usage SET
   thoughts_tokens = COALESCE(thoughts_tokens + ?5, thoughts_tokens),
   max_candidates_tokens = MAX(max_candidates_tokens, COALESCE(?4, max_candidates_tokens)),
   max_thoughts_tokens = MAX(max_thoughts_tokens, COALESCE(?5, max_thoughts_tokens)),
+  prompt_reported_calls = prompt_reported_calls + (?3 IS NOT NULL),
   usage_reported_calls = usage_reported_calls + (?4 IS NOT NULL),
   thoughts_reported_calls = thoughts_reported_calls + (?5 IS NOT NULL)
   WHERE day = ?1`;
 
 // 欄が読めなければ NULL を渡し、その欄の合計と最大は変えない。読めた 0 は報告ありに数える。
-// usage_reported_calls は候補の欄、thoughts_reported_calls は思考の欄が読めた回数。
+// prompt_reported_calls は入力、usage_reported_calls は候補、thoughts_reported_calls は思考の欄が読めた回数。
 export async function recordModelUsage(db: D1Database, day: string, usage: ModelUsage): Promise<void> {
   await db.prepare(RECORD_USAGE_SQL).bind(
     day,

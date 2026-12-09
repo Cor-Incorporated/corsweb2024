@@ -130,7 +130,7 @@ npx wrangler tail cor-contact-chat --format pretty | grep --line-buffered daily_
 ### 出力の内訳（migration `0013_chat_usage_breakdown.sql`）
 
 - `chat_daily_usage` に、予約した日本時間の日付で `MAX_TOKENS` の回数と、入力・応答候補・思考のトークン数の合計を記録する。応答候補と思考は日ごとの最大値も記録する。
-- トークン数は欄ごとに、0 以上の整数を読めた回だけ集計する。`usage_reported_calls` は応答候補、`thoughts_reported_calls` は思考の欄を読めた回数。入力（prompt）の分母は `usage_reported_calls` と一致しないことがある。
+- トークン数は欄ごとに、0 以上の整数を読めた回だけ集計する。`prompt_reported_calls` は入力、`usage_reported_calls` は応答候補、`thoughts_reported_calls` は思考の欄を読めた回数。
 - 日ごとの集計に個人情報、セッション ID、会話本文は持たない。集計の書き込みに失敗した場合は `usage_storage_failed` を記録し、会話には通常どおり応答する。
 
 ## 環境変数・シークレット

@@ -258,6 +258,7 @@ const EMPTY_USAGE = {
   thoughts_tokens: 0,
   max_candidates_tokens: 0,
   max_thoughts_tokens: 0,
+  prompt_reported_calls: 0,
   usage_reported_calls: 0,
   thoughts_reported_calls: 0,
 };
@@ -329,7 +330,7 @@ describe('応答の使用量の日次集計とログ', () => {
     }));
     expectUsage(2, {
       prompt_tokens: 30, candidates_tokens: 13, thoughts_tokens: 6,
-      max_candidates_tokens: 8, max_thoughts_tokens: 4, usage_reported_calls: 2, thoughts_reported_calls: 2,
+      max_candidates_tokens: 8, max_thoughts_tokens: 4, prompt_reported_calls: 2, usage_reported_calls: 2, thoughts_reported_calls: 2,
     });
     expect(updatesAtRequest).toEqual([0, 1]);
     expect(updates()).toBe(2);
@@ -348,15 +349,15 @@ describe('応答の使用量の日次集計とログ', () => {
     await expectReply(await chat('STOP', '{"promptTokenCount":4,"candidatesTokenCount":3}'));
     expectUsage(2, {
       prompt_tokens: 10, candidates_tokens: 5, thoughts_tokens: 5,
-      max_candidates_tokens: 3, max_thoughts_tokens: 5, usage_reported_calls: 2, thoughts_reported_calls: 1,
+      max_candidates_tokens: 3, max_thoughts_tokens: 5, prompt_reported_calls: 2, usage_reported_calls: 2, thoughts_reported_calls: 1,
     });
   });
 
   it('分母を欄ごとに数え、値が 0 の回も分母に足す', async () => {
     await expectReply(await chat('STOP', '{"promptTokenCount":6,"thoughtsTokenCount":0,"totalTokenCount":6}'));
-    expectUsage(1, { prompt_tokens: 6, thoughts_reported_calls: 1 });
+    expectUsage(1, { prompt_tokens: 6, prompt_reported_calls: 1, thoughts_reported_calls: 1 });
     await expectReply(await chat('STOP', '{"candidatesTokenCount":0}'));
-    expectUsage(2, { prompt_tokens: 6, usage_reported_calls: 1, thoughts_reported_calls: 1 });
+    expectUsage(2, { prompt_tokens: 6, prompt_reported_calls: 1, usage_reported_calls: 1, thoughts_reported_calls: 1 });
   });
 
   it.each([
@@ -375,7 +376,7 @@ describe('応答の使用量の日次集計とログ', () => {
     {
       label: '使用量あり', metadata: '{"promptTokenCount":13,"candidatesTokenCount":8,"thoughtsTokenCount":2}',
       values: { prompt_tokens: 13, candidates_tokens: 8, thoughts_tokens: 2,
-        max_candidates_tokens: 8, max_thoughts_tokens: 2, usage_reported_calls: 1, thoughts_reported_calls: 1 },
+        max_candidates_tokens: 8, max_thoughts_tokens: 2, prompt_reported_calls: 1, usage_reported_calls: 1, thoughts_reported_calls: 1 },
     },
     { label: '使用量なし', metadata: undefined, values: {} },
   ])('MAX_TOKENS（$label）の打ち切りを数えて 503 を返す', async ({ metadata, values }) => {

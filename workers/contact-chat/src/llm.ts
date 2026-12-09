@@ -146,7 +146,7 @@ function readModelUsage(metadata: unknown, maxTokensHit: boolean): ModelUsage | 
   const promptTokens = readTokenCount(fields.promptTokenCount);
   const candidatesTokens = readTokenCount(fields.candidatesTokenCount);
   const thoughtsTokens = readTokenCount(fields.thoughtsTokenCount);
-  // Each count is optional. Reported calls count readable candidates or thoughts independently, including zero.
+  // 欄はどれも任意。読めた回数は、入力・候補・思考の欄ごとに別に数える（値が 0 の回も数える）。
   if (!maxTokensHit && promptTokens === undefined && candidatesTokens === undefined && thoughtsTokens === undefined) {
     return undefined;
   }
@@ -157,15 +157,17 @@ type ReportModelUsage = (usage: ModelUsage) => void;
 
 class VertexGeminiProvider implements LlmProvider {
   constructor(
-    private readonly gateway: { url: string; secret: string; project: string; location: string },
+    private readonly env: Env,
     private readonly model: VertexModel,
     private readonly reportUsage?: ReportModelUsage,
   ) {}
   async chat(system: string, messages: ChatMessage[]): Promise<string> {
-    const { url, secret, project, location } = this.gateway;
+    const gatewayUrl = this.env.VERTEX_GATEWAY_URL?.trim();
+    const gatewaySecret = this.env.VERTEX_GATEWAY_SECRET?.trim();
+    if (!gatewayUrl || !gatewaySecret) throw new Error('Vertex gateway is not configured');
     const request = {
-      project,
-      location,
+      project: this.env.GOOGLE_CLOUD_PROJECT || DEFAULT_VERTEX_PROJECT,
+      location: this.env.GOOGLE_CLOUD_LOCATION || DEFAULT_VERTEX_LOCATION,
       model: this.model,
       systemInstruction: { parts: [{ text: system }] },
       contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
@@ -185,13 +187,13 @@ class VertexGeminiProvider implements LlmProvider {
     }
     const timestamp = String(Date.now());
     const nonce = crypto.randomUUID();
-    const response = await fetch(url, {
+    const response = await fetch(gatewayUrl, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
         'x-cloudia-timestamp': timestamp,
         'x-cloudia-nonce': nonce,
-        'x-cloudia-signature': await signGateway(secret, timestamp, nonce, body),
+        'x-cloudia-signature': await signGateway(gatewaySecret, timestamp, nonce, body),
       },
       body,
     });
@@ -201,7 +203,7 @@ class VertexGeminiProvider implements LlmProvider {
     }) as VertexResponse | null;
     const candidate = Array.isArray(data?.candidates) ? data.candidates[0] : undefined;
     const finishReason = candidate?.finishReason;
-    // A truncated response may report usage. Capture it before checking the finish reason.
+    // 打切りの応答にも使用量が入ることがある。finishReason を調べる前に読む。
     const usage = readModelUsage(data?.usageMetadata, finishReason === 'MAX_TOKENS');
     if (usage) this.reportUsage?.(usage);
     if (finishReason === 'MAX_TOKENS') throw new VertexResponseError('llm_output_max_tokens');
@@ -228,21 +230,15 @@ export function getProvider(env: Env, reportUsage?: ReportModelUsage): LlmProvid
   switch (provider) {
     case 'vertex-gemini': {
       // 1 日の上限の数を予約する前に止めるため、Gateway の設定が無ければここで投げる（anthropic の鍵と同じ形）。
-      const url = env.VERTEX_GATEWAY_URL?.trim();
-      const secret = env.VERTEX_GATEWAY_SECRET?.trim();
-      if (!url || !secret) {
+      // 確かめ方は VertexGeminiProvider.chat と同じ（前後の空白を除いて空なら無い）。
+      if (!env.VERTEX_GATEWAY_URL?.trim() || !env.VERTEX_GATEWAY_SECRET?.trim()) {
         throw new Error('LLM が未設定です（VERTEX_GATEWAY_URL・VERTEX_GATEWAY_SECRET）');
       }
       const model = env.VERTEX_MODEL?.trim() || DEFAULT_VERTEX_MODEL;
       if (model !== DEFAULT_VERTEX_MODEL && model !== HYDROGEN_VERTEX_MODEL) {
         throw new Error('未対応の VERTEX_MODEL です');
       }
-      return new VertexGeminiProvider({
-        url,
-        secret,
-        project: env.GOOGLE_CLOUD_PROJECT || DEFAULT_VERTEX_PROJECT,
-        location: env.GOOGLE_CLOUD_LOCATION || DEFAULT_VERTEX_LOCATION,
-      }, model, reportUsage);
+      return new VertexGeminiProvider(env, model, reportUsage);
     }
     case 'anthropic':
       // vertex-gemini と同じく、前後の空白を除いて空なら無いと見る（空白だけの鍵で予約し、外へ送らないため）。
