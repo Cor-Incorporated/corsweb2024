@@ -157,7 +157,7 @@ function renderRun(items: readonly Item[], locale: string, mode: 'sentences' | '
 
   const renderPart = (part: InlinePart): HastNode => {
     if (part.href && nodes.has(part.href)) return nodes.get(part.href) as HastNode;
-    return textNode(part.text);
+    return part.nowrap ? spanNode('lb-nb', [textNode(part.text)]) : textNode(part.text);
   };
 
   if (mode === 'sentences') {
