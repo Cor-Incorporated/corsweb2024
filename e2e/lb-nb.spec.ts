@@ -6,9 +6,11 @@
 //
 // 動かし方（ビルド結果で測る。reveal-motion.spec.ts と同じ解き方: FIRST_VIEW_BASE_URL か、設定の baseURL）:
 //   npm run build
-//   npx astro preview --host 127.0.0.1 --port 4322 &
 //   npx playwright test --config=playwright.visual.config.ts lb-nb.spec.ts
-//   （別の所に載せた build で測るときは、FIRST_VIEW_BASE_URL=http://127.0.0.1:<port> を付ける）
+//   （手で preview は起こさない。PLAYWRIGHT_BASE_URL が無いと、設定が自分で npm run preview:ci を 4322 で起こす。
+//     手で 4322 を起こしておくと、port がぶつかって始まらない）
+// 既に載せてある build で測るときは、PLAYWRIGHT_BASE_URL=http://127.0.0.1:<port> を付ける。
+//   すると設定は preview を起こさず、その URL を baseURL に使う（FIRST_VIEW_BASE_URL は付けなくてよい）。
 // CI では、画面の検査（Responsive visual text）が、playwright.visual.config.ts の testMatch でこの file も流す。
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
