@@ -203,7 +203,7 @@ describe('Japanese company and product copy', () => {
   });
 
   it('has no staffing item in the company profile table, and does not list it in the page description or llms.txt (ja and en)', () => {
-    // 会社概要の表から「体制」の項目を外した。一人であることを、項目として言わない。
+    // 会社概要の表に「体制」の項目は置かない。
     const labels = (rows: Array<{ label: string }>) => rows.map((row) => row.label);
     expect(labels(ja.companyPage.profile)).not.toContain('体制');
     expect(labels(en.companyPage.profile)).not.toContain('Team');
