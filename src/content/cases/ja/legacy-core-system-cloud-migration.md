@@ -4,7 +4,7 @@ description: '専門学校の基幹データ移行で、元請けの開発会社
 category: 'ai-contract'
 tags: ['クラウド移行', '基幹システム', 'PostgreSQL', 'データ移行']
 publishedAt: 2026-07-02
-updatedAt: 2026-12-06
+updatedAt: 2026-12-09
 summary: '専門学校の基幹データ移行で、2次請けとしてデータ基盤（DB移行・設計・整備）を約8か月担当しました。事実と仮説を仕分ける調査から始め、データをクラウドへ移しました。'
 securityNote: '本案件はNDAのため、お客様名・システム名など特定につながる情報を抽象化して掲載しています。'
 isDraft: false
