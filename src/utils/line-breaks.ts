@@ -219,9 +219,50 @@ export function groupClauses(parts: readonly InlinePart[], locale: string): Inli
  * 途中で折らない語。日本語だけ。いずれも文字を切り出すだけで、変えない。
  *  1. 「約」と数字（と、数字に続く万・千・億・小数点・カンマ・単位の字 1 つ。か月も 1 つ）: 「約8か月」「約586万行」「約7,000名」
  *  2. 「Cor.」と、続くひらがな 2 字まで: 「Cor.では」（社名の「.」のあとで折れない）
- *  3. 文末の「？」「！」の直前の 3 字までと閉じかぎ括弧: 「だっけ？」」（1 字と「？」だけが次の行に残らない）
+ *  3. 文末の「？」「！」の直前の 3 字まで（字は書記素で数える。絵文字・異体字の印・ZWJ の並びを割らない）と閉じかぎ括弧:
+ *     「だっけ？」」（1 字と「？」だけが次の行に残らない）
  */
-const NO_BREAK = /約[0-9０-９][0-9０-９,，.．]*[万千億百]?(?:か月|ヶ月|[行件名社人日年円倍割回個本枚台％%])?|Cor\.[ぁ-ん]{1,2}|[^、。！？]{1,3}[！？]」?/g;
+const NO_BREAK_WORD = /約[0-9０-９][0-9０-９,，.．]*[万千億百]?(?:か月|ヶ月|[行件名社人日年円倍割回個本枚台％%])?|Cor\.[ぁ-ん]{1,2}/gu;
+const SENTENCE_TAIL = /[！？]」?/gu;
+const TAIL_STOP = /[、。！？]/u;
+const TAIL_GRAPHEMES = 3;
+
+const graphemeSegmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+
+/** 文末の「？」「！」の手前、書記素で最大 TAIL_GRAPHEMES 個の始まりの位置（読点・句点・文末の記号の手前では止める）。 */
+function tailStart(text: string, tailAt: number): number {
+  const before = [...graphemeSegmenter.segment(text.slice(0, tailAt))];
+  let start = tailAt;
+  let count = 0;
+  for (let i = before.length - 1; i >= 0 && count < TAIL_GRAPHEMES; i -= 1) {
+    if (TAIL_STOP.test(before[i].segment)) break;
+    start = before[i].index;
+    count += 1;
+  }
+  return start;
+}
+
+/** 折らない範囲 [始まり, 終わり) を、始まりの順に並べ、重なりを 1 つにまとめる。 */
+function noBreakRanges(text: string): Array<[number, number]> {
+  const ranges: Array<[number, number]> = [];
+  for (const match of text.matchAll(NO_BREAK_WORD)) {
+    const start = match.index ?? 0;
+    ranges.push([start, start + match[0].length]);
+  }
+  for (const match of text.matchAll(SENTENCE_TAIL)) {
+    const at = match.index ?? 0;
+    const start = tailStart(text, at);
+    if (start < at) ranges.push([start, at + match[0].length]);
+  }
+  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const merged: Array<[number, number]> = [];
+  for (const range of ranges) {
+    const last = merged[merged.length - 1];
+    if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
+    else merged.push([range[0], range[1]]);
+  }
+  return merged;
+}
 
 /**
  * parts の中の、link でない文字列から、途中で折らない語を nowrap の part に切り出す。
@@ -236,11 +277,10 @@ export function markNoBreak(parts: readonly InlinePart[], locale: string): Inlin
       continue;
     }
     let last = 0;
-    for (const match of part.text.matchAll(NO_BREAK)) {
-      const start = match.index ?? 0;
+    for (const [start, end] of noBreakRanges(part.text)) {
       if (start > last) result.push({ text: part.text.slice(last, start) });
-      result.push({ text: match[0], nowrap: true });
-      last = start + match[0].length;
+      result.push({ text: part.text.slice(start, end), nowrap: true });
+      last = end;
     }
     if (last < part.text.length) result.push({ text: part.text.slice(last) });
   }

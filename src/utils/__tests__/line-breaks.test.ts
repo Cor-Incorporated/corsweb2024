@@ -300,3 +300,37 @@ describe('markNoBreak（途中で折らない語）', () => {
     expect(flat.filter((part) => part.nowrap).map((part) => part.text)).toEqual(['約8か月']);
   });
 });
+
+describe('markNoBreak: 印の境が書記素を割らない', () => {
+  const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
+  const boundaries = (text: string) => new Set([...segmenter.segment(text)].map((g) => g.index).concat(text.length));
+
+  it.each([
+    ['絵文字（サロゲートの組）', '今日はお知らせです🧪です？'],
+    ['異体字の印（U+FE0F）', '今日はお知らせです❤️です？'],
+    ['ZWJ の並び', '家族の写真は👨‍👩‍👧？'],
+    ['国旗（2 つの地域の字）', '日本の旗は🇯🇵です！'],
+    ['結合の字', '仕上げは がです？」'],
+    ['約と数字の前の絵文字', '🧪約8か月かけて、'],
+  ])('%s: span の境が、書記素の境と同じ位置にある', (_name, text) => {
+    const parts = markNoBreak([{ text }], 'ja');
+    expect(parts.map((part) => part.text).join('')).toBe(text);
+    const allowed = boundaries(text);
+    let offset = 0;
+    for (const part of parts) {
+      expect(allowed.has(offset), `span の始まり（${offset}）が書記素の途中: ${JSON.stringify(parts.map((p) => p.text))}`).toBe(true);
+      offset += part.text.length;
+    }
+    expect(allowed.has(offset)).toBe(true);
+  });
+
+  it('文末の「？」の直前は、書記素で数えて 3 個まで（絵文字 1 個は 1 個）', () => {
+    const nowrap = markNoBreak([{ text: '今日は🧪です？' }], 'ja').filter((part) => part.nowrap);
+    expect(nowrap.map((part) => part.text)).toEqual(['🧪です？']);
+  });
+
+  it('「Cor.」の枝と文末の「？」の枝は、それぞれ独立に印を付ける', () => {
+    expect(markNoBreak([{ text: 'この経験があるからこそ、Cor.では、学内データを使う' }], 'ja').filter((p) => p.nowrap).map((p) => p.text)).toEqual(['Cor.では']);
+    expect(markNoBreak([{ text: '「どんなことがしたかったんだっけ？」' }], 'ja').filter((p) => p.nowrap).map((p) => p.text)).toEqual(['だっけ？」']);
+  });
+});
