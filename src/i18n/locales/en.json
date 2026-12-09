@@ -2971,7 +2971,7 @@
         },
         {
           "title": "No half-finished proofs of concept (PoCs). We start in production with a pilot rollout and audit-level quality.",
-          "body": "We skip disposable proof-of-concept (PoC) projects. Once both sides determine the build is needed, we begin the pilot rollout in production with the first workflow. With our record of integrating about 5.86 million rows with zero errors and an ISMS (ISO/IEC 27001) certified management system, we agree on impact measures before starting and demonstrate the results in real operation."
+          "body": "We skip disposable proof-of-concept (PoC) projects. Once both sides determine the build is needed, we begin the pilot rollout in production with the first workflow. With our record of integrating about 5.86 million rows with zero errors and an ISMS (ISO/IEC 27001) certified management system, we agree on impact measures before starting and demonstrate the results in real operation. The ISMS scope is “Contract development and operation of software.”"
         },
         {
           "title": "Build no black boxes and hand over the entire way of working",

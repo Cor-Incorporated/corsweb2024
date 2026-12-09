@@ -175,6 +175,15 @@ describe('Japanese company and product copy', () => {
     expect(bad, `文末が です・ます でない文:\n${bad.join('\n')}`).toEqual([]);
   });
 
+  it('states the ISMS scope in the same paragraph as the ISMS claim in the four responsibilities (ADR-0029)', () => {
+    const jaBody = ja.companyPage.promise.items[2].body;
+    const enBody = en.companyPage.promise.items[2].body;
+    expect(jaBody).toContain('ISMS');
+    expect(jaBody).toContain('ISMSの対象範囲は「ソフトウエアの受託開発および運用」です。');
+    expect(enBody).toContain('ISMS');
+    expect(enBody).toContain('The ISMS scope is “Contract development and operation of software.”');
+  });
+
   it('names the dedicated engineer, not the representative, as the one who does the work (ja.json, except the two joining lines)', () => {
     // 仕事をする主語は「専任エンジニア」。「代表」は人の紹介と署名にだけ使う。
     // 同じ人と結んでよいのは、/about のチームの題と、会社概要の体制の行の 2 か所だけ。

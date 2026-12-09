@@ -10,7 +10,7 @@ const { supportStages } = getTranslations(getCurrentLocale(Astro.url)).aboutPage
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <LbHeading as="h2" id="support-stages-heading" class="type-heading text-xl font-medium sm:text-2xl" text={supportStages.title} />
     <LbText class="mt-4 max-w-[40em] text-base leading-relaxed sm:text-lg" text={supportStages.lead} />
-    <ol class="mt-6 list-[decimal-leading-zero] space-y-6 ps-8">
+    <ol class="numbered-steps numbered-steps-zero mt-6 space-y-6">
       {supportStages.steps.map((step) => (
         <li>
           <LbHeading as="h3" class="text-lg font-medium" text={step.title} />
