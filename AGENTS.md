@@ -130,7 +130,8 @@ and the ADR disagree.
     AI contract development & adoption support / education & community); keep
     their order and wording in sync across `services2026`, `companyPage`, FAQ,
     meta and the Cloudia knowledge (ADR-0022). Of the partners, only Engineer
-    Cafe may be named
+    Cafe may be named, and Fukuoka City only as its operator, written as the
+    company deck writes it (ADR-0022, revised 2026-12-09)
 - **Cross-site links and intents**: the Grift URL comes from
   `PUBLIC_GRIFT_BASE_URL` via `src/config/site.ts` — never hard-code
   `griftai.org` (`npm run check:links`; ADR-0010). Contact intents are the 7
