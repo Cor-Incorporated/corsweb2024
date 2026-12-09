@@ -125,4 +125,13 @@ describe('Japanese company and product copy', () => {
     // 紹介の文（ja.json 全体）に、人材の会社の社名は出さない。
     expect(JSON.stringify(ja)).not.toContain('リクルート');
   });
+
+  it('writes the same career in the team introduction (teamData) as in the founder lead', () => {
+    const terada = ja.teamData.find((member) => member.id === 'kousuke-terada');
+    expect(terada?.description).toContain(
+      '株式会社ヤマハミュージックジャパンでの技術営業、人材サービス企業での法人営業を経て',
+    );
+    expect(terada?.description).not.toContain('メガベンチャー');
+    expect(terada?.description).not.toContain('楽器メーカー');
+  });
 });
