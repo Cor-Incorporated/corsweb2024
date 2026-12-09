@@ -171,7 +171,18 @@ const CI_RETURN_CASES = [
   { pathname: '/', width: 375, height: 667, way: '下まで回して、一気に上へ移る' },
   { pathname: '/en/', width: 1280, height: 609, way: '下まで回して、Home キーで戻る' },
 ];
-const RETURN_CASES = process.env.CI ? CI_RETURN_CASES : ALL_RETURN_CASES;
+// 短縮するのは CI=true のときだけ（CI=false や CI=0 では全部流す）
+const IS_CI = process.env.CI === 'true';
+const RETURN_CASES = IS_CI ? CI_RETURN_CASES : ALL_RETURN_CASES;
+const caseKey = (c: { pathname: string; width: number; height: number; way: string }) =>
+  `${c.pathname} ${c.width}x${c.height} ${c.way}`;
+
+test('戻り方の試験の本数: 全体は 24 本、CI は代表の 3 本で、代表は全体の中に在る', () => {
+  const all = new Set(ALL_RETURN_CASES.map(caseKey));
+  expect(ALL_RETURN_CASES.length, '全体の本数（パソコンの窓 3 × 戻り方 6 ＋ ほか 3 × 2）').toBe(24);
+  for (const c of CI_RETURN_CASES) expect(all.has(caseKey(c)), `代表が全体に無い: ${caseKey(c)}`).toBe(true);
+  expect(RETURN_CASES.length, IS_CI ? 'CI の本数' : '手元の本数').toBe(IS_CI ? 3 : 24);
+});
 
 for (const c of RETURN_CASES) {
   test(`${c.pathname} ${c.width}x${c.height}: ${c.way}と、窓の中の演出の要素が出ている（読み込んだ時は、窓の下の要素は隠れている）`, async ({ browser }, testInfo) => {
