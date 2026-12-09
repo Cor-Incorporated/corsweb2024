@@ -4,7 +4,7 @@ description: "A case study of managing the data infrastructure for approximately
 category: "ai-contract"
 tags: ["Cloud Migration", "Core System", "PostgreSQL", "Data Migration"]
 publishedAt: 2026-07-02
-updatedAt: 2026-12-06
+updatedAt: 2026-12-09
 summary: "As a secondary contractor, we managed the data infrastructure (DB migration, design, and organization) for approximately eight months during a vocational school's core data migration. Starting with an investigation that separated facts from hypotheses, we migrated the data to the cloud."
 securityNote: "Due to an NDA, identifying details such as client names and system names have been abstracted in this case study."
 isDraft: false
