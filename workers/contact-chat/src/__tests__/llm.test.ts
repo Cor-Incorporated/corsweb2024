@@ -291,58 +291,47 @@ describe('mode prompt', () => {
   });
 });
 
-const ITEM_5_LINE = '  5) timing, and whether the visitor is aware of the guideline investment (pre-study and assessment JPY 300,000 (excluding tax), up to one month; self-running foundation build (pilot production rollout) from JPY 3,700,000 (excluding tax), up to three months)';
-const ITEM_8 = '8) whether a decision-maker can join the first conversation';
-const ITEM_9 = '9) whether someone inside the company can be assigned to carry the work';
-const HANDOFF_WITHOUT_ANSWERS = [
-  'Ask about 5), 8) and 9) once each, briefly.',
-  'If the visitor does not answer or prefers not to say, accept it, do not ask again, and continue to the handoff.',
-  'Never block or delay the handoff because these answers are missing.',
+/** 聞き取りの項目を、相談と判る時だけ聞く形にするまで外している 3 つ（投資の目安・決裁者の同席・社内の担い手）。 */
+const WITHDRAWN_QUESTION_PHRASES = [
+  'guideline investment',
+  'decision-maker',
+  'someone inside the company',
+  'Ask about 5)',
 ] as const;
 
-/** 項目 9 より後に、答えが無くても引き継ぎを続ける 3 文がこの順で含まれる。 */
-function expectHandoffContinuesWhenAnswersMissing(prompt: string): void {
-  const item9At = prompt.indexOf(ITEM_9);
-  expect(item9At).toBeGreaterThanOrEqual(0);
-  let searchFrom = item9At + ITEM_9.length;
-  for (const sentence of HANDOFF_WITHOUT_ANSWERS) {
-    expect(prompt).toContain(sentence);
-    const at = prompt.indexOf(sentence, searchFrom);
-    expect(at).toBeGreaterThanOrEqual(searchFrom);
-    searchFrom = at + sentence.length;
-  }
-}
-
-describe('聞き取り 5・8・9 は無くても引き継ぎを止めない', () => {
-  it('項目 5 にガイドライン投資の価格が入っている', () => {
-    expect(SYSTEM_PROMPT).toContain(ITEM_5_LINE);
-    expect(SYSTEM_PROMPT).toContain('pre-study and assessment JPY 300,000 (excluding tax), up to one month');
-    expect(SYSTEM_PROMPT).toContain('self-running foundation build (pilot production rollout) from JPY 3,700,000 (excluding tax), up to three months');
+describe('聞き取りの 5・8・9: 投資の目安・決裁者の同席・社内の担い手は、今は聞かない', () => {
+  it('項目 5 は、時期と、話してもらえるなら予算の幅だけ', () => {
+    expect(SYSTEM_PROMPT).toContain('  5) timing and budget band if they are willing to share');
   });
 
-  it('項目 8 と項目 9 の聞き取りがある', () => {
-    expect(SYSTEM_PROMPT).toContain(ITEM_8);
-    expect(SYSTEM_PROMPT).toContain(ITEM_9);
+  it('聞き取りの一覧は 7 項目までで、8 と 9 が無い', () => {
+    expect(SYSTEM_PROMPT).toContain('  7) why they are contacting Cor. now and what support they expect');
+    expect(SYSTEM_PROMPT).not.toContain('  8) ');
+    expect(SYSTEM_PROMPT).not.toContain('  9) ');
   });
 
-  it('答えが無くても引き継ぎを続ける 3 文が項目 9 より後にこの順である', () => {
-    expectHandoffContinuesWhenAnswersMissing(SYSTEM_PROMPT);
-    expect(buildSystemPrompt()).toContain(HANDOFF_WITHOUT_ANSWERS[0]);
-    expect(buildSystemPrompt()).toContain(HANDOFF_WITHOUT_ANSWERS[1]);
-    expect(buildSystemPrompt()).toContain(HANDOFF_WITHOUT_ANSWERS[2]);
+  it('3 つの聞き取りの語は、どの組み立て（mode・言語・intent）の system の文にも無い', () => {
+    const intents = [undefined, 'confidential-ai-assessment', 'local-llm-poc', 'contract-dev', 'estimate-audit', 'grift-team-beta', 'grift-paid-trial', 'press-speaking-other'] as const;
+    for (const mode of ['intake', 'ambassador'] as const) {
+      for (const locale of ['ja', 'en'] as const) {
+        for (const intent of intents) {
+          const prompt = buildSystemPrompt({ mode, locale, ...(intent ? { intent } : {}) });
+          for (const phrase of WITHDRAWN_QUESTION_PHRASES) {
+            expect(prompt, `${mode}/${locale}/${intent ?? '-'} に「${phrase}」`).not.toContain(phrase);
+          }
+        }
+      }
+    }
   });
 
-  it('初回会話を選考と呼ばず、断る客の類型を並べない', () => {
+  it('初回会話を選考と呼ばず、断る客の類型を並べない文は、3 つの聞き取りと切り離して残っている', () => {
     expect(SYSTEM_PROMPT).toContain('Do not describe the first conversation as a screening');
     expect(SYSTEM_PROMPT).toContain('do not list types of clients Cor. declines');
+    // 3 つの聞き取り（5 の投資の目安・8・9）とは別の、独立した 1 行であること
+    expect(SYSTEM_PROMPT).toContain('\nDo not describe the first conversation as a screening, and do not list types of clients Cor. declines.\n');
   });
 
-  it('Never block or delay の文を除くと引き継ぎ継続の検査が落ちる', () => {
-    const sentence = HANDOFF_WITHOUT_ANSWERS[2];
-    expect(SYSTEM_PROMPT).toContain(sentence);
-    const stripped = SYSTEM_PROMPT.replace(sentence, '');
-    expect(stripped).not.toBe(SYSTEM_PROMPT);
-    expect(stripped).not.toContain(sentence);
-    expect(() => expectHandoffContinuesWhenAnswersMissing(stripped)).toThrow(/Never block or delay the handoff/);
+  it('答えが無い時に引き継ぎを止めない既存の文（発見元・連絡の理由）は残っている', () => {
+    expect(SYSTEM_PROMPT).toContain('if the visitor declines, do not block the inquiry handoff');
   });
 });
