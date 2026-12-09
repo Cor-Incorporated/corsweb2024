@@ -202,15 +202,20 @@ describe('Japanese company and product copy', () => {
     expect(hits, `「代表」を仕事の主語にしている行:\n${hits.join('\n')}`).toEqual([]);
   });
 
-  it('makes the dedicated engineer the subject of the staffing row and the team title (ja and en)', () => {
-    // 体制の行は「代表取締役1名」という事実を残し、仕事をする主語は専任エンジニアにする。
-    expect(JSON.stringify(ja.companyPage.profile)).toContain(
-      '代表取締役1名。直接ご依頼いただく案件は下請けに出さず、専任エンジニアが一貫して担当します。',
-    );
-    expect(JSON.stringify(en.companyPage.profile)).toContain(
-      'One representative director. Our dedicated engineer handles direct engagements from start to finish without subcontracting.',
-    );
-    expect(JSON.stringify(en.companyPage.profile)).not.toContain('The director, as our dedicated engineer');
+  it('has no staffing item in the company profile table, and does not list it in the page description or llms.txt (ja and en)', () => {
+    // 会社概要の表から「体制」の項目を外した。一人であることを、項目として言わない。
+    const labels = (rows: Array<{ label: string }>) => rows.map((row) => row.label);
+    expect(labels(ja.companyPage.profile)).not.toContain('体制');
+    expect(labels(en.companyPage.profile)).not.toContain('Team');
+    expect(JSON.stringify(ja.companyPage.profile)).not.toContain('代表取締役1名');
+    expect(JSON.stringify(en.companyPage.profile)).not.toContain('One representative director');
+    // ページの説明文と llms.txt の項目の並びも、表と同じにそろえる。
+    expect(ja.meta.company.description).not.toContain('体制');
+    expect(en.meta.company.description).not.toMatch(/\bteam\b/i);
+    expect(readFileSync(resolve('src/pages/llms.txt.ts'), 'utf8')).not.toContain('代表者・体制');
+  });
+
+  it('makes the dedicated engineer the subject of the team title (ja and en)', () => {
     expect(ja.aboutPage.teamTitle).toBe('専任エンジニアが、計画から内製化まで伴走します。');
     expect(en.aboutPage.teamTitle).toBe('Our dedicated engineer works with you from planning to in-house operation.');
     expect(en.aboutPage.teamTitle).not.toContain('CEO');

@@ -2414,7 +2414,7 @@
     },
     "company": {
       "title": "Company Profile | Cor.Inc.",
-      "description": "Company profile of Cor.Inc. (Fukuoka City), covering location, establishment, capital, director, team, activities and information security."
+      "description": "Company profile of Cor.Inc. (Fukuoka City), covering location, establishment, capital, director, activities and information security."
     },
     "serviceAssessment": {
       "title": "Confidential-data AI assessment | Cor.Inc.",
@@ -2864,10 +2864,6 @@
       {
         "label": "Representative",
         "value": "Representative Director Kousuke Terada"
-      },
-      {
-        "label": "Team",
-        "value": "One representative director. Our dedicated engineer handles direct engagements from start to finish without subcontracting. We work with our legal counsel on contracts and legal matters."
       },
       {
         "label": "Address",
