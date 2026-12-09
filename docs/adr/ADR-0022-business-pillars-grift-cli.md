@@ -65,4 +65,4 @@
 - 専門学校・資格団体・開発パートナーの名前を出さない決まりは、そのまま残す。
 - 所在地・住所・会社概要の「福岡市」（本社の所在地）は、この決まりの対象ではない。
 - この決まりを機械で止める検査は、これまで無かった。宣言の写しは `CLAUDE.md`・`AGENTS.md`（`scripts/__tests__/agents-md-parity.test.mjs` が両者を結ぶ）にあり、この改訂で両方を直した。`src/config/__tests__/adr-0022-partner-names.test.ts` が、この ADR と `CLAUDE.md` の言い方が食い違わないことを見る。
-- `.claude/skills/cor-voice/SKILL.md` の「名前を出してよい連携先はエンジニアカフェだけ」は、griftai と同じ写しを保つ決まりのため、この PR では直していない。griftai 側と同時に直す。
+- `.claude/skills/cor-voice/SKILL.md` の「名前を出してよい連携先はエンジニアカフェだけ」は、griftai と同じ写しを保つ決まりのため、corsweb2024 と griftai の対の PR で同じ文に直した（2026-12-09）。直した文は「名前を出してよい連携先はエンジニアカフェ（Engineer Cafe）だけ。その運営主体として福岡市を、会社説明の資料と同じ書き方（「福岡市エンジニア支援施設」）で書いてよい。」
