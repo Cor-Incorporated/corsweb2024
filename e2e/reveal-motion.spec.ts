@@ -160,10 +160,18 @@ const OTHER_CASES = [
   { pathname: '/', width: 375, height: 667 },
   { pathname: '/services/confidential-ai-assessment/', width: 1920, height: 953 },
 ];
-const RETURN_CASES = [
+const ALL_RETURN_CASES = [
   ...PC_WINDOWS.flatMap((c) => Object.keys(RETURN_WAYS).map((way) => ({ ...c, way }))),
   ...OTHER_CASES.flatMap((c) => ['下まで回して、少しずつ上へ戻る', '下まで回して、一気に上へ移る'].map((way) => ({ ...c, way }))),
 ];
+// CI（process.env.CI。GitHub Actions が付ける）では、守りとして要る代表の 3 つだけを流す（全部は 24 本で、手元で約 3 分）:
+// パソコンの窓（少しずつ上へ戻る）・携帯の窓（一気に上へ移る）・英語の page（Home キーで戻る）。手元では全部流す。
+const CI_RETURN_CASES = [
+  { pathname: '/', width: 1366, height: 657, way: '下まで回して、少しずつ上へ戻る' },
+  { pathname: '/', width: 375, height: 667, way: '下まで回して、一気に上へ移る' },
+  { pathname: '/en/', width: 1280, height: 609, way: '下まで回して、Home キーで戻る' },
+];
+const RETURN_CASES = process.env.CI ? CI_RETURN_CASES : ALL_RETURN_CASES;
 
 for (const c of RETURN_CASES) {
   test(`${c.pathname} ${c.width}x${c.height}: ${c.way}と、窓の中の演出の要素が出ている（読み込んだ時は、窓の下の要素は隠れている）`, async ({ browser }, testInfo) => {
