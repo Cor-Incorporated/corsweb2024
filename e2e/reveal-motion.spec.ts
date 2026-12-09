@@ -326,6 +326,28 @@ test('一度出た要素は、窓から外れても出たままで、窓の外�
   }
 });
 
+test('印刷（print のメディア）では、窓に入っていない塊も含めて、演出の要素が全部出る', async ({ browser }, testInfo) => {
+  const { context, page } = await open(browser, testInfo, '/', 1366, 657);
+  try {
+    const before = await page.evaluate(() => {
+      const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal].reveal-ready'));
+      return { total: targets.length, hidden: targets.filter((el) => Number(getComputedStyle(el).opacity) < 0.99).length };
+    });
+    expect(before.total, '演出の要素が無い').toBeGreaterThan(0);
+    expect(before.hidden, '画面では、窓の外の演出の要素が隠れている（この試験の前提）').toBeGreaterThan(0);
+    await page.emulateMedia({ media: 'print' });
+    await page.waitForTimeout(300);
+    const printed = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>('[data-reveal].reveal-ready'))
+        .map((el) => ({ text: (el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 24), opacity: Number(getComputedStyle(el).opacity), transform: getComputedStyle(el).transform }))
+        .filter((r) => r.opacity < 0.99 || (r.transform !== 'none' && r.transform !== 'matrix(1, 0, 0, 1, 0, 0)')),
+    );
+    expect(printed, `印刷で、隠れたまま・ずれたままの要素（${JSON.stringify(printed.slice(0, 3))}）`).toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
 test('背の高い要素の上端が窓の下の端に 1px 入った所へ一気に上へ移ると、その要素が出る', async ({ browser }, testInfo) => {
   const height = 657;
   const { context, page } = await open(browser, testInfo, '/', 1366, height);

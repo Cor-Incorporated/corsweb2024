@@ -303,6 +303,15 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
         .motion-bg { animation: none !important; }
       }
 
+      /* 印刷と PDF 書き出し: 窓に入っていない塊も全部出す（一度も窓に入っていない塊は、動きを待つ間は透明のため） */
+      @media print {
+        html.js [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+
       /* TailwindのユーティリティクラスはHTMLのclass属性で指定、または@apply推奨 */
     </style>
 
