@@ -42,6 +42,7 @@ import { classifyFromModel, unclassified } from './inquiry-classification';
 import { readEntryRoute } from './entry-route';
 import { entryContextFromTraffic } from './inquiry-context';
 import { buildSystemPrompt, getProvider, VertexResponseError } from './llm';
+import { restoreEscapedLineBreaks, restoreEscapedLineBreaksInValues } from './reply-text';
 import { getEmailProvider, sendInquiryEmail, sendReceiptEmail } from './email';
 import {
   claimOutbox,
@@ -222,14 +223,16 @@ export function parseChatResultDetailed(
       // 配列/数値/null も JSON.parse は通すため、オブジェクトのみ採用する。
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) continue;
       const o = obj as Partial<ChatResult> & { intent?: unknown; structuredLead?: unknown };
-      if (typeof o.reply === 'string') reply = o.reply.trim();
+      // model が改行を二重に escape した 2 字（バックスラッシュ + n）は、ここで本物の改行に戻す。
+      // 要約の検査（行ごとの役割ラベル・PII）に渡す前に戻す。2 字のままだと検査が行を分けられない。
+      if (typeof o.reply === 'string') reply = restoreEscapedLineBreaks(o.reply).trim();
       if (typeof o.classification === 'string' && VALID_CLASS.includes(o.classification)) {
         classification = o.classification;
         modelClassification = o.classification;
       }
       if (typeof o.readyForContact === 'boolean') readyForContact = o.readyForContact;
       if (typeof o.summary === 'string') {
-        const candidate = canonicalizeSummaryText(o.summary);
+        const candidate = canonicalizeSummaryText(restoreEscapedLineBreaks(o.summary));
         // A model-produced summary containing detected PII is discarded rather
         // than partially redacted; the deterministic structured fallback is safer.
         // Oversized and role-labelled values are rejected as untrusted transcripts.
@@ -241,7 +244,7 @@ export function parseChatResultDetailed(
       const llmIntent = normalizeIntent(o.intent);
       // URL/UI で明示された intent はルーティングの正本。モデル推定で上書きしない。
       if (!fallbackIntent && llmIntent) intent = llmIntent;
-      const lead = normalizeStructuredLead(o.structuredLead);
+      const lead = normalizeStructuredLead(restoreEscapedLineBreaksInValues(o.structuredLead));
       if (Object.keys(lead).length > 0) structuredLead = lead;
       break;
     } catch {

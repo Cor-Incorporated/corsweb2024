@@ -24,6 +24,7 @@ HP本体（静的・Firebase）には一切触れず、`cor-jp.com/api/contact/*
   - `locale`: `ja` または `en`。未指定は `ja`。不正値は400。
 - レスポンス: `{ "reply": string, "summary": string, "classification": "genuine"|"sales"|"spam", "readyForContact": boolean, "intent"?: string, "structuredLead"?: object }`
   - `summary` はPIIを含まない短い正本要約。LLM出力が不正・PII含有・過大な場合は決定的fallbackへ置換する。
+  - LLM が JSON の文字列の中で改行を二重に escape し、parse の後にバックスラッシュ + n の 2 字が残るときは、`reply`・`summary`・`structuredLead` の値だけ本物の改行に戻す（`src/reply-text.ts`）。戻すのは `\n` と `\r\n` だけで、直前がバックスラッシュの `\n`・`\t`・単独の `\r` は戻さない。要約の検査（役割ラベル・PII）の前に戻す。訪問者が打った文・保存済みの行は書き換えない。
 - メッセージ数は最大20件、各2000字まで。制御文字は除去。LLMへはPII/秘密をマスクして送る。会話は生のまま保存せず、社内通知用にサーバー生成の安全化抜粋（最大6,000文字、1ターン600文字）だけを暗号化・短期保存する。
 - **Turnstile は検証しない。** Turnstile トークンは単回使用のため、複数ターン会話では2ターン目以降に
   新しいトークンが無く 403 になる。`/chat` のコスト濫用対策は同一オリジン（POST は Origin 必須）＋IPレート制限＋
