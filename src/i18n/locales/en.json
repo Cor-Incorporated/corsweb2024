@@ -2261,7 +2261,7 @@
       "Wasn't there a more natural way for feelings to get through? I had been asking that since I was a child."
     ],
     "founderStoryCta": "Read the rest of the story",
-    "teamTitle": "Our CEO, a dedicated engineer, works with you from planning to in-house operation.",
+    "teamTitle": "Our dedicated engineer works with you from planning to in-house operation.",
     "teamBody": "For direct engagements, our dedicated engineer, Terada, works alongside you from planning through development and in-house operation without subcontracting. He does the work himself and is responsible for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
     "founderYoutubeTitle": "From the Founder",
     "founderYoutubeDescription": "Delivering video content on technology and business strategy. Sharing AI use cases and behind-the-scenes product development insights.",
@@ -2414,7 +2414,7 @@
     },
     "company": {
       "title": "Company Profile | Cor.Inc.",
-      "description": "Company profile of Cor.Inc. (Fukuoka City), covering location, establishment, capital, director, team, activities and information security."
+      "description": "Company profile of Cor.Inc. (Fukuoka City), covering location, establishment, capital, director, activities and information security."
     },
     "serviceAssessment": {
       "title": "Confidential-data AI assessment | Cor.Inc.",
@@ -2864,10 +2864,6 @@
       {
         "label": "Representative",
         "value": "Representative Director Kousuke Terada"
-      },
-      {
-        "label": "Team",
-        "value": "One representative director. The director, as our dedicated engineer, handles direct engagements from start to finish without subcontracting. We work with our legal counsel on contracts and legal matters."
       },
       {
         "label": "Address",

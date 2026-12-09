@@ -449,7 +449,7 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
   // The Japanese copy below is fixed word for word; a change must be a decision, not a side effect.
   const japaneseCopy: Record<string, string> = {
     'faq.questions[0].answer': '内製化支援のご相談をお受けしています。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離します。受託開発や、自社プロダクトのGrift、工場向けスマートグラスについてもご相談いただけます。',
-    'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、体制、事業内容、情報セキュリティの状況を載せています。',
+    'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、事業内容、情報セキュリティの状況を載せています。',
     'meta.home.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離します。製造業をはじめとする中小企業を、福岡から全国に支援しています。',
     'meta.home.ogDescription': '業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離します。福岡発・全国対応の開発ファームです。',
     'meta.about.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。ミッション・ビジョン・バリュー、代表の歩み、チームを載せています。',
