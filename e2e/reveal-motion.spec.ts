@@ -160,10 +160,29 @@ const OTHER_CASES = [
   { pathname: '/', width: 375, height: 667 },
   { pathname: '/services/confidential-ai-assessment/', width: 1920, height: 953 },
 ];
-const RETURN_CASES = [
+const ALL_RETURN_CASES = [
   ...PC_WINDOWS.flatMap((c) => Object.keys(RETURN_WAYS).map((way) => ({ ...c, way }))),
   ...OTHER_CASES.flatMap((c) => ['下まで回して、少しずつ上へ戻る', '下まで回して、一気に上へ移る'].map((way) => ({ ...c, way }))),
 ];
+// CI（process.env.CI。GitHub Actions が付ける）では、守りとして要る代表の 3 つだけを流す（全部は 24 本で、手元で約 3 分）:
+// パソコンの窓（少しずつ上へ戻る）・携帯の窓（一気に上へ移る）・英語の page（Home キーで戻る）。手元では全部流す。
+const CI_RETURN_CASES = [
+  { pathname: '/', width: 1366, height: 657, way: '下まで回して、少しずつ上へ戻る' },
+  { pathname: '/', width: 375, height: 667, way: '下まで回して、一気に上へ移る' },
+  { pathname: '/en/', width: 1280, height: 609, way: '下まで回して、Home キーで戻る' },
+];
+// 短縮するのは CI=true のときだけ（CI=false や CI=0 では全部流す）
+const IS_CI = process.env.CI === 'true';
+const RETURN_CASES = IS_CI ? CI_RETURN_CASES : ALL_RETURN_CASES;
+const caseKey = (c: { pathname: string; width: number; height: number; way: string }) =>
+  `${c.pathname} ${c.width}x${c.height} ${c.way}`;
+
+test('戻り方の試験の本数: 全体は 24 本、CI は代表の 3 本で、代表は全体の中に在る', () => {
+  const all = new Set(ALL_RETURN_CASES.map(caseKey));
+  expect(ALL_RETURN_CASES.length, '全体の本数（パソコンの窓 3 × 戻り方 6 ＋ ほか 3 × 2）').toBe(24);
+  for (const c of CI_RETURN_CASES) expect(all.has(caseKey(c)), `代表が全体に無い: ${caseKey(c)}`).toBe(true);
+  expect(RETURN_CASES.length, IS_CI ? 'CI の本数' : '手元の本数').toBe(IS_CI ? 3 : 24);
+});
 
 for (const c of RETURN_CASES) {
   test(`${c.pathname} ${c.width}x${c.height}: ${c.way}と、窓の中の演出の要素が出ている（読み込んだ時は、窓の下の要素は隠れている）`, async ({ browser }, testInfo) => {

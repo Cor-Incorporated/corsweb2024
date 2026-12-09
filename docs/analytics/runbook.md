@@ -39,7 +39,7 @@ merge の Yes は、PR ごとに、PR の番号を指して言います。エー
 |---|---|---|---|---|
 | cor-jp.com | Clarity | `z97a0rwaoh`（本番 HTML で確認）。secret `PUBLIC_CLARITY_ID` は 2026-11-06T03:34:46Z に更新済み | 変えない（`z97a0rwaoh`） | corsweb2024 の secret |
 | cor-jp.com | GA4 | なし。variable に `PUBLIC_GA4_ID` がない（variable は `CMS_DEPLOY_ENABLED` だけ） | `G-56XKQHYW4E`。既存のプロパティ `Cor.`（ID `562862691`）を `cor-jp.com` に改名して再利用した。ストリームと測定 ID は変えていない。2026-11-07T00:54:47Z に登録 | corsweb2024 の variable `PUBLIC_GA4_ID` |
-| griftai.org | Clarity | `wk1nad97m0`。コードに直書き。GMO 所有の見込み（未確認） | `z9odztz8ov`。新しいプロジェクト `griftai.org` の Project ID | Cloudflare Pages の `griftai`、Production の変数 `PUBLIC_CLARITY_ID` |
+| griftai.org | Clarity | `wk1nad97m0`。コードに直書き。納品元（外部の SEO 支援の事業者）の所有の見込み（未確認） | `z9odztz8ov`。新しいプロジェクト `griftai.org` の Project ID | Cloudflare Pages の `griftai`、Production の変数 `PUBLIC_CLARITY_ID` |
 | griftai.org | GA4 | `G-3E8328E5V6`。コードに直書き。所有は未確認 | `G-RK7E60SN6X`。新しいプロパティ `griftai.org`（ID `563024737`）の Web ストリーム。旧 ID は、Cor. の管理権限を確認できなかったので使わない（4 節） | 同じく Production の変数 `PUBLIC_GA4_ID` |
 
 cor-jp.com は、503 が main に入った deploy（2026-11-07T01:19Z に開始）が成功したあと、本番に出ます。griftai.org は、griftai の release PR（110）が main に入り、Pages がビルドしたあとに出ます。
@@ -92,7 +92,7 @@ echo '<この節の 4 で取った値>' | grep -E '^G-[A-Z0-9]+$'
 echo '<この節の 3 で取った Project ID>' | grep -E '^[A-Za-z0-9]+$'
 ```
 
-旧プロジェクト `wk1nad97m0`（GMO 所有の見込み）には触りません。新しいプロジェクトの ID は別の値です。
+旧プロジェクト `wk1nad97m0`（納品元の所有の見込み）には触りません。新しいプロジェクトの ID は別の値です。
 
 ## 4. `G-3E8328E5V6` の所有を確かめる
 
@@ -106,11 +106,11 @@ echo '<この節の 3 で取った Project ID>' | grep -E '^[A-Za-z0-9]+$'
 | 結果 | 判断 | griftai.org の `PUBLIC_GA4_ID` に入れる値 |
 |---|---|---|
 | 一覧にある。Administrator に Cor. のアカウントがいる | Cor. 所有 | `G-3E8328E5V6`（変えない。これまでの履歴が続く） |
-| 一覧にない、または Administrator が GMO のアカウントだけ | GMO 所有 | 新しいプロパティ「griftai.org」を 2 節と同じ要領で作り（ストリームの URL は `griftai.org`）、その測定 ID |
+| 一覧にない、または Administrator が納品元のアカウントだけ | 納品元の所有 | 新しいプロパティ「griftai.org」を 2 節と同じ要領で作り（ストリームの URL は `griftai.org`）、その測定 ID |
 
-判断がつかないときは、GMO 所有として扱います。履歴は引き継げませんが、所有が確かになります。
+判断がつかないときは、納品元の所有として扱います。履歴は引き継げませんが、所有が確かになります。
 
-2026-11-07 の結果です。Analytics のプロパティ選択画面で、`G-3E8328E5V6` と `griftai` を検索しました。該当は確認できませんでした。これは GMO 所有の確かな証拠ではありません。Cor. の管理権限を確認できなかった、という結果です。
+2026-11-07 の結果です。Analytics のプロパティ選択画面で、`G-3E8328E5V6` と `griftai` を検索しました。該当は確認できませんでした。これは納品元の所有の確かな証拠ではありません。Cor. の管理権限を確認できなかった、という結果です。
 
 判断がつかないときの扱いに従い、新しいプロパティ `griftai.org`（ID `563024737`）とストリームを作りました。測定 ID は `G-RK7E60SN6X` です。旧プロパティの履歴は、新しいプロパティに移していません（実施記録）。
 

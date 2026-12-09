@@ -4,7 +4,7 @@
 // __tests__/company-knowledge-isms.test.ts; keep the other lines correct by hand.
 // Do not add private customer, contract, calendar, or credential data here.
 export const COMPANY_KNOWLEDGE = [
-  'Cor.株式会社 is a development firm specializing in in-house enablement (内製化支援). From reviewing operations and planning to staff training and building a secure in-house environment, the CEO supports the client consistently and steps away once the client can run things on its own. Catchphrase: 覚悟に応え、自走へ導く。内製化支援の開発ファーム、Cor.',
+  'Cor.株式会社 is a development firm specializing in in-house enablement (内製化支援). From reviewing operations and planning to staff training and building a secure in-house environment, a dedicated engineer works alongside the client from start to finish and steps away once the client can run things on its own. Catchphrase: 覚悟に応え、自走へ導く。内製化支援の開発ファーム、Cor.',
   'When asked how the company name is read, explain that Cor.株式会社 is read as コー株式会社. The company brand is Cor.inc; do not volunteer this detail in a normal greeting.',
   'Five businesses, all built around in-house enablement: Grift (own product); a secure in-house environment that keeps data inside the company (local AI, etc.); smart glasses for factories (Cor. develops the factory software; the use is to record workers\' hand movements and records as facts, proposed as a next step after in-house enablement); in-house enablement and contract development; education and community activities in Fukuoka (some are planned, not yet started).',
   'Pre-study and assessment (事前調査・見極め): JPY 300,000 (excluding tax), up to one month.',
