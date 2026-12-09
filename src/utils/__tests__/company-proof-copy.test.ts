@@ -135,6 +135,25 @@ describe('Japanese company and product copy', () => {
     expect(JSON.stringify(en.aboutPage)).toContain('Joins a staffing services company');
   });
 
+  it('names the dedicated engineer, not the representative, as the one who does the work (ja.json, except the two joining lines)', () => {
+    // 仕事をする主語は「専任エンジニア」。「代表」は人の紹介と署名にだけ使う。
+    // 同じ人と結んでよいのは、/about のチームの題と、会社概要の体制の行の 2 か所だけ。
+    const allowed = new Set(['aboutPage.teamTitle', 'companyPage.profile[5].value']);
+    const pattern = /代表が|代表自ら|代表みずから|代表の寺田が|代表による|代表一貫/;
+    const hits: string[] = [];
+    const walk = (value: unknown, path: string): void => {
+      if (typeof value === 'string') {
+        if (pattern.test(value) && !allowed.has(path)) hits.push(`${path}: ${value}`);
+      } else if (Array.isArray(value)) {
+        value.forEach((item, index) => walk(item, `${path}[${index}]`));
+      } else if (value && typeof value === 'object') {
+        for (const [key, item] of Object.entries(value)) walk(item, path ? `${path}.${key}` : key);
+      }
+    };
+    walk(ja, '');
+    expect(hits, `「代表」を仕事の主語にしている行:\n${hits.join('\n')}`).toEqual([]);
+  });
+
   it('writes the representative as the dedicated engineer in the company profile staffing row', () => {
     expect(JSON.stringify(ja.companyPage.profile)).toContain('代表が専任エンジニアとして一貫して担当します');
     expect(JSON.stringify(en.companyPage.profile)).toContain('as our dedicated engineer');
