@@ -14,7 +14,7 @@ import { getJaTranslations } from '../utils/i18n';
  * Grift CLI の版は正本（src/config/grift-cli.ts、ADR-0023）から入れ、行に公開日を書く。版だけが変わったときは
  * CONTENT_AS_OF を変えない。
  */
-const CONTENT_AS_OF = '2026-12-06';
+const CONTENT_AS_OF = '2026-12-09';
 
 export const GET: APIRoute = () => {
   const site = (import.meta.env.SITE || 'https://cor-jp.com').replace(/\/$/, '');
@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
   ).join('\n');
   const body = `# Cor.株式会社（Cor.Inc.）
 
-> 内製化支援に特化した福岡の開発ファーム。業務の見直しと既存システムの見極めから、社員の教育、セキュアな社内環境の構築まで代表が一貫して伴走し、お客さまが自社で自走できるようになったら手を離す。製造業をはじめとする中小企業を、福岡から全国に支援している。
+> 内製化支援に特化した福岡の開発ファーム。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、御社が自分の手で回せるようになったら手を離す。製造業をはじめとする中小企業を、福岡から全国に支援している。
 
 Cor.株式会社（読み: コー株式会社、英文表記: Cor.Inc.）は福岡市に本社を置く開発ファーム。メイン見出しは「覚悟に応え、自走へ導く。内製化支援の開発ファーム、Cor.」。情報は${CONTENT_AS_OF}時点。
 

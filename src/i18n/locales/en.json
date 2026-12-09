@@ -26,7 +26,7 @@
   "homeHero": {
     "kicker": "Based in Fukuoka, we support small and medium-sized businesses across Japan in developing in-house capabilities, starting with manufacturing.",
     "title": "<span class='nowrap'>We answer your resolve and guide you to run on your own.</span><br /><span class='nowrap'>Cor., the development firm for in-house enablement.</span>",
-    "subtitle": "Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment.<br />We enable your team to use information that cannot leave the company, such as contracts and inspection records, in a secure in-house environment (local AI, etc.).<br />We step away when you can operate independently.",
+    "subtitle": "A dedicated engineer works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment.<br />We enable your team to use information that cannot leave the company, such as contracts and inspection records, in a secure in-house environment (local AI, etc.).<br />We step away when you can operate independently.",
     "primaryCta": "Contact us",
     "secondaryCta": "See our work",
     "trustBadges": [
@@ -51,7 +51,7 @@
   },
   "homeChallenges": {
     "eyebrow": "Your challenges",
-    "title": "What you can discuss with us about in-house enablement and systems development",
+    "title": "Beyond an interest in AI, are you facing these deeper challenges in management and day-to-day operations?",
     "items": [
       {
         "title": "We need to find inspection records and drawings without sending them outside the company",
@@ -140,7 +140,7 @@
       },
       {
         "id": "fukuoka100",
-        "title": "Fukuoka's 100 Representative Companies 2026-2027",
+        "title": "Selected for Fukuoka's 100 Representative Companies 2026-2027",
         "body": "We were selected for Made In Local's \"Fukuoka's 100 Representative Companies 2026-2027\" and are featured on its special website."
       }
     ],
@@ -159,7 +159,7 @@
   },
   "finalCta": {
     "title": "Start by checking the information you handle.",
-    "description": "Our CEO works with you from reviewing operations to building with your staff and handing over.",
+    "description": "A dedicated engineer works with you from reviewing operations to building with your staff and handing over.",
     "items": [
       {
         "intent": "confidential-ai-assessment",
@@ -182,7 +182,7 @@
     ],
     "founderLead": "Using technology to carry what words alone can't. Why we started Cor.Inc. is told in our founder's story.",
     "founderCta": "Read the founder's story",
-    "promiseLead": "As we ask clients to invest and make decisions, Cor. accepts four commitments: proposing when to build nothing and showing facts in an MVP, having the CEO work alongside clients from start to finish, starting production with one workflow, and handing over the entire way of working.",
+    "promiseLead": "As we ask clients to invest and make decisions, Cor. accepts four commitments: proposing when to build nothing and showing facts in an MVP, having a dedicated engineer work alongside clients from start to finish, starting production with one workflow, and handing over the entire way of working.",
     "promiseCta": "Read our four commitments"
   },
   "homeIndustries": {
@@ -2066,7 +2066,7 @@
   "aboutPage": {
     "kicker": "About Cor.Inc.",
     "title": "Chasing \"Kyousou.\"",
-    "lead": "Cor.Inc. is a development firm specializing in in-house enablement. Our CEO works alongside clients from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away once the client can operate independently. We treat AI as one means to achieve independent operation.",
+    "lead": "Cor.Inc. is a development firm specializing in in-house enablement. From the start, we build systems your team can run. A dedicated engineer works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. AI and digital technology are tools to help your team work independently, not goals in themselves.",
     "kyousouTitle": "What \"Kyousou\" means.",
     "kyousouLead": "AI and systems create value only when they are used on the ground. That is why we are not simply order-takers who build whatever we are told. We face the challenge alongside our customers as equals, and when systematization is not the best path, we honestly suggest that it may be better not to build yet. We value the spirit of \"Kyousou\" — co-creating essential problem-solving together.",
     "kyousou": [
@@ -2205,14 +2205,14 @@
       },
       {
         "when": "After graduating",
-        "what": "Works in technical sales at a musical instrument maker (April 2014 to March 2021), promoting instruments and making proposals to schools. Continues performing."
+        "what": "Works in technical sales at Yamaha Music Japan Co., Ltd. (April 2014 to March 2021), promoting instruments and making proposals to schools. Continues performing."
       },
       {
         "when": "Age 28",
         "what": "Diagnosed with ASD (autism spectrum disorder)"
       },
       {
-        "when": "After the instrument maker",
+        "when": "After Yamaha Music Japan",
         "what": "Joins a staffing services company after losing performance work during the pandemic. Develops internal apps to improve operations alongside corporate sales."
       },
       {
@@ -2261,8 +2261,8 @@
       "Wasn't there a more natural way for feelings to get through? I had been asking that since I was a child."
     ],
     "founderStoryCta": "Read the rest of the story",
-    "teamTitle": "Our CEO works with you from planning to in-house operation.",
-    "teamBody": "For direct engagements, our CEO, Terada, works alongside you from planning through development and in-house operation without subcontracting. He does the work himself and is responsible for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
+    "teamTitle": "Our CEO, a dedicated engineer, works with you from planning to in-house operation.",
+    "teamBody": "For direct engagements, our dedicated engineer, Terada, works alongside you from planning through development and in-house operation without subcontracting. He does the work himself and is responsible for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
     "founderYoutubeTitle": "From the Founder",
     "founderYoutubeDescription": "Delivering video content on technology and business strategy. Sharing AI use cases and behind-the-scenes product development insights.",
     "founderYoutubeMessages": {
@@ -2281,11 +2281,11 @@
     "questions": [
       {
         "question": "What can we consult Cor.Inc. about?",
-        "answer": "You can consult us about in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through training staff and setting up your secure in-house environment. We step away when you can operate independently. You can also consult us about contract development, Grift, our own product, and smart glasses for factories."
+        "answer": "You can consult us about in-house enablement. A dedicated engineer works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. You can also consult us about contract development, Grift, our own product, and smart glasses for factories."
       },
       {
         "question": "What is the first step in introducing AI?",
-        "answer": "We start by reviewing operations and assessing scattered data. We distinguish what existing systems or SaaS can handle from what needs to be built. Where no build is needed, we tell you that a new system is unnecessary. When needed, we create a working MVP (a prototype for assessment) to check the facts. If we proceed, we focus on the first workflow, agree how to measure the impact, and build it with your staff."
+        "answer": "We review your workflows and assess your data. We identify what existing tools can cover and what needs to be built, using an MVP when needed. Only when a longer effort is truly necessary do we draw up a one- to three-year plan and develop the people who will carry it out. If your existing systems or SaaS are sufficient, we recommend against introducing anything new. If we need more evidence, we build a working MVP (a prototype for assessment¹). If we proceed with development, we choose one workflow, agree on how to measure the impact and build it with your staff.\n¹ The MVP is for assessment only. It is not used in production or handed over as a deliverable."
       },
       {
         "question": "How do you choose between Cloud AI and local AI?",
@@ -2299,13 +2299,13 @@
       },
       {
         "question": "What are the approximate fees and timelines?",
-        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300k (excl. tax, up to 1 month)\n• Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months)\n• Company-wide rollout and expansion: individual quotation\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build is capped at three months. An extension requires a separate contract.",
+        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300k (excl. tax, up to 1 month)\n• Build a foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)²\n• Company-wide rollout and expansion: quoted individually\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build includes a pilot rollout in production.\n² The foundation build is capped at three months. Any extension or delay requires a separate contract.",
         "linkHref": "/en/works/local-llm-poc",
         "linkLabel": "See how the foundation build works"
       },
       {
         "question": "How do we go from an inquiry to rollout?",
-        "answer": "We read every inquiry within one business day and contact first those that match our support criteria. After the first conversation, we review workflows and assess data in the pre-study to decide whether to build. If needed, we build a working MVP (a prototype for assessment) to verify the facts. In the Self-running foundation build (pilot production rollout), we focus on one workflow, agree first on how to measure results, and build a production system with your staff. In Company-wide rollout and expansion, we extend to other teams and workflows, establish operating rules and hand them over to your staff. We step away once you can operate independently."
+        "answer": "Instead of building a company-wide system upfront, we help you reach independent operation in three stages: assess what you need, put one workflow into production, and hand over. We review every inquiry within one business day and respond first to those that meet our support criteria. 01 Initial conversation (subject to screening): We review your inquiry against our support criteria. We take the time to talk in depth with decision-makers who are committed to making changes, without setting a time limit. After that conversation, we review workflows and assess data in the pre-study to decide whether to build. If needed, we build a working MVP (a prototype for assessment) to verify the facts. In the pilot rollout, we focus on one workflow, agree upfront on how to measure the impact, and build a production system with your staff. For a company-wide rollout or expansion, we build on that foundation to support more teams and workflows or integrate edge devices. We step away once the operating rules are in place and the handover is complete."
       },
       {
         "question": "Can you run a proof of concept (PoC) for us?",
@@ -2380,9 +2380,9 @@
     },
     "home": {
       "title": "Cor., the development firm for in-house enablement | For manufacturers and other SMEs across Japan from Fukuoka | Cor.Inc.",
-      "description": "Cor.Inc. is a Fukuoka-based development firm specializing in in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away once you can operate independently. From Fukuoka, we support small and medium-sized businesses across Japan, including manufacturers.",
+      "description": "Cor.Inc. is a Fukuoka-based development firm specializing in in-house enablement. A dedicated engineer works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. From Fukuoka, we support small and medium-sized businesses across Japan, including manufacturers.",
       "ogTitle": "We answer your resolve and guide you to run on your own. Cor., the development firm for in-house enablement. | Cor.Inc.",
-      "ogDescription": "Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment. We step away when you can operate independently. We are a Fukuoka-based development firm serving all of Japan."
+      "ogDescription": "A dedicated engineer works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. We are a Fukuoka-based development firm serving all of Japan."
     },
     "about": {
       "title": "About | Cor.Inc.",
@@ -2841,7 +2841,7 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Company Profile",
-    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Our CEO works alongside you from reviewing operations and assessing existing systems through staff training and setting up your secure in-house environment. We step away once you can operate independently. As our own products, we develop Grift and software for smart glasses for factories.",
+    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. A dedicated engineer works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. As our own products, we develop Grift and software for smart glasses for factories.",
     "asOf": "As of December 6, 2026",
     "profileTitle": "Basic Information",
     "profile": [
@@ -2867,7 +2867,7 @@
       },
       {
         "label": "Team",
-        "value": "One representative director. The director handles direct engagements from start to finish without subcontracting. We work with our legal counsel on contracts and legal matters."
+        "value": "One representative director. The director, as our dedicated engineer, handles direct engagements from start to finish without subcontracting. We work with our legal counsel on contracts and legal matters."
       },
       {
         "label": "Address",
@@ -2963,19 +2963,19 @@
       "items": [
         {
           "title": "Put facts before short-term sales by proposing when to build nothing and showing an MVP",
-          "body": "If the pre-study shows that making full use of existing systems or SaaS is sufficient, we clearly say that a new system is unnecessary to avoid needless investment. When we judge it necessary for technical assessment or agreement, we show the facts by building a working MVP (a prototype for assessment) alongside written materials."
+          "body": "If existing tools can solve the problem, we say plainly that there is no need for a new system. When needed, we demonstrate the facts with a working prototype. The pre-study helps avoid unnecessary investment by checking what existing systems or SaaS can cover. We decide whether a prototype is needed for technical assessment or to reach agreement."
         },
         {
-          "title": "The CEO implements the work throughout, without passing it off to subcontractors or junior staff",
-          "body": "We never send a senior salesperson only to hand the project to someone else after signing. For direct engagements, the CEO connects management, operations and technology, doing the work personally through to the end."
+          "title": "A dedicated engineer handles implementation from start to finish",
+          "body": "On projects you commission directly from us, a dedicated engineer does the work through to completion without handing it off to a subcontractor or another person. The engineer helps management, operations and technical staff understand one another."
         },
         {
-          "title": "Pilot production rollout and audit-level quality, with real operation from the start and no half-finished PoC",
+          "title": "No half-finished proofs of concept (PoCs). We start in production with a pilot rollout and audit-level quality.",
           "body": "We skip disposable proof-of-concept (PoC) projects. Once both sides determine the build is needed, we begin the pilot rollout in production with the first workflow. With our record of integrating about 5.86 million rows with zero errors and an ISMS (ISO/IEC 27001) certified management system, we agree on impact measures before starting and demonstrate the results in real operation."
         },
         {
           "title": "Build no black boxes and hand over the entire way of working",
-          "body": "We give up retention through maintenance contracts and hand over design thinking, architectural decision records (ADRs) and operating rules to internal owners. We enable clients to operate on their own and step away."
+          "body": "We do not lock clients in through maintenance contracts. We share the full design rationale, decision records and operating rules. We document decisions in architectural decision records (ADRs) and step away once your internal owners can run the system themselves."
         }
       ],
       "note": "Under the lead development contractor, we handled the data platform as a second-tier subcontractor for a vocational school's core-data migration and migrated approximately 5.86 million rows with zero errors."
@@ -3040,7 +3040,7 @@
         },
         {
           "term": "MVP",
-          "description": "A working prototype that we build when we judge it necessary for assessment. It is for assessment only, outside production use and delivery."
+          "description": "¹ We build an MVP during the pre-study only if we judge that a working prototype is needed for assessment. It is not used in production or included in the deliverables."
         }
       ],
       "situations": {
@@ -3103,7 +3103,7 @@
     },
     "serviceLocalLlm": {
       "catch": "Start by putting one workflow into production.",
-      "lead": "We do not run throwaway proof-of-concept (PoC) projects. Only when both sides confirm the need during the pre-study and assessment do we build a production system for the first high-priority workflow, in up to three months. We agree on how to measure the impact at the outset, and our CEO builds it with one or two internal owners.",
+      "lead": "We do not run throwaway proofs of concept (PoCs). We proceed only if both sides confirm the need during the pre-study and assessment. One or two people from your company join the work. A dedicated engineer works with them on one priority workflow to quickly deliver its first production system, set up a secure environment and help your team run it independently.²\n² The foundation build takes up to three months. Any extension or delay requires a separate contract.",
       "terms": [
         {
           "term": "Local AI",
@@ -3153,13 +3153,13 @@
       },
       "results": {
         "title": "What you have after the foundation build",
-        "lead": "We aim for one workflow running in production, where your internal owners can keep operating and improving it, rather than just a working demo."
+        "lead": "We put one high-priority workflow into production as a pilot. We agree on how to measure the impact, then a dedicated engineer builds the production system with your staff and shares how it was built so that your team can continue running and improving it."
       },
       "next": {
         "title": "How to proceed afterward",
         "items": [
           "To extend to other departments or workflows, proceed to Company-wide rollout and expansion. We provide an individual quotation based on requirements.",
-          "If one workflow is enough, your team keeps operating it in-house and Cor. steps away."
+          "We hand over a secure environment that runs entirely in-house, such as local AI, along with rules on who is responsible for what and how to check the AI in operation. We end our involvement after extending the system to other workflows if needed. If one workflow is enough, your team continues running it in-house."
         ],
         "note": "Cor. continues to evaluate local AI and applies what it learns to production builds."
       },

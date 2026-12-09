@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import en from '../../i18n/locales/en.json';
 import ja from '../../i18n/locales/ja.json';
 
 const manufacturing = ja.industryManufacturing.proposal.sections;
@@ -124,6 +125,38 @@ describe('Japanese company and product copy', () => {
     );
     // 紹介の文（ja.json 全体）に、人材の会社の社名は出さない。
     expect(JSON.stringify(ja)).not.toContain('リクルート');
+  });
+
+  it('keeps the staffing company unnamed in the English introduction and timeline too', () => {
+    // 英語の紹介の文・年表・チーム紹介に、人材の会社の実の社名（Recruit。Recruitment は別語）は出さない。
+    expect(JSON.stringify(en)).not.toMatch(/Recruit(?!ment)/);
+    expect(en.aboutPage.founderLead).toContain('Yamaha Music Japan Co., Ltd.');
+    expect(en.aboutPage.founderLead).toContain('a staffing services company');
+    expect(JSON.stringify(en.aboutPage)).toContain('Joins a staffing services company');
+  });
+
+  it('names the dedicated engineer, not the representative, as the one who does the work (ja.json, except the two joining lines)', () => {
+    // 仕事をする主語は「専任エンジニア」。「代表」は人の紹介と署名にだけ使う。
+    // 同じ人と結んでよいのは、/about のチームの題と、会社概要の体制の行の 2 か所だけ。
+    const allowed = new Set(['aboutPage.teamTitle', 'companyPage.profile[5].value']);
+    const pattern = /代表が|代表自ら|代表みずから|代表の寺田が|代表による|代表一貫/;
+    const hits: string[] = [];
+    const walk = (value: unknown, path: string): void => {
+      if (typeof value === 'string') {
+        if (pattern.test(value) && !allowed.has(path)) hits.push(`${path}: ${value}`);
+      } else if (Array.isArray(value)) {
+        value.forEach((item, index) => walk(item, `${path}[${index}]`));
+      } else if (value && typeof value === 'object') {
+        for (const [key, item] of Object.entries(value)) walk(item, path ? `${path}.${key}` : key);
+      }
+    };
+    walk(ja, '');
+    expect(hits, `「代表」を仕事の主語にしている行:\n${hits.join('\n')}`).toEqual([]);
+  });
+
+  it('writes the representative as the dedicated engineer in the company profile staffing row', () => {
+    expect(JSON.stringify(ja.companyPage.profile)).toContain('代表が専任エンジニアとして一貫して担当します');
+    expect(JSON.stringify(en.companyPage.profile)).toContain('as our dedicated engineer');
   });
 
   it('writes the same career in the team introduction (teamData) as in the founder lead', () => {
