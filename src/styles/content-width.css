@@ -29,6 +29,9 @@ main .type-copy.text-balance {
   display: inline-block;
   max-width: 100%;
   overflow-wrap: anywhere;
+  /* inline-block には、親の下線（link の hover など）が引かれない。親の指定をそのまま引き継ぐ。 */
+  /* inline-block には、親の下線（link の hover など）が引かれない。親の指定をそのまま引き継ぐ。 */
+  text-decoration: inherit;
 }
 
 .lb-clause {
