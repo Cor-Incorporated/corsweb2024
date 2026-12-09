@@ -1,8 +1,10 @@
 name: Japanese content advisory
 
 # #449: 全ツールと CMS の ja 記事を同じ既存 lint で検査する。required check にはしない。
-# pull_request_target は既定ブランチの定義で動くため、main への統合後に有効になる。
+# pull_request で動く。公開 repo では pull_request_target が既定で制限される（12/6 の回から startup_failure）。
+# 走らせる script は、PR の頭ではなく base 側（github.event.pull_request.base.sha）を checkout して使う。
 # 記事は Git blob API でデータとして読むだけ。PR のコード・設定・依存は実行しない。
+# fork からの PR では書き込みの権限が無く、comment の step は落ちる。検査は止めない（continue-on-error）。
 # 共用ルール: .claude/skills/{yomiyasu,cor-voice}/SKILL.md（本文は変更しない）。
 # cor-voice の人による確認・polish の代替ではなく、yomiyasu lint と blog:check の補助通知。
 # #451 の CMS PR status とコメント目印・concurrency を分離する。
@@ -10,10 +12,11 @@ name: Japanese content advisory
 # 撤収: 後継検査で違反・正常・修正後の通知を再現し、旧目印の通知が0件であることを確認して廃止。
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - 'src/content/*/ja/**'
+      - '.github/workflows/content-advisory.yml'
 
 permissions: {}
 
@@ -31,10 +34,10 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - name: Checkout trusted default branch revision
+      - name: Checkout trusted base revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
 
       - name: Setup Node.js
@@ -48,7 +51,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BASE_SHA: ${{ github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node scripts/content-advisory.mjs
 
       - name: Surface inspection failure without blocking the PR
