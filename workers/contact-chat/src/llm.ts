@@ -14,7 +14,10 @@ const HYDROGEN_VERTEX_MODEL = 'gemini-4-hydrogen';
 type VertexModel = typeof DEFAULT_VERTEX_MODEL | typeof HYDROGEN_VERTEX_MODEL;
 export const DEFAULT_VERTEX_PROJECT = 'cor-jp-web';
 export const DEFAULT_VERTEX_LOCATION = 'global';
-export const MAX_OUTPUT_TOKENS = 1024;
+// 出力の上限は、返事・要約・欄の JSON に加えて、model の考える分（thinking）も数える見込み。
+// 1024 では、返事と要約が少し長いだけで打切り（llm_output_max_tokens → 503）になっていた。
+// 上限は天井で、課金は出した分だけ。1 日の呼び出しの上限（chat_daily_usage）と合わせて、最悪でも 1 日の出力は上限 × 回数に収まる。
+export const MAX_OUTPUT_TOKENS = 4096;
 // 短いテキストの構造化応答の打切り上限は据え置き（Hydrogen の LOW でも MAX_TOKENS は有り得るため、
 // 実モデルでの合格を仮定しない。合格判断は本番受入前の別承認の実接続試験で行う）。
 
