@@ -4,8 +4,8 @@
 //  - 下へスクロールして入る要素は、窓の下 12% では待ち、それより上に入ったらふわっと出る。
 //  - 下へのスクロールの途中でなければ、窓の中に在る要素は出ている（上へ戻った後・一気に上へ移った後・
 //    配置が変わった後）。窓が低いと、ヒーローの主ボタンは下 12% に在る。
-//  - 窓から出きった要素は隠れる（次に入ったとき、また演出がかかる）。窓の下に在る要素は、スクロールで
-//    入るまで隠れている。
+//  - 一度出た要素は、窓から外れても出たままにする（隠れた窓や見えない tab・自動の撮影でも、字が消えない）。
+//    窓の下に在る要素は、スクロールで初めて入るまで隠れている。
 // 「窓の中」は、隠れている間のずれ（transform）を除いた位置（offsetTop）で決める。script は判定を
 // ずれと縮みの分（50px ほど）だけ下へ広げるので、「窓の下」は窓の下の端から BELOW_MARGIN_PX より下とする。
 //
@@ -166,7 +166,7 @@ const RETURN_CASES = [
 ];
 
 for (const c of RETURN_CASES) {
-  test(`${c.pathname} ${c.width}x${c.height}: ${c.way}と、窓の中の演出の要素が出ていて、窓の下の要素は隠れている`, async ({ browser }, testInfo) => {
+  test(`${c.pathname} ${c.width}x${c.height}: ${c.way}と、窓の中の演出の要素が出ている（読み込んだ時は、窓の下の要素は隠れている）`, async ({ browser }, testInfo) => {
     test.setTimeout(120_000);
     const { context, page } = await open(browser, testInfo, c.pathname, c.width, c.height);
     try {
@@ -179,7 +179,6 @@ for (const c of RETURN_CASES) {
       const back = await readState(page);
       expect(back.scrollY, '上まで戻れていない').toBe(0);
       expect(back.hiddenInView, `戻った後に窓の中で隠れている要素（${JSON.stringify(back)}）`).toEqual([]);
-      expect(back.visibleBelow, `戻った後に窓の下で出ている要素（${JSON.stringify(back)}）`).toEqual([]);
       if (back.ctaOpacity !== null) expect(back.ctaOpacity, '戻った後の主ボタンの opacity').toBeGreaterThanOrEqual(0.99);
     } finally {
       await context.close();
@@ -270,7 +269,7 @@ test('下へのスクロールで窓の中ほどに入った要素は、遅れ�
   }
 });
 
-test('窓から出きった要素は隠れ、配置が変わって窓に入った要素は、スクロールしなくても出る', async ({ browser }, testInfo) => {
+test('窓から出きった要素も出たままで、配置が変わって窓に入った要素は、スクロールしなくても出る', async ({ browser }, testInfo) => {
   const height = 657;
   const { context, page } = await open(browser, testInfo, '/', 1366, height);
   try {
@@ -288,11 +287,11 @@ test('窓から出きった要素は隠れ、配置が変わって窓に入っ�
     // 主ボタンが窓の上へ出きるまで、下へ移る
     await jumpTo(page, height * 3);
     await page.waitForTimeout(300);
-    const ctaHidden = await page.evaluate((sel) => {
+    const ctaShown = await page.evaluate((sel) => {
       const wrap = document.querySelector(sel)?.closest('[data-reveal]');
-      return wrap ? !wrap.classList.contains('is-visible') : null;
+      return wrap ? wrap.classList.contains('is-visible') : null;
     }, PRIMARY_CTA_SELECTOR);
-    expect(ctaHidden, '窓から出きった主ボタンの枠が、表示のまま').toBe(true);
+    expect(ctaShown, '窓から出きった主ボタンの枠が、隠れた（一度出た要素は出たままのはず）').toBe(true);
   } finally {
     await context.close();
   }
@@ -300,6 +299,33 @@ test('窓から出きった要素は隠れ、配置が変わって窓に入っ�
 
 // 隠れている要素は 2.5rem 下へずれ、さらに真ん中を軸に 0.98 へ縮む（上の端が高さの 1% 下がる）。
 // 背の高い要素の上端が窓の下の端に 1px だけ入った所へ、一気に上へ移っても出ること（縮みの分まで判定を広げている）。
+test('一度出た要素は、窓から外れても出たままで、窓の外の写真や自動の撮影でも字が消えない', async ({ browser }, testInfo) => {
+  const height = 657;
+  const { context, page } = await open(browser, testInfo, '/', 1366, height);
+  try {
+    const target = await pickBelowFold(page);
+    expect((await probeState(page)).visible, '読み込んだ時、窓の下の要素が既に出ている').toBe(false);
+    // 人のスクロールと同じに、要素が窓の中ほどに来るまで下へ回す
+    await jumpTo(page, Math.max(0, target.top - Math.round(height * 0.5)));
+    await page.waitForTimeout(SETTLE_MS);
+    expect((await probeState(page)).visible, '窓の中ほどに入った要素が出ていない').toBe(true);
+    // 窓の下へ大きく外れる（上端は窓の外・上）
+    await jumpTo(page, target.top + height * 3);
+    await page.waitForTimeout(SETTLE_MS);
+    const above = await probeState(page);
+    expect(above.visible, '窓の上へ外れた要素の is-visible が外れた').toBe(true);
+    expect(above.opacity, '窓の上へ外れた要素が透明に戻った').toBeGreaterThanOrEqual(0.99);
+    // 上へ大きく戻り、要素が窓の下へ外れる
+    await jumpTo(page, 0);
+    await page.waitForTimeout(SETTLE_MS);
+    const below = await probeState(page);
+    expect(below.visible, '窓の下へ外れた要素の is-visible が外れた').toBe(true);
+    expect(below.opacity, '窓の下へ外れた要素が透明に戻った').toBeGreaterThanOrEqual(0.99);
+  } finally {
+    await context.close();
+  }
+});
+
 test('背の高い要素の上端が窓の下の端に 1px 入った所へ一気に上へ移ると、その要素が出る', async ({ browser }, testInfo) => {
   const height = 657;
   const { context, page } = await open(browser, testInfo, '/', 1366, height);

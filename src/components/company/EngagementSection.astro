@@ -12,7 +12,7 @@ const { engagement } = Astro.props;
 
 <section id="engagement" aria-labelledby="company-engagement" class="mt-16 scroll-mt-24">
   <LbHeading as="h2" id="company-engagement" class="type-heading text-xl font-medium sm:text-2xl" text={engagement.title} />
-  <ol class="mt-6 list-[decimal-leading-zero] space-y-6 ps-6">
+  <ol role="list" class="numbered-steps numbered-steps-zero numbered-steps-sm-base mt-6 space-y-6">
     {engagement.steps.map((step) => (
       <li>
         <LbHeading as="h3" class="text-base font-bold sm:text-lg" text={step.title} />

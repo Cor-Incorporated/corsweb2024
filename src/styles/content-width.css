@@ -128,3 +128,38 @@ html:has(#cloudia-launcher) {
     scroll-padding-top: 4.5rem;
   }
 }
+
+/* 番号つきの手順（導入の流れ・3 段階・4 つの責任）。題は .lb-clause の inline-block で、折れると標準の番号（list marker）が
+   題の途中の行（最後の行）の横に付く。番号は題の 1 行目の横に置くため、marker を使わず、1 行目の高さで置く。
+   番号の字の大きさと行の高さは題（h3）と同じにする（.numbered-steps の li の中の h3 は text-lg。導入の流れは小さい幅で text-base）。 */
+.numbered-steps {
+  list-style: none;
+  padding-inline-start: 0;
+  counter-reset: numbered-step;
+}
+
+.numbered-steps > li {
+  position: relative;
+  padding-inline-start: 2rem;
+  counter-increment: numbered-step;
+}
+
+.numbered-steps > li::before {
+  content: counter(numbered-step) '.';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.numbered-steps-zero > li::before {
+  content: counter(numbered-step, decimal-leading-zero) '.';
+}
+
+@media not all and (min-width: 640px) {
+  .numbered-steps-sm-base > li::before {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}

@@ -24,8 +24,8 @@ const story = await getFounderStoryLink(locale);
       text={t.aboutPage.founderTitle}
     />
 
-    <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
-      <div class="flex flex-col gap-5 self-start rounded-3xl bg-primary-500/10 p-6 dark:bg-primary-400/10" data-testid="founder-profile">
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
+      <div class="flex min-w-0 flex-col gap-5 self-start rounded-3xl bg-primary-500/10 p-6 dark:bg-primary-400/10" data-testid="founder-profile">
         <img
           src={KOUSUKE_TERADA.image}
           alt={KOUSUKE_TERADA.names[locale]}
