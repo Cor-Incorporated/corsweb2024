@@ -4,8 +4,8 @@
 // JSON-LD の Person（BlogStructuredData）と同じ正本を読むので、表示と構造化データがずれない。
 // 未登録の著者なら何も出さない。
 // 2026-10-23: 著者の発信先（Person.sameAs と同じ並び）と、会社の紹介（i18n の companyPage.lead）を足した。
-// 2026-10-20 の GMO 定例で、記事の書き手と会社を検索エンジンが結び付けられるよう、
-// 「個人の著者＋会社のプロフィール」の形で載せることにした（E-E-A-T）。
+// 記事の書き手と会社を検索エンジンが結び付けられるよう、
+// 「個人の著者＋会社のプロフィール」の形で載せている（E-E-A-T）。
 import { authorBio, authorLinks, findAuthor } from '../../config/author';
 import { ORGANIZATION_NAMES } from '../../config/organization';
 import LbText from '../common/LbText.astro';

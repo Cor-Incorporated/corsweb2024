@@ -1,8 +1,8 @@
 ---
 // 記事の CTA ボックス（ADR-0020）。本文の下に 1 つだけ置く。相談の種類は frontmatter の ctaIntent、
 // 無ければカテゴリの既定値（config/blog-cta.ts）。リンクには intent と source（blog/<slug>）を付ける。
-// 2 つ目のボタンは会社紹介資料（申し込みなしで見られる。2026-10-20 の GMO 定例で、問い合わせより
-// 心理的な負担の小さい資料を入口にすることを決めた）。文言は ADR-0007 / ADR-0020 の 8 に従う（「無料」を使わない）。
+// 2 つ目のボタンは会社紹介資料（申し込みなしで見られる。問い合わせより
+// 心理的な負担の小さい資料を入口にしている）。文言は ADR-0007 / ADR-0020 の 8 に従う（「無料」を使わない）。
 import { blogCtaSource, resolveBlogCtaIntent } from '../../config/blog-cta';
 import { COMPANY_DECK_URL, getContactUrl, type ContactIntent } from '../../config/site';
 import { findServiceByIntent, formatServiceLinkLabel, getServiceUrl } from '../../config/services';
