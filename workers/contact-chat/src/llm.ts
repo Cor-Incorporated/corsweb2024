@@ -14,9 +14,12 @@ const HYDROGEN_VERTEX_MODEL = 'gemini-4-hydrogen';
 type VertexModel = typeof DEFAULT_VERTEX_MODEL | typeof HYDROGEN_VERTEX_MODEL;
 export const DEFAULT_VERTEX_PROJECT = 'cor-jp-web';
 export const DEFAULT_VERTEX_LOCATION = 'global';
-export const MAX_OUTPUT_TOKENS = 1024;
-// 短いテキストの構造化応答の打切り上限は据え置き（Hydrogen の LOW でも MAX_TOKENS は有り得るため、
-// 実モデルでの合格を仮定しない。合格判断は本番受入前の別承認の実接続試験で行う）。
+// 出力の上限は、返事・要約・欄の JSON に加えて、model の考える分（thinking）も数える見込み。
+// 1024 では、返事と要約が少し長いだけで打切り（llm_output_max_tokens → 503）になっていた。
+// 上限は天井で、課金は出した分だけ。同じ日（JST）に予約した呼び出しの数（chat_daily_usage）と掛けた分が、その日の出力の天井。
+export const MAX_OUTPUT_TOKENS = 4096;
+// 4096 でも MAX_TOKENS は有り得る（Hydrogen の LOW でも同じ）。実の model で打切りが減ったかは、配った後に測る
+// （合格を仮定しない。合格判断は本番受入前の別承認の実接続試験で行う）。
 
 // Gemini 4 Hydrogen（正本: Google公式ドキュメント）は temperature・topP・topK の指定値を無視し、
 // generationConfig.thinkingConfig.thinkingLevel（LOW / MEDIUM / HIGH / XHIGH）で推理の深さを制御する。
