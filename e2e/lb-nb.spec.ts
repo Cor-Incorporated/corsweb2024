@@ -4,11 +4,13 @@
 //  - 普通の幅（1440・768・375）では、印の付いた語は 1 行に収まり、途中で折れない。
 //  - 幅 320・文字 200% のように、塊が行より長いときだけ、塊の中で折れて、親の箱の外へはみ出さない（逃げ）。
 //
-// 動かし方（ビルド結果で測る。reveal-motion.spec.ts と同じ変数）:
+// 動かし方（ビルド結果で測る。reveal-motion.spec.ts と同じ解き方: FIRST_VIEW_BASE_URL か、設定の baseURL）:
 //   npm run build
-//   npx astro preview --host 127.0.0.1 --port 4393 &
-//   FIRST_VIEW_BASE_URL=http://127.0.0.1:4393 npx playwright test e2e/lb-nb.spec.ts --project=chromium
-import { expect, test, type Page } from '@playwright/test';
+//   npx astro preview --host 127.0.0.1 --port 4322 &
+//   npx playwright test --config=playwright.visual.config.ts lb-nb.spec.ts
+//   （別の所に載せた build で測るときは、FIRST_VIEW_BASE_URL=http://127.0.0.1:<port> を付ける）
+// CI では、画面の検査（Responsive visual text）が、playwright.visual.config.ts の testMatch でこの file も流す。
+import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
 const PAGES = [
   '/',
@@ -18,11 +20,12 @@ const PAGES = [
   '/company/',
 ];
 
-async function open(page: Page, pathname: string, width: number, textScale?: string) {
-  const baseURL = process.env.FIRST_VIEW_BASE_URL ?? 'http://127.0.0.1:4393';
+async function open(page: Page, testInfo: TestInfo, pathname: string, width: number, textScale?: string) {
+  const baseURL = process.env.FIRST_VIEW_BASE_URL ?? testInfo.project.use.baseURL;
+  expect(baseURL, 'FIRST_VIEW_BASE_URL か設定の baseURL が要る').toBeTruthy();
   await page.setViewportSize({ width, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(new URL(pathname, baseURL).toString(), { waitUntil: 'load' });
+  await page.goto(new URL(pathname, baseURL!).toString(), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   if (textScale) await page.addStyleTag({ content: `html{font-size:${textScale} !important}` });
   await page.waitForTimeout(150);
@@ -45,8 +48,8 @@ function readNoBreak() {
 
 for (const width of [1440, 768, 375]) {
   for (const pathname of PAGES) {
-    test(`${pathname} ${width}px: 印の付いた語は 1 行に収まり、折れない`, async ({ page }) => {
-      await open(page, pathname, width);
+    test(`${pathname} ${width}px: 印の付いた語は 1 行に収まり、折れない`, async ({ page }, testInfo) => {
+      await open(page, testInfo, pathname, width);
       const items = await page.evaluate(readNoBreak);
       const broken = items.filter((item) => item.lines > 1);
       expect(broken, `途中で折れた語（${JSON.stringify(broken.slice(0, 3))}）`).toEqual([]);
@@ -54,8 +57,8 @@ for (const width of [1440, 768, 375]) {
   }
 }
 
-test('幅 320・文字 200% で、塊が行より長いときだけ塊の中で折れ、親の箱からはみ出さない', async ({ page }) => {
-  await open(page, '/industries/manufacturing/', 320, '200%');
+test('幅 320・文字 200% で、塊が行より長いときだけ塊の中で折れ、親の箱からはみ出さない', async ({ page }, testInfo) => {
+  await open(page, testInfo, '/industries/manufacturing/', 320, '200%');
   const items = await page.evaluate(readNoBreak);
   expect(items.length, '印の付いた語が無い').toBeGreaterThan(0);
   const out = items.filter((item) => item.overflow > 1);
