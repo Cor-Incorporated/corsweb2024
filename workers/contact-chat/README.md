@@ -104,7 +104,7 @@ submit では、分類・業種・path をサーバー側の会話の状態か�
 
 チャットの API が model を呼ぶ回数に、1 日（JST の日付）の上限を付ける。上限は vars の `CHAT_DAILY_MODEL_CALL_LIMIT`（既定 300）。`0` は、その日は model を呼ばないための値（チャットを止めたいときに使う）。
 
-- 数は D1 の `chat_daily_usage`（1 日 1 行。`day`・`model_calls`・`updated_at`。個人の情報は持たない）に置く。
+- 数は D1 の `chat_daily_usage`（1 日 1 行）に置く。呼び出しの予約には `day`・`model_calls`・`updated_at` を使う。
 - model を呼ぶ前に、その日の数を 1 文で 1 つ足す（`src/daily-cap.ts`）。上限に達していれば足さずに、model を呼ばず 503（「AIが一時的に利用できません…」）を返す。数は model を呼ぼうとした回数（予約した回数）を表す（止めた要求は数えない）。model の呼び出しが失敗しても、足した 1 は残る。予約 1 つにつき model への HTTP の要求は 1 回で、失敗しても呼び直さない（Vertex の道は、model への要求を Worker（`src/llm.ts` の `VertexGeminiProvider.chat`）も Gateway（`services/vertex-gateway/src/server.js` の `handle`）も 1 回だけ流し、呼び直しの処理を持たない。Gateway が access token を取りに行く要求は別で、token をまだ持っていないとき（instance の最初の要求）か、持っている token の期限が 60 秒より近いときに流れる（同じ file の `getAccessToken`）。Anthropic の道は、SDK の自動の呼び直しを切っている）。
 - start（会話の始まり）は model を呼ばないので数えない。
 - 数を読めない・書けない（D1 の誤り、0006 を当てる前の D1）ときも、model を呼ばず同じ 503 を返す。
@@ -126,6 +126,12 @@ npx wrangler d1 execute cor-contact-chat-prod --remote --json --command "SELECT 
 ```bash
 npx wrangler tail cor-contact-chat --format pretty | grep --line-buffered daily_cap_reached
 ```
+
+### 出力の内訳（migration `0013_chat_usage_breakdown.sql`）
+
+- `chat_daily_usage` に、予約した日本時間の日付で `MAX_TOKENS` の回数と、入力・応答候補・思考のトークン数の合計を記録する。応答候補と思考は日ごとの最大値も記録する。
+- トークン数は欄ごとに、0 以上の整数を読めた回だけ集計する。`usage_reported_calls` は応答候補、`thoughts_reported_calls` は思考の欄を読めた回数。入力（prompt）の分母は `usage_reported_calls` と一致しないことがある。
+- 日ごとの集計に個人情報、セッション ID、会話本文は持たない。集計の書き込みに失敗した場合は `usage_storage_failed` を記録し、会話には通常どおり応答する。
 
 ## 環境変数・シークレット
 

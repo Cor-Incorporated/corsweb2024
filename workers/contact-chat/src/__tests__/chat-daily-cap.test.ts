@@ -22,7 +22,8 @@ function openDatabase(opts: { skip?: string } = {}): DatabaseSync {
   const db = new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys = ON');
   for (const file of readdirSync(MIGRATIONS_DIR).filter((name) => name.endsWith('.sql')).sort()) {
-    if (opts.skip && file.startsWith(opts.skip)) continue;
+    // 0013 は 0006 の表に列を足すので、0006 を省くなら一緒に省く。
+    if (opts.skip && (file.startsWith(opts.skip) || file.startsWith('0013_'))) continue;
     db.exec(readFileSync(resolve(MIGRATIONS_DIR, file), 'utf8'));
   }
   return db;

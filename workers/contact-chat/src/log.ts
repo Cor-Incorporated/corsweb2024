@@ -26,6 +26,7 @@ export const CONTACT_LOG_EVENTS = [
   'daily_cap_reached',
   'daily_cap_unavailable',
   'daily_cap_without_db',
+  'usage_storage_failed',
 ] as const;
 
 export type ContactLogEvent = (typeof CONTACT_LOG_EVENTS)[number];

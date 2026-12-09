@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { recordModelUsage } from '../daily-cap';
 
 // 同じ表に同じ列を足す migration が 2 つ在ると、後に当てた方が `duplicate column name` で途中まで当たって止まる。
 // 番号を付け直しても列の名前は重なるので、列の単位で照らす。
@@ -52,6 +53,30 @@ function migrationFiles(): Array<{ file: string; sql: string }> {
 describe('migration の列', () => {
   it('同じ表に同じ列を足す migration が 2 つ無い', () => {
     expect(duplicateColumns(migrationFiles())).toEqual([]);
+  });
+
+  it('0013 が足す列と recordModelUsage が更新する列が一致する', async () => {
+    const file = '0013_chat_usage_breakdown.sql';
+    const migrationSql = readFileSync(resolve(__dirname, '../../migrations', file), 'utf8');
+    const declared = addedColumns(file, migrationSql)
+      .filter(({ table }) => table === 'chat_daily_usage')
+      .map(({ column }) => column);
+
+    let updateSql = '';
+    const db = {
+      prepare(sql: string) {
+        updateSql = sql;
+        return { bind: () => ({ run: async () => ({ meta: { changes: 1 } }) }) };
+      },
+    } as unknown as D1Database;
+    await recordModelUsage(db, '2026-01-01', { maxTokensHit: true });
+
+    const assignments = /^\s*UPDATE\s+chat_daily_usage\s+SET\s+([\s\S]+?)\s+WHERE\b/i.exec(updateSql)?.[1] ?? '';
+    const assignmentColumn = new RegExp(`(?:^|,)\\s*${IDENT}\\s*=`, 'g');
+    const written = Array.from(assignments.matchAll(assignmentColumn), (match) => unquote(match[1]));
+
+    expect(new Set(written), `${file} [${declared.join(', ')}]\nrecordModelUsage [${written.join(', ')}]`)
+      .toEqual(new Set(declared));
   });
 
   it.each([
