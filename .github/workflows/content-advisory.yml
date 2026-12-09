@@ -4,7 +4,8 @@ name: Japanese content advisory
 # pull_request で動く。公開 repo では pull_request_target が既定で制限される（12/6 の回から startup_failure）。
 # 走らせる script は、PR の頭ではなく base 側（github.event.pull_request.base.sha）を checkout して使う。
 # 記事は Git blob API でデータとして読むだけ。PR のコード・設定・依存は実行しない。
-# fork からの PR では書き込みの権限が無く、comment の step は落ちる。検査は止めない（continue-on-error）。
+# fork からの PR では token が読むだけで、comment の書き込みは GitHub に拒まれる。script は拒否を github-api-failed として
+# 報告（report.json・guard-ledger.jsonl）に残し、0 で終える。step は落ちず、指摘は artifact に残る。job は continue-on-error。
 # 共用ルール: .claude/skills/{yomiyasu,cor-voice}/SKILL.md（本文は変更しない）。
 # cor-voice の人による確認・polish の代替ではなく、yomiyasu lint と blog:check の補助通知。
 # #451 の CMS PR status とコメント目印・concurrency を分離する。
