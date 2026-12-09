@@ -60,6 +60,23 @@ describe('content advisory', () => {
     expect(f.calls.some((call) => call.args.includes(`repos/fork/articles/git/blobs/${BLOB}`))).toBe(true);
   }, 30_000);
 
+  it('keeps the findings and finishes normally when GitHub rejects the comment (fork PR token is read-only)', async () => {
+    // fork からの PR では token が読むだけで、comment の書き込みは拒まれる。script は 0 で終え、指摘は報告と ledger に残る
+    const f = fixture();
+    const base = f.gh;
+    const gh = async (args, input) => {
+      if (args[0] === '-X') throw new Error('HTTP 403: Resource not accessible by integration');
+      return base(args, input);
+    };
+    const result = await run({ ...f, gh });
+    expect(result.comment).toBe('none');
+    expect(result.errors).toContainEqual({ code: 'github-api-failed' });
+    expect(result.files.some((file) => file.findings.length > 0), '拒否の前に集めた指摘が残る').toBe(true);
+    const report = JSON.parse(readFileSync(join(f.env.ADVISORY_OUTPUT_DIR, 'report.json'), 'utf8'));
+    expect(report.errors).toContainEqual({ code: 'github-api-failed' });
+    expect(JSON.parse(readFileSync(join(f.env.ADVISORY_OUTPUT_DIR, 'guard-ledger.jsonl'), 'utf8'))).toMatchObject({ decision: 'error', sha: SHA, comment: 'none' });
+  }, 30_000);
+
   it('does not create a clean comment or accept a human marker', async () => {
     const f = fixture({ text: clean, comments: [{ id: 1, user: { login: 'human' }, body: MARKER }] });
     expect((await run(f)).comment).toBe('none');
