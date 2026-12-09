@@ -8,9 +8,11 @@ const job = workflow.jobs.advisory;
 
 describe('content advisory workflow trust boundary', () => {
   it('accepts all Japanese collections and CMS/fork branches without making a required check', () => {
-    expect(workflow.on.pull_request_target).toEqual({
+    // pull_request_target は、公開 repo で既定で制限される（2026-12-06 の回から startup_failure）。pull_request で動かす
+    expect(workflow.on.pull_request_target, 'pull_request_target は使わない').toBeUndefined();
+    expect(workflow.on.pull_request).toEqual({
       types: ['opened', 'synchronize', 'reopened'],
-      paths: ['src/content/*/ja/**'],
+      paths: ['src/content/*/ja/**', '.github/workflows/content-advisory.yml'],
     });
     expect(workflow.permissions).toEqual({});
     expect(job.permissions).toEqual({ contents: 'read', 'pull-requests': 'write' });
@@ -19,10 +21,11 @@ describe('content advisory workflow trust boundary', () => {
     expect(readFileSync('scripts/cms/pr-status-core.mjs', 'utf8')).not.toContain('Japanese content advisory');
   });
 
-  it('executes only the trusted default revision, with no PR checkout or dependency install', () => {
+  it('executes only the trusted base revision, with no PR head checkout or dependency install', () => {
     const checkout = job.steps.filter((step) => step.uses?.startsWith('actions/checkout@'));
     expect(checkout).toHaveLength(1);
-    expect(checkout[0].with).toEqual({ ref: '${{ github.sha }}', 'persist-credentials': false });
+    // PR の頭ではなく base 側を checkout して、その script を使う（PR の code・設定・依存は実行しない）
+    expect(checkout[0].with).toEqual({ ref: '${{ github.event.pull_request.base.sha }}', 'persist-credentials': false });
     const runs = job.steps.filter((step) => step.run);
     expect(runs.map((step) => step.run)).not.toEqual(expect.arrayContaining([
       expect.stringMatching(/npm (ci|install)|git fetch|gh pr checkout/),
@@ -33,7 +36,7 @@ describe('content advisory workflow trust boundary', () => {
       GH_REPO: '${{ github.repository }}',
       PR_NUMBER: '${{ github.event.pull_request.number }}',
       HEAD_SHA: '${{ github.event.pull_request.head.sha }}',
-      BASE_SHA: '${{ github.sha }}',
+      BASE_SHA: '${{ github.event.pull_request.base.sha }}',
     });
     expect(JSON.stringify(workflow)).not.toContain('secrets.');
     for (const step of job.steps.filter((step) => step.uses)) expect(step.uses).toMatch(/@[a-f0-9]{40}$/);
