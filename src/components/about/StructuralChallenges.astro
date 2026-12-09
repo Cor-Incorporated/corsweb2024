@@ -9,7 +9,7 @@ const { structuralChallenges } = getTranslations(getCurrentLocale(Astro.url)).ab
 <section id="structural-challenges" class="py-16 sm:py-20" aria-labelledby="structural-challenges-heading">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <LbHeading as="h2" id="structural-challenges-heading" class="type-heading text-xl font-medium sm:text-2xl" text={structuralChallenges.title} />
-    <ol class="numbered-steps mt-6 space-y-6">
+    <ol role="list" class="numbered-steps mt-6 space-y-6">
       {structuralChallenges.items.map((item) => (
         <li>
           <LbHeading as="h3" class="text-lg font-medium" text={item.title} />

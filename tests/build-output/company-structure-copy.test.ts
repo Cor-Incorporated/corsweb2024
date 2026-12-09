@@ -52,6 +52,27 @@ describe.each(['ja', 'en'] as const)('ビルド済みの会社説明 (%s)', (loc
     ];
     for (const list of lists) {
       expect(list.classList.contains('numbered-steps'), `${list.closest('section')?.id} の ol に numbered-steps が無い`).toBe(true);
+      // list-style: none の list は、Safari と VoiceOver が list として伝えないことがある。role="list" で順序の在る list を保つ
+      expect(list.getAttribute('role'), `${list.closest('section')?.id} の ol に role="list" が無い`).toBe('list');
+    }
+  });
+
+  it('番号を出す CSS（.numbered-steps の counter と ::before）が、ビルドした page に在る', () => {
+    // CSS は page に埋め込まれる（critical CSS）。番号は標準の marker ではなく ::before（圧縮後は :before）で出す
+    for (const page of ['about', 'company'] as const) {
+      const file = path.join(DIST_DIR, locale === 'ja' ? '' : locale, page, 'index.html');
+      expect(existsSync(file), `${file} が無い。先に npm run build を実行する`).toBe(true);
+      const html = readFileSync(file, 'utf8');
+      expect(html, `${page}: .numbered-steps の counter-reset が無い`).toMatch(/\.numbered-steps\{[^}]*counter-reset:\s*numbered-step/);
+      expect(html, `${page}: .numbered-steps の項目の counter-increment が無い`).toMatch(
+        /\.numbered-steps>li\{[^}]*counter-increment:\s*numbered-step/,
+      );
+      expect(html, `${page}: .numbered-steps の ::before が、counter で番号を出していない`).toMatch(
+        /\.numbered-steps>li::?before\{[^}]*content:\s*counter\(numbered-step\)/,
+      );
+      expect(html, `${page}: 0 つきの番号（decimal-leading-zero）の ::before が無い`).toMatch(
+        /numbered-steps-zero>li::?before\{[^}]*decimal-leading-zero/,
+      );
     }
   });
   const { aboutPage, companyPage } = locale === 'ja' ? japaneseCompanyStructureCopy : companyStructureCopy(t);
