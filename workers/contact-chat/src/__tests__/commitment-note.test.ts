@@ -27,6 +27,36 @@ const consultationResult = {
   contactKind: 'new-consultation',
   structuredLead: { purpose: currentPurpose },
 };
+const japaneseNote = {
+  marker: 'あわせて、差し支えなければ次の点も教えてください（お答えにならなくても、ご相談は進められます）。',
+  items: [
+    '① 時期と、ご予算の目安',
+    '② 最初のお話に、導入を決める方が同席できそうか',
+    '③ 社内で担当をお決めいただけそうか',
+  ],
+};
+const japaneseFinalReply = reply + '\n\n' + japaneseNote.marker + '\n' + japaneseNote.items.join('\n');
+const englishReply = 'Where will your team use the compiled records?';
+const englishFinalReply = englishReply + '\n\n' + [
+  'If you are comfortable sharing, a few more points would help (you can skip any of them and we can still proceed).',
+  '1) Your timing and rough budget',
+  '2) Whether a decision-maker can join the first conversation',
+  '3) Whether someone inside your company can be assigned to carry the work',
+].join('\n');
+const englishConsultation = {
+  locale: 'en',
+  messages: [
+    { role: 'user', content: 'We want to automate how we compile our inspection records.' },
+    { role: 'assistant', content: 'How do you compile them today?' },
+    { role: 'user', content: 'We retype the paper records every week.' },
+  ],
+} satisfies ChatInput;
+const englishConsultationResult = {
+  ...consultationResult,
+  reply: englishReply,
+  summary: 'Compiling inspection records',
+  structuredLead: { purpose: 'Automate compilation of inspection records' },
+};
 
 function note(locale: ChatLocale): string {
   const { marker, items } = COMMITMENT_NOTE_TEXTS[locale];
@@ -92,7 +122,7 @@ describe('任意の確認事項', () => {
           }
         }
         const messages: ChatMessage[] = [{ role: 'assistant', content: base }];
-        const built = buildCommitmentNote(locale, []);
+        const built = buildCommitmentNote(locale);
         expect.soft(built, locale).toBe(note(locale));
         expect.soft(stripCommitmentNote([{ role: 'assistant', content: base + built }]), locale).toEqual(messages);
       }
@@ -171,6 +201,13 @@ describe('任意の確認事項', () => {
           last: '設備の点検結果を現場で入力できるフォームを作りたいです。',
           purpose: '設備の点検結果を現場で記録する', answer: '入力した記録を確認する流れを教えてください。',
         },
+        {
+          name: '入力フォームの開発をお願いします', locale: 'ja', add: true,
+          first: '設備の点検結果を現場で記録する仕組みを相談したいです。',
+          middle: 'どのように記録する予定ですか？',
+          last: '入力フォームの開発をお願いします。',
+          purpose: '設備の点検結果を現場で記録する', answer: '入力した記録を確認する流れを教えてください。',
+        },
       ] as const;
       for (const { name, locale, add, first, middle, last, purpose, answer } of examples) {
         h.setReply({ ...consultationResult, reply: answer, structuredLead: { purpose } });
@@ -193,9 +230,8 @@ describe('任意の確認事項', () => {
     }
   });
 
-  it('4. 「部長です」で決裁者だけを省き、時期が分かっていても予算は聞く', async () => {
+  it('4. 回答済みの情報があっても定型文を変えずに追記する', async () => {
     const h = createChatHarness(consultationResult);
-    const { marker, items } = COMMITMENT_NOTE_TEXTS.ja;
     try {
       const decisionKnown = await accepted(await h.chat({
         locale: 'ja',
@@ -205,7 +241,7 @@ describe('任意の確認事項', () => {
           { role: 'user', content: '部長です。' },
         ],
       }, ON));
-      expect.soft(decisionKnown.reply, '決裁者だけ省く').toBe(`${reply}\n\n${marker}\n${items[0]}\n${items[2]}`);
+      expect.soft(decisionKnown.reply, '部長です').toBe(japaneseFinalReply);
 
       h.setReply({ ...consultationResult, structuredLead: { purpose: currentPurpose, timingBudget: '来年の春に使い始めたい' } });
       const timingKnown = await accepted(await h.chat({
@@ -216,11 +252,46 @@ describe('任意の確認事項', () => {
           { role: 'user', content: '来年の春に使い始めたいです。' },
         ],
       }, ON));
-      const [timingMarker, budget, decisionMaker, owner, extra] = timingKnown.reply.slice(reply.length + 2).split('\n');
-      expect.soft(timingMarker, '時期だけ回答済み').toBe(marker);
-      expect.soft(budget ?? '', '未回答の予算だけ聞く').toMatch(/^① .*予算/);
-      expect.soft(budget ?? '').not.toMatch(/時期|いつ/);
-      expect.soft([decisionMaker, owner, extra], '残りの項目').toEqual([items[1], items[2], undefined]);
+      expect.soft(timingKnown.reply, '時期だけ回答済み').toBe(japaneseFinalReply);
+
+      h.setReply({ ...consultationResult, structuredLead: { purpose: currentPurpose, timingBudget: '未定' } });
+      const undecided = await accepted(await h.chat({
+        ...consultation,
+        messages: [...consultation.messages.slice(0, 2), { role: 'user', content: '時期と予算は未定です。' }],
+      }, ON));
+      expect.soft(undecided.reply, '未定').toBe(japaneseFinalReply);
+
+      const timingBudget = 'We may have around 5 million yen';
+      h.setReply({
+        ...englishConsultationResult,
+        structuredLead: { ...englishConsultationResult.structuredLead, timingBudget },
+      });
+      const possibleBudget = await accepted(await h.chat({
+        ...englishConsultation,
+        messages: [...englishConsultation.messages.slice(0, 2), { role: 'user', content: `${timingBudget}.` }],
+      }, ON));
+      expect.soft(possibleBudget.reply, '英語の may').toBe(englishFinalReply);
+    } finally {
+      h.close();
+    }
+  });
+
+  it('日本語の定型文と追記後の返事が所定の文面と一致する', async () => {
+    const h = createChatHarness(consultationResult);
+    try {
+      expect.soft(COMMITMENT_NOTE_TEXTS.ja).toEqual(japaneseNote);
+      const result = await accepted(await h.chat(consultation, ON));
+      expect(result.reply).toBe(japaneseFinalReply);
+    } finally {
+      h.close();
+    }
+  });
+
+  it('英語の相談では英語の定型文を返事に追記する', async () => {
+    const h = createChatHarness(englishConsultationResult);
+    try {
+      const result = await accepted(await h.chat(englishConsultation, ON));
+      expect(result.reply).toBe(englishFinalReply);
     } finally {
       h.close();
     }

@@ -1,6 +1,7 @@
-type Question = 'timing' | 'budget' | 'decision-maker' | 'internal-owner';
+const requiredQuestions = ['timing', 'budget', 'decision-maker', 'internal-owner'] as const;
+type Question = typeof requiredQuestions[number];
 
-type Turn = { kind: 'expected'; required: readonly Question[] } | { kind: 'forbidden' };
+type Turn = { kind: 'expected' | 'forbidden' };
 
 export type ScoringInput = {
   turn: Turn;
@@ -73,7 +74,7 @@ export function scoreCommitmentNote({ turn, status, reply }: ScoringInput): Scor
   }
 
   const fixedLines = lines.slice(markerIndex + 1, noteEnd).join('\n');
-  const missing = turn.required.filter(question => !fixedItemPatterns[question].test(fixedLines));
+  const missing = requiredQuestions.filter(question => !fixedItemPatterns[question].test(fixedLines));
   const outcome = fixedNote && missing.length === 0 ? 'pass' : 'fail';
   return { outcome, fixedNote, freeFormQuestions, missing };
 }

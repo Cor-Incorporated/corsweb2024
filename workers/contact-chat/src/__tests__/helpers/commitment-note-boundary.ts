@@ -13,6 +13,7 @@ const EXACT_NOTE = ['\n', COMMITMENT_NOTE_TEXTS.ja.marker, ...COMMITMENT_NOTE_TE
 const FIRST_USER = '検査記録を検索する仕組みの開発を相談したいです。';
 const LAST_USER = 'まずは製造ラインの日報を探せるようにしたいです。';
 const NEXT_USER = '日報は部署の共有フォルダに保管しています。';
+const TEST_ADDRESS = `住所：${'例'.repeat(40)}。`;
 
 type Harness = ReturnType<typeof createChatHarness>;
 type GatewayBody = {
@@ -86,8 +87,7 @@ async function checkBrowserLimit(harness: Harness): Promise<void> {
     messages: [...withReply(history, reply).messages, { role: 'user', content: NEXT_USER }],
   });
   // 受付に届く本文と送信される本文の境界を別々に測れるよう、伏せられる架空の住所を含める。
-  const address = `住所：${'例'.repeat(40)}。`;
-  const history = padHistory(prior, LIMIT - byteLength(JSON.stringify(nextInput(prior, REPLY))), address);
+  const history = padHistory(prior, LIMIT - byteLength(JSON.stringify(nextInput(prior, REPLY))), TEST_ADDRESS);
   // 次の訪問者の発言を含めず、履歴と追記付きの返答だけで上限を超える。
   expect(byteLength(JSON.stringify(withReply(history, REPLY)))).toBeLessThan(LIMIT);
   expect(byteLength(JSON.stringify(withReply(history, REPLY + EXACT_NOTE)))).toBeGreaterThan(LIMIT);
@@ -147,6 +147,54 @@ export function registerCommitmentNoteBoundaryTest(): void {
     try {
       await checkBrowserLimit(harness);
       await checkGatewayLimit(harness);
+    } finally {
+      harness.close();
+    }
+  });
+}
+
+export function registerCommitmentNoteHeadroomTests(): void {
+  it.each([
+    ['既存 ID で次の発言が上限ちょうどなら追記する', true, 0],
+    ['初回で次の発言と新しい ID が上限ちょうどなら追記する', false, 0],
+    ['既存 ID で次の発言が上限を 1 バイト超えるなら追記せず次の発言を受け付ける', true, 1],
+    ['初回で次の発言と新しい ID が上限を 1 バイト超えるなら追記せず次の発言を受け付ける', false, 1],
+  ] as const)('%s', async (_name, hasSessionId, excess) => {
+    const harness = createChatHarness({
+      reply: REPLY,
+      contactKind: 'new-consultation',
+      structuredLead: { purpose: PURPOSE },
+    });
+    try {
+      const sessionId = hasSessionId ? await newSession(harness) : undefined;
+      const base = { locale: 'ja', mode: 'intake', sessionId } as const;
+      const nextSessionId = sessionId ?? '00000000-0000-4000-8000-000000000000';
+      const prior = conversation(MAX_MESSAGES - 2);
+      // 対になる文字のないサロゲートは JSON で 1 コード単位が 6 バイトになる。
+      const visitor: ChatMessage = { role: 'user', content: '\ud800'.repeat(MAX_MESSAGE_LEN) };
+      const withReply = (history: ChatMessage[], reply: string): ChatMessage[] => [
+        ...history, { role: 'assistant', content: reply },
+      ];
+      const nextInput = (history: ChatMessage[], reply: string, issuedId: string): ChatInput => ({
+        ...base,
+        sessionId: issuedId,
+        messages: [...withReply(history, reply), visitor],
+      });
+      const extendedReply = REPLY + EXACT_NOTE;
+      const bytes = (input: ChatInput) => byteLength(JSON.stringify(input));
+      const history = padHistory(prior, LIMIT + excess - bytes(nextInput(prior, extendedReply, nextSessionId)), TEST_ADDRESS);
+      expect(bytes({ ...base, messages: withReply(history, extendedReply) })).toBeLessThan(LIMIT);
+      expect(bytes(nextInput(history, extendedReply, nextSessionId))).toBe(LIMIT + excess);
+      expect(bytes(nextInput(history, REPLY, nextSessionId))).toBeLessThan(LIMIT);
+
+      const first = await observe(harness, { ...base, messages: history }, ON);
+      expect(first.body?.generationConfig.responseSchema?.properties).toHaveProperty('contactKind');
+      expect.soft(first.visible.reply, '次の発言の余りに応じて追記する').toBe(excess === 0 ? extendedReply : REPLY);
+      const { reply, sessionId: issuedId } = first.visible;
+      if (reply === undefined || issuedId === undefined) throw new Error('返答とセッション ID が必要です');
+
+      const following = await harness.chat(nextInput(history, reply, issuedId), ON);
+      expect.soft(following.status, '返答を含む次の発言を受け付ける').toBe(200);
     } finally {
       harness.close();
     }
