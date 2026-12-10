@@ -134,10 +134,28 @@ npx wrangler tail cor-contact-chat --format pretty | grep --line-buffered daily_
 - トークン数は欄ごとに、0 以上の整数を読めた回だけ集計する。`prompt_reported_calls` は入力、`usage_reported_calls` は応答候補、`thoughts_reported_calls` は思考の欄を読めた回数。
 - 日ごとの集計に個人情報、セッション ID、会話本文は持たない。集計の書き込みに失敗した場合は `usage_storage_failed` を記録し、会話には通常どおり応答する。
 - 読み方: 読めた回数の列（`prompt_reported_calls`・`usage_reported_calls`・`thoughts_reported_calls`）が 0 の日は、その欄が返っていないか、測る前の日。`max_tokens_hits` の 0 は、この版を配る前の日は「未測定」で、「打切りが無かった」ではない。
-- 配る順: 先に、D1 の `0013_chat_usage_breakdown.sql` を本番と preview の**両方**の D1 に当て、その後に Worker を配る。
-  - 本番: `npx wrangler d1 migrations apply cor-contact-chat-prod --remote`
-  - preview: `npx wrangler d1 migrations apply cor-contact-chat-preview --remote --env=preview`
-  - 確かめ方: それぞれ `npx wrangler d1 migrations list <DB の名前> --remote`（preview は `--env=preview` を付ける）で、`0013_chat_usage_breakdown.sql` が当たっている事を見てから Worker を配る。
+- 配る順: 先に、D1 の `0013_chat_usage_breakdown.sql` を本番と preview の**両方**の D1 に当て、その後に Worker を配る。各 D1 で、次の 3 つをこの順に流す（`migrations list` は**まだ当たっていない** migration の一覧）。作業の場所は `workers/contact-chat`。
+
+```bash
+# 本番
+npx wrangler d1 migrations list cor-contact-chat-prod --remote      # 当てる前: 載るのは 0013_chat_usage_breakdown.sql だけ
+npx wrangler d1 migrations apply cor-contact-chat-prod --remote
+npx wrangler d1 migrations list cor-contact-chat-prod --remote      # 当てた後: 「No migrations to apply!」
+# preview
+npx wrangler d1 migrations list cor-contact-chat-preview --remote --env=preview
+npx wrangler d1 migrations apply cor-contact-chat-preview --remote --env=preview
+npx wrangler d1 migrations list cor-contact-chat-preview --remote --env=preview
+```
+
+  - 当てる前の list に 0013 以外の名前が載っていたら、止めて確かめる（`apply` は載っている物を全部当てる）。
+  - 当てた後の list に何か載っていたら、Worker を配らない。
+  - `--remote` を付け忘れると、手元の DB に当たって本番は変わらない（出力の「Resource location: local」で分かる）。
+- 配った後の確かめ（個人の情報は出ない。新しい日から 3 行。9 列と `day`・`model_calls`）:
+
+```bash
+npx wrangler d1 execute cor-contact-chat-prod --remote --json --command "SELECT day, model_calls, max_tokens_hits, prompt_tokens, candidates_tokens, thoughts_tokens, max_candidates_tokens, max_thoughts_tokens, prompt_reported_calls, usage_reported_calls, thoughts_reported_calls FROM chat_daily_usage ORDER BY day DESC LIMIT 3"
+```
+
 - 順を誤って Worker を先に配った場合: 会話・応答は止まらない。集計の書き込みだけが失敗し、固定コード `usage_storage_failed` が出る。**その間の打切りの数とトークン数は記録されず、後から埋められない**（記録先の列が無い間の分は欠ける）。log の保存は設定次第なので、順の誤りに気づく手段は、migration の一覧の確認だけ。
 - 戻す時は Worker の版だけを戻し、足した列は残す（古い版は列を名前で書くため、列が残っていても動く）。
 
@@ -235,7 +253,7 @@ npx wrangler deploy --dry-run
       POST など状態を変えるリクエストは `Origin` が無いと 403 になる（#362）。ブラウザの fetch は
       そのリクエストに `Origin` を付けるので、cor-jp.com 上のウィジェットは通る。`Origin` を
       `https://cor-jp.com` と書いた非ブラウザの呼び出しは、この検査だけでは止まらない。
-- [ ] **D1 の migration を、Worker の配備より先に当てた**（`wrangler d1 migrations apply`。本番の D1 を変えるので、配備の権限を持つ人が流す）。戻すときは Worker の版だけを戻し、足した列は残す。足した列はどれも `NOT NULL DEFAULT` つき（文字列の列は `''`、0013 の数の列は `0`）で、古い版の SQL は列を名前で書いているため、列が残っていても動く。足した表（`chat_daily_usage`）も残してよい（前の版は読まない）。
+- [ ] **D1 の migration を、Worker の配備より先に当てた**（`wrangler d1 migrations apply`。本番の D1 を変えるので、配備の権限を持つ人が流す）。戻すときは Worker の版だけを戻し、足した列は残す。足した列はどれも `NOT NULL DEFAULT` つき（文字列の列は `''` か `'unknown'`〔0012 の `entry_route`〕、0013 の数の列は `0`）で、古い版の SQL は列を名前で書いているため、列が残っていても動く。足した表（`chat_daily_usage`）も残してよい（前の版は読まない）。
 - [ ] `LLM_PROVIDER` に合う LLM の秘密情報（`vertex-gemini` は `VERTEX_GATEWAY_URL`・`VERTEX_GATEWAY_SECRET`、`anthropic` は `ANTHROPIC_API_KEY`）と、`RESEND_API_KEY` を設定済み（未設定だと該当エンドポイントは 503）。
 - [ ] `CONTACT_TO_EMAIL` の宛先、`CONTACT_FROM_EMAIL` のドメインが Resend で検証済み。
 - [ ] **フロントエンド ウィジェットは chat の `reply` を必ず PLAIN TEXT（`textContent`）で描画する。**
