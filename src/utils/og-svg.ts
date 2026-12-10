@@ -57,6 +57,7 @@ const TITLE_BASELINE = 210;
 const DESCRIPTION_FONT_SIZE = 24;
 const DESCRIPTION_LINE_HEIGHT = 36;
 const AUTHOR_BASELINE = 548;
+const PAGE_TEXT_MAX_WIDTH = 1040;
 
 const xmlEscape = (str: string) =>
   str
@@ -115,6 +116,16 @@ export function ogTextWidth(text: string, fontSize: number, bold: boolean) {
     width += estimateOgCharWidth(char, fontSize, bold);
   }
   return width;
+}
+
+export function fitPageOgText(text: string, defaultFontSize: number, minFontSize: number, bold: boolean) {
+  let fontSize = defaultFontSize;
+  let width = ogTextWidth(text, fontSize, bold);
+  while (width > PAGE_TEXT_MAX_WIDTH && fontSize > minFontSize) {
+    fontSize -= 1;
+    width = ogTextWidth(text, fontSize, bold);
+  }
+  return { fontSize, fits: width <= PAGE_TEXT_MAX_WIDTH };
 }
 
 function tokenizeOgText(text: string) {
@@ -303,6 +314,8 @@ export function buildPageOgSvg({ title, subtitle }: OgPage) {
   const family = OG_FONT_FAMILY.jp;
   const safeTitle = xmlEscape(title);
   const safeSubtitle = xmlEscape(subtitle);
+  const { fontSize: titleFontSize } = fitPageOgText(title, 64, 48, true);
+  const { fontSize: subtitleFontSize } = fitPageOgText(subtitle, 30, 22, false);
 
   return `<svg width="${OG_IMAGE_WIDTH}" height="${OG_IMAGE_HEIGHT}" viewBox="0 0 ${OG_IMAGE_WIDTH} ${OG_IMAGE_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -319,8 +332,8 @@ export function buildPageOgSvg({ title, subtitle }: OgPage) {
   <rect x="0" y="0" width="${OG_IMAGE_WIDTH}" height="10" fill="url(#accent)"/>
   <text x="80" y="120" font-family="${family}" font-size="34" font-weight="700" fill="#ffffff">Cor.inc</text>
   <text x="80" y="160" font-family="${family}" font-size="20" fill="#94a3b8">cor-jp.com ・ 福岡発・全国対応</text>
-  <text x="80" y="340" font-family="${family}" font-size="64" font-weight="700" fill="#ffffff">${safeTitle}</text>
-  <text x="80" y="420" font-family="${family}" font-size="30" fill="#cbd5e1">${safeSubtitle}</text>
+  <text x="80" y="340" font-family="${family}" font-size="${titleFontSize}" font-weight="700" fill="#ffffff">${safeTitle}</text>
+  <text x="80" y="420" font-family="${family}" font-size="${subtitleFontSize}" fill="#cbd5e1">${safeSubtitle}</text>
   <rect x="80" y="500" width="120" height="6" rx="3" fill="url(#accent)"/>
 </svg>`;
 }
