@@ -79,7 +79,7 @@ Worker の既定値、本番設定、プレビュー設定は、すべて `gemin
    node services/vertex-gateway/scripts/probe-model.mjs gemini-4-hydrogen
    ```
 
-   preview の Worker が繋ぐ Gateway の URL が本番と違うときは、`VERTEX_GATEWAY_URL` をその URL にして、同じ 1 本を流します。1 本につき Vertex を 1 回（出力 16 token まで）呼びます。
+   preview の Worker が繋ぐ Gateway の URL が本番と違うときは、`VERTEX_GATEWAY_URL` をその URL にして、同じ 1 本を流します。1 本につき Vertex を 1 回呼びます（要求の形は Worker と同じで、出力の上限は 4096 token です。短い JSON を返す問いなので、実際の出力は数 token から数十 token です）。
 4. Worker を配ります。
 
 gemini-4-hydrogen は temperature・topP・topK の指定値を無視します（固定値）。Worker は temperature を送らず、`generationConfig.thinkingConfig.thinkingLevel` に LOW を送ります。`thinkingBudget`・`thinkingLevel: MINIMAL`・`frequencyPenalty`・`presencePenalty`・1 より大きい `candidateCount` は HTTP 400 になります（Google の移行の案内）。思考の分も `maxOutputTokens` に数えます。
