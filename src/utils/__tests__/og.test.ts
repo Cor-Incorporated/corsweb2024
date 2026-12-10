@@ -7,6 +7,7 @@ import {
   buildBlogOgSvg,
   buildPageOgSvg,
   estimateOgCharWidth,
+  fitPageOgText,
   ogTextWidth,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
@@ -40,7 +41,8 @@ async function countDarkPixels(
 
 async function countLightPixels(
   png: Buffer,
-  region: { left: number; top: number; width: number; height: number }
+  region: { left: number; top: number; width: number; height: number },
+  threshold = 220
 ) {
   const { data, info } = await sharp(png)
     .extract(region)
@@ -48,7 +50,7 @@ async function countLightPixels(
     .toBuffer({ resolveWithObject: true });
   let light = 0;
   for (let index = 0; index < data.length; index += info.channels) {
-    if ((data[index] ?? 0) > 220) light += 1;
+    if ((data[index] ?? 0) > threshold) light += 1;
   }
   return light;
 }
@@ -84,6 +86,37 @@ describe('OG image utilities', () => {
     expect(svg).toContain('Page &lt;Title&gt;');
     expect(svg).toContain('Subtitle &amp; detail');
     expect(svg).toContain('Noto Sans JP');
+  });
+
+  it.each(OG_PAGES)('keeps 80px margins on the $slug page', (page) => {
+    const svg = buildPageOgSvg(page);
+    const titleSize = Number(svg.match(/<text x="80" y="340"[^>]*font-size="(\d+)"/)?.[1]);
+    const subtitleSize = Number(svg.match(/<text x="80" y="420"[^>]*font-size="(\d+)"/)?.[1]);
+    const maxWidth = 1040;
+
+    for (const { text, size, defaultSize, minSize, bold } of [
+      { text: page.title, size: titleSize, defaultSize: 64, minSize: 48, bold: true },
+      { text: page.subtitle, size: subtitleSize, defaultSize: 30, minSize: 22, bold: false },
+    ]) {
+      expect(size).toBeGreaterThanOrEqual(minSize);
+      expect(ogTextWidth(text, size, bold)).toBeLessThanOrEqual(maxWidth);
+      if (ogTextWidth(text, defaultSize, bold) <= maxWidth) {
+        expect(size).toBe(defaultSize);
+      } else {
+        expect(size).toBeLessThan(defaultSize);
+        expect(ogTextWidth(text, size + 1, bold)).toBeGreaterThan(maxWidth);
+      }
+    }
+  });
+
+  it.each([
+    { label: 'title', defaultSize: 64, minSize: 48, bold: true },
+    { label: 'subtitle', defaultSize: 30, minSize: 22, bold: false },
+  ])('detects a $label that exceeds the width at its minimum font size', ({ defaultSize, minSize, bold }) => {
+    expect(fitPageOgText('あ'.repeat(48), defaultSize, minSize, bold)).toEqual({
+      fontSize: minSize,
+      fits: false,
+    });
   });
 
   it('uses the bundled font advance for ASCII and a full em for kana', () => {
@@ -243,6 +276,20 @@ describe('OG image utilities', () => {
           slug
         ).toBeLessThan(15);
       }
+    },
+    PNG_RENDER_TIMEOUT_MS
+  );
+
+  // 見積もりの計算だけでなく、実際に描いた絵で、右の余白（x が 1120〜1200）に文字が 1 つも無い事を見る。
+  // 題は白（R=255）、副題は #cbd5e1（R=203）。背景（R<=30）と上の帯（R<=99）より明るい 150 を閾値にして、副題も数える。
+  it.each(OG_PAGES)(
+    'draws no text in the right 80px margin of the $slug page',
+    async (page) => {
+      const png = await renderOgPng(buildPageOgSvg(page));
+      expect(
+        await countLightPixels(png, { left: 1120, top: 20, width: 80, height: 600 }, 150),
+        page.slug
+      ).toBe(0);
     },
     PNG_RENDER_TIMEOUT_MS
   );
