@@ -1,3 +1,6 @@
+# 今の本番の設定を書き写した記録です。この file では配りません（配り方は README の Deploy。`gcloud run deploy --source`）。
+# image は source deploy が決めるので、置き場だけを書く（タグは配るたびに変わる）。
+# memory（512Mi）と startup cpu boost は今の本番に合わせてある。README の「新規に構築する」の値との一致は、test/service-declaration.test.js が結んでいる。
 apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
@@ -7,12 +10,13 @@ spec:
     metadata:
       annotations:
         autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/startup-cpu-boost: "true"
     spec:
       serviceAccountName: cloudia-vertex-gateway@cor-jp-web.iam.gserviceaccount.com
       containerConcurrency: 40
       timeoutSeconds: 30
       containers:
-        - image: asia-northeast1-docker.pkg.dev/cor-jp-web/cloudia/vertex-gateway:latest
+        - image: asia-northeast1-docker.pkg.dev/cor-jp-web/cloud-run-source-deploy/cloudia-vertex-gateway
           env:
             - name: VERTEX_GATEWAY_SECRET
               valueFrom:
@@ -22,4 +26,4 @@ spec:
           resources:
             limits:
               cpu: "1"
-              memory: 256Mi
+              memory: 512Mi

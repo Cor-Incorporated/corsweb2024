@@ -37,6 +37,8 @@ export function createChatHarness(fields: Record<string, unknown> = {}, beforeRe
     GOOGLE_CLOUD_PROJECT: 'test-project',
     VERTEX_GATEWAY_URL: GATEWAY,
     VERTEX_GATEWAY_SECRET: 'test-signing-key',
+    // 栓が off のときの本文は、同じモデルで機能の前と同じ（golden）。golden は戻し先のモデルで固定する。
+    VERTEX_MODEL: 'gemini-3.5-flash',
   });
   const requestBodies: string[] = [];
   const commitmentWrites: number[] = [];

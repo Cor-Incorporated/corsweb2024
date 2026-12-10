@@ -46,9 +46,9 @@ export type ChatValidation =
   | { ok: false; error: string; status: number };
 
 // クライアント由来の messages を検証・正規化する。
-// - 配列であること / 1件以上 / 上限件数 / role が user|assistant / content が文字列
+// - 配列であること / 1件以上 / 上限件数 / role が user|assistant / content が文字列 / （requireUserLast のとき）最後が user
 // - 各メッセージは制御文字除去＋長さ制限（プロンプト注入の素材を最小化）
-export function normalizeMessages(input: unknown): ChatValidation {
+export function normalizeMessages(input: unknown, options: { requireUserLast?: boolean } = {}): ChatValidation {
   if (!Array.isArray(input) || input.length === 0) {
     return { ok: false, error: 'messages は1件以上の配列が必要です', status: 400 };
   }
@@ -73,6 +73,12 @@ export function normalizeMessages(input: unknown): ChatValidation {
       return { ok: false, error: '空のメッセージは送れません', status: 400 };
     }
     messages.push({ role: role as ChatRole, content: clean });
+  }
+  // Gemini 4 Hydrogen は、履歴が model の発話で終わる（model の続きを書かせる）要求を受け付けない。
+  // Hydrogen を使う設定のときだけ、Vertex へ送る前にここで止める（requiresUserLastTurn）。
+  // Cloudia の画面は最後に訪問者の発話を送る（cloudia の App.tsx の handleSendMessage: nextMessages = [...messages, newUserMessage]）。
+  if (options.requireUserLast && messages[messages.length - 1].role !== 'user') {
+    return { ok: false, error: '最後のメッセージは訪問者の発話である必要があります', status: 400 };
   }
   return { ok: true, messages };
 }
