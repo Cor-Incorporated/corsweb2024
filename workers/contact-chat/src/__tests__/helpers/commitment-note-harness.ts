@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { SQLInputValue } from 'node:sqlite';
 import { expect, it, vi } from 'vitest';
+import { COMMITMENT_STATE_KEYS } from '../../commitment-state';
 import worker from '../../index';
 import { resetRateLimits } from '../../security';
 import { decryptText } from '../../storage';
@@ -44,7 +45,7 @@ export function createChatHarness(fields: Record<string, unknown> = {}, beforeRe
   const prepare = binding.prepare.bind(binding);
   binding.prepare = (sql) => {
     const original = prepare(sql);
-    if (!/^\s*UPDATE\s+contact_sessions\b/i.test(sql) || !sql.includes('_cq')) return original;
+    if (!/^\s*UPDATE\s+contact_sessions\b/i.test(sql) || !sql.includes(COMMITMENT_STATE_KEYS.askedAt)) return original;
     const bind = original.bind.bind(original);
     original.bind = (...values) => {
       const bound = bind(...values);

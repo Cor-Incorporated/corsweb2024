@@ -10,6 +10,7 @@ import type {
   NotificationType,
 } from './types';
 import { readEntryRoute, type EntryRoute } from './entry-route';
+import { COMMITMENT_STATE_KEYS } from './commitment-state';
 import { notificationFailureCode } from './log';
 import type { InquiryCaseCopySource } from './case-copy';
 import type { InquiryClassification } from './inquiry-classification';
@@ -247,7 +248,7 @@ export async function upsertContactSession(env: Env, state: SessionState): Promi
 export async function recordNonConsultationPurpose(db: D1Database, sessionId: string, purposeHash: string): Promise<void> {
   await db.prepare(`
     UPDATE contact_sessions
-    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._np', ?)
+    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.nonConsultationPurposeHash}', ?)
     WHERE session_id = ?
   `).bind(purposeHash, sessionId).run();
 }
@@ -255,10 +256,10 @@ export async function recordNonConsultationPurpose(db: D1Database, sessionId: st
 export async function reserveCommitmentNote(db: D1Database, sessionId: string, purposeHash: string): Promise<boolean> {
   const result = await db.prepare(`
     UPDATE contact_sessions
-    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._cq', ?1)
+    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.askedAt}', ?1)
     WHERE session_id = ?2
-      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._cq') IS NULL
-      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._np') IS NOT ?3
+      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.askedAt}') IS NULL
+      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.nonConsultationPurposeHash}') IS NOT ?3
   `).bind(nowSeconds(), sessionId, purposeHash).run();
   return result.meta.changes === 1;
 }

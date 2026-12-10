@@ -45,6 +45,7 @@ import { readEntryRoute } from './entry-route';
 import { entryContextFromTraffic } from './inquiry-context';
 import { buildSystemPrompt, getProvider, VertexResponseError } from './llm';
 import { buildCommitmentNote, commitmentQuestionsEnabled, shouldAddCommitmentNote, stripCommitmentNote } from './commitment-note';
+import { COMMITMENT_STATE_KEYS, type CommitmentState } from './commitment-state';
 import { restoreEscapedLineBreaks, restoreEscapedLineBreaksInValues } from './reply-text';
 import { getEmailProvider, sendInquiryEmail, sendReceiptEmail } from './email';
 import {
@@ -333,7 +334,7 @@ function chatModelUnavailable(): Response {
   return json({ error: 'AIが一時的に利用できません。時間をおいて再試行してください', fallback: true }, 503);
 }
 
-function readCommitmentState(json: string | null | undefined): { _cq?: unknown; _np?: unknown } {
+function readCommitmentState(json: string | null | undefined): CommitmentState {
   if (json) {
     try {
       const value = JSON.parse(json);
@@ -542,7 +543,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     modelClassification: parsedChat.modelClassification,
     contactKind,
     purpose,
-    purposeMatchesPreviousTopic: purposeHash !== undefined && commitmentState._np === purposeHash,
+    purposeMatchesPreviousTopic: purposeHash !== undefined && commitmentState[COMMITMENT_STATE_KEYS.nonConsultationPurposeHash] === purposeHash,
     modelReadyForContact: parsedChat.modelReadyForContact,
     readyForContact: result.readyForContact,
     messages,
@@ -550,7 +551,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     hasModelReply: parsedChat.hasModelReply,
     timingBudget: result.structuredLead?.timingBudget ?? '',
     usedStructuredGateway,
-    alreadyAsked: hadCommitmentNote || commitmentState._cq != null,
+    alreadyAsked: hadCommitmentNote || commitmentState[COMMITMENT_STATE_KEYS.askedAt] != null,
     enabled: commitmentQuestions,
   });
   result.stage = resultStage(result);

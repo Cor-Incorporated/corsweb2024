@@ -48,6 +48,30 @@ interface CommitmentNoteInput {
   enabled: boolean;
 }
 
+interface CommitmentNoteContext extends CommitmentNoteInput {
+  users: readonly ChatMessage[];
+}
+
+interface CommitmentNoteCondition {
+  name: string;
+  matches: (input: CommitmentNoteContext) => boolean;
+}
+
+export const COMMITMENT_NOTE_CONDITIONS = [
+  { name: 'intake', matches: ({ mode }) => mode === 'intake' },
+  { name: 'model-genuine', matches: ({ modelClassification }) => modelClassification === 'genuine' },
+  { name: 'new-consultation', matches: ({ contactKind }) => contactKind === 'new-consultation' },
+  { name: 'nonempty-purpose', matches: ({ purpose }) => purpose.trim() !== '' },
+  { name: 'different-purpose', matches: ({ purposeMatchesPreviousTopic }) => !purposeMatchesPreviousTopic },
+  { name: 'two-user-turns', matches: ({ users }) => users.length >= 2 },
+  { name: 'model-not-ready', matches: ({ modelReadyForContact }) => modelReadyForContact === false },
+  { name: 'server-not-ready', matches: ({ readyForContact }) => !readyForContact },
+  { name: 'not-already-asked', matches: ({ alreadyAsked }) => !alreadyAsked },
+  { name: 'readable-reply', matches: ({ hasModelReply }) => hasModelReply },
+  { name: 'enabled', matches: ({ enabled }) => enabled },
+  { name: 'structured-gateway', matches: ({ usedStructuredGateway }) => usedStructuredGateway },
+] as const satisfies readonly CommitmentNoteCondition[];
+
 export function commitmentQuestionsEnabled(env: { COMMITMENT_QUESTIONS_ENABLED?: string }): boolean {
   return env.COMMITMENT_QUESTIONS_ENABLED === 'true';
 }
@@ -133,59 +157,68 @@ interface CommitmentNoteDecision {
   timingBudgetItem?: TimingBudgetItem;
 }
 
-export function shouldAddCommitmentNote(input: CommitmentNoteInput): CommitmentNoteDecision {
-  const users = input.messages.filter(({ role }) => role === 'user');
-  if (
-    input.mode !== 'intake'
-    || input.modelClassification !== 'genuine'
-    || input.contactKind !== 'new-consultation'
-    || !input.purpose.trim()
-    || input.purposeMatchesPreviousTopic
-    || users.length < 2
-    || input.modelReadyForContact !== false
-    || input.readyForContact
-    || input.alreadyAsked
-    || !input.hasModelReply
-    || !input.enabled
-    || !input.usedStructuredGateway
-  ) {
-    return { add: false, dropItems: [] };
-  }
-
-  const optedOut = users.some(({ content }) => sentences(content).some((sentence) => (
+function hasOptedOut(users: readonly ChatMessage[]): boolean {
+  return users.some(({ content }) => sentences(content).some((sentence) => (
     (DECLINE_SUBJECT.test(sentence) && DECLINE.test(sentence))
     || (FORM.test(sentence) && FORM_REQUEST.test(sentence) && !FORM_DEVELOPMENT.test(sentence))
   )));
-  if (optedOut) return { add: false, dropItems: [] };
+}
 
-  const answeredQuestions = input.messages.flatMap(({ role, content }, index) => (
-    role === 'assistant' && input.messages[index + 1]?.role === 'user'
+function findAnsweredQuestions(messages: readonly ChatMessage[]): string[] {
+  return messages.flatMap(({ role, content }, index) => (
+    role === 'assistant' && messages[index + 1]?.role === 'user'
       ? sentences(content).filter((sentence) => QUESTION.test(sentence))
       : []
   ));
-  const currentQuestions = sentences(input.reply).filter((sentence) => QUESTION.test(sentence));
-  const extractedTiming = TIMING_VALUE.test(input.timingBudget);
-  const extractedBudget = BUDGET_VALUE.test(input.timingBudget);
+}
+
+function selectTimingBudgetItem(
+  timingBudget: string,
+  answeredQuestions: readonly string[],
+  currentQuestions: readonly string[],
+): TimingBudgetItem | 'drop' | undefined {
+  const extractedTiming = TIMING_VALUE.test(timingBudget);
+  const extractedBudget = BUDGET_VALUE.test(timingBudget);
   const timingAnswered = extractedTiming || answeredQuestions.some((sentence) => TIMING_QUESTION.test(sentence));
   const budgetAnswered = extractedBudget || answeredQuestions.some((sentence) => BUDGET_QUESTION.test(sentence));
-  const dropItems: CommitmentItem[] = [];
-  let timingBudgetItem: TimingBudgetItem | undefined;
 
   // Keep the whole item out when the existing intake value cannot be split safely.
   if (
     (timingAnswered && budgetAnswered)
-    || (input.timingBudget.trim() && !extractedTiming && !extractedBudget)
+    || (timingBudget.trim() && !extractedTiming && !extractedBudget)
     || currentQuestions.some((sentence) => TIMING_QUESTION.test(sentence) || BUDGET_QUESTION.test(sentence))
   ) {
-    dropItems.push(0);
-  } else if (timingAnswered) {
-    timingBudgetItem = 'budget';
-  } else if (budgetAnswered) {
-    timingBudgetItem = 'timing';
+    return 'drop';
   }
+  if (timingAnswered) return 'budget';
+  if (budgetAnswered) return 'timing';
+  return undefined;
+}
 
-  const discussed = [input.reply, ...users.map(({ content }) => content), ...answeredQuestions].join('\n');
+function selectCommitmentItems({ messages, reply, timingBudget, users }: CommitmentNoteContext): CommitmentNoteDecision {
+  const answeredQuestions = findAnsweredQuestions(messages);
+  const currentQuestions = sentences(reply).filter((sentence) => QUESTION.test(sentence));
+  const timingBudgetItem = selectTimingBudgetItem(timingBudget, answeredQuestions, currentQuestions);
+  const dropItems: CommitmentItem[] = [];
+  if (timingBudgetItem === 'drop') dropItems.push(0);
+
+  const discussed = [reply, ...users.map(({ content }) => content), ...answeredQuestions].join('\n');
   if (DECISION_MAKER.test(discussed)) dropItems.push(1);
   if (INTERNAL_OWNER.test(discussed)) dropItems.push(2);
-  return { add: dropItems.length < COMMITMENT_NOTE_TEXTS.ja.items.length, dropItems, timingBudgetItem };
+  return {
+    add: dropItems.length < COMMITMENT_NOTE_TEXTS.ja.items.length,
+    dropItems,
+    timingBudgetItem: timingBudgetItem === 'drop' ? undefined : timingBudgetItem,
+  };
+}
+
+export function shouldAddCommitmentNote(
+  input: CommitmentNoteInput,
+  conditions: readonly CommitmentNoteCondition[] = COMMITMENT_NOTE_CONDITIONS,
+): CommitmentNoteDecision {
+  const context = { ...input, users: input.messages.filter(({ role }) => role === 'user') };
+  if (!conditions.every(({ matches }) => matches(context)) || hasOptedOut(context.users)) {
+    return { add: false, dropItems: [] };
+  }
+  return selectCommitmentItems(context);
 }
