@@ -281,6 +281,14 @@ export function getProvider(
   }
 }
 
+// 履歴が model の発話で終わる要求（model の続きを書かせる形）は、Gemini 4 Hydrogen が受け付けない。
+// 戻し先の gemini-3.5-flash と anthropic は従来どおり受け付けるので、Hydrogen を使う設定のときだけ true にする
+// （VERTEX_MODEL を戻せば、入口の検査も従来に戻る）。設定が不正なら、getProvider が 503 にする。
+export function requiresUserLastTurn(env: Env): boolean {
+  if ((env.LLM_PROVIDER || 'vertex-gemini').toLowerCase() !== 'vertex-gemini') return false;
+  return (env.VERTEX_MODEL?.trim() || DEFAULT_VERTEX_MODEL) === DEFAULT_VERTEX_MODEL;
+}
+
 const INTENT_LABELS: Record<ContactIntent, string> = {
   'confidential-ai-assessment': 'Confidential-data AI assessment consultation',
   'local-llm-poc': 'Self-running foundation build (pilot production rollout) consultation',

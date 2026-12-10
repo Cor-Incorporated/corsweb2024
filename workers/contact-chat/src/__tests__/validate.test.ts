@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { requiresUserLastTurn } from '../llm';
+import type { Env } from '../types';
 import {
   isValidEmail,
   MAX_MESSAGE_LEN,
@@ -51,12 +53,26 @@ describe('normalizeMessages — /chat メッセージ検証', () => {
     if (r.ok) expect(r.messages).toHaveLength(2);
   });
 
-  it('最後が assistant の履歴は 400 で止める（Hydrogen は model の発話で終わる履歴を受け付けない）', () => {
-    const r = normalizeMessages([
-      { role: 'user', content: 'こんにちは' },
-      { role: 'assistant', content: 'どんなご相談ですか？' },
-    ]);
-    expect(r).toMatchObject({ ok: false, status: 400 });
+  const endsWithAssistant = [
+    { role: 'user', content: 'こんにちは' },
+    { role: 'assistant', content: 'どんなご相談ですか？' },
+  ];
+
+  it('最後が assistant の履歴は、既定では従来どおり受け付ける', () => {
+    expect(normalizeMessages(endsWithAssistant)).toMatchObject({ ok: true });
+  });
+
+  it('requireUserLast のとき、最後が assistant の履歴は 400 で止める（Hydrogen は model の発話で終わる履歴を受け付けない）', () => {
+    expect(normalizeMessages(endsWithAssistant, { requireUserLast: true })).toMatchObject({ ok: false, status: 400 });
+  });
+
+  it.each([
+    ['既定（Hydrogen）', {}, true],
+    ['明示した gemini-4-hydrogen', { VERTEX_MODEL: ' gemini-4-hydrogen ' }, true],
+    ['戻し先の gemini-3.5-flash', { VERTEX_MODEL: 'gemini-3.5-flash' }, false],
+    ['anthropic', { LLM_PROVIDER: 'anthropic' }, false],
+  ])('requiresUserLastTurn: %s', (_label, vars, expected) => {
+    expect(requiresUserLastTurn(vars as Env)).toBe(expected);
   });
 
   it.each([

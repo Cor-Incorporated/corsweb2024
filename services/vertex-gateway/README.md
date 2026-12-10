@@ -10,7 +10,7 @@ Cloud Runは `service.yaml` の専用サービスアカウントで実行し、S
 
 ## Deploy
 
-Gateway は、`gcloud run deploy --source` で配ります（今の本番の配り方です）。image は Cloud Run が `cloud-run-source-deploy` の repository に作ります。`service.yaml` は今の本番の設定を書き写した記録で、この file では配りません（`gcloud run services replace` は流しません。image の置き場が `service.yaml` の書き方と違うため、設定が変わるか、image が見つからずに失敗します）。
+Gateway は、`gcloud run deploy --source` で配ります（今の本番の配り方です）。image は Cloud Run が `cloud-run-source-deploy` の repository に作ります。`service.yaml` は今の本番の設定の記録で、image の版（タグ・ダイジェスト）を持たないため、`gcloud run services replace` では配りません（流すと、どの image を使うかが決まらず、失敗するか、設定が意図せず変わります）。
 
 ### 稼働中の Gateway を更新する（モデルの許可を増やすときなど）
 
@@ -61,30 +61,40 @@ GatewayとWorkerの `VERTEX_GATEWAY_SECRET` はSecret Manager
 
 ## モデルの切替と戻し方
 
-Gateway は、許可リストにあるモデル（gemini-3.5-flash、gemini-4-hydrogen）だけを、署名付きで受け付けます。許可以外のモデルは、署名が正しくても HTTP 400 で止め、Vertex への通信を行いません。
+Gateway は、許可リストにあるモデル（gemini-4-hydrogen、gemini-3.5-flash）だけを、署名付きで受け付けます。許可以外のモデルは、署名が正しくても HTTP 400 で止め、Vertex への通信を行いません。
 
-Worker の既定値、本番設定、プレビュー設定は、すべて `gemini-4-hydrogen` です（`workers/contact-chat/src/llm.ts` の `DEFAULT_VERTEX_MODEL` と `wrangler.toml` の `VERTEX_MODEL`）。戻し先の `gemini-3.5-flash` は、`VERTEX_MODEL` で明示したときだけ使います。
+Worker の既定値、本番設定、プレビュー設定は、すべて `gemini-4-hydrogen` です（`workers/contact-chat/src/llm.ts` の `DEFAULT_VERTEX_MODEL` と `wrangler.toml` の `VERTEX_MODEL`）。戻し先の `gemini-3.5-flash` は、`VERTEX_MODEL` で明示したときだけ使います。`wrangler.toml` の `VERTEX_MODEL` は、この 2 つのどちらでも、設定の試験が通ります。
 
 **配る順は、Gateway が先、Worker が後です。** `gemini-4-hydrogen` を許可する前の Gateway（許可リストが `gemini-3.5-flash` だけの版）に、Hydrogen を既定にした Worker を向けると、署名が正しくても Gateway が HTTP 400（`invalid model configuration`）を返し、Worker は `llm_gateway_http_failed` で全部の会話を 503 にします。
 
 1. 合成の検証をします。署名付きローカルリクエストで、両モデルの Vertex 行き URL と、未許可モデルの外向通信ゼロを試験で確かめます。
-2. 実接続の承認を取ります。実モデルでの試験は、別の承認が必要です。
-3. 互換Gatewayを先に配備します。このGatewayは、旧モデルと新モデルの両方を受け付けます。配備後に、署名付きの要求を `gemini-4-hydrogen` で 1 本流し、HTTP 200 になることを確かめます。
-4. Worker を配備します（既定が `gemini-4-hydrogen`）。
-5. 問題があったときは、Worker の `VERTEX_MODEL` を `gemini-3.5-flash` に書き換えて、Worker だけを配り直します。Gateway は、両方を受け付けるままにします。
+2. Gateway を配ります（上の Deploy）。
+3. **Worker を配る前に、繋ぐ先の Gateway が Hydrogen を受けることを確かめます。** 署名付きの 1 本を流して、`ok: true`（HTTP 200）を確かめます。200 でなければ、Worker を配りません。
+
+   ```bash
+   VERTEX_GATEWAY_URL="$(gcloud run services describe cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 --format='value(status.url)')/generateContent" \
+   VERTEX_GATEWAY_SECRET="$(gcloud secrets versions access latest --secret cloudia-gateway-hmac --project cor-jp-web)" \
+   node services/vertex-gateway/scripts/probe-model.mjs gemini-4-hydrogen
+   ```
+
+   preview の Worker が繋ぐ Gateway の URL が本番と違うときは、`VERTEX_GATEWAY_URL` をその URL にして、同じ 1 本を流します。1 本につき Vertex を 1 回（出力 16 token まで）呼びます。
+4. Worker を配ります。
 
 gemini-4-hydrogen は temperature・topP・topK の指定値を無視します（固定値）。Worker は temperature を送らず、`generationConfig.thinkingConfig.thinkingLevel` に LOW を送ります。`thinkingBudget`・`thinkingLevel: MINIMAL`・`frequencyPenalty`・`presencePenalty`・1 より大きい `candidateCount` は HTTP 400 になります（Google の移行の案内）。思考の分も `maxOutputTokens` に数えます。
 
-履歴が model の発話で終わる要求も受け付けられないため、Worker は `POST /api/contact/chat` の入口で、最後が訪問者の発話でない会話を HTTP 400 で止めます（`src/validate.ts`）。
+履歴が model の発話で終わる要求は、Hydrogen が受け付けません。Hydrogen を使う設定のときだけ、Worker は `POST /api/contact/chat` の入口で、最後が訪問者の発話でない会話を HTTP 400 で止めます（`src/validate.ts`・`src/llm.ts` の `requiresUserLastTurn`）。`VERTEX_MODEL` を `gemini-3.5-flash` に戻すと、この検査も従来に戻ります。
 
 ## Rollback
 
-- Worker だけを戻す（モデルの切替の取り消し）: `workers/contact-chat/wrangler.toml` の `VERTEX_MODEL` を `gemini-3.5-flash` に書き換えて、Worker だけを配り直す。Gateway は、両方を許可したままにする
-- Gateway を戻す: 前の revision へ traffic を向ける。revision の名前は `gcloud run revisions list` で読む。
+**順番の決まり: Worker を先に戻し、Gateway は後です。** Worker が Hydrogen を送っている間に、Hydrogen を許可しない revision へ Gateway の traffic を戻すと、全部の会話が 503 になります。
 
-```bash
-gcloud run services update-traffic cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 \
-  --to-revisions <戻す revision の名前>=100
-```
+1. **Worker を先に戻す**: `workers/contact-chat/wrangler.toml` の `VERTEX_MODEL` を `gemini-3.5-flash` に書き換えて、Worker だけを配り直す。Gateway は、両方を許可したままにする。配った後に、会話が通ることを確かめる。
+2. **Gateway を戻す必要があるときだけ**、手順 1 が済んだ後で、前の revision へ traffic を向ける。revision の名前は `gcloud run revisions list` で読む。
 
-- Gateway ごと使えないとき: Workerを先に `LLM_PROVIDER = "anthropic"` へ戻し、`ANTHROPIC_API_KEY` を設定して `npx wrangler deploy` する。Gatewayは後から停止する。
+   ```bash
+   gcloud run services update-traffic cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 \
+     --to-revisions <戻す revision の名前>=100
+   ```
+
+   Hydrogen を許可する前に作られた revision（許可リストが `gemini-3.5-flash` だけの版）へ戻すと、Hydrogen は受け付けられません。Worker が `gemini-3.5-flash` に戻っていれば、戻し先が Hydrogen を許可しなくても会話は通ります。**Worker を Hydrogen のままにして Gateway を戻すとき**は、戻す前に、戻し先の revision にタグを付けて、そのタグ付きの URL へ上の probe を流し、`ok: true` を確かめます（`gcloud run services update-traffic cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 --set-tags check=<戻す revision の名前>` の出力に、タグ付きの URL が出ます。`VERTEX_GATEWAY_URL` をその URL（末尾に `/generateContent`）にします。確かめ終わったら `--remove-tags check` で外します）。
+3. Gateway ごと使えないとき: Workerを先に `LLM_PROVIDER = "anthropic"` へ戻し、`ANTHROPIC_API_KEY` を設定して `npx wrangler deploy` する。Gatewayは後から停止する。

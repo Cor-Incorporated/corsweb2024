@@ -7,6 +7,11 @@
  *
  * Gateway の許可リストに無いモデルを Worker が送ると、署名が正しくても Gateway が HTTP 400 を返し、
  * AI 受付の会話が全部 503 になる。片方だけ直すと配った後に落ちるので、3 か所の一致をここで結ぶ。
+ *
+ * - 許可リストは、Worker の既定と戻し先の「ちょうど 2 つ」（1 つ欠けても、3 つ目が増えても落ちる）
+ * - wrangler.toml の VERTEX_MODEL は、その 2 つのどちらでもよい。README の戻し方（wrangler.toml だけを戻す）を
+ *   したあとでも、この試験が通るようにするため
+ * 注（コメント）の中のモデル名は数えない。読むのは実際のコードと設定の値だけ。
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -15,9 +20,19 @@ import { describe, expect, it } from 'vitest';
 const ROOT = process.cwd();
 const read = (relative: string) => readFileSync(path.join(ROOT, relative), 'utf8');
 
-const llm = read('workers/contact-chat/src/llm.ts');
-const wrangler = read('workers/contact-chat/wrangler.toml');
-const gateway = read('services/vertex-gateway/src/server.js');
+/** JS・TS の注（// と block comment）を除く。文字列の中の // は URL なので、行頭または空白の後ろの // だけを注とみなす */
+function stripJsComments(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
+}
+
+/** TOML の注（行頭の # と、値の後ろの #）を除く */
+function stripTomlComments(source: string): string {
+  return source.split('\n').map((line) => line.replace(/^\s*#.*$/, '').replace(/\s+#[^"']*$/, '')).join('\n');
+}
+
+const llm = stripJsComments(read('workers/contact-chat/src/llm.ts'));
+const wrangler = stripTomlComments(read('workers/contact-chat/wrangler.toml'));
+const gateway = stripJsComments(read('services/vertex-gateway/src/server.js'));
 
 function constant(source: string, name: string): string {
   const match = source.match(new RegExp(`${name}\\s*=\\s*'([^']+)'`));
@@ -26,12 +41,12 @@ function constant(source: string, name: string): string {
 }
 
 function gatewayAllowList(): string[] {
-  const match = gateway.match(/ALLOWED_MODELS\s*=\s*new Set\(\[([^\]]+)\]\)/);
+  const match = gateway.match(/ALLOWED_MODELS\s*=\s*new Set\(\[([^\]]*)\]\)/);
   if (!match) throw new Error('ALLOWED_MODELS が見つかりません');
   return [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 }
 
-/** wrangler.toml の VERTEX_MODEL を、環境ごとに（最上位は top）数える */
+/** wrangler.toml の VERTEX_MODEL を、環境ごとに（最上位の [vars] は top）数える */
 function wranglerModels(): Record<string, string> {
   const models: Record<string, string> = {};
   let section = 'top';
@@ -48,17 +63,17 @@ describe('Vertex のモデル名の 3 か所の一致', () => {
   const defaultModel = constant(llm, 'DEFAULT_VERTEX_MODEL');
   const rollbackModel = constant(llm, 'ROLLBACK_VERTEX_MODEL');
 
-  it('Worker の既定と戻し先は、どちらも Gateway の許可リストにある', () => {
+  it('Gateway の許可リストは、Worker の既定と戻し先のちょうど 2 つ', () => {
     const allowed = gatewayAllowList();
-    expect(allowed, `Gateway の許可リスト ${JSON.stringify(allowed)}、Worker の既定 ${defaultModel}・戻し先 ${rollbackModel}`)
-      .toEqual(expect.arrayContaining([defaultModel, rollbackModel]));
+    expect([...allowed].sort(), `Gateway の許可リスト ${JSON.stringify(allowed)}、Worker の既定 ${defaultModel}・戻し先 ${rollbackModel}`)
+      .toEqual([defaultModel, rollbackModel].sort());
   });
 
-  it('wrangler.toml の VERTEX_MODEL は、本番も preview も Worker の既定と同じ', () => {
+  it('wrangler.toml の VERTEX_MODEL は、本番も preview も、Worker の既定か戻し先のどちらか', () => {
     const models = wranglerModels();
     expect(Object.keys(models).sort()).toEqual(['env.preview.vars', 'top']);
     for (const [section, model] of Object.entries(models)) {
-      expect(model, `${section} の VERTEX_MODEL（Worker の既定は ${defaultModel}）`).toBe(defaultModel);
+      expect([defaultModel, rollbackModel], `${section} の VERTEX_MODEL は ${model}`).toContain(model);
     }
   });
 });

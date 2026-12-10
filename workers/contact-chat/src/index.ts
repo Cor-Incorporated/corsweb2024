@@ -44,7 +44,7 @@ import { industryStartReply, readTrafficSource, type TrafficReading } from './in
 import { classifyFromModel, unclassified } from './inquiry-classification';
 import { readEntryRoute } from './entry-route';
 import { entryContextFromTraffic } from './inquiry-context';
-import { buildSystemPrompt, getProvider, VertexResponseError } from './llm';
+import { buildSystemPrompt, getProvider, requiresUserLastTurn, VertexResponseError } from './llm';
 import { buildCommitmentNote, commitmentQuestionsEnabled, shouldAddCommitmentNote, stripCommitmentNote } from './commitment-note';
 import { COMMITMENT_STATE_KEYS, type CommitmentState } from './commitment-state';
 import { restoreEscapedLineBreaks, restoreEscapedLineBreaksInValues } from './reply-text';
@@ -441,7 +441,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     return json(result);
   }
 
-  const norm = normalizeMessages(body.messages);
+  const norm = normalizeMessages(body.messages, { requireUserLast: requiresUserLastTurn(env) });
   if (!norm.ok) return json({ error: norm.error }, norm.status);
   const { messages, removed: hadCommitmentNote } = stripCommitmentNote(norm.messages, true);
   const commitmentQuestions = commitmentQuestionsEnabled(env);
