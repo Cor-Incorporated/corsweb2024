@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 // service.yaml（今の本番の設定の記録）と README の配備コマンドは、同じ事実の 2 か所の書き方。
 // 片方だけ直すと、新規に構築した Gateway が本番と違う設定になる。両方の値を挙げて落ちるようにする。
-// README は見出しごとの code block の「コマンド」だけを読む（注・コメントの中の文字は数えない）。
+// README は見出しごとの code block の「コマンド」だけを読む（行頭・行末の注の中の文字は数えない）。
 const yaml = await readFile(new URL('../service.yaml', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 
@@ -21,7 +21,8 @@ function bashBlockUnder(heading) {
 
 // 継続行（末尾の \）をつなぎ、# で始まる行（注）を除いた、論理的な 1 行ずつのコマンド。
 function commandsOf(block) {
-  const lines = block.split('\n').filter((line) => !line.trim().startsWith('#'));
+  // 行頭の注と、行末の注（空白の後ろの # から行末まで）を除く。コマンドの引数に # は無い。
+  const lines = block.split('\n').filter((line) => !line.trim().startsWith('#')).map((line) => line.replace(/\s+#.*$/, ''));
   return lines.join('\n').replace(/\\\n\s*/g, ' ').split('\n').map((line) => line.trim()).filter(Boolean);
 }
 

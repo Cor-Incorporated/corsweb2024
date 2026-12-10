@@ -37,6 +37,8 @@ gcloud run services describe cloudia-vertex-gateway --project cor-jp-web --regio
 
 ### 新規に構築する（project が空のとき）
 
+前提: service account `cloudia-vertex-gateway@cor-jp-web.iam.gserviceaccount.com`（`roles/aiplatform.user`）と、Secret Manager の `cloudia-gateway-hmac`（HMAC の値）が、先に作ってあること。この手順は、この 2 つを作りません。
+
 ```bash
 gcloud config set project cor-jp-web
 gcloud secrets add-iam-policy-binding cloudia-gateway-hmac \
@@ -96,5 +98,11 @@ gemini-4-hydrogen は temperature・topP・topK の指定値を無視します�
      --to-revisions <戻す revision の名前>=100
    ```
 
-   Hydrogen を許可する前に作られた revision（許可リストが `gemini-3.5-flash` だけの版）へ戻すと、Hydrogen は受け付けられません。Worker が `gemini-3.5-flash` に戻っていれば、戻し先が Hydrogen を許可しなくても会話は通ります。**Worker を Hydrogen のままにして Gateway を戻すとき**は、戻す前に、戻し先の revision にタグを付けて、そのタグ付きの URL へ上の probe を流し、`ok: true` を確かめます（`gcloud run services update-traffic cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 --set-tags check=<戻す revision の名前>` の出力に、タグ付きの URL が出ます。`VERTEX_GATEWAY_URL` をその URL（末尾に `/generateContent`）にします。確かめ終わったら `--remove-tags check` で外します）。
-3. Gateway ごと使えないとき: Workerを先に `LLM_PROVIDER = "anthropic"` へ戻し、`ANTHROPIC_API_KEY` を設定して `npx wrangler deploy` する。Gatewayは後から停止する。
+   Hydrogen を許可する前に作られた revision（許可リストが `gemini-3.5-flash` だけの版）へ戻すと、Hydrogen は受け付けられません。Worker が `gemini-3.5-flash` に戻っていれば、戻し先が Hydrogen を許可しなくても会話は通ります。**Worker を Hydrogen のままにして Gateway を戻すとき**は、戻す前に、戻し先の revision にタグを付けて、そのタグ付きの URL へ上の probe を流し、`ok: true` を確かめます（`gcloud run services update-traffic cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 --update-tags check=<戻す revision の名前>` の出力に、タグ付きの URL が出ます。`VERTEX_GATEWAY_URL` をその URL（末尾に `/generateContent`）にします。確かめ終わったら `--remove-tags check` で外します。`--set-tags` は、既にあるタグを全部置き換えるので使いません。タグを使っている場合は、タグの名前を `check` と別にします）。
+3. **Gateway を前の revision へ戻した後は、traffic がその revision に固定されます。** 次に `gcloud run deploy --source` で新しい revision を作っても、流れは固定された古い revision に残ります。新しい revision に流すときは、次の 1 行で、固定を外して最新に向けます。
+
+   ```bash
+   gcloud run services update-traffic cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 --to-latest
+   ```
+
+4. Gateway ごと使えないとき: Workerを先に `LLM_PROVIDER = "anthropic"` へ戻し、`ANTHROPIC_API_KEY` を設定して `npx wrangler deploy` する。Gatewayは後から停止する。

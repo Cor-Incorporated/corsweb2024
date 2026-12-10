@@ -22,7 +22,8 @@ const read = (relative: string) => readFileSync(path.join(ROOT, relative), 'utf8
 
 /** JS・TS の注（// と block comment）を除く。文字列の中の // は URL なので、行頭または空白の後ろの // だけを注とみなす */
 function stripJsComments(source: string): string {
-  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
+  // 文字列の中の // は URL の区切りなので、行頭・空白・区切り記号（, ; ( [ {）の直後の // だけを注とみなす
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s,;([{])\/\/.*$/gm, '$1');
 }
 
 /** TOML の注（行頭の # と、値の後ろの #）を除く */
@@ -35,15 +36,16 @@ const wrangler = stripTomlComments(read('workers/contact-chat/wrangler.toml'));
 const gateway = stripJsComments(read('services/vertex-gateway/src/server.js'));
 
 function constant(source: string, name: string): string {
-  const match = source.match(new RegExp(`${name}\\s*=\\s*'([^']+)'`));
+  const match = source.match(new RegExp(`${name}\\s*=\\s*(?:'([^']+)'|"([^"]+)")`));
   if (!match) throw new Error(`${name} が見つかりません`);
-  return match[1];
+  return match[1] ?? match[2];
 }
 
 function gatewayAllowList(): string[] {
   const match = gateway.match(/ALLOWED_MODELS\s*=\s*new Set\(\[([^\]]*)\]\)/);
   if (!match) throw new Error('ALLOWED_MODELS が見つかりません');
-  return [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  // 単引用符でも二重引用符でも、実の Set の要素を数える
+  return [...match[1].matchAll(/'([^']+)'|"([^"]+)"/g)].map((m) => m[1] ?? m[2]);
 }
 
 /** wrangler.toml の VERTEX_MODEL を、環境ごとに（最上位の [vars] は top）数える */
@@ -67,6 +69,13 @@ describe('Vertex のモデル名の 3 か所の一致', () => {
     const allowed = gatewayAllowList();
     expect([...allowed].sort(), `Gateway の許可リスト ${JSON.stringify(allowed)}、Worker の既定 ${defaultModel}・戻し先 ${rollbackModel}`)
       .toEqual([defaultModel, rollbackModel].sort());
+  });
+
+  it('probe の出力の上限は、Worker の MAX_OUTPUT_TOKENS と同じ', () => {
+    const probe = stripJsComments(read('services/vertex-gateway/scripts/probe-model.mjs'));
+    const fromProbe = probe.match(/PROBE_MAX_OUTPUT_TOKENS\s*=\s*(\d+)/)?.[1];
+    const fromWorker = llm.match(/MAX_OUTPUT_TOKENS\s*=\s*(\d+)/)?.[1];
+    expect(fromProbe, `probe は ${fromProbe}、Worker の MAX_OUTPUT_TOKENS は ${fromWorker}`).toBe(fromWorker);
   });
 
   it('wrangler.toml の VERTEX_MODEL は、本番も preview も、Worker の既定か戻し先のどちらか', () => {
