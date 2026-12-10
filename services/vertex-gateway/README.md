@@ -10,18 +10,43 @@ Cloud Runは `service.yaml` の専用サービスアカウントで実行し、S
 
 ## Deploy
 
-以下は新規構築用です。稼働中のモデルを更新する場合は「モデルの切替と戻し方」に従い、Gateway と Worker の配備を分けます。
+Gateway は、`gcloud run deploy --source` で配ります（今の本番の配り方です）。image は Cloud Run が `cloud-run-source-deploy` の repository に作ります。`service.yaml` は今の本番の設定を書き写した記録で、この file では配りません（`gcloud run services replace` は流しません。image の置き場が `service.yaml` の書き方と違うため、設定が変わるか、image が見つからずに失敗します）。
+
+### 稼働中の Gateway を更新する（モデルの許可を増やすときなど）
+
+設定（service account・secret・memory・同時実行・timeout・`maxScale`）は、フラグを付けなければ今の revision から引き継がれます。image だけが替わります。
+
+```bash
+gcloud run deploy cloudia-vertex-gateway \
+  --project cor-jp-web --region asia-northeast1 \
+  --source services/vertex-gateway
+```
+
+配った後に、次の 3 つを確かめます。
+
+```bash
+gcloud run revisions list --service cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1
+gcloud run services describe cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 \
+  --format='yaml(spec.template.spec.serviceAccountName,spec.template.spec.containers[0].resources,spec.template.metadata.annotations,spec.template.spec.timeoutSeconds)'
+gcloud run services describe cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 --format='value(status.traffic)'
+```
+
+- 新しい revision に traffic の 100% が向いている
+- 上の `describe` が `service.yaml` と同じ値（service account・memory 512Mi・cpu 1・`maxScale` 1・timeout 30 秒・startup cpu boost）になっている
+- 署名付きの要求を、新しく許可したモデルで 1 本流して HTTP 200 になる
+
+### 新規に構築する（project が空のとき）
 
 ```bash
 gcloud config set project cor-jp-web
-gcloud builds submit services/vertex-gateway \
-  --tag asia-northeast1-docker.pkg.dev/cor-jp-web/cloudia/vertex-gateway:latest
 gcloud secrets add-iam-policy-binding cloudia-gateway-hmac \
   --member='serviceAccount:cloudia-vertex-gateway@cor-jp-web.iam.gserviceaccount.com' \
   --role='roles/secretmanager.secretAccessor'
-gcloud run services replace services/vertex-gateway/service.yaml --region asia-northeast1
-gcloud run services add-iam-policy-binding cloudia-vertex-gateway \
-  --region asia-northeast1 --member='allUsers' --role='roles/run.invoker'
+gcloud run deploy cloudia-vertex-gateway --region asia-northeast1 --source services/vertex-gateway \
+  --service-account cloudia-vertex-gateway@cor-jp-web.iam.gserviceaccount.com \
+  --set-secrets VERTEX_GATEWAY_SECRET=cloudia-gateway-hmac:latest \
+  --cpu 1 --memory 512Mi --cpu-boost --concurrency 40 --timeout 30 --max-instances 1 \
+  --allow-unauthenticated
 GATEWAY_URL="$(gcloud run services describe cloudia-vertex-gateway \
   --region asia-northeast1 --format='value(status.url)')/generateContent"
 cd workers/contact-chat
@@ -54,7 +79,12 @@ gemini-4-hydrogen は temperature・topP・topK の指定値を無視します�
 
 ## Rollback
 
-Workerを先に `LLM_PROVIDER = "anthropic"` へ戻し、`ANTHROPIC_API_KEY` を設定して
-`npx wrangler deploy` する。Gatewayは後から停止する。前リビジョンへ戻す場合は
-`gcloud run services update-traffic cloudia-vertex-gateway --region asia-northeast1 --to-revisions REVISION=100`
-を使う。
+- Worker だけを戻す（モデルの切替の取り消し）: `workers/contact-chat/wrangler.toml` の `VERTEX_MODEL` を `gemini-3.5-flash` に書き換えて、Worker だけを配り直す。Gateway は、両方を許可したままにする
+- Gateway を戻す: 前の revision へ traffic を向ける。revision の名前は `gcloud run revisions list` で読む。
+
+```bash
+gcloud run services update-traffic cloudia-vertex-gateway --project cor-jp-web --region asia-northeast1 \
+  --to-revisions <戻す revision の名前>=100
+```
+
+- Gateway ごと使えないとき: Workerを先に `LLM_PROVIDER = "anthropic"` へ戻し、`ANTHROPIC_API_KEY` を設定して `npx wrangler deploy` する。Gatewayは後から停止する。
