@@ -15,6 +15,7 @@ import type {
 } from './types';
 import { CONTACT_KINDS } from './types';
 import {
+  MAX_MESSAGE_LEN,
   normalizeInquiry,
   normalizeIntent,
   normalizeMessages,
@@ -38,7 +39,7 @@ import {
 import { MAX_BODY_BYTES, readJsonBody, type JsonBodyFailure } from './body';
 import { syncStoredDocumentRequest } from './case-sync';
 import { chatDailyModelCallLimit, jstDay, recordModelUsage, reserveDailyModelCall, type ModelUsage } from './daily-cap';
-import { logCommitmentNoteAdded, logContactFailure, notificationFailureCode } from './log';
+import { logCommitmentNoteAdded, logCommitmentStateFailed, logContactFailure, notificationFailureCode } from './log';
 import { industryStartReply, readTrafficSource, type TrafficReading } from './industry-context';
 import { classifyFromModel, unclassified } from './inquiry-classification';
 import { readEntryRoute } from './entry-route';
@@ -68,6 +69,7 @@ import {
   readTrustedSession,
   recordNonConsultationPurpose,
   reserveCommitmentNote,
+  textHmac,
   upsertContactSession,
   type InquiryRecordContext,
 } from './storage';
@@ -346,10 +348,12 @@ function readCommitmentState(json: string | null | undefined): CommitmentState {
   return {};
 }
 
-async function hashCommitmentPurpose(purpose: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(purpose));
-  return Array.from(new Uint8Array(digest, 0, 16), (byte) => byte.toString(16).padStart(2, '0')).join('');
+async function hashCommitmentPurpose(key: string, purpose: string): Promise<string> {
+  return (await textHmac(key, purpose)).slice(0, 32);
 }
+
+// JSON can escape a UTF-16 code unit as six ASCII bytes (e.g. \u0000).
+const MAX_NEXT_USER_MESSAGE_BYTES = MAX_MESSAGE_LEN * 6 + ',{"role":"user","content":""}'.length;
 
 // POST /api/contact/chat — 会話による問い合わせの絞り込み。PIIは扱わない。
 // Turnstile は付与しない（トークンは単回使用で、複数ターン会話では2ターン目以降に
@@ -534,8 +538,8 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
 
   const purpose = result.structuredLead?.purpose ?? '';
   const { contactKind } = parsedChat;
-  const purposeHash = commitmentQuestions && env.DB && contactKind && purpose
-    ? await hashCommitmentPurpose(purpose)
+  const purposeHash = commitmentQuestions && env.DB && env.PII_HMAC_KEY && contactKind && purpose
+    ? await hashCommitmentPurpose(env.PII_HMAC_KEY, purpose)
     : undefined;
   const commitmentState = commitmentQuestions ? readCommitmentState(existingSession?.structuredLeadJson) : {};
   const commitment = shouldAddCommitmentNote({
@@ -543,13 +547,12 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     modelClassification: parsedChat.modelClassification,
     contactKind,
     purpose,
+    // The SQL in storage.ts enforces this at reservation time. This check skips the attempt.
     purposeMatchesPreviousTopic: purposeHash !== undefined && commitmentState[COMMITMENT_STATE_KEYS.nonConsultationPurposeHash] === purposeHash,
     modelReadyForContact: parsedChat.modelReadyForContact,
     readyForContact: result.readyForContact,
     messages,
-    reply: result.reply,
     hasModelReply: parsedChat.hasModelReply,
-    timingBudget: result.structuredLead?.timingBudget ?? '',
     usedStructuredGateway,
     alreadyAsked: hadCommitmentNote || commitmentState[COMMITMENT_STATE_KEYS.askedAt] != null,
     enabled: commitmentQuestions,
@@ -582,20 +585,20 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
       if (contactKind === 'existing-matter' || contactKind === 'other') {
         await recordNonConsultationPurpose(env.DB, sessionId, purposeHash);
       } else if (commitment.add && Array.isArray(body.messages)) {
-        const note = buildCommitmentNote(locale, commitment.dropItems, commitment.timingBudgetItem);
-        const reply = result.reply + note;
+        const reply = result.reply + buildCommitmentNote(locale);
         const nextBody = JSON.stringify({
           ...body,
+          sessionId,
           messages: [...body.messages, { role: 'assistant', content: reply }],
         });
-        if (new TextEncoder().encode(nextBody).byteLength <= MAX_BODY_BYTES
+        if (new TextEncoder().encode(nextBody).byteLength + MAX_NEXT_USER_MESSAGE_BYTES <= MAX_BODY_BYTES
             && await reserveCommitmentNote(env.DB, sessionId, purposeHash)) {
           result.reply = reply;
           logCommitmentNoteAdded();
         }
       }
     } catch {
-      logContactFailure('session_storage_failed');
+      logCommitmentStateFailed();
     }
   }
   return json(result);

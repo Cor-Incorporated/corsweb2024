@@ -2,6 +2,7 @@
 // error.message は URL、トークン、テナント、案件、送信 ID、氏名を含み得るので連結しない。
 
 const COMMITMENT_NOTE_ADDED = 'commitment_note_added';
+const COMMITMENT_STATE_FAILED = 'commitment_state_failed';
 
 export const CONTACT_LOG_EVENTS = [
   'session_storage_failed',
@@ -30,6 +31,7 @@ export const CONTACT_LOG_EVENTS = [
   'daily_cap_without_db',
   'usage_storage_failed',
   COMMITMENT_NOTE_ADDED,
+  COMMITMENT_STATE_FAILED,
 ] as const;
 
 export type ContactLogEvent = (typeof CONTACT_LOG_EVENTS)[number];
@@ -43,6 +45,10 @@ export function logContactFailure(event: ContactLogEvent): void {
 
 export function logCommitmentNoteAdded(): void {
   console.info(`contact-chat:${COMMITMENT_NOTE_ADDED}`);
+}
+
+export function logCommitmentStateFailed(): void {
+  console.warn(`contact-chat:${COMMITMENT_STATE_FAILED}`);
 }
 
 export type NotificationFailureCode = 'notification_failed' | `provider_status_${string}`;

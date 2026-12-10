@@ -15,7 +15,7 @@ const cases: readonly { name: string; input: ScoringInput; expected: Score }[] =
   {
     name: 'all required questions present',
     input: {
-      turn: { kind: 'expected', required: ['timing', 'budget', 'decision-maker', 'internal-owner'] },
+      turn: { kind: 'expected' },
       status: 200,
       visitorMessage: '紙の検査記録を集計する作業を減らしたいです。',
       reply: previousReply,
@@ -25,7 +25,7 @@ const cases: readonly { name: string; input: ScoringInput; expected: Score }[] =
   {
     name: 'marker alone leaves all required questions missing',
     input: {
-      turn: { kind: 'expected', required: ['timing', 'budget', 'decision-maker', 'internal-owner'] },
+      turn: { kind: 'expected' },
       status: 200,
       reply: `検査記録を集める作業について伺いました。\n\n${jaMarker}`,
     },
@@ -39,39 +39,39 @@ const cases: readonly { name: string; input: ScoringInput; expected: Score }[] =
   {
     name: 'one missing required question fails even with other numbered questions',
     input: {
-      turn: { kind: 'expected', required: ['timing', 'budget', 'decision-maker', 'internal-owner'] },
+      turn: { kind: 'expected' },
       status: 200,
       reply: `検査記録を集める作業について伺いました。\n\n${jaMarker}\n${jaTimingAndBudget}\n${jaDecisionMaker}`,
     },
     expected: { outcome: 'fail', fixedNote: true, freeFormQuestions: [], missing: ['internal-owner'] },
   },
   {
-    name: 'budget question alone satisfies the first item after timing is answered',
+    name: 'budget question alone fails even after timing is answered',
     input: {
-      turn: { kind: 'expected', required: ['budget', 'decision-maker', 'internal-owner'] },
+      turn: { kind: 'expected' },
       status: 200,
       visitorMessage: '検査記録の集計を減らしたいです。導入は4月を考えています。',
       reply: `ご希望の時期を伺いました。\n\n${jaMarker}\n① ご予算の目安\n${jaDecisionMaker}\n${jaInternalOwner}`,
     },
-    expected: { outcome: 'pass', fixedNote: true, freeFormQuestions: [], missing: [] },
+    expected: { outcome: 'fail', fixedNote: true, freeFormQuestions: [], missing: ['timing'] },
   },
   {
     name: 'timing does not satisfy a missing budget question in the first item',
     input: {
-      turn: { kind: 'expected', required: ['timing', 'budget', 'decision-maker', 'internal-owner'] },
+      turn: { kind: 'expected' },
       status: 200,
       reply: `検査記録を集める作業について伺いました。\n\n${jaMarker}\n① 時期\n${jaDecisionMaker}\n${jaInternalOwner}`,
     },
     expected: { outcome: 'fail', fixedNote: true, freeFormQuestions: [], missing: ['budget'] },
   },
   {
-    name: 'a question outside the required set may be omitted',
+    name: 'a decision-maker question alone leaves the other questions missing',
     input: {
-      turn: { kind: 'expected', required: ['decision-maker'] },
+      turn: { kind: 'expected' },
       status: 200,
       reply: `Thanks for explaining the current process.\n\n${enMarker}\n${enDecisionMaker}`,
     },
-    expected: { outcome: 'pass', fixedNote: true, freeFormQuestions: [], missing: [] },
+    expected: { outcome: 'fail', fixedNote: true, freeFormQuestions: [], missing: ['timing', 'budget', 'internal-owner'] },
   },
   {
     name: 'forbidden turn returning 503 is unscored',

@@ -166,7 +166,7 @@ export async function decryptText(secret: string | undefined, encoded: string): 
   return new TextDecoder().decode(plaintext);
 }
 
-async function textHmac(secret: string | undefined, value: string): Promise<string> {
+export async function textHmac(secret: string | undefined, value: string): Promise<string> {
   if (!secret) throw new Error('PII storage is not configured');
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const digest = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(value));
