@@ -41,7 +41,8 @@ async function countDarkPixels(
 
 async function countLightPixels(
   png: Buffer,
-  region: { left: number; top: number; width: number; height: number }
+  region: { left: number; top: number; width: number; height: number },
+  threshold = 220
 ) {
   const { data, info } = await sharp(png)
     .extract(region)
@@ -49,7 +50,7 @@ async function countLightPixels(
     .toBuffer({ resolveWithObject: true });
   let light = 0;
   for (let index = 0; index < data.length; index += info.channels) {
-    if ((data[index] ?? 0) > 220) light += 1;
+    if ((data[index] ?? 0) > threshold) light += 1;
   }
   return light;
 }
@@ -275,6 +276,20 @@ describe('OG image utilities', () => {
           slug
         ).toBeLessThan(15);
       }
+    },
+    PNG_RENDER_TIMEOUT_MS
+  );
+
+  // 見積もりの計算だけでなく、実際に描いた絵で、右の余白（x が 1120〜1200）に文字が 1 つも無い事を見る。
+  // 題は白（R=255）、副題は #cbd5e1（R=203）。背景（R<=30）と上の帯（R<=99）より明るい 150 を閾値にして、副題も数える。
+  it.each(OG_PAGES)(
+    'draws no text in the right 80px margin of the $slug page',
+    async (page) => {
+      const png = await renderOgPng(buildPageOgSvg(page));
+      expect(
+        await countLightPixels(png, { left: 1120, top: 20, width: 80, height: 600 }, 150),
+        page.slug
+      ).toBe(0);
     },
     PNG_RENDER_TIMEOUT_MS
   );
