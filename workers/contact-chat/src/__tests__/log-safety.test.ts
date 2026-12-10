@@ -1,12 +1,14 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../index';
 import { CONTACT_LOG_EVENTS, logContactFailure, notificationFailureCode } from '../log';
 import { resetRateLimits } from '../security';
 import type { Env, NotificationMessage } from '../types';
+import { asD1, openDatabase } from './document-test-kit';
 
 afterEach(() => {
   resetRateLimits();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 const LEAK = 'https://tenant.example/acme/cases/CASE-9 submission 11111111-1111-1111-1111-111111111111 sk-live-secret 山田太郎 yamada@example.com';
@@ -37,10 +39,13 @@ function posted(path: string, body: unknown, ip: string): Request {
 }
 
 function captureLogs(): { lines: () => string } {
-  const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-  return {
-    lines: () => spy.mock.calls.map((call) => call.map((part) => String(part)).join(' ')).join('\n'),
-  };
+  const lines: string[] = [];
+  for (const level of ['debug', 'info', 'log', 'warn', 'error'] as const) {
+    vi.spyOn(console, level).mockImplementation((...parts: unknown[]) => {
+      lines.push(parts.map(String).join(' '));
+    });
+  }
+  return { lines: () => lines.join('\n') };
 }
 
 function expectFixedLog(logged: string): void {
@@ -243,5 +248,34 @@ describe('ログは固定コードだけ', () => {
     await worker.scheduled({} as ScheduledEvent, { ...ENV, DB: db } as unknown as Env);
     expectFixedLog(logs.lines());
     expect(logs.lines()).toBe('contact-chat:retention_cleanup_failed');
+  });
+});
+
+describe('応答の使用量の経路でも、log に数が出ない', () => {
+  it('使用量の保存が失敗しても、固定コードだけを出し、使用量の数も例外の文も出さない', async () => {
+    const db = openDatabase();
+    db.exec(`CREATE TRIGGER reject_usage BEFORE UPDATE OF prompt_tokens ON chat_daily_usage
+      BEGIN SELECT RAISE(ABORT, '53127 ${LEAK}'); END;`);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2030-01-01T14:59:59Z'));
+    try {
+      const logs = captureLogs();
+      const text = JSON.stringify({ reply: 'ご相談の内容を確認しました。', summary: '業務の相談', classification: 'genuine', readyForContact: false });
+      const body = JSON.stringify({
+        candidates: [{ finishReason: 'STOP', content: { parts: [{ text }] } }],
+        usageMetadata: { promptTokenCount: 53127, candidatesTokenCount: 8, thoughtsTokenCount: 2 },
+      });
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(body)));
+      const response = await worker.fetch(posted('/api/contact/chat', {
+        messages: [{ role: 'user', content: '相談です' }],
+      }, '198.51.100.44'), { ...ENV, DB: asD1(db) });
+      expect(response.status).toBe(200);
+      expect(logs.lines()).toBe('contact-chat:usage_storage_failed');
+      expectFixedLog(logs.lines());
+      expect(logs.lines()).not.toContain('53127');
+    } finally {
+      db.close();
+      vi.useRealTimers();
+    }
   });
 });

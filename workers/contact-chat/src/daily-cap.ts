@@ -43,3 +43,34 @@ export async function reserveDailyModelCall(
     .run();
   return Number(result.meta?.changes ?? 0) > 0 ? 'reserved' : 'limited';
 }
+
+export interface ModelUsage {
+  maxTokensHit: boolean;
+  promptTokens?: number;
+  candidatesTokens?: number;
+  thoughtsTokens?: number;
+}
+
+const RECORD_USAGE_SQL = `UPDATE chat_daily_usage SET
+  max_tokens_hits = max_tokens_hits + ?2,
+  prompt_tokens = COALESCE(prompt_tokens + ?3, prompt_tokens),
+  candidates_tokens = COALESCE(candidates_tokens + ?4, candidates_tokens),
+  thoughts_tokens = COALESCE(thoughts_tokens + ?5, thoughts_tokens),
+  max_candidates_tokens = MAX(max_candidates_tokens, COALESCE(?4, max_candidates_tokens)),
+  max_thoughts_tokens = MAX(max_thoughts_tokens, COALESCE(?5, max_thoughts_tokens)),
+  prompt_reported_calls = prompt_reported_calls + (?3 IS NOT NULL),
+  usage_reported_calls = usage_reported_calls + (?4 IS NOT NULL),
+  thoughts_reported_calls = thoughts_reported_calls + (?5 IS NOT NULL)
+  WHERE day = ?1`;
+
+// 欄が読めなければ NULL を渡し、その欄の合計と最大は変えない。読めた 0 は報告ありに数える。
+// prompt_reported_calls は入力、usage_reported_calls は候補、thoughts_reported_calls は思考の欄が読めた回数。
+export async function recordModelUsage(db: D1Database, day: string, usage: ModelUsage): Promise<void> {
+  await db.prepare(RECORD_USAGE_SQL).bind(
+    day,
+    usage.maxTokensHit ? 1 : 0,
+    usage.promptTokens ?? null,
+    usage.candidatesTokens ?? null,
+    usage.thoughtsTokens ?? null,
+  ).run();
+}

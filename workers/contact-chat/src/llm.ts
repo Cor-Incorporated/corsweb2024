@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import type { ModelUsage } from './daily-cap';
 import type { ContactLogEvent } from './log';
 import type { TrafficReading } from './industry-context';
 import { industryFollowUpPolicy, trafficPromptLine } from './industry-context';
@@ -129,14 +130,37 @@ const VERTEX_BLOCK_REASONS = new Set([
 
 interface VertexResponse {
   promptFeedback?: { blockReason?: string };
+  usageMetadata?: unknown;
   candidates?: Array<{
     finishReason?: string;
     content?: { parts?: Array<{ text?: string; thought?: boolean }> };
   }>;
 }
 
+function readTokenCount(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
+}
+
+function readModelUsage(metadata: unknown, maxTokensHit: boolean): ModelUsage | undefined {
+  const fields = metadata !== null && typeof metadata === 'object' ? metadata as Record<string, unknown> : {};
+  const promptTokens = readTokenCount(fields.promptTokenCount);
+  const candidatesTokens = readTokenCount(fields.candidatesTokenCount);
+  const thoughtsTokens = readTokenCount(fields.thoughtsTokenCount);
+  // 欄はどれも任意。読めた回数は、入力・候補・思考の欄ごとに別に数える（値が 0 の回も数える）。
+  if (!maxTokensHit && promptTokens === undefined && candidatesTokens === undefined && thoughtsTokens === undefined) {
+    return undefined;
+  }
+  return { maxTokensHit, promptTokens, candidatesTokens, thoughtsTokens };
+}
+
+type ReportModelUsage = (usage: ModelUsage) => void;
+
 class VertexGeminiProvider implements LlmProvider {
-  constructor(private readonly env: Env, private readonly model: VertexModel) {}
+  constructor(
+    private readonly env: Env,
+    private readonly model: VertexModel,
+    private readonly reportUsage?: ReportModelUsage,
+  ) {}
   async chat(system: string, messages: ChatMessage[]): Promise<string> {
     const gatewayUrl = this.env.VERTEX_GATEWAY_URL?.trim();
     const gatewaySecret = this.env.VERTEX_GATEWAY_SECRET?.trim();
@@ -179,6 +203,9 @@ class VertexGeminiProvider implements LlmProvider {
     }) as VertexResponse | null;
     const candidate = Array.isArray(data?.candidates) ? data.candidates[0] : undefined;
     const finishReason = candidate?.finishReason;
+    // 打切りの応答にも使用量が入ることがある。finishReason を調べる前に読む。
+    const usage = readModelUsage(data?.usageMetadata, finishReason === 'MAX_TOKENS');
+    if (usage) this.reportUsage?.(usage);
     if (finishReason === 'MAX_TOKENS') throw new VertexResponseError('llm_output_max_tokens');
     if (VERTEX_BLOCK_REASONS.has(finishReason ?? '') || VERTEX_BLOCK_REASONS.has(data?.promptFeedback?.blockReason ?? '')) {
       throw new VertexResponseError('llm_output_blocked');
@@ -198,7 +225,7 @@ class VertexGeminiProvider implements LlmProvider {
 
 // LLM_PROVIDER（既定 'vertex-gemini'）でプロバイダを選ぶ。
 // fail closed: 選択したプロバイダの認証情報が無ければ例外（呼び出し側で 503）。
-export function getProvider(env: Env): LlmProvider {
+export function getProvider(env: Env, reportUsage?: ReportModelUsage): LlmProvider {
   const provider = (env.LLM_PROVIDER || 'vertex-gemini').toLowerCase();
   switch (provider) {
     case 'vertex-gemini': {
@@ -211,7 +238,7 @@ export function getProvider(env: Env): LlmProvider {
       if (model !== DEFAULT_VERTEX_MODEL && model !== HYDROGEN_VERTEX_MODEL) {
         throw new Error('未対応の VERTEX_MODEL です');
       }
-      return new VertexGeminiProvider(env, model);
+      return new VertexGeminiProvider(env, model, reportUsage);
     }
     case 'anthropic':
       // vertex-gemini と同じく、前後の空白を除いて空なら無いと見る（空白だけの鍵で予約し、外へ送らないため）。

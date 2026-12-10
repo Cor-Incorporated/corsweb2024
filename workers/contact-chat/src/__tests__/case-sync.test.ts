@@ -545,7 +545,7 @@ describe('document request case sync', () => {
     const db = new DatabaseSync(':memory:');
     db.exec('PRAGMA foreign_keys = ON');
     const dir = resolve(__dirname, '../../migrations');
-    for (const file of readdirSync(dir).filter((name) => name.endsWith('.sql') && !name.startsWith('0006')).sort()) {
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.sql') && !name.startsWith('0006') && !name.startsWith('0013')).sort()) {
       db.exec(readFileSync(resolve(dir, file), 'utf8'));
     }
     const sqlLog: string[] = [];
