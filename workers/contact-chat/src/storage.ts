@@ -10,6 +10,7 @@ import type {
   NotificationType,
 } from './types';
 import { readEntryRoute, type EntryRoute } from './entry-route';
+import { COMMITMENT_STATE_KEYS } from './commitment-state';
 import { notificationFailureCode } from './log';
 import type { InquiryCaseCopySource } from './case-copy';
 import type { InquiryClassification } from './inquiry-classification';
@@ -165,7 +166,7 @@ export async function decryptText(secret: string | undefined, encoded: string): 
   return new TextDecoder().decode(plaintext);
 }
 
-async function textHmac(secret: string | undefined, value: string): Promise<string> {
+export async function textHmac(secret: string | undefined, value: string): Promise<string> {
   if (!secret) throw new Error('PII storage is not configured');
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const digest = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(value));
@@ -242,6 +243,25 @@ export async function upsertContactSession(env: Env, state: SessionState): Promi
     now,
     now + SESSION_TTL_SECONDS,
   ).run();
+}
+
+export async function recordNonConsultationPurpose(db: D1Database, sessionId: string, purposeHash: string): Promise<void> {
+  await db.prepare(`
+    UPDATE contact_sessions
+    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.nonConsultationPurposeHash}', ?)
+    WHERE session_id = ?
+  `).bind(purposeHash, sessionId).run();
+}
+
+export async function reserveCommitmentNote(db: D1Database, sessionId: string, purposeHash: string): Promise<boolean> {
+  const result = await db.prepare(`
+    UPDATE contact_sessions
+    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.askedAt}', ?1)
+    WHERE session_id = ?2
+      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.askedAt}') IS NULL
+      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$.${COMMITMENT_STATE_KEYS.nonConsultationPurposeHash}') IS NOT ?3
+  `).bind(nowSeconds(), sessionId, purposeHash).run();
+  return result.meta.changes === 1;
 }
 
 export interface TrustedSession {

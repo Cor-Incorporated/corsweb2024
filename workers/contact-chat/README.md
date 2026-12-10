@@ -30,6 +30,44 @@ HP本体（静的・Firebase）には一切触れず、`cor-jp.com/api/contact/*
   新しいトークンが無く 403 になる。`/chat` のコスト濫用対策は同一オリジン（POST は Origin 必須）＋IPレート制限＋
   **必須の Cloudflare WAF レート制限ルール（`cor-jp.com/api/contact/*`）** で担保する（下記チェックリスト参照）。
 
+#### 新規相談での追加質問
+
+条件がそろった新規相談では、Worker が返信の末尾に質問を足します。項目は時期と予算、導入を決める方の同席、社内の担当です。
+
+[`COMMITMENT_NOTE_TEXTS`](src/commitment-note.ts) に、日本語と英語それぞれの目印と三つの質問を置きます。追記と履歴の切り取りは同じ表を参照します。
+
+`COMMITMENT_QUESTIONS_ENABLED` の既定は off です。配備前は off のままにします。有効化するときは、対象環境の `vars` に `COMMITMENT_QUESTIONS_ENABLED = "true"` を設定します。本番は [`wrangler.toml`](wrangler.toml) の `[vars]`、プレビューは `[env.preview.vars]` です。
+
+Worker は履歴を整えた直後に、日英の追記を過去の返信から切り取ります。切り取る範囲はアシスタントの返信末尾にある目印と番号付きの行です。文字数の上限で目印や番号の途中まで残った場合も扱います。設定が off でも切り取ります。model への入力、抜粋、要約には切り取った後の履歴を使います。
+
+次の表は [`COMMITMENT_NOTE_CONDITIONS`](src/commitment-note.ts) の 12 項目を示します。
+
+| 判定するもの | 条件 |
+| --- | --- |
+| モード | `intake` |
+| model の分類 | `genuine` |
+| model の用件判定 | `contactKind` が `new-consultation` |
+| 用件 | `purpose` が空でない |
+| 前の用件との照合 | 今回の `purpose` のハッシュが `_np` と一致しない |
+| 利用者の発言数 | 2 件以上 |
+| model の受付準備判定 | `readyForContact` を明示的に `false` と返した |
+| Worker の受付準備判定 | フォーム案内などの判定後も `readyForContact` が `false` |
+| 追記済みか | `_cq` が無く、履歴にも追記が無い |
+| 返信 | model の応答から表示する返信を取り出せた |
+| 設定 | `COMMITMENT_QUESTIONS_ENABLED` が `"true"` |
+| 応答経路 | 応答の構造をスキーマで指定する Vertex の経路を使った |
+
+表とは別に、利用者の発言から辞退やフォーム希望を検出した場合は追記を見送ります。追記する場合は、回答済みの内容にかかわらず三つの質問を添えます。
+
+追記には `DB` と `PII_HMAC_KEY` が必要です。Worker は、追記を含む返信、次の発言と `sessionId` を含めた次回の JSON 本文を UTF-8 のバイト数で見積もります。次の発言には `MAX_MESSAGE_LEN` 分の最大サイズを確保し、JSON エスケープも見込みます。見積もりが 64 KiB 以下なら、会話の保存後に追記を予約します。
+
+予約キーの定義は [`src/commitment-state.ts`](src/commitment-state.ts) にあります。値は会話の `structured_lead_json` に保存します。
+
+- `_cq` は追記を予約した時刻です。予約を 1 回の条件付き更新で行い、更新できたリクエストだけが追記します。
+- `_np` は直近の `existing-matter` または `other` で保存した、空でない用件の鍵付きハッシュです。`PII_HMAC_KEY` を使います。同じ用件で後から `new-consultation` が返ったときは追記を見送ります。
+
+提出時に組み直すリード、社内通知、受付の記録に通すのは許可リストの項目だけです。Worker が返信に追記したときは、固定のログ `contact-chat:commitment_note_added` を出します。予約や前の用件の記録に失敗したときは、通常の返信を返し、固定コード `contact-chat:commitment_state_failed` を警告ログに出します。
+
 ### POST /api/contact/submit
 
 `shareConversation: false` は、本人が確認した用件（`message`）だけを担当へ引き継ぐ指定。提出時に会話要約・抜粋・構造化された発言を受付行やメールに転記しない。受付番号・連絡先・サーバーが決定した業種と分類は従来どおり。5業種ではサーバーに記録した業種を照合し、旧画面から指定を省いたときも同じ扱いにする。一般受付で指定を省く既存クライアントは従来の処理に従う。旧画面は、送信時に選択した目的を示す接頭辞を本文へ自動で1個追加する。業種付きの旧画面からの送信では、その目的と一致する接頭辞を1個取り除き、本人が入力した用件を保存する。共有指定のある送信は本文をそのまま扱う。この指定は相談履歴とその保存期限を変更しない。
@@ -75,7 +113,7 @@ HP本体（静的・Firebase）には一切触れず、`cor-jp.com/api/contact/*
 
 最初の返事は、業種と intent の組み合わせで変わる。患者の記録、依頼者名、図面、生徒の名前は聞かない。診断、法律・税務の結論、効果の保証はしない。文の状態は言語ごとに `INDUSTRY_COPY_STATUS` に持つ。ja は `page-body-checked-2026-11-13`（5 業種のページの掲載用本文と 1 文ずつ照らした）、en は `provisional-2026-11-08`（ja にそろえた訳で、まだ確かめていない）。
 
-`corsweb-contact-primary`、`corsweb-launcher`、`corsweb-launcher-fallback`、`cloudia` は業種ではない既知のタグ。それ以外の source は保存用のタグとしては残し、モデルへの文には入れない。不明、無効、営業の分類でも、その理由だけでは受付を終わらせない。 モデル応答から表示できる返答を取り出せない場合、チャットは503を返し、Cloudiaは既存の代替フォームを案内する。失敗した往復は会話に保存せず、既存の業種・分類を保つ。記録には固定コード `contact-chat:llm_output_unreadable` を出す。
+`corsweb-contact-primary`、`corsweb-launcher`、`corsweb-launcher-fallback`、`cloudia` は業種ではない既知のタグ。それ以外の source は保存用のタグとしては残し、model への文には入れない。不明、無効、営業の分類でも、その理由だけでは受付を終わらせない。 model の応答から表示できる返答を取り出せない場合、チャットは503を返し、Cloudiaは既存の代替フォームを案内する。失敗した往復は会話に保存せず、既存の業種・分類を保つ。記録には固定コード `contact-chat:llm_output_unreadable` を出す。
 
 ### 受付の記録の文脈（migration `0005_inquiry_context.sql`）
 
@@ -87,9 +125,9 @@ HP本体（静的・Firebase）には一切触れず、`cor-jp.com/api/contact/*
 - `machine_classification`: `consult` / `sales` / `unknown`。会話の応答の `genuine` は `consult`、`sales` は `sales`、`spam` は `unknown` に写す。応答を解析できない・未知の値・会話が無いときは `unknown`。
 - `classification_reason`・`classification_origin`・`classification_version`: 写した理由（`model_genuine` など）、元（`model` か `fallback`）、写し方の版（`inquiry-classification-v1`）。
 - 会話の行の分類は、次の決まりで更新する（旧い `classification` の列も同じ）。
-  - start（モデルの判断なし、`no_model_turn`）は、既にモデルの判定が在る会話の分類を上書きしない。
-  - 解析できない応答・未知の値（`model_unparsed`）も、既に在るモデルの判定を消さない。
-  - モデルの有効な判定どうしは、後の値を使う。
+  - start（model の判断なし、`no_model_turn`）は、既に model の判定が在る会話の分類を上書きしない。
+  - 解析できない応答・未知の値（`model_unparsed`）も、既に在る model の判定を消さない。
+  - model の有効な判定どうしは、後の値を使う。
 - `mode: ambassador` の会話でも、業種の source なら業種と path を記録する（返事は雑談の文で、業種の案内は出さない）。
 
 submit では、分類・業種・path をサーバー側の会話の状態から写す。ブラウザが送った `classification` や `source` では変わらない。会話が見つからない submit は、業種なし・`unknown`（`no_session`）で受け付ける。
@@ -165,6 +203,7 @@ npx wrangler d1 execute cor-contact-chat-prod --remote --json --command "SELECT 
 | 名前 | 既定 | 説明 |
 |------|------|------|
 | `LLM_PROVIDER` | `vertex-gemini` | Cloud Run Gateway経由のVertex Gemini。`anthropic`でロールバック可能 |
+| `VERTEX_MODEL` | `gemini-4-hydrogen` | Vertex のモデル。許可は `gemini-4-hydrogen` と `gemini-3.5-flash`（戻し先）の 2 つだけで、ほかの値は 503。Gateway（`services/vertex-gateway`）を先に配る（順と戻し方は同 README） |
 | `CHAT_DAILY_MODEL_CALL_LIMIT` | `300` | 1 日（JST の日付）に model を呼ぶ回数の上限。0 以上の整数。0 はその日は呼ばない。無い・読めない値は `src/daily-cap.ts` の既定の値（300） |
 | `CONTACT_TO_EMAIL` | `cloudia@cor-jp.com` | 問い合わせメールの宛先 |
 | `CONTACT_CC_EMAILS` | `company@cor-jp.com,nagisa.terada@cor-jp.com` | 社内通知のCC（カンマ区切りで配列化） |

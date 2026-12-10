@@ -138,10 +138,13 @@ test('rejects a modified signature or oversized body before outgoing fetch', asy
   assert.deepEqual(calls, []);
 });
 
-test('production and preview Worker configurations keep using Gemini 3.5 Flash', async () => {
+test('production and preview Worker configurations name a model this Gateway allows (either one, so that rolling back by editing wrangler.toml passes)', async () => {
   const source = await readFile(new URL('../../../workers/contact-chat/wrangler.toml', import.meta.url), 'utf8');
   const models = [...source.matchAll(/^VERTEX_MODEL = "([^"]+)"/gm)].map((match) => match[1]);
-  assert.deepEqual(models, ['gemini-3.5-flash', 'gemini-3.5-flash']);
+  assert.equal(models.length, 2, `wrangler.toml の VERTEX_MODEL は本番と preview の 2 つ（見つかった数: ${models.length}）`);
+  for (const model of models) {
+    assert.ok(['gemini-4-hydrogen', 'gemini-3.5-flash'].includes(model), `wrangler.toml の VERTEX_MODEL ${model} は Gateway の許可リストに無い`);
+  }
 });
 
 test('a worker-only model swap fails closed against a legacy single-model gateway', async (t) => {

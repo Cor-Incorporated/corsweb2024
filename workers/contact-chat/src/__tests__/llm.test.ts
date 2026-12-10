@@ -67,14 +67,14 @@ describe('VertexGeminiProvider', () => {
     expect(JSON.stringify(body)).not.toContain('secret');
   });
 
-  it('明示指定がなければ gemini-3.5-flash を従来の temperature とschemaで1回だけGatewayへ送る', async () => {
+  it('明示した gemini-3.5-flash（戻し先）を従来の temperature とschemaで1回だけGatewayへ送る', async () => {
     const fetchMock = vi.fn(async () => Response.json({
       candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '{}' }] } }],
     }));
     vi.stubGlobal('fetch', fetchMock);
     const provider = getProvider({
       LLM_PROVIDER: 'vertex-gemini', VERTEX_GATEWAY_URL: 'https://gateway/generateContent',
-      VERTEX_GATEWAY_SECRET: 'secret',
+      VERTEX_GATEWAY_SECRET: 'secret', VERTEX_MODEL: 'gemini-3.5-flash',
     } as Env);
     await provider.chat('system', [{ role: 'user', content: 'hello' }]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -92,12 +92,12 @@ describe('VertexGeminiProvider', () => {
   });
 
   it.each([
-    ['明示した gemini-4-hydrogen', { VERTEX_MODEL: 'gemini-4-hydrogen' }, {
+    ['既定の gemini-4-hydrogen', {}, {
       maxOutputTokens: 4096,
       responseMimeType: 'application/json',
       thinkingConfig: { thinkingLevel: 'LOW' },
     }],
-    ['既定の gemini-3.5-flash', {}, {
+    ['明示した gemini-3.5-flash（戻し先）', { VERTEX_MODEL: 'gemini-3.5-flash' }, {
       maxOutputTokens: 4096,
       temperature: 0.3,
       responseMimeType: 'application/json',

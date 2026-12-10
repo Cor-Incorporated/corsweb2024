@@ -1,0 +1,8 @@
+# Generate from the baseline by running src/__tests__/commitment-note.test.ts
+# with PRINT_COMMITMENT_GOLDEN=1 and -t 'off request body matches the golden' --silent=false.
+# Copy the rows between BEGIN_REQUEST_BODY_GOLDEN and END_REQUEST_BODY_GOLDEN.
+# Each row holds the case name, UTF-8 byte length, and SHA-256 of the raw fetch body.
+ja-single	11220	5f5f9d750f65fe62491306fdadc7a4c410978d0f69f012007efe84457c3566f1
+en-single	11215	df2d0aef9be63af4353cccc71bdd5b06f99d3fe6645f11f66f84e5211e35f296
+ja-industry-history	12871	5fce9a3ad479bf02657cccb9afcfaec27cc16a9395742f2e68518210c97c79e7
+en-intent-history	11690	c80288f8bc94c0242a57e9081b027dfce0672a8f4f8b4fe13d6a68ea6ff047d4

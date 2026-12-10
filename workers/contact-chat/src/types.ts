@@ -7,10 +7,11 @@ export interface Env {
   LLM_PROVIDER: string; // 既定 'vertex-gemini'。'anthropic' でロールバック可能。
   GOOGLE_CLOUD_PROJECT?: string;
   GOOGLE_CLOUD_LOCATION?: string;
-  /** 既定は gemini-3.5-flash。gemini-4-hydrogen は互換 Gateway で明示指定した場合に使う。 */
+  /** 既定は gemini-4-hydrogen。戻し先の gemini-3.5-flash は明示指定したときだけ使う（どちらも Gateway の許可リストにある値）。 */
   VERTEX_MODEL?: string;
   /** 1 日（JST）に model を呼ぶ回数の上限。0 以上の整数。無い・読めないときは daily-cap.ts の既定の値。 */
   CHAT_DAILY_MODEL_CALL_LIMIT?: string;
+  COMMITMENT_QUESTIONS_ENABLED?: string;
   VERTEX_GATEWAY_URL?: string;
   VERTEX_GATEWAY_SECRET?: string;
   CONTACT_TO_EMAIL: string; // 問い合わせメールの宛先（社内インボックス）。
@@ -162,6 +163,8 @@ export interface ConversationSummaryV1 {
 
 // 問い合わせの分類。LLM が会話から判定する。
 export type Classification = 'genuine' | 'sales' | 'spam';
+export const CONTACT_KINDS = ['new-consultation', 'existing-matter', 'other'] as const;
+export type ContactKind = (typeof CONTACT_KINDS)[number];
 export type ChatMode = 'intake' | 'ambassador';
 export type ChatLocale = 'ja' | 'en';
 
