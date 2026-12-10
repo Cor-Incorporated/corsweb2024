@@ -138,10 +138,10 @@ test('rejects a modified signature or oversized body before outgoing fetch', asy
   assert.deepEqual(calls, []);
 });
 
-test('production and preview Worker configurations keep using Gemini 3.5 Flash', async () => {
+test('production and preview Worker configurations use Gemini 4 Hydrogen (Gateway must be deployed first)', async () => {
   const source = await readFile(new URL('../../../workers/contact-chat/wrangler.toml', import.meta.url), 'utf8');
   const models = [...source.matchAll(/^VERTEX_MODEL = "([^"]+)"/gm)].map((match) => match[1]);
-  assert.deepEqual(models, ['gemini-3.5-flash', 'gemini-3.5-flash']);
+  assert.deepEqual(models, ['gemini-4-hydrogen', 'gemini-4-hydrogen']);
 });
 
 test('a worker-only model swap fails closed against a legacy single-model gateway', async (t) => {

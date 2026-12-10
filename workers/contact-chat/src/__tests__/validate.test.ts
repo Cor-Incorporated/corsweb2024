@@ -44,11 +44,19 @@ describe('sanitizeLine — 単一行サニタイズ（name/email/company）', ()
 describe('normalizeMessages — /chat メッセージ検証', () => {
   it('正当な会話を ok:true で返す', () => {
     const r = normalizeMessages([
-      { role: 'user', content: 'こんにちは' },
       { role: 'assistant', content: 'どんなご相談ですか？' },
+      { role: 'user', content: 'こんにちは' },
     ]);
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.messages).toHaveLength(2);
+  });
+
+  it('最後が assistant の履歴は 400 で止める（Hydrogen は model の発話で終わる履歴を受け付けない）', () => {
+    const r = normalizeMessages([
+      { role: 'user', content: 'こんにちは' },
+      { role: 'assistant', content: 'どんなご相談ですか？' },
+    ]);
+    expect(r).toMatchObject({ ok: false, status: 400 });
   });
 
   it.each([

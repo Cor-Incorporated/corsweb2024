@@ -203,6 +203,7 @@ npx wrangler d1 execute cor-contact-chat-prod --remote --json --command "SELECT 
 | 名前 | 既定 | 説明 |
 |------|------|------|
 | `LLM_PROVIDER` | `vertex-gemini` | Cloud Run Gateway経由のVertex Gemini。`anthropic`でロールバック可能 |
+| `VERTEX_MODEL` | `gemini-4-hydrogen` | Vertex のモデル。許可は `gemini-4-hydrogen` と `gemini-3.5-flash`（戻し先）の 2 つだけで、ほかの値は 503。Gateway（`services/vertex-gateway`）を先に配る（順と戻し方は同 README） |
 | `CHAT_DAILY_MODEL_CALL_LIMIT` | `300` | 1 日（JST の日付）に model を呼ぶ回数の上限。0 以上の整数。0 はその日は呼ばない。無い・読めない値は `src/daily-cap.ts` の既定の値（300） |
 | `CONTACT_TO_EMAIL` | `cloudia@cor-jp.com` | 問い合わせメールの宛先 |
 | `CONTACT_CC_EMAILS` | `company@cor-jp.com,nagisa.terada@cor-jp.com` | 社内通知のCC（カンマ区切りで配列化） |

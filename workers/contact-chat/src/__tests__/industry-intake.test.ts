@@ -250,6 +250,8 @@ describe('industry source on the contact worker', () => {
       messages: [
         { role: 'user', content: readyForContact ? '業務の相談です。' : '問い合わせたい' },
         { role, content },
+        // 履歴は訪問者の発話で終わる。assistant の発話は、受付の意思としては数えない。
+        ...(role === 'assistant' ? [{ role: 'user', content: '続けてください' }] : []),
       ],
     }, '198.51.100.73'), env);
     expect(response.status).toBe(200);

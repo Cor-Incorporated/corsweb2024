@@ -1,6 +1,6 @@
 # Cloudia Vertex Gateway
 
-Cloud Run のサービスアカウントで認証し、`cor-jp-web` の `global` にある `gemini-3.5-flash` と `gemini-4-hydrogen` を呼び出します。
+Cloud Run のサービスアカウントで認証し、`cor-jp-web` の `global` にある `gemini-4-hydrogen`（既定）と `gemini-3.5-flash`（戻し先）を呼び出します。
 Cloudflare Workerからのリクエストは `VERTEX_GATEWAY_SECRET` によるHMAC-SHA256、
 30秒のtimestamp、nonceで検証する。サービスアカウントJSON鍵は使用しない。
 
@@ -38,20 +38,19 @@ GatewayとWorkerの `VERTEX_GATEWAY_SECRET` はSecret Manager
 
 Gateway は、許可リストにあるモデル（gemini-3.5-flash、gemini-4-hydrogen）だけを、署名付きで受け付けます。許可以外のモデルは、署名が正しくても HTTP 400 で止め、Vertex への通信を行いません。
 
-Worker の既定値、本番設定、プレビュー設定は、すべて `gemini-3.5-flash` です。互換 Gateway を使う隔離検証で `VERTEX_MODEL=gemini-4-hydrogen` を明示すると、新モデルの要求を試せます。本番設定を変える場合は、実モデル検証の後に変更と配備を分けて行います。
+Worker の既定値、本番設定、プレビュー設定は、すべて `gemini-4-hydrogen` です（`workers/contact-chat/src/llm.ts` の `DEFAULT_VERTEX_MODEL` と `wrangler.toml` の `VERTEX_MODEL`）。戻し先の `gemini-3.5-flash` は、`VERTEX_MODEL` で明示したときだけ使います。
 
-本番で切り替える場合は、次の順で行います。
+**配る順は、Gateway が先、Worker が後です。** `gemini-4-hydrogen` を許可する前の Gateway（許可リストが `gemini-3.5-flash` だけの版）に、Hydrogen を既定にした Worker を向けると、署名が正しくても Gateway が HTTP 400（`invalid model configuration`）を返し、Worker は `llm_gateway_http_failed` で全部の会話を 503 にします。
 
 1. 合成の検証をします。署名付きローカルリクエストで、両モデルの Vertex 行き URL と、未許可モデルの外向通信ゼロを試験で確かめます。
 2. 実接続の承認を取ります。実モデルでの試験は、別の承認が必要です。
-3. 互換Gatewayを先に配備します。このGatewayは、旧モデルと新モデルの両方を受け付けます。
-4. 旧モデルのままで運用を監視します。
-5. Worker の `VERTEX_MODEL` を gemini-4-hydrogen に変えて配備します。
-6. 問題があったときは、先に Worker を gemini-3.5-flash に戻します。Gateway は、両方を受け付けるままにします。
+3. 互換Gatewayを先に配備します。このGatewayは、旧モデルと新モデルの両方を受け付けます。配備後に、署名付きの要求を `gemini-4-hydrogen` で 1 本流し、HTTP 200 になることを確かめます。
+4. Worker を配備します（既定が `gemini-4-hydrogen`）。
+5. 問題があったときは、Worker の `VERTEX_MODEL` を `gemini-3.5-flash` に書き換えて、Worker だけを配り直します。Gateway は、両方を受け付けるままにします。
 
-gemini-4-hydrogen は temperature の指定値を無視します。Worker は temperature を送らず、`generationConfig.thinkingConfig.thinkingLevel` に LOW を送ります。
+gemini-4-hydrogen は temperature・topP・topK の指定値を無視します（固定値）。Worker は temperature を送らず、`generationConfig.thinkingConfig.thinkingLevel` に LOW を送ります。`thinkingBudget`・`thinkingLevel: MINIMAL`・`frequencyPenalty`・`presencePenalty`・1 より大きい `candidateCount` は HTTP 400 になります（Google の移行の案内）。思考の分も `maxOutputTokens` に数えます。
 
-`thinkingBudget` と `thinkingLevel: MINIMAL` は HTTP 400 になります。切替前に、実モデルで構造化応答と継続する会話を確認します。
+履歴が model の発話で終わる要求も受け付けられないため、Worker は `POST /api/contact/chat` の入口で、最後が訪問者の発話でない会話を HTTP 400 で止めます（`src/validate.ts`）。
 
 ## Rollback
 
