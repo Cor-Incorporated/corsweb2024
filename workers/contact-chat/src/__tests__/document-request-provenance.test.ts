@@ -369,6 +369,7 @@ describe('資料請求の来歴: schema migration と既存の行', () => {
     expect(migrationFiles().filter((name) => name > '0010_document_locale.sql')).toEqual([
       '0011_document_version.sql',
       '0012_inquiry_entry_route.sql',
+      '0013_chat_usage_breakdown.sql',
     ]);
   });
 

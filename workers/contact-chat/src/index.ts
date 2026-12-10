@@ -35,7 +35,7 @@ import {
 } from './security';
 import { readJsonBody, type JsonBodyFailure } from './body';
 import { syncStoredDocumentRequest } from './case-sync';
-import { chatDailyModelCallLimit, reserveDailyModelCall } from './daily-cap';
+import { chatDailyModelCallLimit, jstDay, recordModelUsage, reserveDailyModelCall, type ModelUsage } from './daily-cap';
 import { logContactFailure, notificationFailureCode } from './log';
 import { industryStartReply, readTrafficSource, type TrafficReading } from './industry-context';
 import { classifyFromModel, unclassified } from './inquiry-classification';
@@ -410,19 +410,23 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
   if (!norm.ok) return json({ error: norm.error }, norm.status);
 
   // fail closed: LLM 未設定なら 503（getProvider が投げる）。1 日の上限の数を予約する前なので、数は増えない。
+  let modelUsage: ModelUsage | undefined;
   let provider;
   try {
-    provider = getProvider(env);
+    provider = getProvider(env, (usage) => {
+      modelUsage = usage;
+    });
   } catch {
     logContactFailure('llm_not_configured');
     return json({ error: 'AIが一時的に利用できません。時間をおいて再試行してください' }, 503);
   }
 
   // 1 日の呼び出しの上限。model を呼ぶ前に、その日の数を 1 つ予約する。数を読めない・書けないときも呼ばない。
+  const reservedAt = Date.now();
   if (env.DB) {
     let decision;
     try {
-      decision = await reserveDailyModelCall(env.DB, chatDailyModelCallLimit(env.CHAT_DAILY_MODEL_CALL_LIMIT), Date.now());
+      decision = await reserveDailyModelCall(env.DB, chatDailyModelCallLimit(env.CHAT_DAILY_MODEL_CALL_LIMIT), reservedAt);
     } catch {
       logContactFailure('daily_cap_unavailable');
       return json({ error: 'AIが一時的に利用できません。時間をおいて再試行してください' }, 503);
@@ -447,6 +451,14 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
   } catch (error) {
     logContactFailure(error instanceof VertexResponseError ? error.code : 'llm_failed');
     return chatModelUnavailable();
+  } finally {
+    if (env.DB && modelUsage) {
+      try {
+        await recordModelUsage(env.DB, jstDay(reservedAt), modelUsage);
+      } catch {
+        logContactFailure('usage_storage_failed');
+      }
+    }
   }
 
   const parsedChat = parseChatResultDetailed(raw, initialIntent, locale);
