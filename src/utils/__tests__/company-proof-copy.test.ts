@@ -184,15 +184,14 @@ describe('Japanese company and product copy', () => {
     expect(enBody).toContain('The ISMS scope is “Contract development and operation of software.”');
   });
 
-  it('names the dedicated engineer, not the representative, as the one who does the work (ja.json, except the two joining lines)', () => {
+  it('names the dedicated engineer, not the representative, as the one who does the work (ja.json, no exceptions)', () => {
     // 仕事をする主語は「専任エンジニア」。「代表」は人の紹介と署名にだけ使う。
-    // 同じ人と結んでよいのは、/about のチームの題と、会社概要の体制の行の 2 か所だけ。
-    const allowed = new Set(['aboutPage.teamTitle', 'companyPage.profile[5].value']);
-    const pattern = /代表が|代表自ら|代表みずから|代表の寺田が|代表による|代表一貫/;
+    // 例外は置かない。/about のチームの題と、会社概要の体制の行も、主語は「専任エンジニア」にする。
+    const pattern = /代表が|代表は|代表も|代表自ら|代表みずから|代表の寺田が|代表による|代表一貫/;
     const hits: string[] = [];
     const walk = (value: unknown, path: string): void => {
       if (typeof value === 'string') {
-        if (pattern.test(value) && !allowed.has(path)) hits.push(`${path}: ${value}`);
+        if (pattern.test(value)) hits.push(`${path}: ${value}`);
       } else if (Array.isArray(value)) {
         value.forEach((item, index) => walk(item, `${path}[${index}]`));
       } else if (value && typeof value === 'object') {
@@ -203,9 +202,23 @@ describe('Japanese company and product copy', () => {
     expect(hits, `「代表」を仕事の主語にしている行:\n${hits.join('\n')}`).toEqual([]);
   });
 
-  it('writes the representative as the dedicated engineer in the company profile staffing row', () => {
-    expect(JSON.stringify(ja.companyPage.profile)).toContain('代表が専任エンジニアとして一貫して担当します');
-    expect(JSON.stringify(en.companyPage.profile)).toContain('as our dedicated engineer');
+  it('has no staffing item in the company profile table, and does not list it in the page description or llms.txt (ja and en)', () => {
+    // 会社概要の表に「体制」の項目は置かない。
+    const labels = (rows: Array<{ label: string }>) => rows.map((row) => row.label);
+    expect(labels(ja.companyPage.profile)).not.toContain('体制');
+    expect(labels(en.companyPage.profile)).not.toContain('Team');
+    expect(JSON.stringify(ja.companyPage.profile)).not.toContain('代表取締役1名');
+    expect(JSON.stringify(en.companyPage.profile)).not.toContain('One representative director');
+    // ページの説明文と llms.txt の項目の並びも、表と同じにそろえる。
+    expect(ja.meta.company.description).not.toContain('体制');
+    expect(en.meta.company.description).not.toMatch(/\bteam\b/i);
+    expect(readFileSync(resolve('src/pages/llms.txt.ts'), 'utf8')).not.toContain('代表者・体制');
+  });
+
+  it('makes the dedicated engineer the subject of the team title (ja and en)', () => {
+    expect(ja.aboutPage.teamTitle).toBe('専任エンジニアが、計画から内製化まで伴走します。');
+    expect(en.aboutPage.teamTitle).toBe('Our dedicated engineer works with you from planning to in-house operation.');
+    expect(en.aboutPage.teamTitle).not.toContain('CEO');
   });
 
   it('writes the same career in the team introduction (teamData) as in the founder lead', () => {
