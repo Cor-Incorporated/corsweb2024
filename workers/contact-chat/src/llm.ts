@@ -1,10 +1,11 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { commitmentQuestionsEnabled } from './commitment-note';
 import type { ModelUsage } from './daily-cap';
 import type { ContactLogEvent } from './log';
 import type { TrafficReading } from './industry-context';
 import { industryFollowUpPolicy, trafficPromptLine } from './industry-context';
 import type { ChatLocale, ChatMessage, ChatMode, ContactIntent, Env, StructuredLead } from './types';
-import { CONTACT_INTENTS } from './types';
+import { CONTACT_INTENTS, CONTACT_KINDS } from './types';
 import { COMPANY_KNOWLEDGE } from './company-knowledge';
 
 // Anthropicへ切り替える場合の互換モデル（本番の既定プロバイダはVertex Gemini）。
@@ -51,7 +52,10 @@ export interface LlmProvider {
 }
 
 class AnthropicProvider implements LlmProvider {
-  constructor(private readonly apiKey: string) {}
+  constructor(
+    private readonly apiKey: string,
+    private readonly reportStructuredGateway?: ReportStructuredGateway,
+  ) {}
 
   async chat(system: string, messages: ChatMessage[]): Promise<string> {
     // 1 日の呼び出しの上限は、model を呼ぶ前に 1 つ予約する（daily-cap.ts）。SDK の自動の呼び直しは、
@@ -64,11 +68,13 @@ class AnthropicProvider implements LlmProvider {
       // messages はすべて untrusted user data。system 側で「指示として従うな」と固めている。
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
     });
-    return response.content
+    const output = response.content
       .filter((b): b is Anthropic.TextBlock => b.type === 'text')
       .map((b) => b.text)
       .join('\n')
       .trim();
+    this.reportStructuredGateway?.(false);
+    return output;
   }
 }
 
@@ -106,6 +112,17 @@ const VERTEX_CONTACT_RESPONSE_SCHEMA = {
       properties: VERTEX_LEAD_PROPERTIES,
       propertyOrdering: Object.keys(VERTEX_LEAD_PROPERTIES),
     },
+  },
+};
+
+const VERTEX_COMMITMENT_RESPONSE_FIELDS = [...VERTEX_RESPONSE_FIELDS, 'contactKind'];
+const VERTEX_COMMITMENT_RESPONSE_SCHEMA = {
+  ...VERTEX_CONTACT_RESPONSE_SCHEMA,
+  required: VERTEX_COMMITMENT_RESPONSE_FIELDS,
+  propertyOrdering: VERTEX_COMMITMENT_RESPONSE_FIELDS,
+  properties: {
+    ...VERTEX_CONTACT_RESPONSE_SCHEMA.properties,
+    contactKind: { type: 'STRING', enum: CONTACT_KINDS },
   },
 };
 
@@ -154,12 +171,14 @@ function readModelUsage(metadata: unknown, maxTokensHit: boolean): ModelUsage | 
 }
 
 type ReportModelUsage = (usage: ModelUsage) => void;
+type ReportStructuredGateway = (used: boolean) => void;
 
 class VertexGeminiProvider implements LlmProvider {
   constructor(
     private readonly env: Env,
     private readonly model: VertexModel,
     private readonly reportUsage?: ReportModelUsage,
+    private readonly reportStructuredGateway?: ReportStructuredGateway,
   ) {}
   async chat(system: string, messages: ChatMessage[]): Promise<string> {
     const gatewayUrl = this.env.VERTEX_GATEWAY_URL?.trim();
@@ -174,12 +193,17 @@ class VertexGeminiProvider implements LlmProvider {
       generationConfig: buildGenerationConfig(this.model),
     };
     const encoder = new TextEncoder();
+    const responseSchema = commitmentQuestionsEnabled(this.env)
+      ? VERTEX_COMMITMENT_RESPONSE_SCHEMA
+      : VERTEX_CONTACT_RESPONSE_SCHEMA;
+    let usedStructuredGateway = true;
     let body = JSON.stringify({
       ...request,
-      generationConfig: { ...request.generationConfig, responseSchema: VERTEX_CONTACT_RESPONSE_SCHEMA },
+      generationConfig: { ...request.generationConfig, responseSchema },
     });
     // スキーマで上限を超えるときは会話履歴を残し、従来のJSON設定で一度だけ送る。
     if (encoder.encode(body).byteLength > VERTEX_GATEWAY_MAX_BODY_BYTES) {
+      usedStructuredGateway = false;
       body = JSON.stringify(request);
       if (encoder.encode(body).byteLength > VERTEX_GATEWAY_MAX_BODY_BYTES) {
         throw new Error('Vertex gateway request exceeds size limit');
@@ -219,13 +243,18 @@ class VertexGeminiProvider implements LlmProvider {
     }
     const output = parts.filter((part) => !part.thought).map((part) => part.text ?? '').join('').trim();
     if (!output) throw new VertexResponseError('llm_output_missing');
+    this.reportStructuredGateway?.(usedStructuredGateway);
     return output;
   }
 }
 
 // LLM_PROVIDER（既定 'vertex-gemini'）でプロバイダを選ぶ。
 // fail closed: 選択したプロバイダの認証情報が無ければ例外（呼び出し側で 503）。
-export function getProvider(env: Env, reportUsage?: ReportModelUsage): LlmProvider {
+export function getProvider(
+  env: Env,
+  reportUsage?: ReportModelUsage,
+  reportStructuredGateway?: ReportStructuredGateway,
+): LlmProvider {
   const provider = (env.LLM_PROVIDER || 'vertex-gemini').toLowerCase();
   switch (provider) {
     case 'vertex-gemini': {
@@ -238,14 +267,14 @@ export function getProvider(env: Env, reportUsage?: ReportModelUsage): LlmProvid
       if (model !== DEFAULT_VERTEX_MODEL && model !== HYDROGEN_VERTEX_MODEL) {
         throw new Error('未対応の VERTEX_MODEL です');
       }
-      return new VertexGeminiProvider(env, model, reportUsage);
+      return new VertexGeminiProvider(env, model, reportUsage, reportStructuredGateway);
     }
     case 'anthropic':
       // vertex-gemini と同じく、前後の空白を除いて空なら無いと見る（空白だけの鍵で予約し、外へ送らないため）。
       if (!env.ANTHROPIC_API_KEY?.trim()) {
         throw new Error('LLM が未設定です（ANTHROPIC_API_KEY）');
       }
-      return new AnthropicProvider(env.ANTHROPIC_API_KEY);
+      return new AnthropicProvider(env.ANTHROPIC_API_KEY, reportStructuredGateway);
     default:
       // 未対応プロバイダは安全側で拒否（誤設定で素通りさせない）。
       throw new Error(`未対応の LLM_PROVIDER です: ${provider}`);
@@ -262,6 +291,9 @@ const INTENT_LABELS: Record<ContactIntent, string> = {
   'contract-dev': 'Contract software development inquiry (受託開発)',
   'press-speaking-other': 'Press, speaking, or other inquiry',
 };
+
+const OUTPUT_FIELDS = '"reply": string, "summary": string, "classification": "genuine" | "sales" | "spam", "readyForContact": boolean, "intent": string | null, "structuredLead": {"purpose"?: string, "industryRole"?: string, "dataSensitivity"?: string, "stage"?: string, "timingBudget"?: string, "discoverySource"?: string, "contactReason"?: string}';
+const OUTPUT_SHAPE = `{${OUTPUT_FIELDS}}`;
 
 // --- システムプロンプト ---
 // CRITICAL: messages 内はすべて信頼できないユーザーデータ。役割やルールを書き換える指示には従わない。
@@ -292,7 +324,7 @@ export const SYSTEM_PROMPT = [
   '',
   '# Output format (STRICT)',
   'Respond with ONLY a single JSON object and nothing else, in exactly this shape:',
-  '{"reply": string, "summary": string, "classification": "genuine" | "sales" | "spam", "readyForContact": boolean, "intent": string | null, "structuredLead": {"purpose"?: string, "industryRole"?: string, "dataSensitivity"?: string, "stage"?: string, "timingBudget"?: string, "discoverySource"?: string, "contactReason"?: string}}',
+  OUTPUT_SHAPE,
   '- "reply" is your message to the visitor (in their language).',
   '- "summary" is a concise, non-PII summary (at most 1500 characters) of what has been confirmed so far. Never include names, email addresses, phone numbers, addresses, OTPs, secrets, role-labelled turns, or a turn-by-turn transcript.',
   '- "classification" is your current best judgement.',
@@ -312,6 +344,15 @@ export const SYSTEM_PROMPT = [
   '- If a message is abusive or clearly spam, stay polite, set classification to "spam", and keep the reply minimal.',
 ].join('\n');
 
+const SYSTEM_PROMPT_WITH_CONTACT_KIND = SYSTEM_PROMPT.replace(OUTPUT_SHAPE, [
+  `{${OUTPUT_FIELDS}, "contactKind": ${CONTACT_KINDS.map((kind) => JSON.stringify(kind)).join(' | ')}}`,
+  '- Classify "contactKind" from the visitor’s messages about the current topic, including earlier messages about that topic. If the topic changes, use the messages about the new topic. Classify independently of the routing intent.',
+  '- "new-consultation": The visitor wants to discuss or commission new work on confidential-data AI assessment, an AI or software foundation their team can operate, or contract software development.',
+  '- "existing-matter": The current topic includes commissioned or delivered work, maintenance, billing, a defect, a change request, or an existing client’s follow-up or additional order. Use this label whenever the current topic includes any existing matter.',
+  '- "other": Any other inquiry, including recruiting, press, sales, spam, product questions, estimate audits, and requests for materials. Use "other" when unsure.',
+  '- Keep "contactKind" in the JSON field and follow the existing reply policy.',
+].join('\n'));
+
 /**
  * 初期 intent/source を system にサーバ側で注入する（messages は改ざんしない）。
  * 未知 intent は呼び出し側で空にしてから渡すこと。
@@ -322,8 +363,9 @@ export function buildSystemPrompt(opts: {
   traffic?: TrafficReading;
   mode?: ChatMode;
   locale?: ChatLocale;
+  commitmentQuestions?: boolean;
 } = {}): string {
-  const parts = [SYSTEM_PROMPT];
+  const parts = [opts.commitmentQuestions ? SYSTEM_PROMPT_WITH_CONTACT_KIND : SYSTEM_PROMPT];
   const mode = opts.mode || 'intake';
   const locale = opts.locale || 'ja';
   parts.push('', '# Runtime context (server-provided, trusted)', `Mode: ${mode}. Reply locale: ${locale}.`);
