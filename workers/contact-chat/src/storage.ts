@@ -244,6 +244,25 @@ export async function upsertContactSession(env: Env, state: SessionState): Promi
   ).run();
 }
 
+export async function recordNonConsultationPurpose(db: D1Database, sessionId: string, purposeHash: string): Promise<void> {
+  await db.prepare(`
+    UPDATE contact_sessions
+    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._np', ?)
+    WHERE session_id = ?
+  `).bind(purposeHash, sessionId).run();
+}
+
+export async function reserveCommitmentNote(db: D1Database, sessionId: string, purposeHash: string): Promise<boolean> {
+  const result = await db.prepare(`
+    UPDATE contact_sessions
+    SET structured_lead_json = json_set(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._cq', ?1)
+    WHERE session_id = ?2
+      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._cq') IS NULL
+      AND json_extract(COALESCE(NULLIF(structured_lead_json, ''), '{}'), '$._np') IS NOT ?3
+  `).bind(nowSeconds(), sessionId, purposeHash).run();
+  return result.meta.changes === 1;
+}
+
 export interface TrustedSession {
   summary: string;
   structuredLeadJson: string | null;

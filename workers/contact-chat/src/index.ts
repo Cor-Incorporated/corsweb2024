@@ -5,6 +5,7 @@ import type {
   ChatResult,
   Classification,
   ContactIntent,
+  ContactKind,
   Env,
   InquiryInput,
   NormalizedInquiry,
@@ -12,6 +13,7 @@ import type {
   NotificationType,
   StructuredLead,
 } from './types';
+import { CONTACT_KINDS } from './types';
 import {
   normalizeInquiry,
   normalizeIntent,
@@ -33,15 +35,16 @@ import {
   isSameOrigin,
   verifyTurnstile,
 } from './security';
-import { readJsonBody, type JsonBodyFailure } from './body';
+import { MAX_BODY_BYTES, readJsonBody, type JsonBodyFailure } from './body';
 import { syncStoredDocumentRequest } from './case-sync';
 import { chatDailyModelCallLimit, jstDay, recordModelUsage, reserveDailyModelCall, type ModelUsage } from './daily-cap';
-import { logContactFailure, notificationFailureCode } from './log';
+import { logCommitmentNoteAdded, logContactFailure, notificationFailureCode } from './log';
 import { industryStartReply, readTrafficSource, type TrafficReading } from './industry-context';
 import { classifyFromModel, unclassified } from './inquiry-classification';
 import { readEntryRoute } from './entry-route';
 import { entryContextFromTraffic } from './inquiry-context';
 import { buildSystemPrompt, getProvider, VertexResponseError } from './llm';
+import { buildCommitmentNote, commitmentQuestionsEnabled, shouldAddCommitmentNote, stripCommitmentNote } from './commitment-note';
 import { restoreEscapedLineBreaks, restoreEscapedLineBreaksInValues } from './reply-text';
 import { getEmailProvider, sendInquiryEmail, sendReceiptEmail } from './email';
 import {
@@ -62,6 +65,8 @@ import {
   purgeExpiredData,
   queueMessage,
   readTrustedSession,
+  recordNonConsultationPurpose,
+  reserveCommitmentNote,
   upsertContactSession,
   type InquiryRecordContext,
 } from './storage';
@@ -198,12 +203,19 @@ export function parseChatResultDetailed(
   raw: string,
   fallbackIntent: ContactIntent | '' = '',
   locale: ChatLocale = 'ja',
-): { result: ChatResult; modelClassification: Classification | null; hasModelReply: boolean } {
+): {
+  result: ChatResult;
+  modelClassification: Classification | null;
+  hasModelReply: boolean;
+  contactKind: ContactKind | null;
+  modelReadyForContact: boolean | null;
+} {
   if (new TextEncoder().encode(raw).length > 16 * 1024) raw = '';
   const trimmed = raw.trim();
   let classification: Classification = 'genuine';
   let modelClassification: Classification | null = null;
-  let readyForContact = false;
+  let contactKind: ContactKind | null = null;
+  let modelReadyForContact: boolean | null = null;
   let intent: ContactIntent | '' = fallbackIntent;
   let structuredLead: StructuredLead | undefined;
   let summary = '';
@@ -222,7 +234,7 @@ export function parseChatResultDetailed(
       const obj = JSON.parse(candidate);
       // 配列/数値/null も JSON.parse は通すため、オブジェクトのみ採用する。
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) continue;
-      const o = obj as Partial<ChatResult> & { intent?: unknown; structuredLead?: unknown };
+      const o = obj as Partial<ChatResult> & { contactKind?: unknown };
       // model が改行を二重に escape した 2 字（バックスラッシュ + n）は、ここで本物の改行に戻す。
       // 要約の検査（行ごとの役割ラベル・PII）に渡す前に戻す。2 字のままだと検査が行を分けられない。
       if (typeof o.reply === 'string') reply = restoreEscapedLineBreaks(o.reply).trim();
@@ -230,7 +242,8 @@ export function parseChatResultDetailed(
         classification = o.classification;
         modelClassification = o.classification;
       }
-      if (typeof o.readyForContact === 'boolean') readyForContact = o.readyForContact;
+      if (typeof o.readyForContact === 'boolean') modelReadyForContact = o.readyForContact;
+      contactKind = CONTACT_KINDS.find((kind) => kind === o.contactKind) ?? null;
       if (typeof o.summary === 'string') {
         const candidate = canonicalizeSummaryText(restoreEscapedLineBreaks(o.summary));
         // A model-produced summary containing detected PII is discarded rather
@@ -256,7 +269,7 @@ export function parseChatResultDetailed(
   if (!reply) reply = locale === 'en'
     ? 'Sorry, could you please tell me that again?'
     : '申し訳ありません、もう一度お聞かせいただけますか？';
-  const result: ChatResult = { reply, classification, readyForContact, summary: '' };
+  const result: ChatResult = { reply, classification, readyForContact: modelReadyForContact ?? false, summary: '' };
   if (intent) result.intent = intent;
   if (structuredLead) result.structuredLead = structuredLead;
   if (summary) {
@@ -272,7 +285,7 @@ export function parseChatResultDetailed(
       ? fallbackSummary
       : EMPTY_SUMMARY[locale];
   }
-  return { result, modelClassification, hasModelReply };
+  return { result, modelClassification, hasModelReply, contactKind, modelReadyForContact };
 }
 
 function leadMissingFields(lead: StructuredLead | undefined): string[] {
@@ -318,6 +331,23 @@ function startReply(
 
 function chatModelUnavailable(): Response {
   return json({ error: 'AIが一時的に利用できません。時間をおいて再試行してください', fallback: true }, 503);
+}
+
+function readCommitmentState(json: string | null | undefined): { _cq?: unknown; _np?: unknown } {
+  if (json) {
+    try {
+      const value = JSON.parse(json);
+      if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+    } catch {
+      // The normal session write handles malformed stored data.
+    }
+  }
+  return {};
+}
+
+async function hashCommitmentPurpose(purpose: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(purpose));
+  return Array.from(new Uint8Array(digest, 0, 16), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 // POST /api/contact/chat — 会話による問い合わせの絞り込み。PIIは扱わない。
@@ -408,13 +438,18 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
 
   const norm = normalizeMessages(body.messages);
   if (!norm.ok) return json({ error: norm.error }, norm.status);
+  const { messages, removed: hadCommitmentNote } = stripCommitmentNote(norm.messages, true);
+  const commitmentQuestions = commitmentQuestionsEnabled(env);
 
   // fail closed: LLM 未設定なら 503（getProvider が投げる）。1 日の上限の数を予約する前なので、数は増えない。
   let modelUsage: ModelUsage | undefined;
+  let usedStructuredGateway = false;
   let provider;
   try {
     provider = getProvider(env, (usage) => {
       modelUsage = usage;
+    }, (used) => {
+      usedStructuredGateway = used;
     });
   } catch {
     logContactFailure('llm_not_configured');
@@ -440,14 +475,14 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     logContactFailure('daily_cap_without_db');
   }
 
-  const system = buildSystemPrompt({ intent: initialIntent, traffic, mode, locale });
+  const system = buildSystemPrompt({ intent: initialIntent, traffic, mode, locale, commitmentQuestions });
 
   let raw: string;
   try {
     // The UI warns against PII, but the server remains the final boundary. Send
     // only masked messages to Vertex/Anthropic; the original browser transcript
     // is never persisted by the chat endpoint.
-    raw = await provider.chat(system, maskMessagesForLlm(norm.messages));
+    raw = await provider.chat(system, maskMessagesForLlm(messages));
   } catch (error) {
     logContactFailure(error instanceof VertexResponseError ? error.code : 'llm_failed');
     return chatModelUnavailable();
@@ -467,7 +502,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     return chatModelUnavailable();
   }
   const result = parsedChat.result;
-  result.reply = normalizeCompanyNameReply(result.reply, norm.messages);
+  result.reply = normalizeCompanyNameReply(result.reply, messages);
   result.sessionId = sessionId;
   result.missingFields = leadMissingFields(result.structuredLead);
   // A direct request for the form takes precedence over optional intake questions.
@@ -476,7 +511,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     && traffic.kind === 'industry'
     && parsedChat.modelClassification === 'genuine'
     && !result.readyForContact
-    && requestedInquiryForm(norm.messages.at(-1))
+    && requestedInquiryForm(messages.at(-1))
   ) {
     result.readyForContact = true;
     result.reply = locale === 'ja'
@@ -495,6 +530,29 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
   ) {
     result.readyForContact = true;
   }
+
+  const purpose = result.structuredLead?.purpose ?? '';
+  const { contactKind } = parsedChat;
+  const purposeHash = commitmentQuestions && env.DB && contactKind && purpose
+    ? await hashCommitmentPurpose(purpose)
+    : undefined;
+  const commitmentState = commitmentQuestions ? readCommitmentState(existingSession?.structuredLeadJson) : {};
+  const commitment = shouldAddCommitmentNote({
+    mode,
+    modelClassification: parsedChat.modelClassification,
+    contactKind,
+    purpose,
+    purposeMatchesPreviousTopic: purposeHash !== undefined && commitmentState._np === purposeHash,
+    modelReadyForContact: parsedChat.modelReadyForContact,
+    readyForContact: result.readyForContact,
+    messages,
+    reply: result.reply,
+    hasModelReply: parsedChat.hasModelReply,
+    timingBudget: result.structuredLead?.timingBudget ?? '',
+    usedStructuredGateway,
+    alreadyAsked: hadCommitmentNote || commitmentState._cq != null,
+    enabled: commitmentQuestions,
+  });
   result.stage = resultStage(result);
   try {
     await upsertContactSession(env, {
@@ -504,12 +562,12 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
       locale,
       source,
       stage: result.stage,
-      turnCount: norm.messages.length,
-    structuredLead: result.structuredLead || {},
+      turnCount: messages.length,
+      structuredLead: result.structuredLead || {},
       missingFields: result.missingFields,
       classification: result.classification,
       summary: result.summary,
-      conversationExcerpt: buildConversationExcerpt(norm.messages),
+      conversationExcerpt: buildConversationExcerpt(messages),
       entry: entryContextFromTraffic(traffic),
       entryRoute,
       machineClassification: classifyFromModel(parsedChat.modelClassification),
@@ -517,6 +575,27 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
   } catch {
     logContactFailure('session_storage_failed');
     if (env.DB) return json({ error: 'チャットを保存できません。時間をおいて再試行してください' }, 503);
+  }
+  if (env.DB && purposeHash) {
+    try {
+      if (contactKind === 'existing-matter' || contactKind === 'other') {
+        await recordNonConsultationPurpose(env.DB, sessionId, purposeHash);
+      } else if (commitment.add && Array.isArray(body.messages)) {
+        const note = buildCommitmentNote(locale, commitment.dropItems, commitment.timingBudgetItem);
+        const reply = result.reply + note;
+        const nextBody = JSON.stringify({
+          ...body,
+          messages: [...body.messages, { role: 'assistant', content: reply }],
+        });
+        if (new TextEncoder().encode(nextBody).byteLength <= MAX_BODY_BYTES
+            && await reserveCommitmentNote(env.DB, sessionId, purposeHash)) {
+          result.reply = reply;
+          logCommitmentNoteAdded();
+        }
+      }
+    } catch {
+      logContactFailure('session_storage_failed');
+    }
   }
   return json(result);
 }
