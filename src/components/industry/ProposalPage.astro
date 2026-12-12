@@ -37,7 +37,7 @@ if (!isProposalLocale(locale)) {
 const page = proposalPageSchema.parse(getTranslations(locale)[PAGE_KEYS[industry]].proposal);
 assertProposalLinks(page, PROPOSAL_LINKS[industry], `${locale}/${PAGE_KEYS[industry]}`);
 const inquiryHref = industryInquiryHref(locale, industry);
-const inquiryClass = 'inline-flex min-h-[48px] w-full max-w-sm scroll-mb-28 items-center justify-center rounded-full bg-[#2d4a6b] px-6 py-3 text-center text-base font-semibold text-white transition hover:bg-[#1e3350] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d4a6b] dark:bg-blue-200 dark:text-primary-950 dark:hover:bg-blue-100 dark:focus-visible:outline-blue-200 sm:w-auto';
+const inquiryClass = 'site-action inline-flex min-h-[48px] w-full max-w-sm scroll-mb-28 items-center justify-center rounded-full px-4 py-3 text-center text-base font-semibold [overflow-wrap:anywhere] sm:w-auto';
 const ctaParagraphs = page.cta.body.flatMap((block) => 'p' in block ? [block.p] : []);
 ---
 
@@ -72,7 +72,7 @@ const ctaParagraphs = page.cta.body.flatMap((block) => 'p' in block ? [block.p] 
 
 <section class="py-16 sm:py-24">
   <div class="mx-auto max-w-reading px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-5 rounded-2xl border border-primary-200 bg-primary-50 px-5 py-8 dark:border-primary-700 dark:bg-primary-950 sm:px-10 sm:py-12" data-proposal-cta>
+    <div class="flex flex-col gap-5 rounded-2xl border border-slate-300 bg-white px-5 py-8 dark:border-primary-700 dark:bg-primary-950 sm:px-10 sm:py-12" data-proposal-cta>
       <ProposalHeading as="h2" text={page.cta.title} class="text-2xl font-semibold sm:text-3xl" />
       {
         ctaParagraphs.map((paragraph) => (

@@ -23,13 +23,12 @@ const rows = industryRowsInOrder(t.homeIndustries.rows, `${currentLocale}.homeIn
     min-height: 44px;
     align-items: center;
     border-radius: .4rem;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--site-control);
     font-size: .875rem;
     padding-inline: .85em;
     text-decoration: none;
-    background: var(--tint);
   }
-  nav a:hover { border-color: currentColor; }
+  nav a:hover { border-color: currentColor; text-decoration: underline; }
   @media (max-width: 40rem) {
     nav a { padding-inline: .65em; }
     :global(html[lang=en]) nav a { padding-inline: .45em; font-size: .8125rem; }

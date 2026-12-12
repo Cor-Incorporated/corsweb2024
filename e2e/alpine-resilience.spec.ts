@@ -243,10 +243,11 @@ test.describe('Alpine interactions', () => {
       await expect(page).toHaveURL(to);
       expect(await page.evaluate(() => (window as unknown as { __vtMarker?: boolean }).__vtMarker)).toBe(true);
 
-      // 遷移で <html> の属性が差し替わっても配色・js・font-loaded が保たれ、新しい body の Alpine ディレクティブが動く
+      // 遷移で <html> の属性が差し替わっても配色・js と書体が保たれ、新しい body の Alpine ディレクティブが動く
       await expect(html(page)).toHaveClass(/(^|\s)dark(\s|$)/);
       await expect(html(page)).toHaveClass(/(^|\s)js(\s|$)/);
-      await expect(html(page)).toHaveClass(/(^|\s)font-loaded(\s|$)/);
+      await expect(page.locator('body')).toHaveCSS('font-family', /Hiragino Sans/);
+      await expect(page.locator('link[href*="fonts.gstatic.com"]')).toHaveCount(0);
       await expect(html(page)).not.toHaveAttribute('x-cloak');
       const list = page.locator('ul[aria-label="Language"]');
       const langButton = page.getByRole('button', { name: /Language/ });

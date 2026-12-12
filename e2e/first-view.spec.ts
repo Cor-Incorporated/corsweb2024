@@ -369,3 +369,39 @@ test('390px 日本語: 文字を200%にしても見出しと説明が欠けな�
   ]);
   expect(textBounds.every(({ count }) => count > 0)).toBe(true);
 });
+
+for (const locale of LOCALES) {
+  test(`${locale}: 共通の書体・白い背景と左右の位置を保つ`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto(homePath(locale));
+      const font = locale === 'ja' ? /^"Hiragino Sans"/ : /^system-ui/;
+      for (const selector of ['body', 'header', 'footer']) {
+        await expect(page.locator(selector).first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+        await expect(page.locator(selector).first()).toHaveCSS('font-family', font);
+      }
+      const left = await page.locator('header .site-bar > a, main h1, .footer-content').evaluateAll(
+        (nodes) => nodes.map((n) => n.getBoundingClientRect().left)
+      );
+      expect(left).toHaveLength(3);
+      expect(Math.max(...left) - Math.min(...left)).toBeLessThanOrEqual(1);
+      await expect(page.locator(PRIMARY_CTA_SELECTOR)).toHaveCSS('background-color', 'rgb(0, 87, 133)');
+    }
+  });
+  test(`${locale}: 幅320px、文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const path of ['', 'industries/manufacturing/', 'contact/materials/']) {
+      await page.goto(homePath(locale) + path);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      const overflow = await page.evaluate(() => {
+        const boxes = [document.documentElement, ...document.querySelectorAll(
+          '.home-pad li, [data-industry-paths] a, [data-company-materials-entry] p'
+        )];
+        return boxes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.tagName);
+      });
+      expect(overflow, path).toEqual([]);
+    }
+  });
+}

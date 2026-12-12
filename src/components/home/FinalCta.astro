@@ -16,23 +16,21 @@ const [assessment, ...others] = finalCta.items.map(({ label, intent, audience })
 });
 const founder = await getFounderStoryLink(locale);
 ---
-<section class="home-tint">
-  <div class="home-width home-row">
-    <div>
-      <LbHeading as="h2" text={finalCta.title} />
-      <LbText text={finalCta.description} />
-      <a href={assessment.href} class="home-button my-5">{assessment.label}</a>
-      <p><a href={getLocalizedUrl('/contact/materials/', locale)}>{documentRequest.entryLabel} →</a></p>
-      <p data-reveal><a href={founder.href} hreflang={founder.locale} data-testid="founder-story-link">{finalCta.founderCta} →</a></p>
-    </div>
-    <div>
-      <Faq />
-      <details>
-        <summary>{homeJourney.other}</summary>
-        {others.map(({ label, audience, href }) => (
-          <div class="mb-4"><LbText text={audience} /><a href={href}>{label} →</a></div>
-        ))}
-      </details>
-    </div>
+<section class="home-width home-row">
+  <div>
+    <LbHeading as="h2" text={finalCta.title} />
+    <LbText text={finalCta.description} />
+    <a href={assessment.href} class="home-button my-5">{assessment.label}</a>
+    <p><a href={getLocalizedUrl('/contact/materials/', locale)}>{documentRequest.entryLabel} →</a></p>
+    <p data-reveal><a href={founder.href} hreflang={founder.locale} data-testid="founder-story-link">{finalCta.founderCta} →</a></p>
+  </div>
+  <div>
+    <Faq />
+    <details>
+      <summary>{homeJourney.other}</summary>
+      {others.map(({ label, audience, href }) => (
+        <div class="mb-4"><LbText text={audience} /><a href={href}>{label} →</a></div>
+      ))}
+    </details>
   </div>
 </section>

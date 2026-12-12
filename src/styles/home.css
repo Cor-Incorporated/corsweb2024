@@ -1,28 +1,23 @@
 .customer-home {
-  --ink: #174664;
-  --tint: #edf4f6;
+  --ink: var(--site-action);
   --rule: #c6d4da;
   overflow-wrap: anywhere;
   line-height: 1.75;
-  color: #182f40;
 }
 .dark .customer-home {
-  --ink: #b4e6df;
-  --tint: #122430;
   --rule: #49606e;
   color: #edf4f6;
 }
-.home-width { width: min(92%, 74rem); margin-inline: auto; }
-.home-tint { background: var(--tint); }
+.home-width { width: calc(min(100%, var(--content-width)) - 2 * var(--site-gutter)); margin-inline: auto; }
 .home-row, .home-pad { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
 .home-row { display: grid; gap: 1.5rem; border-top: 1px solid var(--rule); }
-.home-tint .home-row, .home-tint + .home-row { border-top: 0; }
+.home-pad { border-top: 1px solid var(--rule); }
 .customer-home :is(h2, h3) { font-weight: 650; line-height: 1.45; }
 .customer-home h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.025em; }
 .customer-home h3 { font-size: 1.16rem; }
 .home-row :is(h2, h3, p) + :is(p, a) { margin-top: .7rem; }
 .home-row .lb-text { max-width: 40em; }
-.home-note { font-size: .9375rem; }
+.home-note { font-size: .9375rem; color: var(--site-muted); }
 .customer-home a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
 .customer-home a:hover { text-decoration-thickness: 2px; }
 .customer-home :is(a, summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
@@ -31,13 +26,12 @@
   justify-content: center;
   align-items: center;
   background: var(--ink);
-  color: white;
+  color: var(--site-action-label);
   padding: .7rem 1.5rem;
   min-height: 44px;
   border-radius: .5rem;
   text-decoration: none;
 }
-.dark .customer-home .home-button { color: #122430; }
 .customer-home .home-button:focus-visible { outline-color: var(--ink); }
 .customer-home .home-button:hover { text-decoration: underline; }
 .home-row details { border-top: 1px solid var(--rule); }
@@ -57,7 +51,7 @@
 .home-row summary::after { content: '+'; font-size: 1.4em; line-height: 1; color: var(--ink); }
 .home-row details[open] > summary::after { content: '−'; }
 .home-row summary:hover { text-decoration: underline; text-underline-offset: .25em; }
-.home-row details > a { display: inline-block; }
+.home-row details > a { display: inline-flex; min-height: 44px; align-items: center; }
 @media (min-width: 52rem) {
   .home-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8%; }
 }
