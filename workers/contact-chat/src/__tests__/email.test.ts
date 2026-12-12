@@ -199,21 +199,24 @@ describe('sendInquiryEmail — Resend 呼び出し（fetchモック）', () => {
     ]);
   });
 
-  it('受付確認本文は要約・補足・受付番号・返信目安を含む', () => {
+  it('受付確認本文は要約・補足・受付番号・確認期限を含む', () => {
     const body = buildReceiptBody(inquiry, 'COR-20260713-ABCD1234');
     expect(body).toContain('ご相談の要約');
     expect(body).toContain('ご入力の補足');
     expect(body).toContain(inquiry.message);
-    expect(body).toContain('1営業日以内にすべて目を通し');
+    expect(body).toContain('1営業日以内に内容を確認します。');
     expect(body).toContain('COR-20260713-ABCD1234');
   });
 
-  // お問い合わせページ（contactPage）と Cloudia の送信後の文言が「1営業日以内にすべて目を通し」なので、メールだけ
+  // お問い合わせページ（contactPage）と Cloudia の送信後の文言が「1営業日以内に内容を確認します。」なので、メールだけ
   // 違う日数を書かない。フォームは無い（ADR-0005 の 2026-09-13 改訂）ので、フォームへ案内しない。
-  it('受付確認本文は返信の目安をサイトとそろえ、無いフォームへ案内しない', () => {
+  it('受付確認本文は確認期限をサイトとそろえ、無いフォームへ案内しない', () => {
     const body = buildReceiptBody(inquiry, 'COR-20260713-ABCD1234');
     expect(body.match(/[0-9０-９]+営業日/gu) ?? []).toEqual(['1営業日']);
     expect(body).not.toContain('フォーム');
+    expect(body).not.toContain('改めてご連絡します');
+    expect(body).toContain('当社の支援基準に合うご相談から優先してご連絡します。');
+    expect(body).toContain('返信を差し控える場合があります。');
     expect(body).toContain('Cloudia');
   });
 
