@@ -1,4 +1,4 @@
-// 最初の画面（scroll 0）に、5 業種の入口が 5 つとも見えるかを、14 の画面の大きさ × 5 言語と、パソコンの窓 5 つ
+// 最初の画面（scroll 0）に、5 業種の入口が 5 つとも見えるかを、14 の画面の大きさ × 日英と、パソコンの窓 5 つ
 // （入口が入る言語だけ）で測る。
 //
 // 見える = 要素の上端が 0 以上・下端が画面の高さ以下・左右が画面の幅の中・display が none でない・visibility が hidden でない・
@@ -153,6 +153,8 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
         const entries = await measure(page, ENTRY_SELECTOR);
         const [h1] = await measure(page, H1_SELECTOR);
         const [primaryCta] = await measure(page, PRIMARY_CTA_SELECTOR);
+        const [fees] = await measure(page, '[data-hero-content] a[href="#fees"]');
+        const [materials] = await measure(page, '[data-hero-content] a[href$="/contact/materials/"]');
         // ヒーローの中の、見えているリンクとボタンを DOM の順に並べ、見た目の順と比べる
         const heroFocusOrder = await page.evaluate(() => {
           const hero = document.querySelector('main section');
@@ -170,7 +172,7 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
           const sameRow = Math.abs(cur.top - prev.top) < 12;
           return sameRow ? cur.left < prev.left : cur.top < prev.top;
         });
-        // ヒーローの実績へのリンクは、パソコン用とスマホ用の 2 本。どの大きさでも、見えているのはちょうど 1 本
+        // ヒーローの実績へのリンクは端末間で共通。どの大きさでも、見えているのはちょうど 1 本
         const visibleWorksLinks = await page.evaluate((loc) => {
           const works = loc === 'ja' ? '/works' : `/${loc}/works`;
           const hero = document.querySelector('main section');
@@ -227,6 +229,8 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
         }
         expect.soft(h1?.inFold, `h1: ${JSON.stringify(h1)}`).toBe(true);
         expect.soft(primaryCta?.inFold, `主ボタン: ${JSON.stringify(primaryCta)}`).toBe(true);
+        expect.soft(fees?.inFold, `料金と条件: ${JSON.stringify(fees)}`).toBe(true);
+        expect.soft(materials?.inFold, `資料: ${JSON.stringify(materials)}`).toBe(true);
         expect.soft(metrics.scrollWidth, '横にはみ出している').toBeLessThanOrEqual(metrics.innerWidth);
         expect.soft(outOfOrder, `ヒーローの Tab の順が見た目の順と違う: ${JSON.stringify(heroFocusOrder)}`).toEqual([]);
         expect.soft(visibleWorksLinks, 'ヒーローで見えている「実績を見る」の本数').toBe(1);

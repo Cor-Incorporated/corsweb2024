@@ -1,0 +1,31 @@
+---
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+import { getServicePage, getServiceUrl } from '../../config/services';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+
+const locale = getCurrentLocale(Astro.url);
+const { homeJourney } = getTranslations(locale);
+const pages = ['serviceAssessment', 'serviceLocalLlm', 'serviceAiDev'] as const;
+---
+<section class="home-tint">
+  <div class="home-width home-pad">
+    <LbHeading as="h2" text={homeJourney.stepsTitle} />
+    <ol>
+      {homeJourney.steps.map(({ title, body, cta }, i) => (
+        <li data-reveal>
+          <LbHeading as="h3" text={title} />
+          <LbText text={body} />
+          <a href={getServiceUrl(getServicePage(pages[i]), locale)}>{cta} →</a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  ol { display: grid; gap: 2rem; counter-reset: step; margin-top: 2rem; }
+  li { border-top: 1px solid var(--ink); display: flex; flex-direction: column; gap: .6rem; padding-top: 1rem; }
+  li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-size: .95rem; color: var(--ink); }
+  a { margin-top: auto; padding-block: .5rem; align-self: flex-start; }
+  @media(min-width: 48rem) { ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

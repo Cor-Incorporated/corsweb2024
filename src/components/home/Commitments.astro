@@ -1,0 +1,22 @@
+---
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+
+const locale = getCurrentLocale(Astro.url);
+const { homeJourney, finalCta } = getTranslations(locale);
+---
+<section class="home-width home-row" data-reveal>
+  <div>
+    <LbHeading as="h2" text={homeJourney.fit} />
+    <LbText text={homeJourney.lead} />
+    <LbText class="home-note" text={homeJourney.limit} />
+  </div>
+  <div>
+    <LbHeading as="h3" text={homeJourney.promise} />
+    <ul class="my-4 list-disc space-y-2 pl-5">
+      {homeJourney.items.map((item) => <li>{item}</li>)}
+    </ul>
+    <a href={getLocalizedUrl('/company/#promise', locale)}>{finalCta.promiseCta} →</a>
+  </div>
+</section>
