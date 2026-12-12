@@ -104,6 +104,44 @@ describe('cor-contact-edge', () => {
     expect(response.headers.get('content-type')).toBe('text/html; charset=utf-8');
   });
 
+  it.each([204, 205, 301, 302, 303, 307, 308])('does not send a visitor to an empty page or a contact loop (%i)', async (status) => {
+    const failure = () => new Response(null, { status, headers: { location: '/contact/' } });
+    const fetchMock = vi.fn().mockImplementation(failure);
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await fetchContactEdge(request('/contact/chat/?locale=en'), { CONTACT_ORIGIN: 'pages' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(response.status).toBe(503);
+    expect(response.headers.get('location')).toBeNull();
+    expect(await response.text()).toContain('<html lang="en">');
+  });
+
+  it('skips an empty 200 response but respects a normal cache revalidation', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(null))
+      .mockResolvedValueOnce(new Response('fallback'))
+      .mockResolvedValueOnce(new Response(null, { status: 304 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const env = { CONTACT_ORIGIN: 'pages' };
+    const fallback = await fetchContactEdge(request('/contact/chat/'), env);
+    expect(await fallback.text()).toBe('fallback');
+    const cached = await fetchContactEdge(request('/contact/chat/'), env);
+    expect(cached.status).toBe(304);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('keeps the original Grift intent and source across canonicalization and origin failure', async () => {
+    const query = '?locale=en&intent=grift-team-beta&source=grift-lp-hero&utm_source=grift&utm_medium=cta';
+    const env = { CONTACT_ORIGIN: 'pages' };
+    const canonical = await fetchContactEdge(request('/contact/chat' + query), env);
+    expect(canonical.headers.get('location')).toBe('https://cor-jp.com/contact/chat/' + query);
+    const fetchMock = vi.fn()
+      .mockRejectedValueOnce(new Error('network'))
+      .mockResolvedValueOnce(new Response('fallback'));
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await fetchContactEdge(request('/contact/chat/' + query), env);
+    expect(await response.text()).toBe('fallback');
+    expect(fetchMock.mock.calls.map(([r]) => new URL(r.url).search)).toEqual([query, query]);
+  });
+
   it('does not intercept other paths', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('site', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
