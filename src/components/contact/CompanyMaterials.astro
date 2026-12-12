@@ -1,0 +1,51 @@
+---
+import { COMPANY_DECK_URL, getGeneralConsultationUrl } from '../../config/site';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+
+const locale = getCurrentLocale(Astro.url);
+const t = getTranslations(locale);
+const copy = t.documentRequest;
+const action = 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border px-5 py-3 text-center font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-fit';
+---
+
+<div class="mx-auto max-w-reading px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+  <LbHeading as="h1" class="type-heading text-3xl font-medium tracking-tight sm:text-4xl" text={copy.title} />
+  <LbText class="mt-5 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.lead} />
+  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+    <a
+      class:list={[action, 'border-transparent bg-[#2d4a6b] text-white hover:bg-[#1e3350] dark:bg-blue-200 dark:text-primary-950 dark:hover:bg-blue-100']}
+      href={COMPANY_DECK_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-company-material="slides"
+    >
+      <span>{copy.deckLink}</span><span aria-hidden="true">↗</span>
+    </a>
+    <a
+      class:list={[action, 'border-primary-400 hover:bg-primary-100 dark:hover:bg-primary-800']}
+      href="/assets/cor-company-profile.pdf"
+      download
+      data-company-material="pdf"
+    >
+      {copy.pdfDownload}
+    </a>
+  </div>
+  <section class="mt-12 border-t border-primary-900/15 pt-8 dark:border-primary-300/20">
+    <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.consultHeading} />
+    <LbText class="mt-3 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.consultNote} />
+    <a
+      href={getGeneralConsultationUrl(locale, 'materials')}
+      class="mt-3 inline-flex min-h-[48px] items-center font-medium text-[#2d4a6b] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-200"
+    >
+      {t.footer.links.contact}
+    </a>
+  </section>
+</div>
+
+<script>
+  import { recordMaterialClick } from './materialAnalytics';
+  // ページ遷移のたびにリンクが入れ替わるため、同じリスナーを文書に一度だけ登録する。
+  document.addEventListener('click', recordMaterialClick);
+</script>
