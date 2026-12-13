@@ -154,7 +154,7 @@ describe('header の形（5 言語のトップ）', () => {
       expect(nav, 'nav の中に CTA は置かない').not.toContain('source=header-quick');
       const cta = header.match(/<a\b(?=[^>]*source=header-quick)[^>]*>/)?.[0] ?? '';
       expect(cta, `${locale}: header の右の組に CTA（source=header-quick）が無い`).not.toBe('');
-      expect(cta, 'CTA は pill（rounded-full + bg-[#2d4a6b]）').toMatch(/bg-\[#2d4a6b\]/);
+      expect(cta, 'CTA は共通の配色を使う').toMatch(/\bsite-action\b/);
       expect(cta).toMatch(/rounded-full/);
     });
 

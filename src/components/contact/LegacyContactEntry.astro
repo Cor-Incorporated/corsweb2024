@@ -2,6 +2,7 @@
 import { CONTACT_CALENDAR_ANCHOR, CONTACT_CALENDAR_SOURCE, CONTACT_INTENTS, getContactCalendarUrl, getContactUrl, getGeneralConsultationUrl } from '../../config/site';
 import { INDUSTRY_SLUGS, industryContactSource } from '../../config/industry-context';
 import { CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
+import { CLOUDIA_UNAVAILABLE_COPY } from './chat/cloudiaUnavailableCopy';
 import { LAUNCHER_COPY } from './cloudia-launcher-copy';
 import { getCurrentLocale, getLocalizedUrl } from '../../utils/i18n';
 
@@ -33,12 +34,14 @@ const chatLabel = LAUNCHER_COPY[locale].label;
     window.location.replace(location);
   } else {
     const intent = only('intent');
-    if (!intents.includes(intent)) {
+    const source = only('source');
+    // 以前の業種別リンクには相談の種類を付けていないものもある。
+    const knownSourceOnly = !incoming.searchParams.has('intent') && sources.includes(source);
+    if (!intents.includes(intent) && !knownSourceOnly) {
       window.location.replace(generalChat);
     } else {
       const target = new URL(chat, incoming.origin);
-      target.searchParams.set('intent', intent);
-      const source = only('source');
+      if (intent) target.searchParams.set('intent', intent);
       if (sources.includes(source)) target.searchParams.set('source', source);
       if (only('utm_source') === 'grift') target.searchParams.set('utm_source', 'grift');
       if (only('utm_medium') === 'cta') target.searchParams.set('utm_medium', 'cta');
@@ -49,6 +52,7 @@ const chatLabel = LAUNCHER_COPY[locale].label;
 <noscript>
   <style is:inline>header [x-cloak] { display: none !important; }</style>
   <p class="mx-auto mb-6 max-w-3xl px-4 sm:px-6">
+    <span class="block">{CLOUDIA_UNAVAILABLE_COPY[locale].javascript}</span>
     <a data-legacy-chat-link href={generalChat} class="inline-flex min-h-[44px] items-center font-medium underline">{chatLabel}</a>
   </p>
 </noscript>

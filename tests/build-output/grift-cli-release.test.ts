@@ -27,12 +27,12 @@ describe('dist の Grift CLI の版', () => {
     expect(existsSync(LLMS), `${LLMS} が無い。先に npm run build を実行する`).toBe(true);
   });
 
-  it('/llms.txt の最新の公開版の行が、正本の版・公開日・リリースノートと同じ', () => {
+  it('/llms.txt の安定版の行が、正本の版・公開日・リリースノートと同じ', () => {
     const lines = readFileSync(LLMS, 'utf8')
       .split('\n')
-      .filter((line) => line.includes('最新の公開版'));
+      .filter((line) => line.includes('安定版'));
     expect(lines).toEqual([
-      `- Grift CLI の最新の公開版: v${release.version}（${release.releasedOn} 公開。変更点: https://github.com/Cor-Incorporated/grift-cli/releases/tag/v${release.version}）`,
+      `- Grift CLI の安定版: v${release.version}（${release.releasedOn} 公開。変更点: https://github.com/Cor-Incorporated/grift-cli/releases/tag/v${release.version}）`,
     ]);
   });
 });

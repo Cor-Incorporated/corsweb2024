@@ -334,7 +334,7 @@ describe('/contact/chat/ の代わりのページは、locale の query の言�
     expect(findPhoneLeads(run.document)).toEqual([]);
   });
 
-  it('埋めた文は ja 以外の 4 言語で、電話の行の定数が false のあいだは電話の欄を持たない', () => {
+  it('埋めた文は ja 以外の公開言語で、電話の行の定数が false のあいだは電話の欄を持たない', () => {
     const page = loadDistPage(CLOUDIA_CHAT_PATH).document.querySelector('[data-cloudia-unavailable-page]');
     const copies = JSON.parse(page?.getAttribute('data-unavailable-copies') ?? '{}') as Record<string, object>;
     expect(Object.keys(copies).sort()).toEqual([...others].sort());
@@ -385,6 +385,9 @@ describe('B-3 /contact/chat/ の <main> から /contact/ へ送り返さない',
     const { document, pageUrl } = loadDistPage(CLOUDIA_CHAT_PATH);
     expect(document.querySelectorAll('main').length).toBeGreaterThan(0);
     expect(findContactSelfLoops(document, pageUrl)).toEqual([]);
+    expect(document.querySelectorAll('body a[href*="/contact"], form, #cloudia-launcher')).toHaveLength(0);
+    expect(document.querySelector('main [lang="en"]')?.textContent).toContain(CLOUDIA_UNAVAILABLE_COPY.en.javascript);
+    expect(document.querySelector('main')?.textContent).toContain(CLOUDIA_UNAVAILABLE_COPY.ja.javascript);
   });
 });
 

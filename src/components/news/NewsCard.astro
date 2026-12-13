@@ -17,7 +17,7 @@ const data = entry.data;
 const isExternal = Boolean(data.externalUrl);
 // 記事は news/<lang>/<slug>.md に置かれ slug が `<lang>/<slug>` になるため、
 // 内部リンクでは接頭辞を外して現在ロケールの記事 URL に向ける（外部リンクはそのまま）。
-const href = data.externalUrl || getLocalizedUrl(`/news/${toCleanSlug(entry.slug)}/`, currentLocale);
+const href = data.externalUrl || getLocalizedUrl(`/news/${toCleanSlug(entry.id)}/`, currentLocale);
 const categoryLabel = getNewsCategoryLabel(data.category, currentLocale);
 const formattedDate = new Date(data.publishedAt).toLocaleDateString(DATE_LOCALES[currentLocale], {
   year: 'numeric',

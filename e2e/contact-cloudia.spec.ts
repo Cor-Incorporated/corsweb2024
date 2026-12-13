@@ -49,6 +49,27 @@ test.describe('Cloudia contact routing', () => {
     }
   }
 
+  for (const javaScriptEnabled of [false, true]) {
+    test(`keeps navigation within the viewport at 200% text size (JS ${javaScriptEnabled})`, async ({ browser, baseURL }) => {
+      const page = await browser.newPage({ baseURL, javaScriptEnabled });
+      try {
+        for (const path of ['/contact/materials/', '/en/contact/materials/']) {
+          await page.goto(path);
+          await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
+          for (const width of [320, 375, 1280]) {
+            await page.setViewportSize({ width, height: 800 });
+            await expect(page.locator('header img').first()).toBeVisible();
+            await expect(page.locator('footer')).toBeVisible();
+            expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(width);
+            if (!javaScriptEnabled) await expect(page.locator('#cloudia-launcher')).toBeHidden();
+          }
+        }
+      } finally {
+        await page.close();
+      }
+    });
+  }
+
   for (const [locale, label] of [
     ['ja', 'AIチャットで問い合わせる'],
     ['en', 'Contact via AI chat'],
@@ -108,6 +129,24 @@ test.describe('Cloudia contact routing', () => {
     await expect(page).toHaveURL('/contact/chat/?source=contact-legacy&locale=ja');
   });
 
+  test('keeps all seven legacy intents and source-only industry links in English', async ({ page }) => {
+    await page.route('**/contact/chat/**', (route) => route.fulfill({ body: 'Cloudia fixture' }));
+    // 公開済みリンクの契約。送出側が別のキーに替わっても、過去の URL で検査する。
+    const legacyIntents = [
+      'confidential-ai-assessment', 'local-llm-poc', 'grift-team-beta', 'grift-paid-trial',
+      'estimate-audit', 'contract-dev', 'press-speaking-other',
+    ];
+    for (const intent of legacyIntents) {
+      await page.goto(`/en/contact/?intent=${intent}&source=industry-manufacturing`);
+      await expect(page).toHaveURL((url) => url.pathname === '/contact/chat/');
+      expect(Object.fromEntries(new URL(page.url()).searchParams)).toEqual({
+        locale: 'en', intent, source: 'industry-manufacturing',
+      });
+    }
+    await page.goto('/en/contact/?source=industry-medical');
+    await expect(page).toHaveURL('/contact/chat/?locale=en&source=industry-medical');
+  });
+
   test('offers localized chat when JavaScript is unavailable', async ({ browser, baseURL }) => {
     const noJs = await browser.newPage({ javaScriptEnabled: false });
     try {
@@ -116,6 +155,12 @@ test.describe('Cloudia contact routing', () => {
       await expect(chat).toHaveAttribute('href', '/contact/chat/?source=contact-legacy&locale=en');
       await chat.click();
       await expect(noJs).toHaveURL(/\/contact\/chat\/\?source=contact-legacy&locale=en$/);
+      await expect(noJs.locator('main')).toContainText(CLOUDIA_UNAVAILABLE_COPY.ja.javascript, { useInnerText: true });
+      await expect(noJs.locator('[data-cloudia-nojs-en]')).toContainText(CLOUDIA_UNAVAILABLE_COPY.en.javascript);
+      await expect(noJs.locator('[data-cloudia-nojs-en]')).toContainText(CLOUDIA_UNAVAILABLE_COPY.en.unavailable);
+      await expect(noJs.locator('body a')).toHaveCount(2);
+      await expect(noJs.locator('a[href="/en/"]')).toBeVisible();
+      await expect(noJs.locator('a[href="/"]')).toBeVisible();
     } finally {
       await noJs.close();
     }
@@ -123,6 +168,24 @@ test.describe('Cloudia contact routing', () => {
 
   // 枠の中だけ開けないときの逃げ道は、単独の /contact/chat/（embed なし）。/contact/ へは戻さない
   // （/contact/ の主ボタンも同じチャットを開くので、戻すと同じ所を回る。#352）。intent と source は引き回す。
+  test('drops ambiguous intents and addresses without losing a blog source', async ({ page }) => {
+    await page.route('**/contact/chat/**', (route) => route.fulfill({ body: '<div id="root"></div>' }));
+    for (const [search, expected] of [
+      ['intent=grift-poc&source=test%40example.invalid', null],
+      ['intent=grift-team-beta&intent=contract-dev&source=blog%2Fexample', 'blog/example'],
+    ] as const) {
+      await page.goto(`/en/about/?${search}`);
+      for (const [selector, attr, defaultSource] of [
+        ['#cloudia-launcher-frame', 'src', 'corsweb-launcher'],
+        ['[data-cloudia-fallback-link]', 'href', 'corsweb-launcher-fallback'],
+      ]) {
+        const target = new URL((await page.locator(selector).getAttribute(attr)) ?? '', page.url());
+        expect(target.searchParams.has('intent')).toBe(false);
+        expect(target.searchParams.get('source')).toBe(expected ?? defaultSource);
+      }
+    }
+  });
+
   test('carries LP intent and source into the launcher fallback link to the separate chat page', async ({
     page,
   }) => {
@@ -443,7 +506,7 @@ test.describe('Cloudia contact routing', () => {
 // 同じ壊れた画面へ戻るだけ、は不合格。電話の行は定数の後ろで、既定では出さない。
 const INDUSTRY_SLUGS = ['medical', 'shigyo', 'construction', 'manufacturing', 'education'] as const;
 const FRAME_FAILED_JA = 'この枠ではチャットを開けませんでした。別の画面で開き直してください。';
-const UNAVAILABLE_JA = '現在AIチャットをご利用いただけません。お手数ですが、時間をおいて再度お試しください。';
+const UNAVAILABLE_JA = CLOUDIA_UNAVAILABLE_COPY.ja.unavailable;
 
 type ChatStub = 'frame-denied' | 'redirect-contact' | 'empty-root' | 'drawn-root' | 'ready-message';
 
@@ -662,6 +725,15 @@ test.describe('Cloudia が開けないときの文を読み上げに届ける', 
 // 浮きボタンの逃げ道は locale の query を付けて、単独の /contact/chat/ を開く。Cloudia が配られていないときに出る
 // 代わりのページも、その言語の終わりの文を出す（静的な build では query を読めないので、ページの script が替える）。
 test.describe('/contact/chat/ の代わりのページの言語', () => {
+  for (const locale of ['ja', 'en'] as const) {
+    test(`320px・文字200%で ${locale} の受付案内が画面内に収まる`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 812 });
+      await page.goto(`/contact/chat/?locale=${locale}`);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important }' });
+      await expect(page.locator('main')).toContainText(CLOUDIA_UNAVAILABLE_COPY[locale].unavailable);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    });
+  }
   for (const locale of ['en'] as const) {
     test(`locale=${locale} で、その言語の終わりの文を出す`, async ({ page }) => {
       await page.goto(`/contact/chat/?source=industry-medical&locale=${locale}`);
@@ -670,9 +742,9 @@ test.describe('/contact/chat/ の代わりのページの言語', () => {
       await expect(unavailablePage.locator('[data-cloudia-unavailable-message]')).toHaveText(
         CLOUDIA_UNAVAILABLE_COPY[locale].unavailable
       );
-      // 見出しは ja と en だけ（合成監視の判定と同じ文）。zh・ko・es は終わりの文だけ。
-      await expect(unavailablePage.locator('h1')).toHaveCount(locale === 'en' ? 1 : 0);
-      await expect(unavailablePage.locator('a')).toHaveCount(0);
+      await expect(unavailablePage.locator('h1')).toHaveCount(1);
+      await expect(page.locator('body a')).toHaveCount(1);
+      await expect(unavailablePage.locator('a')).toHaveAttribute('href', '/en/');
     });
   }
 
@@ -685,4 +757,27 @@ test.describe('/contact/chat/ の代わりのページの言語', () => {
       await expect(page.locator('[data-cloudia-unavailable-page] img')).toHaveCount(0);
     });
   }
+});
+
+test('スマホのトップは事前調査が画面から出ると固定の相談ボタンに切り替える', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route('**/contact/chat/**', (route) => route.fulfill({ body: '<title>受付</title>' }));
+  const trigger = page.locator('#cloudia-launcher-open');
+  for (const home of ['/', '/en/']) {
+    await page.goto(home);
+    await expect(page.locator('[data-hero-primary-cta]')).toBeInViewport();
+    await expect(trigger).toBeHidden();
+    await page.locator('#fees').scrollIntoViewIfNeeded();
+    await expect(trigger).toBeVisible();
+    await trigger.click();
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(page.locator('#cloudia-launcher-panel')).toBeVisible();
+    await expect(trigger).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await page.locator('[data-hero-primary-cta]').focus();
+    await expect(trigger).toBeHidden();
+  }
+  await page.goto('/?intent=grift-team-beta&source=grift-lp-hero');
+  await expect(trigger).toBeVisible();
 });

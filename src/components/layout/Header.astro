@@ -158,17 +158,17 @@ const langOptions = localeOrder.map((loc) => ({
     document.documentElement.style.overflow = lock ? 'hidden' : '';
     document.body.style.overflow = lock ? 'hidden' : '';
   "
-  class="sticky top-0 z-40 border-b border-primary-900/10 bg-primary-50 transition dark:border-primary-300/10 dark:bg-primary-950"
+  class="sticky top-0 z-40 border-b border-primary-900/10 bg-white transition dark:border-primary-300/10 dark:bg-primary-950"
   :class="{ 'lg:bg-primary-500/10 lg:dark:bg-primary-400/10': open }"
 >
-  <!-- 1 段の bar。高さは 1024px 未満 56px・以上 64px（下の border 1px を含む）。横の padding は 12px / 24px。 -->
+  <!-- 高さは 1024px 未満 56px・以上 64px（下の border 1px を含む）。左右の余白は .site-frame でそろえる。 -->
   <div
-    class="mx-auto flex h-[calc(3.5rem-1px)] max-w-2xl items-center justify-between gap-2 px-3 sm:gap-3 lg:h-[calc(4rem-1px)] lg:max-w-7xl lg:gap-6 lg:px-8"
+    class="site-bar site-frame flex h-[calc(3.5rem-1px)] items-center justify-between gap-2 sm:gap-3 lg:h-[calc(4rem-1px)] lg:gap-6"
   >
     <!-- Brand: 印（logo.png）+ 社名の文字。社名は 1024px 以上だけ見せる（読み上げは sr-only が担う） -->
     <a
       href={getLocalizedUrl('/', currentLocale)}
-      class="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-950 dark:group-focus-visible:outline-primary-200"
+      class="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-950 dark:focus-visible:outline-primary-200"
     >
       <span class="sr-only lg:hidden">{ORGANIZATION_NAMES[currentLocale]}</span>
       <img class="h-10 w-10 rounded-lg object-cover" width="40" height="40" src="/logo.png" alt="" />
@@ -194,7 +194,7 @@ const langOptions = localeOrder.map((loc) => ({
                 class:list={[
                   'inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium transition hover:bg-primary-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-950 dark:hover:bg-primary-400/10 dark:focus-visible:ring-primary-200 xl:px-4',
                   entry.isActive
-                    ? 'bg-primary-500/10 text-[#2d4a6b] dark:bg-primary-400/10 dark:text-primary-100'
+                    ? 'bg-primary-500/10 text-[color:var(--site-action)] dark:bg-primary-400/10 dark:text-primary-100'
                     : 'text-primary-950 dark:text-primary-200',
                 ]}
               >
@@ -220,7 +220,7 @@ const langOptions = localeOrder.map((loc) => ({
                 x-transition:leave="transition ease-in duration-100"
                 x-transition:leave-start="opacity-100 translate-y-0"
                 x-transition:leave-end="opacity-0 -translate-y-1"
-                class="absolute left-1/2 z-50 mt-2 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-primary-900/10 bg-primary-50 py-1 shadow-lg dark:border-primary-300/10 dark:bg-primary-950"
+                class="absolute left-1/2 z-50 mt-2 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-primary-900/10 bg-white py-1 shadow-lg dark:border-primary-300/10 dark:bg-primary-950"
               >
                 {entry.items.map((link) => (
                   <li>
@@ -244,7 +244,7 @@ const langOptions = localeOrder.map((loc) => ({
               class:list={[
                 'rounded-full px-2.5 py-2 text-sm font-medium transition hover:bg-primary-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-950 dark:hover:bg-primary-400/10 dark:focus-visible:ring-primary-200 xl:px-4',
                 entry.isActive
-                  ? 'bg-primary-500/10 text-[#2d4a6b] dark:bg-primary-400/10 dark:text-primary-100'
+                  ? 'bg-primary-500/10 text-[color:var(--site-action)] dark:bg-primary-400/10 dark:text-primary-100'
                   : 'text-primary-950 dark:text-primary-200',
               ]}
             >
@@ -256,7 +256,7 @@ const langOptions = localeOrder.map((loc) => ({
     </nav>
 
     <!-- Actions: 44px の丸 button → 言語 pill → CTA（1024px 以上）→ menu button（1024px 未満） -->
-    <div class="flex items-center gap-2 sm:gap-2 lg:gap-3">
+    <div class="site-actions flex items-center gap-2 sm:gap-2 lg:gap-3">
       <!-- Theme toggle: 44×44 の丸。role/aria-checked/store の動きは従来どおり -->
       <button
         type="button"
@@ -266,7 +266,7 @@ const langOptions = localeOrder.map((loc) => ({
         aria-checked="false"
         :aria-checked="($store.theme?.isDark || false).toString()"
         @click="$store.theme?.toggle()"
-        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-primary-900/10 bg-primary-500/10 text-primary-950 transition focus:outline-none focus-visible:ring-2 dark:focus-visible:ring-primary-200 ring-primary-950 dark:border-primary-300/10 dark:bg-primary-400/10 dark:text-primary-200"
+        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-primary-900/10 hover:bg-primary-500/10 text-primary-950 transition focus:outline-none focus-visible:ring-2 dark:focus-visible:ring-primary-200 ring-primary-950 dark:border-primary-300/10 dark:bg-primary-400/10 dark:text-primary-200"
       >
         <span class="sr-only">ライト / ダークモード切り替え</span>
         <!-- Moon (dark時)。Alpine 起動前も dark: バリアントで正しい方を出す -->
@@ -337,7 +337,7 @@ const langOptions = localeOrder.map((loc) => ({
           x-transition:leave-start="opacity-100 translate-y-0"
           x-transition:leave-end="opacity-0 -translate-y-1"
           aria-label="Language"
-          class="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-primary-900/10 bg-primary-50 py-1 shadow-lg dark:border-primary-300/10 dark:bg-primary-950"
+          class="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-primary-900/10 bg-white py-1 shadow-lg dark:border-primary-300/10 dark:bg-primary-950"
         >
           {
             langOptions.map((o) => (
@@ -349,7 +349,7 @@ const langOptions = localeOrder.map((loc) => ({
                   class:list={[
                     'flex items-center gap-3 px-4 py-3 text-base transition hover:bg-primary-500/10 dark:hover:bg-primary-400/10',
                     o.isCurrent
-                      ? 'font-semibold text-[#2d4a6b] dark:text-primary-100'
+                      ? 'font-semibold text-[color:var(--site-action)] dark:text-primary-100'
                       : 'text-primary-950 dark:text-primary-200',
                   ]}
                 >
@@ -357,7 +357,7 @@ const langOptions = localeOrder.map((loc) => ({
                   <span class="flex-1">{o.name}</span>
                   {o.isCurrent && (
                     <svg
-                      class="h-4 w-4 text-[#2d4a6b] dark:text-primary-100"
+                      class="h-4 w-4 text-[color:var(--site-action)] dark:text-primary-100"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="currentColor"
@@ -375,7 +375,7 @@ const langOptions = localeOrder.map((loc) => ({
       <!-- CTA（パソコンだけ。nav の末尾からここへ移した） -->
       <a
         href={contactCta.href}
-        class="hidden h-11 min-h-[44px] min-w-[2.75rem] items-center justify-center rounded-full bg-[#2d4a6b] px-[18px] text-sm font-semibold whitespace-nowrap text-white no-underline transition hover:opacity-90 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-950 lg:inline-flex dark:focus-visible:outline-primary-200"
+        class="hidden h-11 min-h-[44px] min-w-[2.75rem] items-center justify-center rounded-full site-action px-[18px] text-sm font-semibold whitespace-nowrap no-underline lg:inline-flex"
       >
         {contactCta.name}
       </a>
@@ -418,7 +418,7 @@ const langOptions = localeOrder.map((loc) => ({
 
   <!-- Menu content -->
   <div
-    class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 max-lg:fixed max-lg:inset-x-0 max-lg:top-[calc(3.5rem-1px)] max-lg:bottom-0 max-lg:z-50 max-lg:overflow-y-auto max-lg:overscroll-y-contain max-lg:bg-primary-50 max-lg:dark:bg-primary-950 lg:relative lg:overflow-hidden transition-all"
+    class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 max-lg:fixed max-lg:inset-x-0 max-lg:top-[calc(3.5rem-1px)] max-lg:bottom-0 max-lg:z-50 max-lg:overflow-y-auto max-lg:overscroll-y-contain max-lg:bg-white max-lg:dark:bg-primary-950 lg:relative lg:overflow-hidden transition-all"
     id="website-menu"
     x-cloak
     x-show="open"
@@ -456,7 +456,7 @@ const langOptions = localeOrder.map((loc) => ({
                     class:list={[
                       'flex min-h-[48px] items-center text-lg tracking-tight underline-offset-4 transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-950 dark:focus-visible:outline-primary-200',
                       isCurrentSection(link.href)
-                        ? 'font-semibold text-[#2d4a6b] dark:text-primary-100'
+                        ? 'font-semibold text-[color:var(--site-action)] dark:text-primary-100'
                         : 'font-medium text-primary-950 dark:text-primary-200',
                     ]}
                   >
@@ -475,11 +475,11 @@ const langOptions = localeOrder.map((loc) => ({
               rel={link.isExternal ? 'noopener noreferrer' : undefined}
               class="group inline-flex py-6 text-3xl font-medium tracking-tight text-primary-950 transition focus-visible:outline-none dark:text-primary-200 sm:py-8 sm:text-4xl"
             >
-              <div class="flex flex-1 items-center justify-between rounded-3xl group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-primary-950 dark:group-focus-visible:outline-primary-200">
+              <div class="flex flex-1 items-center justify-between rounded-3xl group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-primary-950 dark:focus-visible:outline-primary-200">
                 <div class="flex items-center gap-6">
                   <span class="text-xs">{link.ref}</span>
                   <span
-                    class:list={['group-hover:underline', { 'font-semibold text-[#2d4a6b]': link.isActive }]}
+                    class:list={['group-hover:underline', { 'font-semibold text-[color:var(--site-action)]': link.isActive }]}
                     aria-current={link.isActive ? 'page' : undefined}
                   >
                     {link.name}
@@ -515,7 +515,7 @@ const langOptions = localeOrder.map((loc) => ({
                     class:list={[
                       'inline-flex min-h-[44px] items-center text-xl tracking-tight underline-offset-4 transition hover:underline sm:text-2xl',
                       !link.isExternal && isCurrentSection(link.href)
-                        ? 'font-semibold text-[#2d4a6b] dark:text-primary-100'
+                        ? 'font-semibold text-[color:var(--site-action)] dark:text-primary-100'
                         : 'font-medium text-primary-950 dark:text-primary-200',
                     ]}
                   >
@@ -532,11 +532,44 @@ const langOptions = localeOrder.map((loc) => ({
 </header>
 
 <style>
+  header { container: site-header / inline-size; }
+  header:has([aria-controls="website-menu"][aria-expanded="true"]) { z-index: 50; }
+  .site-actions button { border-color: var(--site-control); }
+  .site-bar nav ul a:focus-visible { outline-offset: -3px; }
+  #website-menu :is(li, a) { max-width: 100%; overflow-wrap: anywhere; }
+  /* 幅を文字の大きさと比べ、拡大時も操作する場所は 44px 以上に保つ。 */
+  @container site-header (width < 18rem) {
+    .site-bar { gap: 8px; }
+    .site-bar img { width: 40px; height: 40px; }
+    .site-actions { gap: 8px; }
+    .site-actions > button { width: 44px; height: 44px; }
+    [data-lang-switch] { height: auto; padding: 4px 10px; gap: 4px; line-height: 1.15; }
+    [data-lang-switch] .text-base { display: none; }
+    [aria-label="Language"] { width: min(11rem, 100vw - 84px); overflow-wrap: anywhere; }
+    [aria-label="Language"] a { padding-inline: 8px; gap: 4px; }
+    #website-menu .group { font-size: 1rem; line-height: 1.5; }
+    #website-menu .group .gap-6 { gap: 8px; }
+  }
+  /* デスクトップで文字を拡大したときは、主要ページを次の行に送る。 */
+  @container site-header (width >= 1024px) and (width < 64rem) {
+    .site-bar { height: auto; flex-wrap: wrap; gap: 0; padding-block: 8px; }
+    .site-bar > nav { order: 1; flex-basis: 100%; flex-wrap: wrap; }
+    .site-bar > nav :is(button, a) { padding-inline: .5rem; }
+    .site-bar > nav > div:first-child ul { left: 0; transform: none; }
+    .site-bar > nav > div:last-child ul { left: auto; right: 0; transform: none; }
+  }
   @media (scripting: none) {
-    /* Layout exposes the navigation links when Alpine is unavailable. Keep
-       that expanded navigation in the page's scroll flow. */
+    /* JS を使えないときは、同じリンクを持つ一覧だけを本文の前に置く。 */
     header { position: static; }
-    button[aria-controls="website-menu"] { display: none; }
+    header button, .site-bar > nav, [aria-label="Language"] [aria-current] { display: none; }
+    [aria-label="Language"] { position: static; width: auto; margin: 0; padding: 0; box-shadow: none; }
+    [aria-label="Language"] a { padding: 8px; gap: 8px; }
+    #website-menu { position: static; }
+    #website-menu > div { display: block; padding-block: 0 1rem; }
+    #website-menu > div > div, #website-menu .text-xs:not(p), #website-menu svg { display: none; }
+    #website-menu nav, #website-menu ul { flex-flow: row wrap; gap: .25rem .75rem; }
+    #website-menu nav > div { width: 100%; padding-block: .5rem; }
+    #website-menu a { font-size: 1rem; line-height: 1.5; padding-block: .25rem; }
   }
 </style>
 

@@ -23,6 +23,8 @@ export interface UnavailableCopy {
   openSeparately: string;
   /** Cloudia が配られない・描かれないとき。受け付けられないと分かる形で止める。 */
   unavailable: string;
+  /** JavaScript を使えないときだけ、再開する手順を案内する。 */
+  javascript: string;
   /** 電話の行の前の文。電話の受付は AI が応対する。人が出るとは書かない。 */
   phoneLead: string;
   /** 電話の番号の前の見出し。 */
@@ -33,14 +35,16 @@ export const CLOUDIA_UNAVAILABLE_COPY: Record<UnavailableLocale, UnavailableCopy
   ja: {
     frameFailed: 'この枠ではチャットを開けませんでした。別の画面で開き直してください。',
     openSeparately: 'チャットを別の画面で開く',
-    unavailable: '現在AIチャットをご利用いただけません。お手数ですが、時間をおいて再度お試しください。',
+    unavailable: '現在、チャットでのご相談を受け付けられません。時間をおいて、もう一度お試しください。チャットには個人情報や機密情報を入力しないでください。',
+    javascript: 'チャットを使うには、JavaScriptを有効にしてこのページを再読み込みしてください。',
     phoneLead: 'お電話でもお問い合わせいただけます（AI が音声で応対します）。',
     phoneLabel: '電話',
   },
   en: {
     frameFailed: 'The chat could not open in this panel. Please reopen it on a separate page.',
     openSeparately: 'Open the chat on a separate page',
-    unavailable: 'The AI chat cannot be reached right now. Please try again in a little while.',
+    unavailable: 'We cannot accept inquiries through chat right now. Please try again later. Do not enter personal or confidential information in the chat.',
+    javascript: 'To use the chat, enable JavaScript and reload this page.',
     phoneLead: 'You can also contact us by phone (an AI voice assistant answers).',
     phoneLabel: 'Phone',
   },

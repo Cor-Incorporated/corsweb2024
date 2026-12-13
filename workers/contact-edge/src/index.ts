@@ -52,8 +52,13 @@ async function fetchOrigin(request: Request, origin: URL, stripPrefix: boolean):
   return new Response(response.body, { status: response.status, headers: responseHeaders(response, isHtml) });
 }
 
-function isSuccessfulStatic(response: Response): boolean {
-  return response.status >= 200 && response.status < 400;
+function isSuccessfulStatic(request: Request, response: Response): boolean {
+  if (!isChatDocumentPath(new URL(request.url).pathname)) return response.status < 400;
+  // 受付の文書は元の URL のまま表示する。転送先が /contact/ なら同じ窓口を回り続ける。
+  // キャッシュの再検証と HEAD は本文がなくても正常。
+  if (response.status === 304) return true;
+  return response.status === 200 && (request.method === 'HEAD' ||
+    (response.body !== null && response.headers.get('content-length') !== '0'));
 }
 
 function isChatDocumentPath(pathname: string): boolean {
@@ -86,7 +91,7 @@ function unavailableResponse(request: Request): Response {
 }
 
 function fallbackResponse(request: Request, response: Response): Response {
-  if (response.status < 400) return response;
+  if (isSuccessfulStatic(request, response)) return response;
   return unavailableResponse(request);
 }
 
@@ -122,7 +127,7 @@ export async function fetchContactEdge(request: Request, env: Env): Promise<Resp
   if (usePages) {
     try {
       const pagesResponse = await fetchOrigin(pagesRequest, pages, true);
-      if (isSuccessfulStatic(pagesResponse)) return pagesResponse;
+      if (isSuccessfulStatic(request, pagesResponse)) return pagesResponse;
     } catch {
       // Fall through to the Firebase fallback origin once.
     }

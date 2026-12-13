@@ -1,9 +1,8 @@
 // ビルド済み dist のトップページの検査（設定: vitest.dist.config.ts。`npm run build` の後に `npm run test:dist`）。
-// 2026-10-26: トップが長く、最初の画面に技術の言葉が先に来て、信頼の材料が下にあった（社内のレビュー、#414）。
-// 並びは「課題 → 実証 → 柱 → セキュリティ → 業種 → Grift → FAQ → 締め」（docs/story-spine.md）。
 // locale と index.astro の検査は src/utils/__tests__/home-page.test.ts。
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import jaJson from '../../src/i18n/locales/ja.json';
 import enJson from '../../src/i18n/locales/en.json';
@@ -51,12 +50,10 @@ describe('トップの見出しの並び (#414)', () => {
     const t = LOCALES[locale];
     const expected = [
       t.homeChallenges.title,
+      t.homeJourney.stepsTitle,
+      t.homeJourney.fit,
       t.proof.title,
-      t.services2026.title,
-      t.securityTrust.title,
-      t.homeIndustries.title,
-      t.griftBridge.title,
-      t.faq.title,
+      t.homeJourney.fees,
       t.finalCta.title,
     ];
     const headings = [...mainOf(readHome(locale)).matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => textOf(m[1]));
@@ -121,7 +118,7 @@ describe('最初の画面 (#414)', () => {
     expect(hidden, '入口を隠している要素').toEqual([]);
   });
 
-  it.each(LOCALE_KEYS)('%s: 入口の nav の名前、ヒーローの実績へのリンク 1 本、信頼の印', (locale) => {
+  it.each(LOCALE_KEYS)('%s: 入口の nav の名前、ヒーローの実績へのリンク 1 本、提案例と料金の表示', (locale) => {
     const t = LOCALES[locale];
     const hero = mainOf(readHome(locale)).match(/<section\b[\s\S]*?<\/section>/)?.[0] ?? '';
     const nav = hero.match(/<nav\b[^>]*data-home-industry-entry[^>]*>/)?.[0] ?? '';
@@ -131,7 +128,11 @@ describe('最初の画面 (#414)', () => {
     const works = locale === 'ja' ? '/works' : `/${locale}/works`;
     expect([...hero.matchAll(new RegExp(`href=["']?${works}/?["'\\s>]`, 'g'))], 'ヒーローの実績へのリンク').toHaveLength(1);
     const text = textOf(hero);
-    expect(t.homeHero.trustBadges.filter((badge) => !text.includes(badge.label)), 'ヒーローに無い信頼の印').toEqual([]);
+    expect(text).toContain(t.homeHero.example);
+    for (const fee of t.homeJourney.prices) {
+      expect(text).toContain(fee.price);
+      expect(text).toContain(fee.term);
+    }
   });
 });
 
@@ -203,42 +204,34 @@ describe('トップからのリンク先 (#414)', () => {
     expect(expected.filter((link) => !hrefs.includes(link)), '本文に無いリンク').toEqual([]);
   });
 
-  it.each(LOCALE_KEYS)('%s: FAQ の構造化データが残っている（AIO）', (locale) => {
-    expect(readHome(locale)).toMatch(/"@type":\s*"FAQPage"/);
-  });
-});
-
-// ヒーローの説明の文（locale の homeHero.subtitle）の br には、パソコンでは効かない前提の class が付いている。
-// Tailwind は locale の json を走査しないので、今はその CSS が出来ず、パソコンでも改行が出る。source のどこかに
-// 同じ class を書くと CSS が出来て、パソコンで改行が消え、minify で落ちた空白のせいで 2 つの文がつながる
-// （en の「documents.Cor.Inc.」）。トップが読む CSS に、その class の規則が無いことを確かめる。
-function brClasses(html: string): string[] {
-  const classes = [...html.matchAll(/<br\b[^>]*\bclass=(?:"([^"]*)"|'([^']*)')/g)].flatMap((m) => (m[1] ?? m[2]).split(/\s+/));
-  return [...new Set(classes.filter(Boolean))];
-}
-
-function stylesheetsOf(html: string): { source: string; css: string }[] {
-  const linked = [...html.matchAll(/<link\b[^>]*>/g)]
-    .map((m) => m[0])
-    .filter((tag) => /\brel=["']?stylesheet\b/.test(tag))
-    .map((tag) => tag.match(/\bhref=["']?([^"'\s>]+)/)?.[1] ?? '')
-    .filter((href) => href.startsWith('/'))
-    .map((href) => ({ source: href, css: readFileSync(path.join(DIST_DIR, href.split(/[?#]/)[0]), 'utf8') }));
-  const inline = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m, i) => ({ source: `<style> の ${i + 1} 個目`, css: m[1] }));
-  return [...linked, ...inline];
-}
-
-const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// CSS の class セレクタの形（sm:hidden → .sm\:hidden）
-const cssClassSelector = (name: string) => new RegExp(`\\.${escapeRegExp(name.replace(/[^\w-]/g, (c) => `\\${c}`))}(?![\\w-])`);
-
-describe('ヒーローの説明の文の改行', () => {
-  it.each(LOCALE_KEYS)('%s: 説明の文の br に付いた class の規則が、トップの CSS に無い', (locale) => {
-    const sheets = stylesheetsOf(readHome(locale));
-    expect(sheets.filter((sheet) => !sheet.source.startsWith('<style>')), 'トップが読む CSS の file').not.toHaveLength(0);
-    const found = brClasses(LOCALES[locale].homeHero.subtitle).flatMap((name) =>
-      sheets.filter((sheet) => cssClassSelector(name).test(sheet.css)).map((sheet) => `${name} の規則が ${sheet.source} に在る`),
-    );
-    expect(found, '説明の文の改行がパソコンで消える').toEqual([]);
+  it.each(LOCALE_KEYS)('%s: 料金と契約条件、資料と相談が別々に開き、FAQは表示と構造化データが一致する', (locale) => {
+    const doc = new JSDOM(readHome(locale)).window.document;
+    const t = LOCALES[locale];
+    const main = doc.querySelector('main')!;
+    expect(main.querySelectorAll('h1')).toHaveLength(1);
+    expect(main.querySelectorAll('section')).toHaveLength(7);
+    expect(main.querySelectorAll('pre, code')).toHaveLength(0);
+    expect(main.querySelector('[data-hero-content] a[href="#fees"]')).toBeTruthy();
+    expect(main.querySelectorAll('#fees dl dt')).toHaveLength(5);
+    expect(main.querySelector('#fees')?.textContent).toContain(t.homeJourney.terms);
+    expect(main.querySelector('#fees')?.textContent).toContain(t.homeJourney.conditions);
+    const rates = main.querySelector('#fees dl')?.textContent;
+    for (const { price, term } of t.homeJourney.prices) {
+      expect(rates).toContain(price);
+      expect(rates).toContain(term);
+    }
+    expect(main.querySelectorAll('#fees details a')).toHaveLength(5);
+    const materials = (locale === 'ja' ? '' : '/en') + '/contact/materials/';
+    expect(main.querySelectorAll(`a[href="${materials}"]`)).toHaveLength(2);
+    expect(main.querySelector('a[data-hero-primary-cta]')?.getAttribute('href')).toContain('source=home-hero');
+    const faq = [...main.querySelectorAll('script[type="application/ld+json"]')]
+      .map((node) => JSON.parse(node.textContent!)).find((item) => item['@type'] === 'FAQPage');
+    const questions = [...main.querySelectorAll('[data-home-faq] details')].map((node) => ({
+      '@type': 'Question',
+      name: node.querySelector('summary')?.textContent,
+      acceptedAnswer: { '@type': 'Answer', text: node.querySelector('p')?.textContent },
+    }));
+    expect(questions).toHaveLength(5);
+    expect(faq.mainEntity).toEqual(questions);
   });
 });

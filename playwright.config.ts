@@ -32,7 +32,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --port 4324',
+    command: 'npm run dev -- --ignore-lock --host 127.0.0.1 --port 4324',
     env: { COR_BROWSER_TEST: '1' },
     url: baseURL,
   },

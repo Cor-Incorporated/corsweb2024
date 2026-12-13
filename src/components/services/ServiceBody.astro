@@ -59,7 +59,7 @@ const cases = localizeEntries(
   currentLocale,
 );
 const relatedCases = service.relatedCaseSlugs.map((slug) => {
-  const entry = cases.find((c) => toCleanSlug(c.slug) === slug);
+  const entry = cases.find((c) => toCleanSlug(c.id) === slug);
   if (!entry) throw new Error(`config/services.ts: ${serviceKey} の relatedCaseSlugs にある「${slug}」の実績が無い`);
   return {
     title: entry.data.title,

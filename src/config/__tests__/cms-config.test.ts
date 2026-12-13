@@ -71,7 +71,7 @@ type CmsConfig = {
   output?: { omit_empty_optional_fields?: boolean };
   collections: CmsCollection[];
 };
-type Schema = z.AnyZodObject;
+type Schema = z.ZodObject;
 type Category = { id: string; label: { ja: string } };
 type Wrangler = { name?: string; allowedDomains?: string };
 type HeaderRule = { source: string; headers: Array<{ key: string; value: string }> };
@@ -99,7 +99,7 @@ const contentSchemas = {
 
 // Zod 側: default も optional も無いキーが「必須」。
 const zodRequirement = (schema: z.ZodTypeAny): 'required' | 'optional' | 'defaulted' => {
-  if (schema._def.typeName === z.ZodFirstPartyTypeKind.ZodDefault) return 'defaulted';
+  if (schema instanceof z.ZodDefault) return 'defaulted';
   return schema.isOptional() ? 'optional' : 'required';
 };
 
@@ -120,7 +120,7 @@ function checkCategories(config: CmsConfig, categories: Category[], schema: Sche
   );
   const cmsValues = list(options.map((o) => o.value));
   const definedValues = list(categories.map((c) => c.id));
-  const enumValues = list((schema.shape.category as z.ZodEnum<[string, ...string[]]>).options);
+  const enumValues = list((schema.shape.category as z.ZodEnum).options);
   const violations: string[] = [];
   if (cmsValues !== definedValues) {
     violations.push(
@@ -211,16 +211,16 @@ function checkSchemaFields(config: CmsConfig, schema: Schema, collection: string
       if (
         declared instanceof z.ZodDefault &&
         field.default !== undefined &&
-        JSON.stringify(field.default) !== JSON.stringify(declared._def.defaultValue())
+        JSON.stringify(field.default) !== JSON.stringify(declared.def.defaultValue)
       )
         violations.push(`${here} の default が Zod と違う: ${JSON.stringify(field.default)}`);
       if (key === 'lang' && (field.widget !== 'hidden' || field.default !== 'ja'))
         violations.push(`${here} は hidden・default: ja が必要`);
       let base = declared;
       while (base instanceof z.ZodOptional || base instanceof z.ZodDefault)
-        base = base._def.innerType;
+        base = base.unwrap() as z.ZodType;
       if (field.widget === 'hidden') {
-        if (base instanceof z.ZodEnum && !base.options.includes(field.default))
+        if (base instanceof z.ZodEnum && !base.options.some((option) => option === field.default))
           violations.push(`${here} の default が enum に無い: ${String(field.default)}`);
         continue;
       }
@@ -238,7 +238,7 @@ function checkSchemaFields(config: CmsConfig, schema: Schema, collection: string
           : ['string', 'text', 'image'];
       if (!widgets.includes(field.widget ?? ''))
         violations.push(
-          `${here} の widget: config.yml ${field.widget} / Zod ${base._def.typeName}`
+          `${here} の widget: config.yml ${field.widget} / Zod ${base.type}`
         );
       if (base instanceof z.ZodEnum) {
         const values = (field.options ?? []).map((option) =>

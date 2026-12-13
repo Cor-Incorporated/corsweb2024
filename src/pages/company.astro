@@ -1,9 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CompanyProfile from '../components/company/CompanyProfile.astro';
-import NextStep from '../components/common/NextStep.astro';
 import { getCurrentLocale, getTranslations } from '../utils/i18n';
-import { getGeneralConsultationUrl } from '../config/site';
 
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
@@ -11,9 +9,4 @@ const t = getTranslations(currentLocale);
 
 <Layout description={t.meta.company.description} title={t.meta.company.title}>
   <CompanyProfile />
-  <NextStep
-    heading={t.nextStep.about.heading}
-    ctas={[{ label: t.companyPage.cta, href: getGeneralConsultationUrl(currentLocale, 'company'), primary: true }]}
-    width="reading"
-  />
 </Layout>

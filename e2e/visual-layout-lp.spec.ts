@@ -1,4 +1,4 @@
-import { test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import { installLineBreakProbe } from './helpers/line-break-probe';
 
@@ -183,5 +183,26 @@ test('LP pages have no horizontal overflow on mobile (LP line breaks)', async ({
 
   if (failures.length > 0) {
     throw new Error(`LP pages overflow on mobile:\n${failures.join('\n')}`);
+  }
+});
+
+// 見出しと例の両方を測る。CSS の再圧縮で幅の条件が消えると、PC でも縦に並ぶ。
+test('トップの製造業の例はPCで説明の隣、スマホで下に表示される', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of ['/', '/en/']) {
+    await page.goto(route);
+    for (const width of [1280, 375]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.evaluate(() => document.fonts.ready);
+      const content = await page.locator('[data-hero-content]').boundingBox();
+      const example = await page.locator('[data-hero-content] + figure').boundingBox();
+      if (!content || !example) throw new Error(`製造業の例が見えません ${route} ${width}px`);
+      if (width === 1280) {
+        expect(example.x).toBeGreaterThanOrEqual(content.x + content.width - 1);
+        expect(example.y).toBeLessThan(content.y + content.height);
+      } else {
+        expect(example.y).toBeGreaterThanOrEqual(content.y + content.height - 1);
+      }
+    }
   }
 });

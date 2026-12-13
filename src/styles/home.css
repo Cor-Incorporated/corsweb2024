@@ -1,0 +1,60 @@
+.customer-home {
+  --ink: var(--site-action);
+  --rule: #c6d4da;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.dark .customer-home {
+  --rule: #49606e;
+  color: #edf4f6;
+}
+.home-width { width: calc(min(100%, var(--content-width)) - 2 * var(--site-gutter)); margin-inline: auto; }
+.home-row, .home-pad { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+.home-row { display: grid; gap: 1.5rem; border-top: 1px solid var(--rule); }
+.home-pad { border-top: 1px solid var(--rule); }
+.customer-home :is(h2, h3) { font-weight: 650; line-height: 1.45; }
+.customer-home h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.025em; }
+.customer-home h3 { font-size: 1.16rem; }
+.home-row :is(h2, h3, p) + :is(p, a) { margin-top: .7rem; }
+.home-row .lb-text { max-width: 40em; }
+.home-note { font-size: .9375rem; color: var(--site-muted); }
+.customer-home a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.customer-home a:hover { text-decoration-thickness: 2px; }
+.customer-home :is(a, summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.customer-home .home-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--ink);
+  color: var(--site-action-label);
+  padding: .7rem 1.5rem;
+  min-height: 44px;
+  border-radius: .5rem;
+  text-decoration: none;
+}
+.customer-home .home-button:focus-visible { outline-color: var(--ink); }
+.customer-home .home-button:hover { text-decoration: underline; }
+.home-row details { border-top: 1px solid var(--rule); }
+.home-row details[open] { padding-bottom: 1.25rem; }
+.home-row summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+  padding-block: 1.05rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.home-row summary::-webkit-details-marker { display: none; }
+.home-row summary::after { content: '+'; font-size: 1.4em; line-height: 1; color: var(--ink); }
+.home-row details[open] > summary::after { content: '−'; }
+.home-row summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+.home-row details > a { display: inline-flex; min-height: 44px; align-items: center; }
+@media (min-width: 52rem) {
+  .home-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8%; }
+}
+/* 文字を拡大しても、長い見出しが列を画面の外へ押し出さないようにする。 */
+.customer-home .home-width > *, .home-row details, .home-row summary { min-width: 0; }
+.customer-home .home-button { max-width: 100%; }

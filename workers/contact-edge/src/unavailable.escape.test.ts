@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 // 今の終わりの文は定数で、HTML の形を含まない。後で文が変わっても、文字として出ることを守る
-// （本文や title に入れるときの escape を外すと落ちる）。文の定義だけを、この file の中で差し替える。
+// （本文や JavaScript が使えないときの案内 に入れるときの escape を外すと落ちる）。文の定義だけを、この file の中で差し替える。
 const MARKED = `A < B & C > "D" 'E'`;
 const ESCAPED = 'A &lt; B &amp; C &gt; &quot;D&quot; &#39;E&#39;';
 
@@ -13,7 +13,7 @@ vi.mock('../../../src/components/contact/chat/cloudiaUnavailableCopy', async (im
     CLOUDIA_UNAVAILABLE_COPY: {
       ...original.CLOUDIA_UNAVAILABLE_COPY,
       ja: { ...original.CLOUDIA_UNAVAILABLE_COPY.ja, unavailable: `A < B & C > "D" 'E'` },
-      zh: { ...original.CLOUDIA_UNAVAILABLE_COPY.zh, unavailable: `A < B & C > "D" 'E'` },
+      en: { ...original.CLOUDIA_UNAVAILABLE_COPY.en, javascript: `A < B & C > "D" 'E'` },
     },
   };
 });
@@ -27,10 +27,9 @@ describe('終わりのページの文は、HTML の形を含んでも文字と�
     expect(html).not.toContain(MARKED);
   });
 
-  it('見出しの無い言語では、title にも同じ文を入れる（zh）', () => {
-    const html = renderUnavailablePage('zh');
-    expect(html).toContain(`<title>${ESCAPED}</title>`);
-    expect(html).toContain(`<p>${ESCAPED}</p>`);
+  it('JavaScript が使えないときの案内（en）', () => {
+    const html = renderUnavailablePage('en');
+    expect(html).toContain(`<noscript><p>${ESCAPED}</p></noscript>`);
     expect(html).not.toContain(MARKED);
   });
 });

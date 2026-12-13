@@ -18,10 +18,10 @@ export type FounderStoryLink = {
 export async function getFounderStoryLink(locale: Locale): Promise<FounderStoryLink> {
   const posts = await getCollection(
     'blog',
-    ({ slug, data }) => !data.isDraft && (slug === `${locale}/${FOUNDER_STORY_SLUG}` || slug === `ja/${FOUNDER_STORY_SLUG}`),
+    ({ id, data }) => !data.isDraft && (id === `${locale}/${FOUNDER_STORY_SLUG}` || id === `ja/${FOUNDER_STORY_SLUG}`),
   );
-  const post = posts.find((entry) => entry.slug === `${locale}/${FOUNDER_STORY_SLUG}`) ?? posts.find((entry) => entry.slug === `ja/${FOUNDER_STORY_SLUG}`);
+  const post = posts.find((entry) => entry.id === `${locale}/${FOUNDER_STORY_SLUG}`) ?? posts.find((entry) => entry.id === `ja/${FOUNDER_STORY_SLUG}`);
   if (!post) throw new Error(`founder story post is missing: src/content/blog/ja/${FOUNDER_STORY_SLUG}.md`);
-  const target = post.slug.split('/')[0] as Locale;
+  const target = post.id.split('/')[0] as Locale;
   return { href: getLocalizedUrl(`/blog/${FOUNDER_STORY_SLUG}/`, target), title: post.data.title, locale: target };
 }

@@ -1,14 +1,19 @@
 ---
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
 
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const locale = getCurrentLocale(Astro.url);
 const copy = getTranslations(locale).documentRequest;
 const href = getLocalizedUrl('/contact/materials/', locale);
 ---
 
-<div class="mx-auto max-w-3xl px-4 pb-8 sm:px-6 sm:pb-10 lg:max-w-content lg:px-8">
+<div class={compact ? 'border-t border-primary-300 dark:border-primary-700' : 'mx-auto max-w-3xl px-4 pb-8 sm:px-6 sm:pb-10 lg:max-w-content lg:px-8'} data-company-materials-entry>
   <p class="pt-2">
-    <a class="inline-flex min-h-[44px] items-center font-medium text-[#2d4a6b] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-blue-200" href={href}>{copy.entryLabel}</a>
+    <a class="inline-flex min-h-[44px] max-w-full items-center font-medium text-[color:var(--site-action)] [overflow-wrap:anywhere] [word-break:normal] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-blue-200" href={href}>{copy.entryLabel}</a>
     <span class="block text-sm text-primary-950/75 dark:text-primary-200/80">{copy.entryNote}</span>
   </p>
 </div>

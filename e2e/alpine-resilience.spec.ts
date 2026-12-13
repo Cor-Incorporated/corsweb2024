@@ -65,15 +65,22 @@ test.describe('Alpine without CDN (ADR-0017)', () => {
     await expect(themeSwitch(page)).toHaveAttribute('aria-checked', 'true');
   });
 
-  test('shows the penguins only after their first placement', async ({ page }) => {
-    await page.goto('/');
-    const layer = page.locator('[data-pw-layer]');
-    await expect(layer).toHaveAttribute('data-pw-placed', '1');
-    expect(await layer.evaluate((el) => getComputedStyle(el).visibility)).toBe('visible');
-    const first = await layer.locator('.pw').first().boundingBox();
-    const box = await layer.boundingBox();
-    // 置かれた後は左上（レイヤーの原点）に張り付いていない
-    expect(first && box && (first.x - box.x > 1 || first.y - box.y > 1)).toBe(true);
+  test('shows both fees and terms without JavaScript', async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+    try {
+      await page.goto('/');
+      const prices = page.locator('[data-hero-content] a[href="#fees"]');
+      await expect(prices).toContainText('30万円');
+      await expect(prices).toContainText('370万円〜');
+      await prices.click();
+      await expect(page.locator('#fees')).toBeInViewport();
+      await expect(page.locator('#fees')).toContainText('別契約');
+      const faq = page.locator('[data-home-faq] details').first();
+      await faq.locator('summary').press('Enter');
+      await expect(faq.locator('p')).toBeVisible();
+    } finally {
+      await page.close();
+    }
   });
 
   // ネットワーク経由のスクリプト（Alpine を含むモジュール）を止め、インラインのスクリプトだけが動く状態の初期表示。
@@ -83,15 +90,12 @@ test.describe('Alpine without CDN (ADR-0017)', () => {
     );
     await page.goto('/');
     await expectRevealContentVisible(page);
-    // FAQ の質問行は Alpine を待たずに見える（回答は閉じたまま）
-    const faqQuestion = page.locator('button[aria-controls^="faq-question-"]').first();
-    await faqQuestion.scrollIntoViewIfNeeded();
-    await expect(faqQuestion).toBeVisible();
-    await expect(page.locator('dd[id^="faq-question-"]').first()).toBeHidden();
-    // ペンギンは位置が決まるまで左上に出さない
-    const layer = page.locator('[data-pw-layer]');
-    await expect(layer).toHaveCount(1);
-    expect(await layer.evaluate((el) => getComputedStyle(el).visibility)).toBe('hidden');
+    // 外部スクリプトがなくても回答を読める。
+    const faq = page.locator('[data-home-faq] details').first();
+    await expect(faq.locator('summary')).toBeVisible();
+    await expect(faq.locator('p')).toBeHidden();
+    await faq.locator('summary').click();
+    await expect(faq.locator('p')).toBeVisible();
     // スイッチとドロップダウンは ARIA の既定値を静的に持つ。ファーストビューのロゴは遅延読込しない
     await expect(themeSwitch(page)).toHaveAttribute('aria-checked', 'false');
     await expect(page.getByRole('button', { name: /Language/ })).toHaveAttribute('aria-expanded', 'false');
@@ -108,7 +112,7 @@ test.describe('Alpine without CDN (ADR-0017)', () => {
 
   for (const width of [320, 390]) {
     for (const javaScriptEnabled of [false, true]) {
-      test(`keeps consent reachable at ${width}px with JavaScript ${javaScriptEnabled ? 'on' : 'off'}`, async ({ browser, baseURL }) => {
+      test(`keeps both materials links reachable at ${width}px with JavaScript ${javaScriptEnabled ? 'on' : 'off'}`, async ({ browser, baseURL }) => {
         const context = await browser.newContext({ javaScriptEnabled, baseURL, viewport: { width, height: 844 } });
         try {
           const page = await context.newPage();
@@ -125,12 +129,14 @@ test.describe('Alpine without CDN (ADR-0017)', () => {
             await expect(menuToggle).toBeHidden();
             await expect(page.locator('#website-menu a').first()).toBeVisible();
           }
-          const consent = page.locator('#document-request-consent');
-          await consent.check({ timeout: 4000 });
-          await expect(consent).toBeChecked();
-          await consent.focus();
-          await page.keyboard.press('Space');
-          await expect(consent).not.toBeChecked();
+          const slides = page.locator('main a[data-company-material="slides"]');
+          const pdf = page.locator('main a[data-company-material="pdf"]');
+          await expect(slides).toBeVisible();
+          await expect(pdf).toBeVisible();
+          await slides.focus();
+          await page.keyboard.press('Tab');
+          await expect(pdf).toBeFocused();
+          await expect(page.locator('main form')).toHaveCount(0);
         } finally {
           await context.close();
         }
@@ -237,10 +243,11 @@ test.describe('Alpine interactions', () => {
       await expect(page).toHaveURL(to);
       expect(await page.evaluate(() => (window as unknown as { __vtMarker?: boolean }).__vtMarker)).toBe(true);
 
-      // 遷移で <html> の属性が差し替わっても配色・js・font-loaded が保たれ、新しい body の Alpine ディレクティブが動く
+      // 遷移で <html> の属性が差し替わっても配色・js と書体が保たれ、新しい body の Alpine ディレクティブが動く
       await expect(html(page)).toHaveClass(/(^|\s)dark(\s|$)/);
       await expect(html(page)).toHaveClass(/(^|\s)js(\s|$)/);
-      await expect(html(page)).toHaveClass(/(^|\s)font-loaded(\s|$)/);
+      await expect(page.locator('body')).toHaveCSS('font-family', /Hiragino Sans/);
+      await expect(page.locator('link[href*="fonts.gstatic.com"]')).toHaveCount(0);
       await expect(html(page)).not.toHaveAttribute('x-cloak');
       const list = page.locator('ul[aria-label="Language"]');
       const langButton = page.getByRole('button', { name: /Language/ });

@@ -140,7 +140,7 @@ describe('Japanese company and product copy', () => {
     const values: Array<[string, string]> = [
       ['aboutPage.lead', ja.aboutPage.lead],
       ['aboutPage.founderValues', ja.aboutPage.founderValues],
-      ['faq.questions[1].answer', ja.faq.questions[1].answer.split('\n')[0]],
+      ...ja.faq.questions.slice(1, 4).map(({ answer }, i): [string, string] => [`faq.questions[${i + 1}].answer`, answer]),
       ['industryManufacturing[11]', manufacturing[11].p],
       ['industryManufacturing[31]', manufacturing[31].p],
       ['industryManufacturing[33]', manufacturing[33].p],
@@ -151,7 +151,6 @@ describe('Japanese company and product copy', () => {
       ['companyPage.engineerCafeBody', ja.companyPage.engineerCafeBody],
       ['companyPage.business[2].description', ja.companyPage.business[2].description],
       ['industryEducation.proposal.sections[37]', ja.industryEducation.proposal.sections[37].p],
-      ['faq.questions[5].answer', ja.faq.questions[5].answer],
       ['companyPage.promise.items[2]', ja.companyPage.promise.items[2].body],
       ['companyPage.promise.items[3]', ja.companyPage.promise.items[3].body],
       ['aboutPage.supportStages.steps[0]', ja.aboutPage.supportStages.steps[0].description],

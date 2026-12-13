@@ -42,16 +42,10 @@ export function unavailablePageLocale(rawLocales: readonly string[]): Unavailabl
   return rawLocales.length === 1 ? unavailableLocale(rawLocales[0]) : 'ja';
 }
 
-function heading(locale: UnavailableLocale): string | null {
-  if (locale === 'ja') return UNAVAILABLE_PAGE_TITLES.ja;
-  if (locale === 'en') return UNAVAILABLE_PAGE_TITLES.en;
-  return null;
-}
-
 export function renderUnavailablePage(locale: UnavailableLocale): string {
-  const message = escapeHtml(CLOUDIA_UNAVAILABLE_COPY[locale].unavailable);
-  const title = heading(locale);
-  const titleText = escapeHtml(title ?? CLOUDIA_UNAVAILABLE_COPY[locale].unavailable);
+  const copy = CLOUDIA_UNAVAILABLE_COPY[locale];
+  const message = escapeHtml(copy.unavailable);
+  const titleText = escapeHtml(UNAVAILABLE_PAGE_TITLES[locale]);
   return [
     '<!doctype html>',
     `<html lang="${locale}">`,
@@ -61,13 +55,14 @@ export function renderUnavailablePage(locale: UnavailableLocale): string {
     '<meta name="robots" content="noindex">',
     `<title>${titleText}</title>`,
     '<style>body{margin:0;font-family:system-ui,sans-serif;background:#f7f6f3;color:#1f1d1a}' +
-      'main{max-width:40rem;margin:0 auto;padding:5rem 1.5rem;text-align:center}' +
-      'h1{font-size:1.5rem;font-weight:500;margin:0 0 1rem}p{line-height:1.7;margin:0}</style>',
+      'main{max-width:40rem;margin:0 auto;padding:4rem 1rem;overflow-wrap:anywhere}' +
+      'h1{font-size:1.5rem;font-weight:500;margin:0 0 1rem}p{line-height:1.8;margin:1rem 0}</style>',
     '</head>',
     '<body>',
     '<main>',
-    ...(title ? [`<h1>${escapeHtml(title)}</h1>`] : []),
+    `<h1>${titleText}</h1>`,
     `<p>${message}</p>`,
+    `<noscript><p>${escapeHtml(copy.javascript)}</p></noscript>`,
     '</main>',
     '</body>',
     '</html>',

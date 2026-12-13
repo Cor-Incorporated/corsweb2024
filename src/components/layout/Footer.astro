@@ -118,12 +118,12 @@ const linkGroups = bottomLinks.map((group) => ({
 ---
 
 <footer
-  class="mt-16 bg-primary-500/10 py-16 dark:bg-primary-400/10 lg:mt-20 lg:py-20"
+  class="mt-16 border-t border-slate-300 bg-white py-12 dark:border-slate-600 dark:bg-primary-950 lg:mt-20 lg:py-16"
   aria-labelledby="footer-heading"
 >
   <h2 id="footer-heading" class="sr-only">{t.footer.title}</h2>
-  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-    <div class="flex flex-col justify-between gap-12 sm:gap-16 lg:flex-row">
+  <div class="site-frame">
+    <div class="footer-content flex flex-col justify-between gap-12 sm:gap-16 lg:flex-row">
       <div class="flex max-w-sm flex-col items-start gap-6 sm:gap-8">
         <img
           class="h-20 w-auto"
@@ -133,18 +133,18 @@ const linkGroups = bottomLinks.map((group) => ({
           alt="Cor.株式会社"
           loading="lazy"
         />
-        <p class="px-5 text-base leading-[1.8] text-primary-950/70 dark:text-primary-200/70 sm:px-0">
+        <p class="text-base leading-[1.8] text-[color:var(--site-muted)]">
           {t.footer.description}
         </p>
         {/* 福岡を代表する企業100選 公式エンブレム（#304）。フッターは全ページに出るため、トップ以外
             （ブログ・実績・セキュリティ等）から流入した人にも届く。掲載条件（クリック遷移・2027年
             7月末の掲載期限）はコンポーネント側で担保しているため、ここでは配置とサイズのみ。 */}
-        <Fukuoka100Emblem imgClass="h-16 w-auto" class="px-5 sm:px-0" />
+        <Fukuoka100Emblem imgClass="h-16 w-auto object-contain" />
       </div>
 
       <!-- Bottom links -->
       <!-- 列は 4 つ（Social / サービス / Company / Legal）。サービス名が長いので、横に 4 列並べるのは xl から -->
-      <div class="grid max-w-3xl flex-1 grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="footer-links grid max-w-3xl flex-1 grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {
           linkGroups.map((group) => (
             <div class="flex flex-col gap-4">
@@ -156,7 +156,7 @@ const linkGroups = bottomLinks.map((group) => ({
                       href={link.href}
                       class:list={[
                         'inline-flex items-center gap-1 rounded-md text-base hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-950 dark:focus-visible:outline-primary-200',
-                        { 'font-semibold text-[#2d4a6b] dark:text-primary-100': link.isActive },
+                        { 'font-semibold underline text-[color:var(--site-action)] dark:text-primary-100': link.isActive },
                       ]}
                       aria-current={link.isActive ? 'page' : undefined}
                       target={link.isExternal ? '_blank' : undefined}
@@ -191,7 +191,7 @@ const linkGroups = bottomLinks.map((group) => ({
       会社名は各言語の正式な社名（ORGANIZATION_NAMES）。 */}
   <div class="border-t border-primary-900/10 text-[13px] dark:border-primary-300/10 lg:h-16">
     <div
-      class="mx-auto flex max-w-2xl flex-col items-start gap-2.5 px-3 py-4 sm:px-6 lg:h-full lg:max-w-7xl lg:flex-row lg:items-center lg:gap-6 lg:px-6 lg:py-0"
+      class="site-frame flex flex-col items-start gap-2.5 py-4 lg:h-full lg:flex-row lg:items-center lg:gap-6 lg:py-0"
     >
       <p class="whitespace-nowrap text-primary-600 dark:text-primary-400">
         © {siteChromeYear()} {ORGANIZATION_NAMES[currentLocale]}
@@ -213,7 +213,7 @@ const linkGroups = bottomLinks.map((group) => ({
         }
       </nav>
       {/* data-site-switch: この nav の中の link だけがサイト切替（contact-links の除外もこの属性で絞る） */}
-      <nav aria-label={t.footer.sitesLabel} data-site-switch class="flex items-center gap-3.5 lg:gap-4">
+      <nav aria-label={t.footer.sitesLabel} data-site-switch class="flex flex-wrap items-center gap-3.5 lg:gap-4">
         {
           chromeSites.map((site) => (
             <a
@@ -235,3 +235,14 @@ const linkGroups = bottomLinks.map((group) => ({
     </div>
   </div>
 </footer>
+
+<style>
+  footer { container: site-footer / inline-size; overflow-wrap: anywhere; }
+  .footer-content :is(p, a) { max-width: 100%; overflow-wrap: anywhere; }
+  @container site-footer (width < 64rem) {
+    .footer-content { flex-direction: column; }
+  }
+  @container site-footer (width < 80rem) and (width >= 640px) {
+    .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

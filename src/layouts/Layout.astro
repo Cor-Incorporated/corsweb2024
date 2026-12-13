@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import CloudiaLauncher from '../components/contact/CloudiaLauncher.astro';
@@ -16,6 +16,7 @@ import { OG_LOCALES } from '../config/og-locales';
 import { isNoindexPath } from '../config/indexing';
 import { SERVICE_PAGES, getServiceBasePath, getServiceOgSlug } from '../config/services';
 import '../styles/content-width.css';
+import '../styles/site.css';
 
 interface Props {
   description: string;
@@ -38,11 +39,13 @@ interface Props {
   cloudiaLauncher?: boolean | 'desktop';
   // iframe 埋め込み専用のページでは計測タグを出さない（Clarity の二重計測を防ぐ）。
   analytics?: boolean;
+  // Cloudia を配信できない場合、共通ナビの相談リンクと汎用の JavaScript 案内を外す。
+  siteNavigation?: boolean;
 }
 
 const ALL_LOCALES = ['ja', 'en'] as const;
 
-const { description, title, availableLocales = ALL_LOCALES, ogImage: ogImageProp, ogType = 'website', publishedTime, modifiedTime, ogTitle, ogDescription, cloudiaLauncher = true, analytics = true } = Astro.props;
+const { description, title, availableLocales = ALL_LOCALES, ogImage: ogImageProp, ogType = 'website', publishedTime, modifiedTime, ogTitle, ogDescription, cloudiaLauncher = true, analytics = true, siteNavigation = true } = Astro.props;
 const socialTitle = ogTitle || title;
 const socialDescription = ogDescription || description;
 const currentLocale = getCurrentLocale(Astro.url);
@@ -141,14 +144,10 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
     <script type="application/ld+json" is:inline set:html={safeJsonLd(buildOrganizationJsonLd(currentLocale))} />
     {/* WebSite はトップページに出す（検索結果のサイト名の認識に使われる。ブログ記事は BlogStructuredData が出す） */}
     {isHome && <script type="application/ld+json" is:inline set:html={safeJsonLd(buildWebSiteJsonLd(currentLocale))} />}
-    <!-- Performance optimizations -->
-    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
     <link rel="dns-prefetch" href="//ssgform.com" />
 
     <title>{title}</title>
-    <ViewTransitions />
+    <ClientRouter />
 
     <!-- JS 有効を早期マーク（reveal の初期非表示を JS 環境のみに限定→JS無効でも即表示=離脱防止） -->
     <script is:inline>
@@ -159,20 +158,6 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
 
     <!-- Critical inline CSS for fastest initial render - v4 cache bust -->
     <style is:inline>
-      /* System font stack for immediate text rendering */
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        margin: 0;
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-
-      /* 日本語の本文は端末にある和文ゴシックを優先し、フォントの配信を待たずに表示する。 */
-      html:lang(ja) main {
-        font-family: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
-      }
-
       /* CJK/多言語の改行制御をLayout間で揃える。 */
       h1, h2, h3,
       .type-heading {
@@ -212,30 +197,6 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
         -webkit-line-clamp: 3;
       }
 
-      /* Inter font with optional display - won't block render */
-      @font-face {
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 400;
-        font-display: optional;
-        src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2') format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      
-      @font-face {
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 500;
-        font-display: optional;
-        src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuI6fAZ9hiA.woff2') format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      
-      /* Apply Inter when loaded */
-      .font-loaded body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      }
-      
       /* Prevent layout shift */
       [x-cloak] { display: none !important; }
 
@@ -318,32 +279,24 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
     <Analytics enabled={analytics} />
   </head>
   <body
-    class="bg-white text-primary-950 antialiased transition dark:bg-primary-900 dark:text-primary-200"
+    class="bg-white antialiased dark:bg-primary-950 dark:text-primary-200"
   >
     <div class="scroll-progress" aria-hidden="true"></div>
-    <Header availableLocales={availableLocales} />
+    {siteNavigation && <Header availableLocales={availableLocales} />}
     <main id="main-content" tabindex="-1" class="scroll-mt-16">
       <slot />
     </main>
-    <Footer />
+    {siteNavigation && <Footer />}
     {CLOUDIA_LAUNCHER_ENABLED && cloudiaLauncher && <CloudiaLauncher desktopOnly={cloudiaLauncher === 'desktop'} />}
     <!-- Alpine.js（npm 同梱。ストア登録 → start を 1 モジュールで順序保証） -->
     <AlpineInit />
     <!-- no-JS fallback -->
-    <noscript>
+    {siteNavigation && <noscript>
       <style>[x-cloak]{ display: block !important; }</style>
       <div style="background:#fff3cd;color:#856404;padding:1em;border-radius:8px;margin:1em 0;text-align:center;">
         JavaScriptが無効なため、一部機能がご利用いただけません。
       </div>
-    </noscript>
-    <script data-cfasync="false">
-      // フォント読み込み検知
-      if ('fonts' in document) {
-        document.fonts.ready.then(() => {
-          document.documentElement.classList.add('font-loaded');
-        });
-      }
-    </script>
+    </noscript>}
 
     <!-- スクロール没入演出: IntersectionObserver で [data-reveal] に .is-visible を付与（軽量・ライブラリ0） -->
     <script>
