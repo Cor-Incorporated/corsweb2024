@@ -163,7 +163,7 @@ const langOptions = localeOrder.map((loc) => ({
 >
   <!-- 1 段の bar。高さは 1024px 未満 56px・以上 64px（下の border 1px を含む）。横の padding は 12px / 24px。 -->
   <div
-    class="mx-auto flex h-[calc(3.5rem-1px)] max-w-2xl items-center justify-between gap-2 px-3 sm:gap-3 lg:h-[calc(4rem-1px)] lg:max-w-7xl lg:gap-6 lg:px-8"
+    class="site-bar mx-auto flex h-[calc(3.5rem-1px)] max-w-2xl items-center justify-between gap-2 px-3 sm:gap-3 lg:h-[calc(4rem-1px)] lg:max-w-7xl lg:gap-6 lg:px-8"
   >
     <!-- Brand: 印（logo.png）+ 社名の文字。社名は 1024px 以上だけ見せる（読み上げは sr-only が担う） -->
     <a
@@ -256,7 +256,7 @@ const langOptions = localeOrder.map((loc) => ({
     </nav>
 
     <!-- Actions: 44px の丸 button → 言語 pill → CTA（1024px 以上）→ menu button（1024px 未満） -->
-    <div class="flex items-center gap-2 sm:gap-2 lg:gap-3">
+    <div class="site-actions flex items-center gap-2 sm:gap-2 lg:gap-3">
       <!-- Theme toggle: 44×44 の丸。role/aria-checked/store の動きは従来どおり -->
       <button
         type="button"
@@ -532,11 +532,42 @@ const langOptions = localeOrder.map((loc) => ({
 </header>
 
 <style>
+  header { container: site-header / inline-size; }
+  header:has([aria-controls="website-menu"][aria-expanded="true"]) { z-index: 50; }
+  #website-menu :is(li, a) { max-width: 100%; overflow-wrap: anywhere; }
+  /* 幅を文字の大きさと比べ、拡大時も操作する場所は 44px 以上に保つ。 */
+  @container site-header (width < 18rem) {
+    .site-bar { padding-inline: 12px; gap: 8px; }
+    .site-bar img { width: 40px; height: 40px; }
+    .site-actions { gap: 8px; }
+    .site-actions > button { width: 44px; height: 44px; }
+    [data-lang-switch] { height: auto; padding: 4px 10px; gap: 4px; line-height: 1.15; }
+    [data-lang-switch] .text-base { display: none; }
+    [aria-label="Language"] { width: min(11rem, 100vw - 84px); overflow-wrap: anywhere; }
+    [aria-label="Language"] a { padding-inline: 8px; gap: 4px; }
+    #website-menu .group { font-size: 1rem; line-height: 1.5; }
+    #website-menu .group .gap-6 { gap: 8px; }
+  }
+  /* デスクトップで文字を拡大したときは、主要ページを次の行に送る。 */
+  @container site-header (width >= 1024px) and (width < 64rem) {
+    .site-bar { height: auto; flex-wrap: wrap; gap: 0; padding-block: 8px; }
+    .site-bar > nav { order: 1; flex-basis: 100%; flex-wrap: wrap; }
+    .site-bar > nav :is(button, a) { padding-inline: .5rem; }
+    .site-bar > nav > div:first-child ul { left: 0; transform: none; }
+    .site-bar > nav > div:last-child ul { left: auto; right: 0; transform: none; }
+  }
   @media (scripting: none) {
-    /* Layout exposes the navigation links when Alpine is unavailable. Keep
-       that expanded navigation in the page's scroll flow. */
+    /* JS を使えないときは、同じリンクを持つ一覧だけを本文の前に置く。 */
     header { position: static; }
-    button[aria-controls="website-menu"] { display: none; }
+    header button, .site-bar > nav, [aria-label="Language"] [aria-current] { display: none; }
+    [aria-label="Language"] { position: static; width: auto; margin: 0; padding: 0; box-shadow: none; }
+    [aria-label="Language"] a { padding: 8px; gap: 8px; }
+    #website-menu { position: static; }
+    #website-menu > div { display: block; padding-block: 0 1rem; }
+    #website-menu > div > div, #website-menu .text-xs:not(p), #website-menu svg { display: none; }
+    #website-menu nav, #website-menu ul { flex-flow: row wrap; gap: .25rem .75rem; }
+    #website-menu nav > div { width: 100%; padding-block: .5rem; }
+    #website-menu a { font-size: 1rem; line-height: 1.5; padding-block: .25rem; }
   }
 </style>
 

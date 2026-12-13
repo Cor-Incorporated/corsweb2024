@@ -510,17 +510,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real patient data, medical charts or login credentials."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -836,17 +832,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real client data or login credentials."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -1177,17 +1169,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. There is no need to attach real site data or confidential documents."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -1507,17 +1495,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. There is no need to attach real site data or confidential documents."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -1806,17 +1790,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real data on students, confidential documents or login credentials."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": []
@@ -1957,13 +1937,15 @@
     }
   },
   "documentRequest": {
-    "metaTitle": "Request the company introduction",
-    "metaDescription": "The company introduction slides can be viewed without a request. This page records a request to send them. A record is not a delivery.",
-    "entryLabel": "Request the company introduction",
-    "entryNote": "This page records a request for a copy. It is separate from the slides you can view without a request.",
-    "title": "Request the company introduction",
-    "lead": "The company introduction slides can be viewed without a request. This page records a request to send a copy. A record is not a delivery. How we send it, and how long we keep the record, is not decided.",
-    "deckLink": "View without a request",
+    "metaTitle": "Company profile",
+    "metaDescription": "See how Cor. helps teams run their own systems and what it costs. View the slides or download the PDF in Japanese without signing up.",
+    "entryLabel": "View the company profile",
+    "entryNote": "View the slides or download the PDF in Japanese. No sign-up required.",
+    "title": "Company profile",
+    "lead": "Learn how we help teams build and run their own systems and what it costs. Both versions are in Japanese. No sign-up required.",
+    "deckLink": "View the slides",
+    "consultHeading": "Discuss your project",
+    "consultNote": "Tell us about your work and where you need help. You can leave out real data and confidential documents.",
     "pdfDownload": "Download the company profile (PDF, in Japanese)",
     "deckNote": "This link opens the public slides. It is separate from the request record.",
     "name": "Name",
@@ -2934,12 +2916,13 @@
     "linksTitle": "Related Pages",
     "links": {
       "about": "About Cor.Inc.",
-      "works": "Works & Case Studies",
+      "works": "View case studies",
       "security": "Security Policy",
       "news": "News",
       "legal": "Legal Notice (Specified Commercial Transactions Act)"
     },
-    "cta": "Contact",
+    "nextHeading": "Our work",
+    "cta": "Discuss your project",
     "fit": {
       "title": "Who we work with",
       "lead": "We work with executives and decision-makers who, on their own responsibility and judgment, are serious about investing in the future they envision and in developing the people who will carry the work inside their company.",

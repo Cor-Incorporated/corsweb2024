@@ -3,10 +3,11 @@
 // 会社の基本情報は回答エンジン（AIO）が引用しやすいよう dl の表で出す。表に出した事実
 // （設立・所在地・選出）は Organization JSON-LD（utils/structured-data.ts）にも載せている。
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
-import { CONTACT_CALENDAR_ANCHOR, ENGINEER_CAFE_CASE_PATH, FUKUOKA100_PAGE_URL, isContactChatPrimary } from '../../config/site';
+import { CONTACT_CALENDAR_ANCHOR, ENGINEER_CAFE_CASE_PATH, FUKUOKA100_PAGE_URL, getGeneralConsultationUrl, isContactChatPrimary } from '../../config/site';
 import Fukuoka100Emblem from '../common/Fukuoka100Emblem.astro';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
+import NextStep from '../common/NextStep.astro';
 import Calendar from '../contact/Calendar.astro';
 import EngagementSection from './EngagementSection.astro';
 import PromiseSection from './PromiseSection.astro';
@@ -19,12 +20,10 @@ const showCalendar = isContactChatPrimary() && CONTACT_CALENDAR_VISIBLE;
 
 const relatedLinks = [
   { label: c.links.about, href: getLocalizedUrl('/about', currentLocale) },
-  { label: c.links.works, href: getLocalizedUrl('/works', currentLocale) },
   { label: c.links.security, href: getLocalizedUrl('/security', currentLocale) },
   { label: c.links.news, href: getLocalizedUrl('/news', currentLocale) },
   { label: c.links.legal, href: getLocalizedUrl('/legal/tokushoho', currentLocale) },
-  // 資料請求は通常のページ遷移にし、会社情報の URL を参照元として引き継ぐ。
-  { label: t.documentRequest.entryLabel, href: getLocalizedUrl('/contact/materials/', currentLocale), reload: true },
+  { label: t.documentRequest.entryLabel, href: getLocalizedUrl('/contact/materials/', currentLocale) },
 ];
 ---
 
@@ -162,7 +161,6 @@ const relatedLinks = [
           <li>
             <a
               href={link.href}
-              data-astro-reload={link.reload || undefined}
               class="underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
             >
               {link.label}
@@ -173,3 +171,12 @@ const relatedLinks = [
     </ul>
   </nav>
 </div>
+
+<NextStep
+  heading={c.nextHeading}
+  ctas={[
+    { label: c.links.works, href: getLocalizedUrl('/works/', currentLocale), primary: true },
+    { label: c.cta, href: getGeneralConsultationUrl(currentLocale, 'company') },
+  ]}
+  width="reading"
+/>
