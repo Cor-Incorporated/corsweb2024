@@ -93,8 +93,23 @@ describe('資料請求の来歴: どのページのどの業種か', () => {
     });
   });
 
+  it.each(['/contact/materials/', '/en/contact/materials/'])(
+    '資料ページ %s から来た申請は path（query・hash を除く）を保存する',
+    async (canonical) => {
+      const db = openDatabase();
+      const { env } = envFor(db);
+      const res = await worker.fetch(post({
+        ...valid,
+        formToken: TOKEN_A,
+        pagePath: `${canonical}?utm_source=x&email=taro@example.com#cta`,
+      }, '198.51.100.204'), env);
+      expect(res.status).toBe(200);
+      expect(row(db, 'SELECT entry_path FROM submission_intake')).toEqual({ entry_path: canonical });
+    },
+  );
+
   it.each(['', '/en'].flatMap((prefix) =>
-    ['/company/', ...DOCUMENT_REQUEST_INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
+    ['/company/', '/contact/materials/', ...DOCUMENT_REQUEST_INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
   ))('公開ページ %s の標準パスを受付に保存する', async (pagePath) => {
     const db = openDatabase();
     const { env } = envFor(db);

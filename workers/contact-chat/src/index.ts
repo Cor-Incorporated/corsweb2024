@@ -823,8 +823,11 @@ async function handleDocumentRequest(req: Request, env: Env): Promise<Response> 
 
   // 通知の投入に失敗しても保存は残す。応答は stored + pending。行には notify_not_enqueued を残し、
   // cron が Queue へ入れ直す。照会 SQL（RUNBOOK-document-request-notice.md）が未通知として見つける。
+  // formToken 付きの同一申込（#537）だけ Queue 再投入を省く。トークンなしの再送は従来どおり投入し、deliver 側で 1 通にまとめる。
   let notification: 'queued' | 'pending' = 'pending';
-  if (!env.CONTACT_NOTIFICATIONS) {
+  if (created.duplicate && norm.value.formToken) {
+    notification = 'queued';
+  } else if (!env.CONTACT_NOTIFICATIONS) {
     logContactFailure('notification_queue_unconfigured');
     await markNotEnqueued(env, created.submissionId);
   } else {

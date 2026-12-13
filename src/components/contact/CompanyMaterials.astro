@@ -1,6 +1,7 @@
 ---
 import { COMPANY_DECK_URL, getGeneralConsultationUrl } from '../../config/site';
 import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+import DocumentRequestForm from './DocumentRequestForm.astro';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
 
@@ -32,6 +33,7 @@ const action = 'inline-flex min-h-[48px] items-center justify-center gap-2 round
       {copy.pdfDownload}
     </a>
   </div>
+  <DocumentRequestForm embedded />
   <section class="mt-12 border-t border-primary-900/15 pt-8 dark:border-primary-300/20">
     <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.consultHeading} />
     <LbText class="mt-3 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.consultNote} />

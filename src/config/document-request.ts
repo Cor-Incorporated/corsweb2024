@@ -15,11 +15,12 @@ export const DOCUMENT_REQUEST_VERSION = '';
 
 export const DOCUMENT_REQUEST_INDUSTRIES = INDUSTRY_SLUGS;
 
-// 会社情報と、静的に公開する5業種のページを5言語分だけ記録する。
+// 会社情報・資料請求ページと、静的に公開する5業種のページを各ロケール分だけ記録する。
 export const DOCUMENT_REQUEST_ENTRY_PATHS: readonly string[] = LOCALES.flatMap((locale) => {
   const prefix = locale === 'ja' ? '' : `/${locale}`;
   return [
     `${prefix}/company/`,
+    `${prefix}/contact/materials/`,
     ...INDUSTRY_SLUGS.map((slug) => `${prefix}${industryPagePath(slug)}/`),
   ];
 });
