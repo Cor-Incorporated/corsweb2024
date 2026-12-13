@@ -38,11 +38,13 @@ interface Props {
   cloudiaLauncher?: boolean | 'desktop';
   // iframe 埋め込み専用のページでは計測タグを出さない（Clarity の二重計測を防ぐ）。
   analytics?: boolean;
+  // Cloudia を配信できない場合、共通ナビの相談リンクと汎用の JavaScript 案内を外す。
+  siteNavigation?: boolean;
 }
 
 const ALL_LOCALES = ['ja', 'en'] as const;
 
-const { description, title, availableLocales = ALL_LOCALES, ogImage: ogImageProp, ogType = 'website', publishedTime, modifiedTime, ogTitle, ogDescription, cloudiaLauncher = true, analytics = true } = Astro.props;
+const { description, title, availableLocales = ALL_LOCALES, ogImage: ogImageProp, ogType = 'website', publishedTime, modifiedTime, ogTitle, ogDescription, cloudiaLauncher = true, analytics = true, siteNavigation = true } = Astro.props;
 const socialTitle = ogTitle || title;
 const socialDescription = ogDescription || description;
 const currentLocale = getCurrentLocale(Astro.url);
@@ -321,21 +323,21 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
     class="bg-white text-primary-950 antialiased transition dark:bg-primary-900 dark:text-primary-200"
   >
     <div class="scroll-progress" aria-hidden="true"></div>
-    <Header availableLocales={availableLocales} />
+    {siteNavigation && <Header availableLocales={availableLocales} />}
     <main id="main-content" tabindex="-1" class="scroll-mt-16">
       <slot />
     </main>
-    <Footer />
+    {siteNavigation && <Footer />}
     {CLOUDIA_LAUNCHER_ENABLED && cloudiaLauncher && <CloudiaLauncher desktopOnly={cloudiaLauncher === 'desktop'} />}
     <!-- Alpine.js（npm 同梱。ストア登録 → start を 1 モジュールで順序保証） -->
     <AlpineInit />
     <!-- no-JS fallback -->
-    <noscript>
+    {siteNavigation && <noscript>
       <style>[x-cloak]{ display: block !important; }</style>
       <div style="background:#fff3cd;color:#856404;padding:1em;border-radius:8px;margin:1em 0;text-align:center;">
         JavaScriptが無効なため、一部機能がご利用いただけません。
       </div>
-    </noscript>
+    </noscript>}
     <script data-cfasync="false">
       // フォント読み込み検知
       if ('fonts' in document) {

@@ -1,25 +1,18 @@
 ---
 import {
+  CLOUDIA_UNAVAILABLE_COPY,
   CLOUDIA_UNAVAILABLE_PHONE_VISIBLE,
   UNAVAILABLE_LOCALES,
   type UnavailableLocale,
 } from '../../../components/contact/chat/cloudiaUnavailableCopy';
 import { buildUnavailableNotice } from '../../../components/contact/chat/cloudiaUnavailableNotice';
+import LbText from '../../../components/common/LbText.astro';
 import { CALL_CENTER_TEL_HREF } from '../../../config/contact';
 import Layout from '../../../layouts/Layout.astro';
 import { getTranslations } from '../../../utils/i18n';
 
-// このページは Cloudia SPA が配信されていないときだけ出る。ここから /contact/ へ戻すと
-// 「/contact/ の CTA → /contact/chat/ → /contact/ → …」の無限ループになるため、導線を張らずに
-// 終端させる（ランチャー内で開かれた場合は CloudiaLauncher 側のフォールバックが別途出る）。
-// 問い合わせは Cloudia に一本化している（ADR-0005 §6 撤回・2026-09-13）。電話の行は、定数で出すときだけ添える（既定は出さない）。
-// ヘッダー/フッターの通常ナビは Layout が出すので、利用者は行き止まりにはならない。
-// 終わりの文と電話の行は、浮きボタンと contact-edge と同じ定義から作る（電話の行は定数の後ろで、既定は出さない）。
-//
-// 静的な build では query を読めない（Astro.url の query は空）。ja で書き出し、浮きボタンの逃げ道が付ける
-// locale の query が許可した言語のときだけ、下の script が文を替える（5 言語の文はここで data 属性に埋める）。
-// 見出しは ja と en だけ（合成監視が判定に使う文と同じ。src/config/contact-guards.ts）。zh・ko・es は見出しを置かず、
-// contact-edge の終わりのページと同じく、終わりの文だけを出す。
+// Cloudia が配信されない場合の静的ページ。共通ナビや /contact/ から同じ窓口へ戻さない。
+// SSG では query が読めない。JS が無効なら両言語、使える場合は locale の言語だけを出す。
 // 見出しの文は src/config/__tests__/contact-guards.test.ts が `title: '…'` の形でこの file と照らす。
 const HEADINGS: ReadonlyArray<{ locale: UnavailableLocale; title: string }> = [
   { locale: 'ja', title: 'AIチャットを準備しています' },
@@ -35,6 +28,8 @@ const noticeFor = (locale: UnavailableLocale) =>
   });
 const notice = noticeFor('ja');
 const copy = { title: headingFor('ja') ?? '', body: notice.message };
+const homeClass = 'inline-flex min-h-[44px] self-start items-center font-medium underline underline-offset-4';
+const homeLabel = (locale: UnavailableLocale) => `Cor. ${getTranslations(locale).nav.home}`;
 const localizedCopies = Object.fromEntries(
   UNAVAILABLE_LOCALES.filter((locale) => locale !== 'ja').map((locale) => {
     const localized = noticeFor(locale);
@@ -59,16 +54,20 @@ const localizedCopies = Object.fromEntries(
   description={copy.body}
   title={copy.title}
   availableLocales={['ja']}
+  siteNavigation={false}
   cloudiaLauncher={false}
   analytics={false}
 >
   <div
     data-cloudia-unavailable-page
     data-unavailable-copies={JSON.stringify(localizedCopies)}
-    class="mx-auto flex min-h-[50vh] max-w-2xl flex-col items-center justify-center gap-5 px-4 py-20 text-center sm:px-6 lg:max-w-content"
+    class="mx-auto flex min-h-[70vh] max-w-reading flex-col justify-center gap-5 px-4 py-12 text-base leading-loose sm:px-8 sm:text-lg"
   >
-    <h1 data-cloudia-unavailable-title class="text-3xl font-medium tracking-tight sm:text-4xl">{copy.title}</h1>
-    <p data-cloudia-unavailable-message class="max-w-lg text-base leading-relaxed text-primary-950/70 dark:text-primary-200/70">{copy.body}</p>
+    <h1 data-cloudia-unavailable-title class="text-2xl font-semibold tracking-tight sm:text-3xl">{copy.title}</h1>
+    <p data-cloudia-unavailable-message class="max-w-[40em] [overflow-wrap:anywhere]"><LbText as="span" text={copy.body} /></p>
+    <noscript>
+      <LbText class="max-w-[40em] [overflow-wrap:anywhere]" text={CLOUDIA_UNAVAILABLE_COPY.ja.javascript} />
+    </noscript>
     {
       notice.phone && (
         <p data-cloudia-unavailable-phone class="max-w-lg text-base leading-relaxed text-primary-950/70 dark:text-primary-200/70">
@@ -79,8 +78,16 @@ const localizedCopies = Object.fromEntries(
         </p>
       )
     }
+    <a data-cloudia-home data-label-en={homeLabel('en')} href="/" class={homeClass}>{homeLabel('ja')}</a>
+    <noscript>
+      <section data-cloudia-nojs-en lang="en" class="max-w-[40em] space-y-4 border-t border-primary-300 pt-5">
+        <p>{CLOUDIA_UNAVAILABLE_COPY.en.unavailable}</p>
+        <p>{CLOUDIA_UNAVAILABLE_COPY.en.javascript}</p>
+        <a href="/en/" class={homeClass}>{homeLabel('en')}</a>
+      </section>
+    </noscript>
   </div>
-  {/* locale の query は 1 つだけ、埋めた文の鍵（en・zh・ko・es）のときだけ受ける。ほかの値・2 つ以上・ja は ja のまま。
+  {/* locale の query が en の 1 つだけのとき言語を替える。ほかの値・2 つ以上・ja は ja のまま。
       query の値そのものは文に写さない（lang に入れるのは鍵と一致した値だけ）。 */}
   <script is:inline data-astro-rerun>
     (() => {
@@ -97,6 +104,11 @@ const localizedCopies = Object.fromEntries(
       if (!Object.prototype.hasOwnProperty.call(copies, locales[0])) return;
       const copy = copies[locales[0]];
       document.documentElement.lang = locales[0];
+      const home = page.querySelector('[data-cloudia-home]');
+      if (home && locales[0] === 'en') {
+        home.href = '/en/';
+        home.textContent = home.dataset.labelEn;
+      }
       const title = page.querySelector('[data-cloudia-unavailable-title]');
       if (copy.title) {
         if (title) title.textContent = copy.title;

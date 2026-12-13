@@ -41,7 +41,9 @@ describe('Cloudia の画面も代わりのページも配れないとき（文�
       expect(body).toBe(renderUnavailablePage(locale));
       expect(body).toContain(`<html lang="${locale}">`);
       expect(body).toContain(CLOUDIA_UNAVAILABLE_COPY[locale].unavailable);
-      expect(body).not.toMatch(/href=|<a\b|<script|<form|<iframe|id="root"/i);
+      expect(body).toContain(CLOUDIA_UNAVAILABLE_COPY[locale].javascript);
+      expect(body).toContain(locale === 'ja' ? '機密情報' : 'confidential information');
+      expect(body).not.toMatch(/href=|<a\b|<script|<form|<iframe|id="root"|mailto:|tel:/i);
     });
   }
 
