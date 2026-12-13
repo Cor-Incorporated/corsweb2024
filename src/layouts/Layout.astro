@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import CloudiaLauncher from '../components/contact/CloudiaLauncher.astro';
@@ -147,7 +147,7 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
     <link rel="dns-prefetch" href="//ssgform.com" />
 
     <title>{title}</title>
-    <ViewTransitions />
+    <ClientRouter />
 
     <!-- JS 有効を早期マーク（reveal の初期非表示を JS 環境のみに限定→JS無効でも即表示=離脱防止） -->
     <script is:inline>

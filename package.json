@@ -52,7 +52,7 @@
     "@types/alpinejs": "3.7.2",
     "@vercel/og": "^0.6.8",
     "alpinejs": "^3.14.0",
-    "astro": "^4.16.19",
+    "astro": "^5.18.2",
     "astro-compress": "^2.2.5",
     "astro-compressor": "^0.4.1",
     "firebase": "^10.7.1",
