@@ -82,7 +82,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  NODE_VERSION: '22'
+  NODE_VERSION: '24'
   # 翻訳が変更してよいパス（push ジョブがパッチを適用する前に照合する）。
   # scripts/i18n/config.mjs の COLLECTIONS / TARGET_LANGS と plan.mjs の SLUG_RE から機械的に決まる値で、
   # scripts/i18n/__tests__/workflow-link.test.mjs が両者の一致を検査する。

@@ -161,7 +161,7 @@ const langOptions = localeOrder.map((loc) => ({
   class="sticky top-0 z-40 border-b border-primary-900/10 bg-white transition dark:border-primary-300/10 dark:bg-primary-950"
   :class="{ 'lg:bg-primary-500/10 lg:dark:bg-primary-400/10': open }"
 >
-  <!-- 1 段の bar。高さは 1024px 未満 56px・以上 64px（下の border 1px を含む）。横の padding は 12px / 24px。 -->
+  <!-- 高さは 1024px 未満 56px・以上 64px（下の border 1px を含む）。左右の余白は .site-frame でそろえる。 -->
   <div
     class="site-bar site-frame flex h-[calc(3.5rem-1px)] items-center justify-between gap-2 sm:gap-3 lg:h-[calc(4rem-1px)] lg:gap-6"
   >
