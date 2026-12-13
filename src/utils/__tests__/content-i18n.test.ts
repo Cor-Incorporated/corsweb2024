@@ -7,10 +7,10 @@ import {
   toCleanSlug,
 } from '../content-i18n';
 
-type Entry = { slug: string; data: { lang?: string; title: string } };
+type Entry = { id: string; data: { lang?: string; title: string } };
 
-const entry = (slug: string, lang: string | undefined, title: string): Entry => ({
-  slug,
+const entry = (id: string, lang: string | undefined, title: string): Entry => ({
+  id,
   data: lang === undefined ? { title } : { lang, title },
 });
 
@@ -43,7 +43,7 @@ describe('localizeEntries', () => {
   ];
 
   it('returns only the ja entries for locale ja', () => {
-    expect(localizeEntries(all, 'ja').map((e) => e.slug)).toEqual(['ja/alpha', 'ja/beta']);
+    expect(localizeEntries(all, 'ja').map((e) => e.id)).toEqual(['ja/alpha', 'ja/beta']);
   });
 
   it('swaps in the translation when one exists', () => {
@@ -52,8 +52,8 @@ describe('localizeEntries', () => {
 
   it('falls back to ja for every untranslated entry', () => {
     // en の翻訳が1件も無い → 全件 ja のまま。件数が減らないことが URL パリティの前提。
-    const withoutEn = all.filter((e) => !e.slug.startsWith('en/'));
-    expect(localizeEntries(withoutEn, 'en').map((e) => e.slug)).toEqual(['ja/alpha', 'ja/beta']);
+    const withoutEn = all.filter((e) => !e.id.startsWith('en/'));
+    expect(localizeEntries(withoutEn, 'en').map((e) => e.id)).toEqual(['ja/alpha', 'ja/beta']);
   });
 
   it('never borrows a translation from a different locale', () => {
@@ -72,7 +72,7 @@ describe('localizeEntries', () => {
   it('preserves the order of the ja list', () => {
     const reversed = [...all].reverse();
     // ja の並びは入力順（reversed では beta が先）に従う。
-    expect(localizeEntries(reversed, 'en').map((e) => toCleanSlug(e.slug))).toEqual([
+    expect(localizeEntries(reversed, 'en').map((e) => toCleanSlug(e.id))).toEqual([
       'beta',
       'alpha',
     ]);
@@ -80,14 +80,14 @@ describe('localizeEntries', () => {
 
   it('treats an entry without an explicit lang as ja', () => {
     const withoutLang: Entry[] = [entry('gamma', undefined, 'ガンマ')];
-    expect(localizeEntries(withoutLang, 'ja').map((e) => e.slug)).toEqual(['gamma']);
-    expect(localizeEntries(withoutLang, 'en').map((e) => e.slug)).toEqual(['gamma']);
+    expect(localizeEntries(withoutLang, 'ja').map((e) => e.id)).toEqual(['gamma']);
+    expect(localizeEntries(withoutLang, 'en').map((e) => e.id)).toEqual(['gamma']);
   });
 
   it('ignores translations that have no ja counterpart', () => {
     // ja に無い翻訳だけの記事は、ja 側に URL が無いため一覧に出さない。
     const orphan: Entry[] = [...all, entry('en/orphan', 'en', 'Orphan')];
-    expect(localizeEntries(orphan, 'en').map((e) => toCleanSlug(e.slug))).toEqual([
+    expect(localizeEntries(orphan, 'en').map((e) => toCleanSlug(e.id))).toEqual([
       'alpha',
       'beta',
     ]);

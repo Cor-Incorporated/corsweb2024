@@ -43,7 +43,7 @@ export async function GET(context: APIContext) {
     description: t.meta.news.description,
     site: context.site ?? 'https://cor-jp.com',
     items: sortedNews.map((entry) => {
-      const slug = toCleanSlug(entry.slug);
+      const slug = toCleanSlug(entry.id);
       const path = `/${lang}/news/${slug}/`;
       return {
         title: entry.data.title,

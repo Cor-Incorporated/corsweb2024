@@ -17,7 +17,7 @@ export async function GET(context: APIContext) {
     description: 'Cor.株式会社からのお知らせ、サービス更新、外部掲載、イベント情報をお届けします。',
     site: context.site ?? 'https://cor-jp.com',
     items: sortedNews.map((entry) => {
-      const slug = toCleanSlug(entry.slug);
+      const slug = toCleanSlug(entry.id);
       const link = entry.data.externalUrl || `/news/${slug}/`;
       return {
         title: entry.data.title,

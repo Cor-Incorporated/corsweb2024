@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
   return NON_JA_LOCALES.flatMap((lang) =>
     localizeEntries(news, lang).map((entry) => ({
-      params: { lang, slug: toCleanSlug(entry.slug) },
+      params: { lang, slug: toCleanSlug(entry.id) },
       props: { entry },
     })),
   );

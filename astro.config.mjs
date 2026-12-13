@@ -1,5 +1,6 @@
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
+import autoprefixer from 'autoprefixer';
+import tailwind from 'tailwindcss';
 import compress from 'astro-compress';
 import compressor from "astro-compressor";
 import { defineConfig } from 'astro/config';
@@ -129,7 +130,14 @@ export default defineConfig({
   },
   integrations: [
     accountServicesRoute,
-    tailwind(), 
+    {
+      name: 'tailwind-base',
+      hooks: {
+        'astro:config:setup'({ injectScript }) {
+          injectScript('page-ssr', "import '/src/styles/tailwind.css';");
+        },
+      },
+    },
     // HTML キーは指定しない（= astro-compress 既定の html-minifier-terser 設定。これまでの実効設定と同じ）。
     // 以前ここにあった 'remove-comments' / 'remove-tags' / 'minify-js' / 'minify-css' は astro-compress 2.x が
     // 読まない無効キーだった（効いていれば JSON-LD を全削除する 'remove-tags' まで含んでいた）。
@@ -163,6 +171,7 @@ export default defineConfig({
     })
   ],
   vite: {
+    css: { postcss: { plugins: [tailwind(), autoprefixer()] } },
     resolve: {
       // 特定のモジュールへのパスエイリアスや依存関係の解決設定
     },

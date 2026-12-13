@@ -11,7 +11,7 @@ export async function GET({ params }: Props) {
 
   // Get the blog post
   const posts = await getCollection('blog');
-  const post = posts.find((p) => p.slug === slug);
+  const post = posts.find((p) => p.id === slug);
 
   if (!post) {
     return new Response('Post not found', { status: 404 });
@@ -38,6 +38,6 @@ export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.isDraft);
 
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
   }));
 }

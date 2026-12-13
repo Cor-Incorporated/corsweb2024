@@ -1,7 +1,7 @@
 import type { Locale } from './i18n';
 
 // cases / news コレクションは blog と同じく `<collection>/<lang>/<slug>.md` に配置する。
-// Astro の slug には言語ディレクトリが含まれる（例: `ja/grift`）ため、公開 URL に使う際は
+// Astro の id には言語ディレクトリが含まれる（例: `ja/grift`）ため、公開 URL に使う際は
 // 接頭辞を外す必要がある。ここに集約しておき、各ルートでの書き方のブレを防ぐ。
 
 export const LOCALES = ['ja', 'en'] as const;
@@ -29,7 +29,7 @@ export function toCleanSlug(slug: string): string {
 }
 
 interface LocalizableEntry {
-  slug: string;
+  id: string;
   data: { lang?: string };
 }
 
@@ -50,8 +50,8 @@ export function localizeEntries<T extends LocalizableEntry>(
   const translated = new Map(
     all
       .filter((entry) => entry.data.lang === locale)
-      .map((entry) => [toCleanSlug(entry.slug), entry] as const),
+      .map((entry) => [toCleanSlug(entry.id), entry] as const),
   );
 
-  return jaEntries.map((entry) => translated.get(toCleanSlug(entry.slug)) ?? entry);
+  return jaEntries.map((entry) => translated.get(toCleanSlug(entry.id)) ?? entry);
 }
