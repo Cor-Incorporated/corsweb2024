@@ -214,7 +214,7 @@ const LAYOUT_RAIL_VIEWPORTS = [
   { name: 'desktop-1920', width: 1920, height: 1080 },
 ] as const;
 
-const LP_RAIL_ROUTES = ['/services/ai-development/', '/en/'] as const;
+const LP_RAIL_ROUTES = ['/', '/en/', '/services/ai-development/'] as const;
 const READING_RAIL_ROUTES = [
   '/industries/medical/',
   '/security/',
@@ -276,7 +276,8 @@ async function measureLayout(page: Page) {
       };
     };
 
-    const headerContainer = document.querySelector('header .mx-auto');
+    // モバイルメニューの中にも .mx-auto があるので、常時表示される列を測る。
+    const headerContainer = document.querySelector('header > .site-bar');
     const header = headerContainer
       ? { name: `header ${describe(headerContainer)}`, ...contentBox(headerContainer) }
       : null;
@@ -294,7 +295,7 @@ async function measureLayout(page: Page) {
       rails.push({ name: describe(element), ...box });
     };
 
-    document.querySelectorAll('main .mx-auto').forEach(add);
+    document.querySelectorAll('main .mx-auto, main .home-width').forEach(add);
     document.querySelectorAll('main .prose').forEach(add);
 
     const tables = Array.from(document.querySelectorAll('main table')).map((table) => ({
@@ -325,8 +326,8 @@ test('main content rails follow the page type on wide screens', async ({ page })
     for (const route of LP_RAIL_ROUTES) {
       await settlePage(page, route);
       const result = await measureLayout(page);
-      if (!result.header) {
-        failures.push(`${viewport.name} ${route}: header の container が見つからない`);
+      if (!result.header || result.header.width <= 0 || result.rails.length === 0) {
+        failures.push(`${viewport.name} ${route}: ヘッダーまたは本文の幅を測れない`);
         continue;
       }
       const mismatched = result.rails.filter(
