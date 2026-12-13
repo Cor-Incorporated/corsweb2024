@@ -55,7 +55,7 @@ const unavailableNotice = buildUnavailableNotice({
 });
 
 const copy: LauncherCopy = LAUNCHER_COPY[currentLocale];
-const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center justify-center rounded-full bg-primary-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:bg-primary-400 dark:text-primary-950 dark:hover:bg-primary-300';
+const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold shadow-md';
 ---
 
 <aside
@@ -74,7 +74,7 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
     id="cloudia-launcher-panel"
     role="dialog"
     aria-labelledby="cloudia-launcher-title"
-    class="pointer-events-auto ring-primary-950/15 dark:ring-primary-200/15 mb-3 hidden min-h-0 w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-primary-50 shadow-2xl ring-1 dark:bg-primary-950"
+    class="pointer-events-auto ring-primary-950/15 dark:ring-primary-200/15 mb-3 hidden min-h-0 w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 dark:bg-primary-950"
     aria-hidden="true"
   >
     <div
@@ -100,7 +100,7 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div
         id="cloudia-launcher-fallback"
-        class="absolute inset-0 flex hidden flex-col items-center justify-center gap-3 bg-primary-50 px-6 text-center dark:bg-primary-950"
+        class="absolute inset-0 flex hidden flex-col items-center justify-center gap-3 bg-white px-6 text-center dark:bg-primary-950"
         role="status"
         aria-live="polite"
       >

@@ -1,103 +1,40 @@
 ---
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
 import { ENGINEER_CAFE_CASE_PATH, FUKUOKA100_PAGE_URL } from '../../config/site';
-import Fukuoka100Emblem from '../common/Fukuoka100Emblem.astro';
-import LbHeading from '../common/LbHeading.astro';
-import LbClauses from '../common/LbClauses.astro';
-import LbText from '../common/LbText.astro';
 
-const currentLocale = getCurrentLocale(Astro.url);
-const t = getTranslations(currentLocale);
-
-// 実証（docs/story-spine.md の場面 4）。課題のすぐ下に置き、信頼の材料（実績・審査・選出）を上へ寄せる
-// （#414、2026-10-26 の社内レビュー）。以前の「地域とともに」の 2 枚（100選・エンジニアカフェ）もここに移した。
-// proof.items[].id ごとのリンク先と画像。id は全言語で同じ並び（home-page.test.ts で照合する）。
-type Media = 'engineer-cafe-logo' | 'fukuoka100-emblem';
-const ITEMS: Record<string, { href: string; external?: boolean; media?: Media }> = {
-  'engineer-cafe': { href: getLocalizedUrl(ENGINEER_CAFE_CASE_PATH, currentLocale), media: 'engineer-cafe-logo' },
-  'legacy-migration': { href: getLocalizedUrl('/works/legacy-core-system-cloud-migration', currentLocale) },
-  isms: { href: getLocalizedUrl('/security', currentLocale) },
-  fukuoka100: { href: FUKUOKA100_PAGE_URL, external: true, media: 'fukuoka100-emblem' },
+const locale = getCurrentLocale(Astro.url);
+const { proof, homeJourney, companyPage } = getTranslations(locale);
+const urls: Record<string, string> = {
+  'engineer-cafe': getLocalizedUrl(ENGINEER_CAFE_CASE_PATH, locale),
+  'legacy-migration': getLocalizedUrl('/works/legacy-core-system-cloud-migration/', locale),
+  isms: getLocalizedUrl('/security/', locale),
+  fukuoka100: FUKUOKA100_PAGE_URL,
 };
-const items = t.proof.items.map((item) => {
-  const meta = ITEMS[item.id];
-  if (!meta) throw new Error(`proof.items: unknown id "${item.id}" (${currentLocale})`);
-  return { ...item, ...meta };
-});
+const cases = proof.items.filter(({ id }) => id === 'legacy-migration' || id === 'engineer-cafe');
+const credentials = proof.items.filter(({ id }) => id === 'isms' || id === 'fukuoka100');
 ---
-
-<section class="py-16 sm:py-24">
-  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
-    <div class="flex flex-col gap-8 sm:gap-12">
-      <div class="flex max-w-3xl flex-col gap-3 sm:gap-4 lg:max-w-content" data-reveal>
-        <p
-          class="text-sm font-medium uppercase tracking-widest text-primary-600 dark:text-primary-400"
-        >
-          {t.proof.eyebrow}
-        </p>
-        <LbHeading as="h2" class="text-balance text-2xl font-medium tracking-tight sm:text-4xl" text={t.proof.title} />
-        <LbText class="max-w-[40em] text-pretty text-base leading-relaxed text-primary-950/70 dark:text-primary-200/70 sm:text-lg" text={t.proof.description} />
-      </div>
-      <ul class="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
-        {
-          items.map((item, i) => (
-            <li
-              class="group relative flex gap-4 rounded-3xl bg-primary-500/10 p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:bg-primary-400/10 sm:gap-5 sm:p-6"
-              data-reveal
-              style={`--reveal-delay:${(0.1 + i * 0.08).toFixed(2)}s`}
-            >
-              {/* 画像は白い枠にそろえる（エンジニアカフェのロゴは黒の線画なので、ダークモードでも白地に置く）。
-                  幅と高さを一度に決める size-* は Tailwind 3.4 からで、3.3 では効かないので h と w を並べる
-                  （tailwind-size-utility.test.ts）。 */}
-              {item.media === 'engineer-cafe-logo' && (
-                <span class="flex h-16 w-16 shrink-0 items-center justify-center self-start rounded-2xl bg-white p-1.5 sm:h-20 sm:w-20 sm:p-2">
-                  <img
-                    src="/assets/partners/engineer-cafe-logo.png"
-                    alt={t.regionalTrust.engineerCafeLogoAlt}
-                    width="182"
-                    height="162"
-                    class="h-full w-full object-contain"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-              )}
-              {/* エンブレムのリンクはカードのリンクより前面に置く（行き先は同じ特設ページ）。
-                  掲載条件（クリックで特設ページへ・掲載期限）は Fukuoka100Emblem が担保する。 */}
-              {item.media === 'fukuoka100-emblem' && (
-                <Fukuoka100Emblem
-                  variant="portrait"
-                  tone="light"
-                  imgClass="h-full w-auto"
-                  class="relative z-10 h-16 w-16 shrink-0 items-center justify-center self-start rounded-2xl bg-white p-1.5 sm:h-20 sm:w-20 sm:p-2"
-                />
-              )}
-              <div class="flex min-w-0 flex-col gap-1.5 sm:gap-2">
-                <h3 class="lb-heading flex items-start justify-between gap-2 text-base font-medium tracking-tight sm:text-lg">
-                  <a
-                    href={item.href}
-                    target={item.external ? '_blank' : undefined}
-                    rel={item.external ? 'noopener noreferrer' : undefined}
-                    class="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                  >
-                    <LbClauses text={item.title} />
-                  </a>
-                  <span aria-hidden="true" class="mt-0.5 shrink-0 text-primary-600 transition group-hover:translate-x-0.5 dark:text-primary-400">{item.external ? '↗' : '→'}</span>
-                </h3>
-                <LbText class="text-pretty text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70 sm:text-base" text={item.body} />
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-      <div data-reveal style="--reveal-delay:0.4s">
-        <a
-          href={getLocalizedUrl('/works', currentLocale)}
-          class="inline-flex min-h-[48px] w-full max-w-sm items-center justify-center rounded-full border border-primary-950/20 px-5 py-3 text-center text-base font-medium text-primary-950 transition hover:bg-primary-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:border-primary-200/20 dark:text-primary-200 dark:hover:bg-primary-400/10 sm:w-auto"
-        >
-          {t.proof.cta}
-        </a>
-      </div>
-    </div>
+<section class="home-width home-row" data-reveal>
+  <div>
+    <LbHeading as="h2" text={proof.title} />
+    <a href={getLocalizedUrl('/works/', locale)}>{proof.cta} →</a>
+  </div>
+  <div>
+    {cases.map(({ id, title, body }) => (
+      <article class="mb-6">
+        <h3><a href={urls[id]}>{title} →</a></h3>
+        <LbText text={body} />
+      </article>
+    ))}
+    <details>
+      <summary>{homeJourney.trust}</summary>
+      {credentials.map(({ id, title, body }) => (
+        <div class="mb-4">
+          <a href={urls[id]}>{id === 'isms' ? companyPage.securityLink : title}</a>
+          <LbText class="home-note" text={body} />
+        </div>
+      ))}
+    </details>
   </div>
 </section>
