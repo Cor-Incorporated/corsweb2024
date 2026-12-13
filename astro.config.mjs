@@ -1,3 +1,4 @@
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import autoprefixer from 'autoprefixer';
 import tailwind from 'tailwindcss';
@@ -90,38 +91,40 @@ export default defineConfig({
     }
   },
   markdown: {
-    remarkPlugins: [
-      'remark-gfm',
-      'remark-math',
-      ['remark-link-card-plus', { 
-        cache: true,
-        shortenUrl: true,
-        showImage: true,
-        imagePosition: 'right'
-      }],
-      // 数式の有無を remarkPluginFrontmatter.hasMath に記録（KaTeX CSS を数式記事だけで読むため）
-      remarkHasMath,
-      // 最後の「参考資料」の節のリンクを remarkPluginFrontmatter.citations に記録（Article.citation に出す）
-      remarkArticleSources,
-    ],
-    rehypePlugins: [
-      'rehype-slug',
-      rehypeBlogTitle,
-      ['rehype-autolink-headings', {
-        behavior: 'append',
-        // aria-labelledby は rehypeHeadingNameSpan で題と一緒に付ける（参照先の決め方を 1 つに揃えるため）
-        properties: { className: ['heading-link'] },
-      }],
-      'rehype-katex',
-      // 記事の本文の問い合わせページへの link を、その記事の言語の Cloudia のチャットへ向ける（本文と訳は変えない）
-      rehypeContactLinks,
-      // 本文と題に、文と塊の印を付ける（docs/design/layout-rules.md の R1）。文字は変えない
-      rehypeLineBreaks,
-      // タスクリストの checkbox に、その項目の文を読み上げ名として付ける（内容・checked・disabled は変えない）
-      rehypeTaskListLabels,
-      // 題の名前の参照先の span（rehypeHeadingNameSpan を参照）。line-breaks の後で掛け、塊の構造を残す
-      rehypeHeadingNameSpan,
-    ],
+    processor: unified({
+      remarkPlugins: [
+        'remark-gfm',
+        'remark-math',
+        ['remark-link-card-plus', {
+          cache: true,
+          shortenUrl: true,
+          showImage: true,
+          imagePosition: 'right'
+        }],
+        // 数式の有無を remarkPluginFrontmatter.hasMath に記録（KaTeX CSS を数式記事だけで読むため）
+        remarkHasMath,
+        // 最後の「参考資料」の節のリンクを remarkPluginFrontmatter.citations に記録（Article.citation に出す）
+        remarkArticleSources,
+      ],
+      rehypePlugins: [
+        'rehype-slug',
+        rehypeBlogTitle,
+        ['rehype-autolink-headings', {
+          behavior: 'append',
+          // aria-labelledby は rehypeHeadingNameSpan で題と一緒に付ける（参照先の決め方を 1 つに揃えるため）
+          properties: { className: ['heading-link'] },
+        }],
+        'rehype-katex',
+        // 記事の本文の問い合わせページへの link を、その記事の言語の Cloudia のチャットへ向ける（本文と訳は変えない）
+        rehypeContactLinks,
+        // 本文と題に、文と塊の印を付ける（docs/design/layout-rules.md の R1）。文字は変えない
+        rehypeLineBreaks,
+        // タスクリストの checkbox に、その項目の文を読み上げ名として付ける（内容・checked・disabled は変えない）
+        rehypeTaskListLabels,
+        // 題の名前の参照先の span（rehypeHeadingNameSpan を参照）。line-breaks の後で掛け、塊の構造を残す
+        rehypeHeadingNameSpan,
+      ],
+    }),
     shikiConfig: {
       theme: 'dracula',
       langs: [],
@@ -142,7 +145,8 @@ export default defineConfig({
     // 以前ここにあった 'remove-comments' / 'remove-tags' / 'minify-js' / 'minify-css' は astro-compress 2.x が
     // 読まない無効キーだった（効いていれば JSON-LD を全削除する 'remove-tags' まで含んでいた）。
     compress({
-      CSS: true,
+      // Vite が縮小した幅の範囲指定を再圧縮すると、画面幅ごとの規則が落ちる。
+      CSS: false,
       Image: false,
       JavaScript: true,
       SVG: true
