@@ -24,8 +24,8 @@ export async function GET(context: APIContext) {
       pubDate: post.data.pubDate,
       author: post.data.author,
       categories: [post.data.category, ...post.data.tags],
-      link: `/en/blog/${post.slug.replace(/^en\//, '')}/`,
-      guid: `https://cor-jp.com/en/blog/${post.slug.replace(/^en\//, '')}/`,
+      link: `/en/blog/${post.id.replace(/^en\//, '')}/`,
+      guid: `https://cor-jp.com/en/blog/${post.id.replace(/^en\//, '')}/`,
     })),
     customData: `
       <language>en</language>

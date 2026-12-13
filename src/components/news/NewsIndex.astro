@@ -39,7 +39,7 @@ const itemListJsonLd = {
       url:
         entry.data.externalUrl ||
         new URL(
-          getLocalizedUrl(`/news/${toCleanSlug(entry.slug)}/`, currentLocale),
+          getLocalizedUrl(`/news/${toCleanSlug(entry.id)}/`, currentLocale),
           Astro.site,
         ).toString(),
     })),

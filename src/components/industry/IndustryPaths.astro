@@ -25,7 +25,7 @@ const namedCase = namedCaseSlug
   ? localizeEntries(
       await getCollection('cases', ({ data }) => import.meta.env.DEV || !data.isDraft),
       currentLocale,
-    ).find((entry) => toCleanSlug(entry.slug) === namedCaseSlug)
+    ).find((entry) => toCleanSlug(entry.id) === namedCaseSlug)
   : undefined;
 if (namedCaseSlug && !namedCase) {
   throw new Error(`業種 ${industry} の関連実績「${namedCaseSlug}」が無い`);

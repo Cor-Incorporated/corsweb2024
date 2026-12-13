@@ -19,29 +19,32 @@ const { z } = await import('astro/zod');
 
 /** Zod スキーマを比較可能な素のオブジェクトに落とす（型名・任意/必須・既定値・enum・チェック）。 */
 function describeSchema(schema) {
-  const def = schema._def;
-  switch (def.typeName) {
-    case 'ZodOptional':
+  const def = schema.def;
+  switch (def.type) {
+    case 'optional':
       return { optional: describeSchema(def.innerType) };
-    case 'ZodDefault':
-      return { default: def.defaultValue(), of: describeSchema(def.innerType) };
-    case 'ZodObject':
+    case 'default':
+      return { default: def.defaultValue, of: describeSchema(def.innerType) };
+    case 'object':
       return {
         object: Object.fromEntries(
           Object.entries(schema.shape).map(([k, v]) => [k, describeSchema(v)])
         ),
       };
-    case 'ZodArray':
-      return { array: describeSchema(def.type) };
-    case 'ZodEnum':
-      return { enum: [...def.values] };
-    case 'ZodString':
+    case 'array':
+      return { array: describeSchema(def.element) };
+    case 'enum':
+      return { enum: [...schema.options] };
+    case 'string':
       // チェックの種類だけでなく値（min の 1 など）も比べる。メッセージは正本だけが持つので外す
-      return { string: def.checks.map(({ message: _message, ...check }) => check) };
-    case 'ZodDate':
+      return { string: (def.checks ?? []).map(({ _zod }) => {
+        const { error, when, tx, ...rule } = _zod.def;
+        return { ...rule, transform: tx?.toString() };
+      }) };
+    case 'date':
       return { date: { coerce: Boolean(def.coerce) } };
     default:
-      return { type: def.typeName };
+      return { type: def.type };
   }
 }
 
