@@ -1,13 +1,12 @@
-# Cor.inc Corporate Website
+# Cor.株式会社のコーポレートサイト
 
-高速化を極限まで追求したコーポレートサイト。阿部寛のホームページと同等かそれ以上の読み込み速度を実現。AI駆動のブログシステムを統合し、日本語から英語への自動翻訳機能を提供。
+Astro で日本語と英語の静的ページを生成します。ブログやお知らせ、事例は日本語で編集し、CI で英語に翻訳します。
 
-## 🚀 デモ
+## 公開先と手元での確認
 
-- Production: <https://corweb.co.jp/>
-- Staging: <https://cor-jp.com/>
+[Cor.株式会社のサイト](https://cor-jp.com/) は Firebase Hosting で配信します。手元で確認する手順は「開発環境」にあります。
 
-## 📊 パフォーマンス指標
+## パフォーマンスの目標
 
 - **First Contentful Paint (FCP)**: < 0.5秒
 - **Largest Contentful Paint (LCP)**: < 1.0秒
@@ -17,7 +16,7 @@
 
 ## 🏗️ 技術スタック
 
-- **Framework**: Astro 4.8.7 (Islands Architecture)
+- Astro 7 で静的な HTML を生成します。
 - **Interactivity**: Alpine.js 3.14（npm からバンドル。CDN 非依存）
 - **Styling**: Tailwind CSS + @tailwindcss/typography
 - **Hosting**: Firebase Hosting
@@ -69,11 +68,6 @@ node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your
 
 ### 2. アセット配信の最適化
 - **自己ホスト**: Alpine.js は npm からバンドルし同一オリジンで配信（外部 CDN の遮断・遅延で白紙にならない）
-- **DNS Prefetch**: 外部リソースのDNS解決を事前実行
-  ```html
-  <link rel="dns-prefetch" href="//fonts.gstatic.com">
-  <link rel="dns-prefetch" href="//ssgform.com">
-  ```
 - **長期キャッシュ**: Firebase設定で静的アセットは1年間キャッシュ
 
 ### 3. JavaScript最適化
@@ -84,8 +78,8 @@ node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your
 
 ### 4. CSS最適化
 - **Critical CSS**: 初期表示に必要なCSSはインライン化
-- **Font Display**: `font-display: optional`でフォント読み込みをブロッキングしない
-- **システムフォント**: 初期表示はシステムフォント、Inter読み込み後に切り替え
+- 日英の本文は端末の書体で表示します。日本語はヒラギノや游ゴシック、英語は `system-ui` を優先します。指定は [site.css](src/styles/site.css) にあります。
+- 画面幅に応じたレイアウトを保つため、CSS は Vite で圧縮し、`astro-compress` での再圧縮は無効にします。
 - **Tailwind CSS**: 使用クラスのみをビルド時に抽出
 
 ### 5. HTML/コンテンツ最適化
@@ -107,7 +101,11 @@ node --env-file=.env scripts/i18n/translate-content.mjs --write --only blog/your
 
 ## 🛠️ 開発環境
 
+Node.js は [`.node-version`](.node-version) に合わせます。mise を使う場合は [`.tool-versions`](.tool-versions) が同じ版を指定します。
+
 ```bash
+npm ci
+
 # 開発サーバー起動
 npm run dev
 

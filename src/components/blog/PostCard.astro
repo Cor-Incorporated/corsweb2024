@@ -8,7 +8,7 @@ import LbText from '../common/LbText.astro';
 
 interface Props {
   post: CollectionEntry<'blog'> | {
-    slug: string;
+    id: string;
     data: {
       title: string;
       description: string;
@@ -55,7 +55,7 @@ const formattedDate = new Date(pubDate).toLocaleDateString(localeMap[currentLoca
 });
 
 // Remove leading language code (e.g., 'ja/', 'en/', 'fr/') dynamically
-const cleanSlug = post.slug.replace(/^[a-z]{2}\/|^[a-z]{2}-[A-Z]{2}\//, '');
+const cleanSlug = post.id.replace(/^[a-z]{2}\/|^[a-z]{2}-[A-Z]{2}\//, '');
 const postUrl = currentLocale === 'ja' ? `/blog/${cleanSlug}` : `/${currentLocale}/blog/${cleanSlug}`;
 const currentLabels = labels[currentLocale] ?? labels.en;
 

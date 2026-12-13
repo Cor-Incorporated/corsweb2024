@@ -1,11 +1,11 @@
 // @vitest-environment node
-// トップページの書き直し（#414、2026-10-26）で代表が決めたことを、5 言語の locale と index.astro で照合する。
 // ビルド結果の検査は tests/build-output/home-page.test.ts。
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import jaJson from '../../i18n/locales/ja.json';
 import enJson from '../../i18n/locales/en.json';
+import { SERVICE_PAGES } from '../../config/services';
 import { isContactIntent } from '../../config/site';
 
 const ROOT = path.resolve(__dirname, '../../..');
@@ -13,17 +13,14 @@ const LOCALES = { ja: jaJson, en: enJson } as const;
 type LocaleKey = keyof typeof LOCALES;
 const LOCALE_KEYS = Object.keys(LOCALES) as LocaleKey[];
 
-// 課題 → 実証 → 柱 → セキュリティ → 業種 → Grift のあとに FAQ と締め（docs/story-spine.md）。
-// 5 業種の入口（IndustryEntry）は ProblemHero の中、診断リンクの前にある。h2 の物語の並びは変えない。
+// 事業と費用、FAQ と相談はそれぞれ一つの区画にまとめる。
 const SECTION_ORDER = [
   'ProblemHero',
   'ChallengeGrid',
+  'Handover',
+  'Commitments',
   'ProofHighlights',
   'ServicesReframed',
-  'SecurityTrust',
-  'IndustryList',
-  'GriftBridge',
-  'Faq',
   'FinalCta',
 ];
 
@@ -46,6 +43,8 @@ function sectionsOf(locale: LocaleKey): string[] {
 
 // サイト内のパスが、ja の元になるファイルとして実在するか（他言語のページは dist のテストで確かめる）
 function sourceExists(link: string): boolean {
+  if (link === '/security') return existsSync(path.join(ROOT, 'src/pages/security.astro'));
+  if (link.startsWith('/services/')) return SERVICE_PAGES.some(({ slug }) => link === '/services/' + slug);
   const [, kind, slug] = link.match(/^\/(works|industries|blog)\/([\w-]+)$/) ?? [];
   if (kind === 'works') return existsSync(path.join(ROOT, 'src/content/cases/ja', `${slug}.md`));
   if (kind === 'industries') return existsSync(path.join(ROOT, 'src/pages/industries', `${slug}.astro`));
@@ -76,18 +75,20 @@ describe('最初の画面の言葉 (#414)', () => {
       subtitle: hero.subtitle,
       primaryCta: hero.primaryCta,
       secondaryCta: hero.secondaryCta,
-      ...Object.fromEntries(hero.trustBadges.map((badge) => [`trustBadges.${badge.id}`, badge.label])),
+      example: hero.example,
+      ask: hero.ask,
+      reply: hero.reply,
     };
     const hits = Object.entries(texts).filter(([, text]) => FIRST_SCREEN_JARGON.test(text));
     expect(hits, `ヒーローの文言に ${FIRST_SCREEN_JARGON} が入っている`).toEqual([]);
   });
 });
 
-describe('5 言語で同じ並び・同じリンク (#414)', () => {
+describe('日英で同じ並び・同じリンク (#414)', () => {
   const pick = (locale: LocaleKey) => {
     const t = LOCALES[locale];
     return {
-      trustBadges: t.homeHero.trustBadges.map((badge) => badge.id),
+      feeCount: t.homeJourney.prices.length,
       challengeLinks: t.homeChallenges.items.map((item) => item.link),
       proofItems: t.proof.items.map((item) => item.id),
       industryLinks: t.homeIndustries.rows.map((row) => row.link),
@@ -139,6 +140,17 @@ describe('5 言語で同じ並び・同じリンク (#414)', () => {
     const intents = jaJson.finalCta.items.map((item) => item.intent);
     expect(intents).toEqual(PAID_ENTRY_INTENTS);
     expect(intents.filter((intent) => !isContactIntent(intent))).toEqual([]);
+  });
+});
+
+describe('意思決定に必要な情報', () => {
+  it.each(LOCALE_KEYS)('%s: 課題4件、手順3点、責任4点、5段階の料金とFAQ5件', (locale) => {
+    const { homeChallenges, homeJourney, faq } = LOCALES[locale];
+    expect(homeChallenges.items).toHaveLength(4);
+    expect(homeJourney.steps).toHaveLength(3);
+    expect(homeJourney.items).toHaveLength(4);
+    expect([homeJourney.intro, ...homeJourney.prices, ...homeJourney.follow]).toHaveLength(5);
+    expect(faq.questions).toHaveLength(5);
   });
 });
 

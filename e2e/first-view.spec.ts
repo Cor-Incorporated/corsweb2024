@@ -1,4 +1,4 @@
-// 最初の画面（scroll 0）に、5 業種の入口が 5 つとも見えるかを、14 の画面の大きさ × 5 言語と、パソコンの窓 5 つ
+// 最初の画面（scroll 0）に、5 業種の入口が 5 つとも見えるかを、14 の画面の大きさ × 日英と、パソコンの窓 5 つ
 // （入口が入る言語だけ）で測る。
 //
 // 見える = 要素の上端が 0 以上・下端が画面の高さ以下・左右が画面の幅の中・display が none でない・visibility が hidden でない・
@@ -153,6 +153,8 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
         const entries = await measure(page, ENTRY_SELECTOR);
         const [h1] = await measure(page, H1_SELECTOR);
         const [primaryCta] = await measure(page, PRIMARY_CTA_SELECTOR);
+        const [fees] = await measure(page, '[data-hero-content] a[href="#fees"]');
+        const [materials] = await measure(page, '[data-hero-content] a[href$="/contact/materials/"]');
         // ヒーローの中の、見えているリンクとボタンを DOM の順に並べ、見た目の順と比べる
         const heroFocusOrder = await page.evaluate(() => {
           const hero = document.querySelector('main section');
@@ -170,7 +172,7 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
           const sameRow = Math.abs(cur.top - prev.top) < 12;
           return sameRow ? cur.left < prev.left : cur.top < prev.top;
         });
-        // ヒーローの実績へのリンクは、パソコン用とスマホ用の 2 本。どの大きさでも、見えているのはちょうど 1 本
+        // ヒーローの実績へのリンクは端末間で共通。どの大きさでも、見えているのはちょうど 1 本
         const visibleWorksLinks = await page.evaluate((loc) => {
           const works = loc === 'ja' ? '/works' : `/${loc}/works`;
           const hero = document.querySelector('main section');
@@ -227,6 +229,8 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
         }
         expect.soft(h1?.inFold, `h1: ${JSON.stringify(h1)}`).toBe(true);
         expect.soft(primaryCta?.inFold, `主ボタン: ${JSON.stringify(primaryCta)}`).toBe(true);
+        expect.soft(fees?.inFold, `料金と条件: ${JSON.stringify(fees)}`).toBe(true);
+        expect.soft(materials?.inFold, `資料: ${JSON.stringify(materials)}`).toBe(true);
         expect.soft(metrics.scrollWidth, '横にはみ出している').toBeLessThanOrEqual(metrics.innerWidth);
         expect.soft(outOfOrder, `ヒーローの Tab の順が見た目の順と違う: ${JSON.stringify(heroFocusOrder)}`).toEqual([]);
         expect.soft(visibleWorksLinks, 'ヒーローで見えている「実績を見る」の本数').toBe(1);
@@ -365,3 +369,39 @@ test('390px 日本語: 文字を200%にしても見出しと説明が欠けな�
   ]);
   expect(textBounds.every(({ count }) => count > 0)).toBe(true);
 });
+
+for (const locale of LOCALES) {
+  test(`${locale}: 共通の書体・白い背景と左右の位置を保つ`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto(homePath(locale));
+      const font = locale === 'ja' ? /^"Hiragino Sans"/ : /^system-ui/;
+      for (const selector of ['body', 'header', 'footer']) {
+        await expect(page.locator(selector).first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+        await expect(page.locator(selector).first()).toHaveCSS('font-family', font);
+      }
+      const left = await page.locator('header .site-bar > a, main h1, .footer-content').evaluateAll(
+        (nodes) => nodes.map((n) => n.getBoundingClientRect().left)
+      );
+      expect(left).toHaveLength(3);
+      expect(Math.max(...left) - Math.min(...left)).toBeLessThanOrEqual(1);
+      await expect(page.locator(PRIMARY_CTA_SELECTOR)).toHaveCSS('background-color', 'rgb(0, 87, 133)');
+    }
+  });
+  test(`${locale}: 幅320px、文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const path of ['', 'industries/manufacturing/', 'contact/materials/']) {
+      await page.goto(homePath(locale) + path);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      const overflow = await page.evaluate(() => {
+        const boxes = [document.documentElement, ...document.querySelectorAll(
+          '.home-pad li, [data-industry-paths] a, [data-company-materials-entry] p'
+        )];
+        return boxes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.tagName);
+      });
+      expect(overflow, path).toEqual([]);
+    }
+  });
+}

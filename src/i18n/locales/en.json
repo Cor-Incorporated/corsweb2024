@@ -24,114 +24,125 @@
     "titleSuffix": " | Cor.Inc. News"
   },
   "homeHero": {
-    "kicker": "Based in Fukuoka, we support small and medium-sized businesses across Japan in developing in-house capabilities, starting with manufacturing.",
-    "title": "<span class='nowrap'>We answer your resolve and guide you to run on your own.</span><br /><span class='nowrap'>Cor., the development firm for in-house enablement.</span>",
-    "subtitle": "A dedicated engineer works alongside you from reviewing operations and assessing existing systems through staff training and building a secure in-house environment.<br />We enable your team to use information that cannot leave the company, such as contracts and inspection records, in a secure in-house environment (local AI, etc.).<br />We step away when you can operate independently.",
-    "primaryCta": "Contact us",
+    "kicker": "Based in Fukuoka, serving Japan",
+    "title": "Build the skills to run your own systems.<br />Cor. works alongside your team.",
+    "subtitle": "Need to search inspection records on site? Our engineer checks your setup and trains your team.",
+    "primaryCta": "Discuss a review",
     "secondaryCta": "See our work",
-    "trustBadges": [
-      {
-        "id": "isms",
-        "label": "ISMS certified (scope: contract development and operation of software)"
-      },
-      {
-        "id": "engineer-cafe",
-        "label": "Developed Engineer Cafe's multilingual AI reception"
-      },
-      {
-        "id": "fukuoka",
-        "label": "Born in Fukuoka, serving all of Japan"
-      }
-    ],
-    "penguinBubble": [
-      "Welcome!",
-      "Try tapping me!"
-    ],
-    "fukuoka100Alt": "Selected as one of Fukuoka's Top 100 Representative Companies (Made In Local)"
+    "fukuoka100Alt": "Selected as one of Fukuoka's Top 100 Representative Companies (Made In Local)",
+    "example": "An example for manufacturers",
+    "ask": "“Where can I find the inspection procedure for this part?”",
+    "reply": "Bring records from individual computers together so staff can search manuals and quality records in one place.",
+    "manufacturing": "Explore manufacturing",
+    "conditions": "See fees and terms"
   },
   "homeChallenges": {
-    "eyebrow": "Your challenges",
-    "title": "Beyond an interest in AI, are you facing these deeper challenges in management and day-to-day operations?",
+    "title": "Where does work slow down?",
     "items": [
       {
-        "title": "We need to find inspection records and drawings without sending them outside the company",
-        "description": "We organize records scattered across Excel and personal computers and build an internal desk that answers questions about procedures and quality records.",
-        "link": "/industries/manufacturing"
+        "title": "We’re unsure where to start",
+        "description": "We follow a task from start to finish and look for steps your current systems could simplify.",
+        "link": "/industries/manufacturing",
+        "cta": "How we work with manufacturers"
       },
       {
-        "title": "Use AI without sending confidential data outside",
-        "description": "We design how to choose between AI that keeps information in-house and AI tools your company has approved, based on how important the information is.",
-        "link": "/works/confidential-data-ai-assessment"
+        "title": "We have several copies of the same record",
+        "description": "We agree on which copy to use and who will keep it up to date.",
+        "link": "/works/legacy-core-system-cloud-migration",
+        "cta": "A data migration project"
       },
       {
-        "title": "Run a generative-AI service in production",
-        "description": "We cover everything from deciding what to build to the user experience, system integration, billing, automated testing and release, and monitoring.",
-        "link": "/works/survey-platform-renewal"
+        "title": "Drawings and inspection records must stay on site",
+        "description": "We define where staff can use the data and who can read it.",
+        "link": "/security",
+        "cta": "How we handle information"
       },
       {
-        "title": "Move an aging core system to the cloud",
-        "description": "From organizing the data you use today to migrating it to the cloud and designing how it runs, we move forward with you.",
-        "link": "/works/legacy-core-system-cloud-migration"
-      },
-      {
-        "title": "Introduce a multilingual AI reception desk or chat",
-        "description": "Using voice support, AI trained on your internal documents, and AI that runs on its own, we design guidance for facilities and local governments.",
-        "link": "/works/engineer-cafe-navigator"
-      },
-      {
-        "title": "Build an AI tool that fits your industry",
-        "description": "We build systems that process industry-specific data with AI, such as architectural drawings and floor-plan generation.",
-        "link": "/industries/construction"
-      },
-      {
-        "title": "We want to run development in-house",
-        "description": "We review operations and assess existing systems, train staff, and establish development practices together. We step away once you can operate independently.",
-        "link": "/blog/ai-driven-development-workflow"
+        "title": "Every change requires outside help",
+        "description": "We build with your staff and document design decisions and how to make changes.",
+        "link": "/services/ai-development",
+        "cta": "Development and training"
       }
     ]
   },
-  "griftBridge": {
-    "eyebrow": "Our product",
-    "title": "Support your career history with verifiable facts.",
-    "description": "Grift is our own product that extracts verifiable facts from an engineer's development record (git history). Sales teams at recruiting agencies and SES (IT staffing) companies can use it to explain why they recommend a candidate, backed by evidence. Hiring teams at companies that build their own software can use the records a candidate chooses to share to see what their work has actually involved.",
-    "cta": "See how Grift works",
-    "ctaGithub": "View Grift CLI on GitHub",
-    "note": "Grift CLI is published free of charge as open source under the MIT License. We welcome inquiries about trials from recruiting agencies, SES companies and companies that build their own software.",
-    "promises": [
+  "homeJourney": {
+    "stepsTitle": "How your team takes over",
+    "steps": [
       {
-        "title": "No scores",
-        "body": "It reports measured values. Judgment stays with people."
+        "title": "Check your current setup",
+        "body": "If existing software can do the job, we show you how to use it.",
+        "cta": "Assessment details"
       },
       {
-        "title": "Same result every time",
-        "body": "No AI (LLM) is used for measurement, so anyone who runs it gets the same numbers."
+        "title": "Put one workflow into use",
+        "body": "If you need new software, we agree on what should change on the shop floor and build it with your team.",
+        "cta": "First deployment"
       },
       {
-        "title": "Sends nothing anywhere",
-        "body": "It runs only on your own computer. Whether to share the results is up to the engineer."
+        "title": "Hand over operations",
+        "body": "We share the design, decisions and operating instructions. We step back once your team can run the system.",
+        "cta": "Training and development"
       }
     ],
-    "terminalLabel": "Example of using Grift CLI",
-    "terminalComments": {
-      "install": "Install (Python 3.11+)",
-      "report": "Measure and record",
-      "verify": "Recompute under the same conditions to verify"
-    }
+    "fit": "What we ask of you",
+    "lead": "Please involve a decision-maker from our first meeting and appoint someone to take over day-to-day operations.",
+    "limit": "We decline requests for research alone or for fully outsourced operations.",
+    "promise": "What Cor. commits to",
+    "items": [
+      "If you can use what you have, we explain why.",
+      "A dedicated engineer stays with you throughout work contracted directly to us.",
+      "We put your first workflow into production.",
+      "We document operating procedures and the reasons behind decisions."
+    ],
+    "fees": "Stages and fees",
+    "terms": "Assessment and production deployment require separate contracts.",
+    "conditions": "If needed, we build a prototype during assessment. It is for testing only and is excluded from delivery and production use. Extending the deployment period requires a separate contract.",
+    "intro": {
+      "name": "First meeting",
+      "detail": "We check if we can work together."
+    },
+    "prices": [
+      {
+        "label": "Assessment",
+        "price": "¥300,000",
+        "term": "Up to 1 month"
+      },
+      {
+        "label": "First deployment",
+        "price": "From ¥3.7M",
+        "term": "Up to 3 months"
+      }
+    ],
+    "delivery": "In-house setup",
+    "tax": "excl. tax",
+    "follow": [
+      {
+        "name": "Wider rollout",
+        "detail": "Quoted separately."
+      },
+      {
+        "name": "After handover",
+        "detail": "Ongoing advice is available by agreement."
+      }
+    ],
+    "other": "Other inquiries",
+    "trust": "Security and community work"
+  },
+  "griftBridge": {
+    "title": "Support your career history with verifiable facts."
   },
   "proof": {
-    "eyebrow": "Proof",
-    "title": "Examples of data preparation and AI reception development",
-    "description": "Each case page walks through the problem, design, build, and operation in order.",
+    "title": "Our work",
     "items": [
       {
         "id": "engineer-cafe",
         "title": "Engineer Cafe's multilingual AI reception",
-        "body": "For Engineer Cafe in Fukuoka City, we developed Engineer Cafe Navigator, a multilingual voice AI reception system, and published it as open source."
+        "body": "We developed a multilingual voice guide for Engineer Cafe in Fukuoka and published the source code."
       },
       {
         "id": "legacy-migration",
         "title": "Vocational school core data migration",
-        "body": "Under the lead development contractor, we spent about eight months on the data platform of a vocational school core data migration, organizing scattered data and consolidating it in the cloud."
+        "body": "Working under the lead developer, we organized the school’s data and migrated it to the cloud."
       },
       {
         "id": "isms",
@@ -146,43 +157,27 @@
     ],
     "cta": "See all our work"
   },
-  "securityTrust": {
-    "eyebrow": "Security",
-    "title": "Protect what must be protected, faithfully.",
-    "description": "Input data, access rights, operation logs, human approval, deletion rules, and who is responsible for operations. We settle each worry about handling confidential data in the design, one by one.",
-    "items": [
-      "We review contracts, AI, personal information, and ISMS operations together with our retained legal counsel. The ISMS scope is “Contract development and operation of software.”",
-      "We choose between approved AI, company accounts, and isolated environments according to how sensitive the information is",
-      "Company-issued Macs, encryption, MDM (device management), and lightweight controls centered on detection and response"
-    ],
-    "cta": "See our security policy"
-  },
   "finalCta": {
     "title": "Start by checking the information you handle.",
-    "description": "A dedicated engineer works with you from reviewing operations to building with your staff and handing over.",
+    "description": "Tell our AI assistant about one task you want to improve. Leave out drawings and customer data.",
     "items": [
       {
         "intent": "confidential-ai-assessment",
-        "label": "Contact us",
-        "audience": "For those who want to start by reviewing operations and deciding whether to build",
-        "price": "¥300k (excl. tax, up to 1 month)"
+        "label": "Open Cor.’s AI assistant",
+        "audience": "For those who want to start by reviewing operations and deciding whether to build"
       },
       {
         "intent": "local-llm-poc",
         "label": "Ask about local AI",
-        "audience": "For those who need to handle data that cannot leave the company with AI that runs in-house",
-        "price": "From ¥3.7M (excl. tax, up to 3 months)"
+        "audience": "For those who need to handle data that cannot leave the company with AI that runs in-house"
       },
       {
         "intent": "grift-team-beta",
-        "label": "Try Grift in your company",
-        "audience": "For people who place or hire engineers",
-        "price": ""
+        "label": "Explore a Grift pilot (PoC)",
+        "audience": "For people who place or hire engineers"
       }
     ],
-    "founderLead": "Using technology to carry what words alone can't. Why we started Cor.Inc. is told in our founder's story.",
     "founderCta": "Read the founder's story",
-    "promiseLead": "As we ask clients to invest and make decisions, Cor. accepts four commitments: proposing when to build nothing and showing facts in an MVP, having a dedicated engineer work alongside clients from start to finish, starting production with one workflow, and handing over the entire way of working.",
     "promiseCta": "Read our four commitments"
   },
   "homeIndustries": {
@@ -510,17 +505,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real patient data, medical charts or login credentials."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -836,17 +827,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real client data or login credentials."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -1177,17 +1164,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. There is no need to attach real site data or confidential documents."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -1507,17 +1490,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. There is no need to attach real site data or confidential documents."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": [
@@ -1806,17 +1785,13 @@
         "title": "To start, send us what you have in mind.",
         "body": [
           {
-            "p": "Use the button below to tell our AI receptionist Cloudia what you want to do, what is already under way, and what is holding you back right now. After reading it, we will get back to you about a first meeting."
-          },
-          {
-            "downloadNote": "If you can't yet picture what a consultation would look like, please download Cor.'s introduction materials. We will follow up using the contact details you provide when you request them."
+            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real data on students, confidential documents or login credentials."
           }
         ],
-        "primary": "Contact via AI chat",
-        "downloadButton": "Download materials"
+        "primary": "Contact via AI chat"
       },
       "sourcesTitle": "References",
       "sources": []
@@ -1886,23 +1861,23 @@
     "items": [
       {
         "name": "Grift",
-        "description": "Our own product that extracts verifiable facts from an engineer's development record. It assigns no scores and gives the same result no matter who runs it. Sales teams at recruiting agencies and SES companies can use it to explain why they recommend a candidate, backed by evidence. Hiring teams at companies that build their own software can use the records a candidate chooses to share to see what their work has actually involved."
+        "description": "Agencies, recruiters and hiring teams at companies that build their own software can check evidence and prepare questions using records candidates share. Grift does not score or rank people."
       },
       {
-        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI) | Use AI while keeping data inside the company.",
-        "description": "For information that is difficult to share outside the company, such as contracts and customer information, we help you create an AI environment that runs internally. We establish internal rules, permissions, logs, responsibilities and procedures for checking the AI. We use cloud AI and local AI according to information sensitivity."
+        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI)",
+        "description": "We set up in-house AI tools to suit your data."
       },
       {
-        "name": "Smart Glasses for Factories | Keep a record of what workers do with their hands.",
-        "description": "We are developing software for factory smart glasses. We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
+        "name": "Smart Glasses for Factories",
+        "description": "We are developing software that records work done by hand."
       },
       {
-        "name": "In-House Enablement and Contract Development | Build and keep going.",
-        "description": "We work alongside you from reviewing operations and assessing existing systems through design, implementation and operation, leaving the methods and know-how in-house. If existing systems or SaaS are sufficient, we propose using them without building a new system."
+        "name": "In-House Enablement and Contract Development",
+        "description": "Your staff work with us from design through operations."
       },
       {
-        "name": "Education and Local Community | Growing the number of people who build AI in Fukuoka.",
-        "description": "Through teaching at a vocational school (planned from April 2027), our work as an education partner for an international programming certification, and preparations for a generative AI exhibition in Fukuoka (being planned with Engineer Cafe), we help grow the number of people who drive AI in Kyushu."
+        "name": "Education and Local Community",
+        "description": "We offer staff training and study sessions in Fukuoka."
       }
     ]
   },
@@ -1957,13 +1932,15 @@
     }
   },
   "documentRequest": {
-    "metaTitle": "Request the company introduction",
-    "metaDescription": "The company introduction slides can be viewed without a request. This page records a request to send them. A record is not a delivery.",
-    "entryLabel": "Request the company introduction",
-    "entryNote": "This page records a request for a copy. It is separate from the slides you can view without a request.",
-    "title": "Request the company introduction",
-    "lead": "The company introduction slides can be viewed without a request. This page records a request to send a copy. A record is not a delivery. How we send it, and how long we keep the record, is not decided.",
-    "deckLink": "View without a request",
+    "metaTitle": "Company profile",
+    "metaDescription": "See how Cor. helps teams run their own systems and what it costs. View the slides or download the PDF in Japanese without signing up.",
+    "entryLabel": "View the company profile",
+    "entryNote": "View the slides or download the PDF in Japanese. No sign-up required.",
+    "title": "Company profile",
+    "lead": "Learn how we help teams build and run their own systems and what it costs. Both versions are in Japanese. No sign-up required.",
+    "deckLink": "View the slides",
+    "consultHeading": "Discuss your project",
+    "consultNote": "Tell us about your work and where you need help. You can leave out real data and confidential documents.",
     "pdfDownload": "Download the company profile (PDF, in Japanese)",
     "deckNote": "This link opens the public slides. It is separate from the request record.",
     "name": "Name",
@@ -2284,42 +2261,20 @@
         "answer": "You can consult us about in-house enablement. A dedicated engineer works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. You can also consult us about contract development, Grift, our own product, and smart glasses for factories."
       },
       {
-        "question": "What is the first step in introducing AI?",
-        "answer": "We review your workflows and assess your data. We identify what existing tools can cover and what needs to be built, using an MVP when needed. Only when a longer effort is truly necessary do we draw up a one- to three-year plan and develop the people who will carry it out. If your existing systems or SaaS are sufficient, we recommend against introducing anything new. If we need more evidence, we build a working MVP (a prototype for assessment¹). If we proceed with development, we choose one workflow, agree on how to measure the impact and build it with your staff.\n¹ The MVP is for assessment only. It is not used in production or handed over as a deliverable."
+        "question": "Can we start without an IT department?",
+        "answer": "Yes. Choose someone to take over the work and we will train them as we go."
       },
       {
-        "question": "How do you choose between Cloud AI and local AI?",
-        "answer": "We choose according to information sensitivity. We use cloud AI for general tasks and local AI for confidential data that is difficult to send to an external AI, such as contracts and customer information. We design each approach so the information can be used in everyday work."
+        "question": "Does the assessment commit us to development?",
+        "answer": "No. If your current setup is enough, we will show you how to use it."
       },
       {
-        "question": "What does the Confidential Data AI Assessment include?",
-        "answer": "We assess how you can use AI with the confidential data you already hold and what work it might make more efficient. We start with how the data should be handled and propose a secure AI environment for your workflows.",
-        "linkHref": "/en/works/confidential-data-ai-assessment",
-        "linkLabel": "See how the assessment works"
-      },
-      {
-        "question": "What are the approximate fees and timelines?",
-        "answer": "The fees and timelines are as follows.\n• Pre-study and assessment: ¥300k (excl. tax, up to 1 month)\n• Build a foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)²\n• Company-wide rollout and expansion: quoted individually\nIf the pre-study shows that existing systems or SaaS are sufficient, we tell you a new system is unnecessary and stop there. The foundation build includes a pilot rollout in production.\n² The foundation build is capped at three months. Any extension or delay requires a separate contract.",
-        "linkHref": "/en/works/local-llm-poc",
-        "linkLabel": "See how the foundation build works"
-      },
-      {
-        "question": "How do we go from an inquiry to rollout?",
-        "answer": "Instead of building a company-wide system upfront, we help you reach independent operation in three stages: assess what you need, put one workflow into production, and hand over. We review every inquiry within one business day and respond first to those that meet our support criteria. 01 Initial conversation (subject to screening): We review your inquiry against our support criteria. We take the time to talk in depth with decision-makers who are committed to making changes, without setting a time limit. After that conversation, we review workflows and assess data in the pre-study to decide whether to build. If needed, we build a working MVP (a prototype for assessment) to verify the facts. In the pilot rollout, we focus on one workflow, agree upfront on how to measure the impact, and build a production system with your staff. For a company-wide rollout or expansion, we build on that foundation to support more teams and workflows or integrate edge devices. We step away once the operating rules are in place and the handover is complete."
-      },
-      {
-        "question": "Can you run a proof of concept (PoC) for us?",
-        "answer": "We do not run throwaway proof-of-concept (PoC) projects. During the pre-study and assessment, we build a working MVP (a prototype for assessment) when needed to check the facts. Only if both sides conclude that a build is needed do we start with the Self-running foundation build (pilot production rollout), putting one workflow into production."
+        "question": "What should we bring to a first conversation?",
+        "answer": "Describe your workflow and where you get stuck. Please leave out drawings and customer data."
       },
       {
         "question": "How are security and privacy handled?",
         "answer": "We build practical requirements into the design: input data management, access rights, operation logs, human approval flows, deletion rules, and clear operational responsibility. In November 2026, Cor.Inc. obtained ISO/IEC 27001:2022 (ISMS) certification for the scope “Contract development and operation of software.” The certification body is SGS Japan (SGS), and the registration number is JP26/00000364. The certification is valid from November 7, 2026 to November 7, 2029. It remains valid as long as continued registration is confirmed at the surveillance audits during the validity period."
-      },
-      {
-        "question": "What is Grift?",
-        "answer": "Grift is our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores or rankings and uses no AI (LLM) for measurement, so it gives the same result no matter who runs it, and whoever receives the output can verify it. Only when the person has named their own identity and a consent record exists does the report open with short sentences in Japanese on how that person's recorded work was done and with questions worth asking in an interview. The sentences themselves are not checked by verification; what can be verified are the numbers behind them. The CLI is published free of charge as open source under the MIT License, and we are accepting inquiries about trials that help sales teams at recruiting agencies and SES (IT staffing) companies explain why they recommend a candidate, backed by evidence, and help hiring teams at companies that build their own software see, from the records a candidate chooses to share, what their work has actually involved.",
-        "linkHref": "/en/works/grift",
-        "linkLabel": "See how Grift was developed"
       }
     ]
   },
@@ -2934,12 +2889,13 @@
     "linksTitle": "Related Pages",
     "links": {
       "about": "About Cor.Inc.",
-      "works": "Works & Case Studies",
+      "works": "View case studies",
       "security": "Security Policy",
       "news": "News",
       "legal": "Legal Notice (Specified Commercial Transactions Act)"
     },
-    "cta": "Contact",
+    "nextHeading": "Our work",
+    "cta": "Discuss your project",
     "fit": {
       "title": "Who we work with",
       "lead": "We work with executives and decision-makers who, on their own responsibility and judgment, are serious about investing in the future they envision and in developing the people who will carry the work inside their company.",

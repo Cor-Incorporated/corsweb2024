@@ -14,7 +14,7 @@ export async function getStaticPaths() {
   });
 
   return news.map((entry) => ({
-    params: { slug: toCleanSlug(entry.slug) },
+    params: { slug: toCleanSlug(entry.id) },
     props: { entry },
   }));
 }

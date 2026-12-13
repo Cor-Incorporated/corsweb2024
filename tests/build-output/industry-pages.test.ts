@@ -1,4 +1,4 @@
-// ビルド済み dist の業種のページ（5 業種 × 5 言語 = 25 ページ）の検査（設定: vitest.dist.config.ts）。
+// ビルド済み dist の業種のページ（5 業種 × 2 言語 = 10 ページ）の検査（設定: vitest.dist.config.ts）。
 // `npm run build` の後に `npm run test:dist`。
 // PROPOSAL_LOCALES（src/components/industry/proposal-locales.ts）の言語のページは、issue #525 の本文とその訳
 // （locale の industry<Name>.proposal、ProposalPage が描く）。一覧に無い言語のページは、旧い本文
@@ -10,9 +10,9 @@
 // - 問い合わせの入口が業種の source を持ち、行き先（path・source・locale）が浮きボタンと同じ。
 //   本文の中に問い合わせページ（/contact と /<lang>/contact）への link が無い
 // - 問い合わせのボタンの文は、同じ Cloudia の画面へ進む浮きボタンの文（CloudiaLauncher）と同じ
-// - 資料ダウンロードの段落と副ボタンは、資料の受け取りの入口（DOCUMENT_DOWNLOAD_HREF）があるときだけ出る
+// - 会社紹介資料は相談と分けて、同じ言語の資料ページへ進む
 // - Markdown の記号やコメントが本文に出ていない。サイト内の link はその言語のページを指し、dist に在る
-// 25 ページで確かめること:
+// 10 ページで確かめること:
 // - 本文（<main>）が Grift に触れず、Grift へ誘わない
 // - 浮きボタンの相談の link が業種の source を持つ
 // 旧い本文のままのページで確かめること（一覧から外した言語があるとき）:
@@ -21,7 +21,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
-import { DOCUMENT_DOWNLOAD_HREF, PROPOSAL_LINKS } from '../../src/components/industry/proposal-links';
+import { PROPOSAL_LINKS } from '../../src/components/industry/proposal-links';
 import { PROPOSAL_LOCALES } from '../../src/components/industry/proposal-locales';
 import en from '../../src/i18n/locales/en.json';
 import ja from '../../src/i18n/locales/ja.json';
@@ -140,21 +140,15 @@ describe.each(PROPOSAL_CASES)('#525 の本文の業種のページ $name', ({ lo
     expect(button).toBe(page.cta.primary);
   });
 
-  it('資料ダウンロードの段落と副ボタンは、資料の受け取りの入口があるときだけ出る', () => {
+  it('会社紹介資料は、相談とは別のリンクで同じ言語の資料ページへ進む', () => {
     const cta = load(locale, slug).querySelector('[data-proposal-cta]');
-    expect(cta).not.toBeNull();
-    const note = page.cta.body.find((block) => 'downloadNote' in block) as { downloadNote: string } | undefined;
-    expect(note, 'locale に資料ダウンロードの段落が無い').toBeDefined();
-    const buttons = [...(cta as Element).querySelectorAll('[data-document-download]')];
-    const text = squash(cta?.textContent);
-    if (DOCUMENT_DOWNLOAD_HREF === null) {
-      expect(buttons.length).toBe(0);
-      expect(text).not.toContain(squash(note?.downloadNote));
-      expect(text).not.toContain(page.cta.downloadButton);
-    } else {
-      expect(buttons.map((a) => a.getAttribute('href'))).toEqual([DOCUMENT_DOWNLOAD_HREF]);
-      expect(text).toContain(squash(note?.downloadNote));
-    }
+    const entry = cta?.querySelector('[data-company-materials-entry]');
+    const copy = LOCALES[locale].documentRequest;
+    expect(entry?.querySelector('a')?.getAttribute('href')).toBe(`${prefix(locale)}/contact/materials/`);
+    expect(squash(entry?.querySelector('a')?.textContent)).toBe(copy.entryLabel);
+    expect(squash(entry?.textContent)).toContain(copy.entryNote);
+    expect(cta?.textContent).not.toMatch(/お申し込み時の連絡先|follow up using the contact details/i);
+    expect(cta?.textContent).toContain(locale === 'ja' ? '1営業日以内に内容を確認' : 'review inquiries within one business day');
   });
 
   it('本文に Markdown の記号・コメントが出ず、サイト内の link は dist に在る', () => {

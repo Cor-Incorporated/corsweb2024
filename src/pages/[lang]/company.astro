@@ -1,9 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CompanyProfile from '../../components/company/CompanyProfile.astro';
-import NextStep from '../../components/common/NextStep.astro';
 import { getTranslations, type Locale } from '../../utils/i18n';
-import { getGeneralConsultationUrl } from '../../config/site';
 import { NON_JA_LOCALES } from '../../utils/content-i18n';
 
 // ja はルート直下 (/company) が担当。ここは非ja の言語ルートを生成する（/works と同じ方式）。
@@ -22,9 +20,4 @@ const t = getTranslations(locale);
   availableLocales={['ja', 'en']}
 >
   <CompanyProfile />
-  <NextStep
-    heading={t.nextStep.about.heading}
-    ctas={[{ label: t.companyPage.cta, href: getGeneralConsultationUrl(locale, 'company'), primary: true }]}
-    width="reading"
-  />
 </Layout>

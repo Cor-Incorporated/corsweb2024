@@ -14,7 +14,7 @@ export async function getStaticPaths() {
   })
 
   return cases.map((entry) => ({
-    params: { slug: toCleanSlug(entry.slug) },
+    params: { slug: toCleanSlug(entry.id) },
     props: { entry },
   }))
 }

@@ -1,0 +1,54 @@
+/* 日英とも端末にある書体で初回から表示する。 */
+:root {
+  --site-action: #005785;
+  --site-action-label: #fff;
+  --site-control: #62788a;
+  --site-muted: #3c4757;
+  --site-gutter: min(1rem, 5vw);
+}
+
+:root.dark {
+  --site-action: #a6dbff;
+  --site-action-label: #10293c;
+  --site-control: #8ba4b8;
+  --site-muted: #c6d5e2;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #161c24;
+}
+
+html:lang(ja) body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
+
+/* 共通ナビ、トップの各節、フッターで左右の端をそろえる。 */
+@media (min-width: 640px) {
+  :root { --site-gutter: min(1.5rem, 5vw); }
+}
+
+@media (min-width: 1024px) {
+  :root { --site-gutter: min(2rem, 5vw); }
+}
+
+.site-frame {
+  margin-inline: auto;
+  max-width: var(--content-width);
+  padding-inline: var(--site-gutter);
+}
+
+.site-action {
+  color: var(--site-action-label);
+  background-color: var(--site-action);
+}
+
+.site-action:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.site-action:focus-visible {
+  outline: 3px solid var(--site-action);
+  outline-offset: 3px;
+}

@@ -1,11 +1,13 @@
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { blogFrontmatterSchema } from '../config/blog-schema';
 import { getNewsCategoryIds } from '../config/news-categories';
 
 // スキーマ本体は src/config/blog-schema.ts。CMS の cms/public/config.yml と照合するテストが
 // astro:content を経由せずに同じ定義を読めるよう、別ファイルに置いている（ADR-0018）。
 const blogCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: blogFrontmatterSchema,
 });
 
@@ -13,7 +15,7 @@ const blogCollection = defineCollection({
 // 本文（problem / approach / implementation / result）は markdown body に `## 課題` `## アプローチ`
 // `## 実装` `## 成果` の見出しで執筆する（terisuke が自然に書けるように）。
 // ファイルは blog と同じく `cases/{ja,en}/<slug>.md` に言語別ディレクトリで配置する
-// （slug が `<lang>/<slug>` になるため、ルート側で lang フィルタ + 接頭辞の除去が必要）。
+// （id が `<lang>/<slug>` になるため、ルート側で lang フィルタ + 接頭辞の除去が必要）。
 const caseCategories = [
   'grift',
   'confidential-ai',
@@ -23,7 +25,7 @@ const caseCategories = [
 ] as const;
 
 const casesCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/cases' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -55,7 +57,7 @@ const casesCollection = defineCollection({
 
 // ニュースコレクション。cases と同じく `news/{ja,en}/<slug>.md` に言語別配置する。
 const newsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

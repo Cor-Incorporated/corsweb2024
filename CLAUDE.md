@@ -6,7 +6,7 @@ with code in this repository.
 ## Project Overview
 
 This is the corporate website of Cor.株式会社 (`https://cor-jp.com`), a static
-Astro 4 site (`astro@^4.8.7` in `package.json`) deployed to Firebase Hosting,
+Astro 7 site (Node 24, see `.node-version`) deployed to Firebase Hosting,
 with a strong focus on loading speed. It is published in two languages
 (Japanese, English) and has three Content
 Collections — blog, news and cases (works) — whose non-Japanese versions are
@@ -182,7 +182,7 @@ There are two separate mechanisms. Do not mix them up.
 
 ### Tech Stack
 
-- **Framework**: Astro 4 with Islands Architecture (selective hydration),
+- **Framework**: Astro 7 with Islands Architecture (selective hydration),
   built-in i18n routing (`prefixDefaultLocale: false`, so ja has no prefix)
 - **Interactivity**: Alpine.js 3.14 bundled from npm (`src/components/layout/AlpineInit.astro`; no CDN)
 - **Styling**: Tailwind CSS with stone color palette as primary,
@@ -232,7 +232,7 @@ Pages use a consistent pattern:
 - Aggressive compression via astro-compress and astro-compressor plugins
 - Firebase Hosting serves JS/CSS/fonts/images with 1-year immutable cache
   headers (`firebase.json`)
-- View Transitions API enabled for smooth navigation (`<ViewTransitions />` in
+- View Transitions API enabled for smooth navigation (`<ClientRouter />` in
   `src/layouts/Layout.astro`)
 - Core Web Vitals field data comes from Cloudflare Web Analytics (the beacon in
   `src/components/analytics/Analytics.astro`, production only). Bundle libraries
@@ -241,7 +241,7 @@ Pages use a consistent pattern:
   executed scripts and `<script src>` from unpkg, esm.sh, Skypack, jspm, cdnjs and
   jsDelivr (exception: the vendor analytics tags in Analytics.astro)
 - Critical CSS inlining for above-the-fold content
-- Font optimization with font-display: optional
+- Local system fonts for Japanese and English in `src/styles/site.css`
 
 ### Alpine.js Integration
 

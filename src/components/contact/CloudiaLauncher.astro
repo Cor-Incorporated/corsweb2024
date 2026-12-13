@@ -5,6 +5,7 @@ import {
   CLOUDIA_GRIFT_HANDOFF_ALLOWED_ORIGINS,
   CLOUDIA_GRIFT_HANDOFF_MAX_TTL_MS,
 } from '../../config/contact';
+import { CONTACT_INTENTS } from '../../config/site';
 import { industryContactSource, industrySlugFromPath } from '../../config/industry-context';
 import { LAUNCHER_COPY, type LauncherCopy } from './cloudia-launcher-copy';
 import { CLOUDIA_UNAVAILABLE_PHONE_VISIBLE } from './chat/cloudiaUnavailableCopy';
@@ -20,8 +21,7 @@ const industrySlug = industrySlugFromPath(Astro.url.pathname);
 const chatUrl = new URL('/contact/chat/', Astro.url);
 chatUrl.searchParams.set('source', industrySlug ? industryContactSource(industrySlug) : 'corsweb-launcher');
 chatUrl.searchParams.set('locale', currentLocale);
-const incomingIntent = Astro.url.searchParams.get('intent');
-if (incomingIntent) chatUrl.searchParams.set('intent', incomingIntent);
+// 静的ビルドで URL の query は読めない。受け取った値は applyIncomingContext だけで検査する。
 const embedChatUrl = new URL(chatUrl);
 embedChatUrl.searchParams.set('embed', '1');
 const embedChatPath = `${embedChatUrl.pathname}${embedChatUrl.search}`;
@@ -31,11 +31,9 @@ const embedChatPath = `${embedChatUrl.pathname}${embedChatUrl.search}`;
 const separateChatUrl = new URL('/contact/chat/', Astro.url);
 separateChatUrl.searchParams.set(
   'source',
-  Astro.url.searchParams.get('source') ||
-    (industrySlug ? industryContactSource(industrySlug) : 'corsweb-launcher-fallback')
+  industrySlug ? industryContactSource(industrySlug) : 'corsweb-launcher-fallback'
 );
 separateChatUrl.searchParams.set('locale', currentLocale);
-if (incomingIntent) separateChatUrl.searchParams.set('intent', incomingIntent);
 const separateChatHref = `${separateChatUrl.pathname}${separateChatUrl.search}`;
 // 電話の行は定数の後ろ（既定は出さない）。番号は既存の定義から読み、ここに書かない。
 const unavailablePhone = {
@@ -57,7 +55,7 @@ const unavailableNotice = buildUnavailableNotice({
 });
 
 const copy: LauncherCopy = LAUNCHER_COPY[currentLocale];
-const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center justify-center rounded-full bg-primary-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:bg-primary-400 dark:text-primary-950 dark:hover:bg-primary-300';
+const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold shadow-md';
 ---
 
 <aside
@@ -67,6 +65,7 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
     desktopOnly ? 'hidden sm:flex' : 'flex',
   ]}
   data-chat-path={embedChatPath}
+  data-contact-intents={CONTACT_INTENTS.join(' ')}
   data-grift-handoff-origins={JSON.stringify(CLOUDIA_GRIFT_HANDOFF_ALLOWED_ORIGINS)}
   data-grift-handoff-max-ttl-ms={CLOUDIA_GRIFT_HANDOFF_MAX_TTL_MS}
   data-unavailable-message={unavailableNotice.message}
@@ -75,7 +74,7 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
     id="cloudia-launcher-panel"
     role="dialog"
     aria-labelledby="cloudia-launcher-title"
-    class="pointer-events-auto ring-primary-950/15 dark:ring-primary-200/15 mb-3 hidden min-h-0 w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-primary-50 shadow-2xl ring-1 dark:bg-primary-950"
+    class="pointer-events-auto ring-primary-950/15 dark:ring-primary-200/15 mb-3 hidden min-h-0 w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 dark:bg-primary-950"
     aria-hidden="true"
   >
     <div
@@ -101,7 +100,7 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div
         id="cloudia-launcher-fallback"
-        class="absolute inset-0 flex hidden flex-col items-center justify-center gap-3 bg-primary-50 px-6 text-center dark:bg-primary-950"
+        class="absolute inset-0 flex hidden flex-col items-center justify-center gap-3 bg-white px-6 text-center dark:bg-primary-950"
         role="status"
         aria-live="polite"
       >
@@ -176,6 +175,23 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
     let handoffNavigationStarted = false;
     let fallbackTimer;
 
+    // スマホで事前調査の入口が見える間は、同じ画面にもう一つの相談ボタンを重ねない。
+    // 別の相談を引き継いだ場合は、その文脈で開ける入口を残す。
+    const heroAction = document.querySelector('[data-hero-primary-cta]');
+    if (heroAction && !new URLSearchParams(location.search).has('intent') && window.IntersectionObserver) {
+      let observer;
+      try {
+        observer = new IntersectionObserver(([entry]) => {
+          openButton.toggleAttribute('data-hero-in-view', entry.intersectionRatio >= 0.5);
+        }, { rootMargin: '-56px 0px 0px', threshold: 0.5 });
+        observer.observe(heroAction);
+        document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+      } catch {
+        observer?.disconnect();
+        openButton.removeAttribute('data-hero-in-view');
+      }
+    }
+
     const allowedHandoffOrigins = (() => {
       try {
         const values = JSON.parse(launcher.dataset.griftHandoffOrigins || '[]');
@@ -190,8 +206,12 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
 
     const applyIncomingContext = () => {
       const incoming = new URLSearchParams(window.location.search);
-      const intent = incoming.get('intent');
-      const source = incoming.get('source');
+      const intents = incoming.getAll('intent');
+      const sources = incoming.getAll('source');
+      const allowed = (launcher.dataset.contactIntents || '').split(' ');
+      const intent = intents.length === 1 && allowed.includes(intents[0]) ? intents[0] : null;
+      // 相談元には blog/記事名 などもある。重複や誤って入った連絡先は引き継がない。
+      const source = sources.length === 1 && !/[@\r\n]/.test(sources[0]) ? sources[0] : null;
       if (!intent && !source) return;
       const target = new URL(frame.src, window.location.href);
       if (intent) target.searchParams.set('intent', intent);
@@ -436,3 +456,20 @@ const launcherClass = 'pointer-events-auto min-h-[3rem] inline-flex items-center
   // （intent は受ける条件にだけ使い、GA4 へは渡さない。個人情報は読まない）。
   installLauncherSubmitAnalytics(document, window);
 </script>
+
+<style>
+  #cloudia-launcher-fallback {
+    padding-inline: min(1.5rem, 5vw);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    justify-content: safe center;
+  }
+  @media (max-width: 639px) {
+    #cloudia-launcher-open[data-hero-in-view][aria-expanded="false"]:not(:focus) {
+      visibility: hidden;
+    }
+  }
+  @media (scripting: none) {
+    #cloudia-launcher { display: none; }
+  }
+</style>

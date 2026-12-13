@@ -14,7 +14,7 @@ import { getJaTranslations } from '../utils/i18n';
  * Grift CLI の版は正本（src/config/grift-cli.ts、ADR-0023）から入れ、行に公開日を書く。版だけが変わったときは
  * CONTENT_AS_OF を変えない。
  */
-const CONTENT_AS_OF = '2026-12-09';
+const CONTENT_AS_OF = '2026-12-13';
 
 export const GET: APIRoute = () => {
   const site = (import.meta.env.SITE || 'https://cor-jp.com').replace(/\/$/, '');
@@ -44,7 +44,7 @@ Cor.株式会社（読み: コー株式会社、英文表記: Cor.Inc.）は福�
 
 ## 5つの事業（内製化支援が軸）
 
-1. Grift（自社プロダクト）— ${ja.griftBridge.title}エンジニアのgit履歴から確かめられる事実（検査値）を取り出す。点数・順位は出さず、計測にLLMを使わない。本人が名乗ったIDで同意の記録があるときだけ、レポートの先頭に、記録から見える本人の仕事の進め方と、面談で確かめたいことを短い文で書く。文は検算の対象外で、確かめられるのは元になった数字。CLIはMITライセンスのOSSとして公開中（PyPI: grift-cli）。人材紹介会社・SESの営業と、自社開発企業の採用担当に向けたテスト導入は個別案内、正式版は2027年の提供開始を目指す
+1. Grift（自社プロダクト）— ${ja.griftBridge.title}エンジニアのgit履歴から確かめられる事実（検査値）を取り出す。点数・順位は出さず、計測にLLMを使わない。本人が名乗ったIDで同意の記録があるときだけ、レポートの先頭に、記録から見える本人の仕事の進め方と、面談で確認したい点を短い文で書く。文は検算の対象外で、確かめられるのは元になった数字。CLIはMITライセンスのOSSとして公開中（PyPI: grift-cli）。人材紹介会社・SESの営業と、自社開発企業の採用担当に向けたテスト導入は個別案内、正式版は2027年の提供開始を目指す
 2. 社外に出さないセキュアな社内環境（ローカルAI等） — 社外に出しにくい情報のために、お客さまの社内で完結するAIの環境づくりを支援。事前調査・見極め（30万円（税別）・最長1か月）と、自走基盤構築（パイロット本番導入）（370万円〜（税別）、最長3か月）を提供。全社展開・領域拡張は個別見積もり
 3. 工場向けスマートグラス — 工場向けのスマートグラスのソフトウェアを開発中。作業者の手元の動きや記録を事実として残す用途で、内製化支援の次の一手として提案
 4. 内製化支援・受託開発 — 業務の見直しと既存システムの見極めから、設計・実装・運用まで伴走し、作り方とノウハウを社内に残す。既存のシステムやSaaSで足りる場合は、新しく作らない提案をする
@@ -58,7 +58,9 @@ ${serviceLines}
 
 ## 主要ページ
 
-- [トップ](${site}/): 5つの事業・Grift・セキュリティ設計・地域との取り組み・FAQ
+- [トップ](${site}/): 製造業での内製化支援の例、社員への引き継ぎ、支援の条件と実績、5つの事業、FAQ
+- [料金と契約条件](${site}/#fees): 事前調査と本番導入は別契約。調査時の試作品は検証用で、本番運用・納品の対象外
+- [会社紹介資料](${site}/contact/materials/): 申し込みなしでスライドとPDFを閲覧できる
 - [会社概要](${site}/company/): 所在地・設立・資本金・代表者・5つの事業・情報セキュリティ・選出・お付き合いしたい方とCor.が負う4つの責任
 - [Cor.株式会社について](${site}/about/): ミッション・ビジョン・バリュー・代表の想い
 - [実績・事例](${site}/works/): 受託開発・データ整備・セキュアな社内環境・Grift などの事例
@@ -77,7 +79,7 @@ ${serviceLines}
 - Grift: ${grift}/
 - Grift CLI（GitHub）: ${GRIFT_CLI_GITHUB_URL}
 - Grift CLI（PyPI）: https://pypi.org/project/grift-cli/
-- Grift CLI の最新の公開版: v${GRIFT_CLI_RELEASE.version}（${GRIFT_CLI_RELEASE.releasedOn} 公開。変更点: ${GRIFT_CLI_RELEASE.releaseNotesUrl}）
+- Grift CLI の安定版: v${GRIFT_CLI_RELEASE.version}（${GRIFT_CLI_RELEASE.releasedOn} 公開。変更点: ${GRIFT_CLI_RELEASE.releaseNotesUrl}）
 - Grift の思想（Qiita）: https://qiita.com/terisuke/items/c6bb68b3af0db3d43bb1
 - Grift の思想（note）: https://note.com/cor_instrument/n/nd58ba0955317
 `;

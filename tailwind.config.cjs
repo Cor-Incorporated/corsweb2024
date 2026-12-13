@@ -15,9 +15,6 @@ module.exports = {
         primary: colors.stone,
       },
     },
-    fontFamily: {
-      sans: ['Inter', 'sans-serif'],
-    },
     fontSize: {
       xs: ['0.75rem', '1rem'],
       sm: ['0.875rem', '1.25rem'],

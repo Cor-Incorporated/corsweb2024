@@ -15,13 +15,15 @@
  * リンクカード（本文の URL だけの行。画像のキャッシュは #340 の監査と sandbox で扱う）。
  */
 import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createMarkdownProcessor, type AstroMarkdownOptions } from '@astrojs/markdown-remark';
+import { createMarkdownProcessor, type AstroMarkdownOptions, type unified } from '@astrojs/markdown-remark';
 import matter from 'gray-matter';
 import { fromHtml } from 'hast-util-from-html';
 import type { Element, Root, RootContent } from 'hast';
 import remarkLinkCardPlus from 'remark-link-card-plus';
+import { satisfies } from 'semver';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
@@ -124,13 +126,14 @@ let render: Render;
 beforeAll(async () => {
   const configUrl = pathToFileURL(path.join(ROOT, 'astro.config.mjs')).href;
   const { default: config } = (await import(configUrl)) as {
-    default: { markdown: AstroMarkdownOptions };
+    default: { markdown: AstroMarkdownOptions & { processor: ReturnType<typeof unified> } };
   };
+  const { processor: { options }, ...markdown } = config.markdown;
   // 外部の URL を取りに行くリンクカードのプラグインを、名前の文字列ではなく関数の参照で外す。
   // 設定の書き方（名前・パス・関数そのもの）に依らず、読み込んだ結果が同じ関数なら外れる。
   // 限界: 別のプラグインの中でリンクカードを呼ぶ形に包むと外せない（そのときは下の件数の検査で落ちる）。
   const loaded = await Promise.all(
-    (config.markdown.remarkPlugins ?? []).map(async (entry) => {
+    options.remarkPlugins.map(async (entry) => {
       const [plugin, options] = Array.isArray(entry) ? entry : [entry];
       const fn = typeof plugin === 'string' ? (await import(plugin)).default : plugin;
       return [fn, options] as [unknown, unknown];
@@ -141,7 +144,8 @@ beforeAll(async () => {
     1
   );
   const processor = await createMarkdownProcessor({
-    ...config.markdown,
+    ...markdown,
+    ...options,
     remarkPlugins: kept as AstroMarkdownOptions['remarkPlugins'],
   });
   render = async (markdown) => {
@@ -166,16 +170,13 @@ function checkImageFiles(files: string[]): string[] {
 
 describe('ブログ記事の安全性（描画結果で判定する stored XSS 対策）', () => {
   it('サイトと同じ @astrojs/markdown-remark を使っている（astro が別の版を持っていない）', () => {
-    const version = (file: string) =>
-      (JSON.parse(readFileSync(path.join(ROOT, file), 'utf8')) as { version: string }).version;
-    const astroWants = (
-      JSON.parse(readFileSync(path.join(ROOT, 'node_modules/astro/package.json'), 'utf8')) as {
-        dependencies: Record<string, string>;
-      }
-    ).dependencies['@astrojs/markdown-remark'];
-    expect(
-      `test ${version('node_modules/@astrojs/markdown-remark/package.json')} / astro ${astroWants}`
-    ).toBe(`test ${astroWants} / astro ${astroWants}`);
+    const pkg = '@astrojs/markdown-remark';
+    const manifest = path.join(ROOT, 'node_modules/astro/package.json');
+    const astro = JSON.parse(readFileSync(manifest, 'utf8'));
+    const markdown = JSON.parse(readFileSync(path.join(ROOT, 'node_modules', pkg, 'package.json'), 'utf8'));
+    // Astro 7 からは peerDependencies の範囲と両方の読み込み先を照合する。
+    expect(satisfies(markdown.version, astro.peerDependencies[pkg])).toBe(true);
+    expect(createRequire(manifest).resolve(pkg)).toBe(createRequire(import.meta.url).resolve(pkg));
   });
 
   // 2026-09-28 時点で ja 20 件、en / zh / ko / es 各 10 件の計 60 件。<iframe> は 0 件だった。
