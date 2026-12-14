@@ -888,71 +888,94 @@ export async function claimDocumentNotificationEnqueue(env: Env, submissionId: s
   return (result.meta?.changes || 0) > 0;
 }
 
-/** migration 0014 より前に複数回 deliver 試行された行は、Resend 側の有無が不明なため自動再送しない。 */
-export const DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS = 2;
+/** Resend Idempotency-Key の公式保持（秒）。これを過ぎた自動再送はしない。 */
+export const RESEND_IDEMPOTENCY_RETENTION_SECONDS = 24 * 60 * 60;
 
-export type DocumentNoticeResendFence = 'proceed' | 'already_recorded' | 'ambiguous';
+export type DocumentNoticeProviderGate =
+  | 'send'
+  | 'already_recorded'
+  | 'ambiguous'
+  | 'expired'
+  | 'storage_unavailable';
+
+type ProviderGateRow = {
+  provider_message_id: string | null;
+  resend_payload_digest?: string;
+  resend_provider_attempt_at?: number;
+  attempts: number;
+  delivery_status: string;
+};
+
+function readProviderGateRow(
+  row: ProviderGateRow | null,
+  payloadDigest: string,
+  now: number,
+): DocumentNoticeProviderGate | 'stamp' {
+  if (!row) return 'storage_unavailable';
+  if (row.provider_message_id) return 'already_recorded';
+  const digest = row.resend_payload_digest ?? '';
+  const attemptAt = Number(row.resend_provider_attempt_at) || 0;
+  if (digest && attemptAt === 0) return 'ambiguous';
+  if (attemptAt > 0) {
+    if (digest !== payloadDigest) return 'ambiguous';
+    if (now - attemptAt > RESEND_IDEMPOTENCY_RETENTION_SECONDS) return 'expired';
+    return 'send';
+  }
+  if (digest && digest !== payloadDigest) return 'ambiguous';
+  if (
+    row.attempts >= 2
+    && !digest
+    && row.delivery_status === 'failed'
+  ) return 'ambiguous';
+  return 'stamp';
+}
 
 /**
- * 資料請求社内通知の Resend 再送の柵。キーは submission_id から決める（別途）。
- * 本文ダイジェストが違う・旧行の曖昧状態では fail closed。新しい鍵は作らない。
+ * 資料請求社内通知の Resend 送信前ゲート。
+ * 最初の送信可能性を `resend_provider_attempt_at` に原子的に刻み、保持超過・曖昧・D1 不可は fail closed。
  */
-export async function fenceDocumentNoticeResend(
+export async function gateDocumentNoticeProviderSend(
   env: Env,
   submissionId: string,
   payloadDigest: string,
-): Promise<DocumentNoticeResendFence> {
-  if (!env.DB) return 'proceed';
-  type Row = {
-    provider_message_id: string | null;
-    resend_payload_digest?: string;
-    attempts: number;
-    delivery_status: string;
-  };
-  let row: Row | null;
+  now: number = nowSeconds(),
+): Promise<DocumentNoticeProviderGate> {
+  if (!env.DB) return 'storage_unavailable';
+  let row: ProviderGateRow | null;
   try {
     row = await env.DB.prepare(`
-      SELECT provider_message_id, resend_payload_digest, attempts, delivery_status
+      SELECT provider_message_id, resend_payload_digest, resend_provider_attempt_at, attempts, delivery_status
       FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1
-    `).bind(submissionId).first<Row>();
+    `).bind(submissionId).first<ProviderGateRow>();
   } catch {
-    return 'proceed';
+    return 'storage_unavailable';
   }
-  if (!row) return 'proceed';
-  if (row.provider_message_id) return 'already_recorded';
-  const digest = row.resend_payload_digest ?? '';
-  if (digest && digest !== payloadDigest) return 'ambiguous';
-  if (
-    !digest
-    && row.attempts >= DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS
-    && row.delivery_status === 'failed'
-  ) return 'ambiguous';
-  if (digest === payloadDigest) return 'proceed';
+  let decision = readProviderGateRow(row, payloadDigest, now);
+  if (decision !== 'stamp') return decision;
   try {
     const result = await env.DB.prepare(`
-      UPDATE notification_outbox SET resend_payload_digest=?, updated_at=?
+      UPDATE notification_outbox
+      SET resend_provider_attempt_at=?, resend_payload_digest=?, updated_at=?
       WHERE submission_id=? AND message_type='internal'
-        AND COALESCE(provider_message_id, '') = ''
+        AND COALESCE(provider_message_id, '')=''
+        AND resend_provider_attempt_at=0
         AND (resend_payload_digest='' OR resend_payload_digest=?)
-    `).bind(payloadDigest, nowSeconds(), submissionId, payloadDigest).run();
-    if ((result.meta?.changes || 0) > 0) return 'proceed';
+    `).bind(now, payloadDigest, now, submissionId, payloadDigest).run();
+    if ((result.meta?.changes || 0) > 0) return 'send';
   } catch {
-    return 'proceed';
+    return 'storage_unavailable';
   }
-  const again = await env.DB.prepare(`
-    SELECT provider_message_id, resend_payload_digest, attempts, delivery_status
-    FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1
-  `).bind(submissionId).first<Row>();
-  if (!again) return 'proceed';
-  if (again.provider_message_id) return 'already_recorded';
-  const againDigest = again.resend_payload_digest ?? '';
-  if (againDigest && againDigest !== payloadDigest) return 'ambiguous';
-  if (
-    !againDigest
-    && again.attempts >= DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS
-    && again.delivery_status === 'failed'
-  ) return 'ambiguous';
-  return 'proceed';
+  try {
+    row = await env.DB.prepare(`
+      SELECT provider_message_id, resend_payload_digest, resend_provider_attempt_at, attempts, delivery_status
+      FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1
+    `).bind(submissionId).first<ProviderGateRow>();
+  } catch {
+    return 'storage_unavailable';
+  }
+  decision = readProviderGateRow(row, payloadDigest, now);
+  if (decision === 'stamp') return 'ambiguous';
+  return decision;
 }
 
 export async function markOutboxResendAmbiguous(env: Env, submissionId: string): Promise<void> {
@@ -960,6 +983,24 @@ export async function markOutboxResendAmbiguous(env: Env, submissionId: string):
   await env.DB.prepare(`
     UPDATE notification_outbox
     SET status='pending', delivery_status='held', last_error='notify_resend_ambiguous', updated_at=?
+    WHERE submission_id=? AND message_type='internal'
+  `).bind(nowSeconds(), submissionId).run();
+}
+
+export async function markOutboxResendExpired(env: Env, submissionId: string): Promise<void> {
+  if (!env.DB) return;
+  await env.DB.prepare(`
+    UPDATE notification_outbox
+    SET status='pending', delivery_status='held', last_error='notify_resend_expired', updated_at=?
+    WHERE submission_id=? AND message_type='internal'
+  `).bind(nowSeconds(), submissionId).run();
+}
+
+export async function markOutboxResendStorageUnavailable(env: Env, submissionId: string): Promise<void> {
+  if (!env.DB) return;
+  await env.DB.prepare(`
+    UPDATE notification_outbox
+    SET status='pending', delivery_status='held', last_error='notify_resend_storage_unavailable', updated_at=?
     WHERE submission_id=? AND message_type='internal'
   `).bind(nowSeconds(), submissionId).run();
 }

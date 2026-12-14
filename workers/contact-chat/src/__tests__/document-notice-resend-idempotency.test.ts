@@ -1,16 +1,17 @@
 /**
- * #524: Resend Idempotency-Key + D1 フィンガープリント（資料請求の社内通知のみ）。
+ * #524: Resend Idempotency-Key、送信窗、D1 ゲート（資料請求の社内通知のみ）。
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   buildDocumentNoticeSendPlan,
+  createExpiringResendIdempotentMockProvider,
   createResendIdempotentMockProvider,
   type DocumentNotice,
 } from '../email';
 import {
+  RESEND_IDEMPOTENCY_RETENTION_SECONDS,
   claimOutbox,
-  DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS,
-  fenceDocumentNoticeResend,
+  gateDocumentNoticeProviderSend,
   markOutboxSent,
 } from '../storage';
 import { resetRateLimits } from '../security';
@@ -55,66 +56,138 @@ async function seedDocumentOutbox(db: ReturnType<typeof openDatabase>) {
   `).run(crypto.randomUUID(), submissionId);
 }
 
-describe('資料請求 Resend idempotency（mock）', () => {
-  it('受付後にローカル書き込みを失くしても、同じキー再送は 1 回だけ受付され同じ messageId', async () => {
+describe('資料請求 Resend ゲート（mock）', () => {
+  it('初回は attempt_at を刻んでから送れ、受付後の未記録再送は同じ messageId（保持内）', async () => {
     const db = openDatabase();
     await seedDocumentOutbox(db);
     const { env } = envFor(db);
     const mock = createResendIdempotentMockProvider();
     const plan = await buildDocumentNoticeSendPlan(env, notice, submissionId);
-    expect(await fenceDocumentNoticeResend(env, submissionId, plan.payloadDigest)).toBe('proceed');
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, 1_700_000_000)).toBe('send');
     const first = await mock.provider.send(
       plan.to, plan.from, plan.subject, plan.text, plan.replyTo, plan.cc,
       { idempotencyKey: plan.idempotencyKey },
     );
-    // クラッシュ: markOutboxSent しない
     const second = await mock.provider.send(
       plan.to, plan.from, plan.subject, plan.text, plan.replyTo, plan.cc,
       { idempotencyKey: plan.idempotencyKey },
     );
     expect(mock.acceptCount()).toBe(1);
     expect(second.messageId).toBe(first.messageId);
-    expect(await fenceDocumentNoticeResend(env, submissionId, plan.payloadDigest)).toBe('proceed');
-    await markOutboxSent(env as Env, submissionId, 'internal', first.messageId, 'accepted', {
-      updateSubmission: false,
-      clearError: true,
-    });
-    expect(await fenceDocumentNoticeResend(env, submissionId, plan.payloadDigest)).toBe('already_recorded');
+    expect(row<{ resend_provider_attempt_at: number }>(
+      db,
+      'SELECT resend_provider_attempt_at FROM notification_outbox',
+    ).resend_provider_attempt_at).toBe(1_700_000_000);
   });
 
-  it('本文ダイジェストが変わったら fail closed（新しい鍵は作らない）', async () => {
+  it('保持超過後、ゲートを通すと擬似 provider は同キーでも新規受付しうる', async () => {
+    const t0 = 1_700_000_000;
+    let now = t0;
+    const mock = createExpiringResendIdempotentMockProvider({
+      retentionSeconds: RESEND_IDEMPOTENCY_RETENTION_SECONDS,
+      now: () => now,
+    });
     const db = openDatabase();
     await seedDocumentOutbox(db);
     const { env } = envFor(db);
     const plan = await buildDocumentNoticeSendPlan(env, notice, submissionId);
-    db.prepare("UPDATE notification_outbox SET resend_payload_digest=? WHERE submission_id=?")
-      .run('deadbeef', submissionId);
-    expect(await fenceDocumentNoticeResend(env, submissionId, plan.payloadDigest)).toBe('ambiguous');
+    const late = t0 + RESEND_IDEMPOTENCY_RETENTION_SECONDS + 5;
+    await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, t0);
+    const first = await mock.provider.send(
+      plan.to, plan.from, plan.subject, plan.text, plan.replyTo, plan.cc,
+      { idempotencyKey: plan.idempotencyKey },
+    );
+    now = late;
+    const second = await mock.provider.send(
+      plan.to, plan.from, plan.subject, plan.text, plan.replyTo, plan.cc,
+      { idempotencyKey: plan.idempotencyKey },
+    );
+    expect(mock.acceptCount()).toBe(2);
+    expect(second.messageId).not.toBe(first.messageId);
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, late)).toBe('expired');
   });
 
-  it(`legacy 曖昧行（attempts>=${DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS}・digest 空）は自動再送しない`, async () => {
+  it('保持超過後はゲートが expired で provider を呼ばない（同キーでも二重受付を増やさない）', async () => {
+    const db = openDatabase();
+    await seedDocumentOutbox(db);
+    const { env } = envFor(db);
+    const plan = await buildDocumentNoticeSendPlan(env, notice, submissionId);
+    const t0 = 1_700_000_000;
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, t0)).toBe('send');
+    const mock = createExpiringResendIdempotentMockProvider({
+      retentionSeconds: RESEND_IDEMPOTENCY_RETENTION_SECONDS,
+      now: () => t0 + RESEND_IDEMPOTENCY_RETENTION_SECONDS + 1,
+    });
+    const expiredAt = t0 + RESEND_IDEMPOTENCY_RETENTION_SECONDS + 10;
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, expiredAt)).toBe('expired');
+    expect(mock.acceptCount()).toBe(0);
+  });
+
+  it('digest だけ先行して attempt_at が無い旧行は曖昧で送らない', async () => {
+    const db = openDatabase();
+    await seedDocumentOutbox(db);
+    const { env } = envFor(db);
+    const plan = await buildDocumentNoticeSendPlan(env, notice, submissionId);
+    db.prepare(`
+      UPDATE notification_outbox SET resend_payload_digest='legacy-only', resend_provider_attempt_at=0
+      WHERE submission_id=?
+    `).run(submissionId);
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, 1_700_000_000)).toBe('ambiguous');
+  });
+
+  it('failed で複数 claim され attempt_at 未記録の旧行は曖昧', async () => {
     const db = openDatabase();
     await seedDocumentOutbox(db);
     const { env } = envFor(db);
     const plan = await buildDocumentNoticeSendPlan(env, notice, submissionId);
     db.prepare(`
       UPDATE notification_outbox
-      SET attempts=?, resend_payload_digest='', delivery_status='failed', status='pending'
+      SET attempts=2, delivery_status='failed', status='pending', resend_payload_digest='', resend_provider_attempt_at=0
       WHERE submission_id=?
-    `).run(DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS, submissionId);
-    expect(await fenceDocumentNoticeResend(env, submissionId, plan.payloadDigest)).toBe('ambiguous');
+    `).run(submissionId);
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, 1_700_000_000)).toBe('ambiguous');
   });
 
-  it('claim 後の初回 deliver は attempts=1 でも digest を記録して送れる', async () => {
+  it('D1 が読めないときは storage_unavailable（fail closed）', async () => {
+    const plan = await buildDocumentNoticeSendPlan({
+      CONTACT_TO_EMAIL: 'info@cor-jp.com',
+      CONTACT_FROM_EMAIL: 'noreply@cor-jp.com',
+      PII_ENCRYPTION_KEY: 'x',
+      PII_HMAC_KEY: 'y',
+    } as Env, notice, submissionId);
+    expect(await gateDocumentNoticeProviderSend({ DB: undefined } as Env, submissionId, plan.payloadDigest)).toBe('storage_unavailable');
+    const broken = {
+      prepare() {
+        return {
+          bind() {
+            return {
+              first: async () => {
+                throw new Error('db down');
+              },
+            };
+          },
+        };
+      },
+    };
+    expect(await gateDocumentNoticeProviderSend({ DB: broken } as unknown as Env, submissionId, plan.payloadDigest)).toBe('storage_unavailable');
+  });
+
+  it('claim 直後の初回 deliver でも attempt_at を刻める', async () => {
     const db = openDatabase();
     await seedDocumentOutbox(db);
     const { env } = envFor(db);
     expect(await claimOutbox(env, submissionId, 'internal')).toBe(true);
     const plan = await buildDocumentNoticeSendPlan(env, notice, submissionId);
-    expect(await fenceDocumentNoticeResend(env, submissionId, plan.payloadDigest)).toBe('proceed');
-    expect(row<{ resend_payload_digest: string }>(
-      db,
-      'SELECT resend_payload_digest FROM notification_outbox',
-    ).resend_payload_digest).toBe(plan.payloadDigest);
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, 1_700_000_100)).toBe('send');
+    const mock = createResendIdempotentMockProvider();
+    const sent = await mock.provider.send(
+      plan.to, plan.from, plan.subject, plan.text, plan.replyTo, plan.cc,
+      { idempotencyKey: plan.idempotencyKey },
+    );
+    await markOutboxSent(env, submissionId, 'internal', sent.messageId, 'accepted', {
+      updateSubmission: false,
+      clearError: true,
+    });
+    expect(await gateDocumentNoticeProviderSend(env, submissionId, plan.payloadDigest, 1_700_000_200)).toBe('already_recorded');
   });
 });

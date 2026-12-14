@@ -399,6 +399,57 @@ export async function sendDocumentRequestEmail(
   );
 }
 
+/**
+ * 擬似 Resend: 同じ Idempotency-Key + 同じ本文なら同じ messageId（保持内）。
+ * 保持を過ぎた同キー再送は新規受付になりうる（本番 Resend の仕様）。ゲートが先に止める想定の試験用。
+ */
+export function createExpiringResendIdempotentMockProvider(options: {
+  retentionSeconds: number;
+  now(): number;
+}): {
+  provider: EmailProvider;
+  acceptCount(): number;
+} {
+  const store = new Map<string, { digest: string; messageId: string; startedAt: number }>();
+  let accepts = 0;
+  return {
+    acceptCount: () => accepts,
+    provider: {
+      async send(to, from, subject, text, replyTo, cc, sendOptions) {
+        const digest = await sha256Hex(JSON.stringify({
+          to: String(to).trim().toLowerCase(),
+          from: from.trim().toLowerCase(),
+          subject,
+          text,
+          replyTo: replyTo?.trim().toLowerCase() ?? '',
+          cc: [...(cc ?? [])].map((item) => String(item).toLowerCase()).sort(),
+        }));
+        const key = sendOptions?.idempotencyKey?.trim();
+        if (!key) {
+          accepts += 1;
+          return { messageId: `re_noid_${accepts}`, deliveryStatus: 'accepted' };
+        }
+        const now = options.now();
+        const prev = store.get(key);
+        if (prev) {
+          if (prev.digest !== digest) throw new Error('resend_idempotency_conflict');
+          if (now - prev.startedAt > options.retentionSeconds) {
+            accepts += 1;
+            const messageId = `re_expired_${accepts}`;
+            store.set(key, { digest, messageId, startedAt: now });
+            return { messageId, deliveryStatus: 'accepted' };
+          }
+          return { messageId: prev.messageId, deliveryStatus: 'accepted' };
+        }
+        accepts += 1;
+        const messageId = `re_idem_${accepts}`;
+        store.set(key, { digest, messageId, startedAt: now });
+        return { messageId, deliveryStatus: 'accepted' };
+      },
+    },
+  };
+}
+
 /** 擬似 Resend: 同じ Idempotency-Key + 同じ本文なら同じ messageId。本文が違えば fail closed。 */
 export function createResendIdempotentMockProvider(): {
   provider: EmailProvider;

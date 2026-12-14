@@ -55,7 +55,7 @@ import {
   createDocumentRequest,
   createSubmission,
   documentNotificationEnqueueLastError,
-  fenceDocumentNoticeResend,
+  gateDocumentNoticeProviderSend,
   getSubmissionForNotification,
   isDocumentNotificationEnqueueCommitted,
   NOTIFY_ENQUEUE_IN_PROGRESS,
@@ -66,6 +66,8 @@ import {
   markOutboxNotEnqueued,
   markOutboxRequeued,
   markOutboxResendAmbiguous,
+  markOutboxResendExpired,
+  markOutboxResendStorageUnavailable,
   markOutboxSent,
   newSessionId,
   normalizeIdempotencyKey,
@@ -951,11 +953,21 @@ async function sendDocumentNoticeEmail(
   stored: StoredSubmission,
 ): Promise<void> {
   const plan = await buildDocumentNoticeSendPlan(env, documentNoticeFrom(stored), stored.submissionId);
-  const fence = await fenceDocumentNoticeResend(env, stored.submissionId, plan.payloadDigest);
-  if (fence === 'already_recorded') return;
-  if (fence === 'ambiguous') {
+  const gate = await gateDocumentNoticeProviderSend(env, stored.submissionId, plan.payloadDigest);
+  if (gate === 'already_recorded') return;
+  if (gate === 'ambiguous') {
     logContactFailure('document_notice_resend_ambiguous');
     await markOutboxResendAmbiguous(env, stored.submissionId);
+    return;
+  }
+  if (gate === 'expired') {
+    logContactFailure('document_notice_resend_expired');
+    await markOutboxResendExpired(env, stored.submissionId);
+    return;
+  }
+  if (gate === 'storage_unavailable') {
+    logContactFailure('document_notice_resend_storage_unavailable');
+    await markOutboxResendStorageUnavailable(env, stored.submissionId);
     return;
   }
   const sent = await sendDocumentRequestEmail(env, provider, plan);

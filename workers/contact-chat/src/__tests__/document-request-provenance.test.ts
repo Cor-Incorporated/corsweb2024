@@ -386,6 +386,7 @@ describe('資料請求の来歴: schema migration と既存の行', () => {
       '0012_inquiry_entry_route.sql',
       '0013_chat_usage_breakdown.sql',
       '0014_document_notice_resend_digest.sql',
+      '0015_document_notice_provider_attempt_at.sql',
     ]);
   });
 

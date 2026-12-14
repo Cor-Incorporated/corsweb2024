@@ -24,6 +24,8 @@ export const CONTACT_LOG_EVENTS = [
   'retention_cleanup_failed',
   'notification_failed',
   'document_notice_resend_ambiguous',
+  'document_notice_resend_expired',
+  'document_notice_resend_storage_unavailable',
   'body_too_large',
   'body_timeout',
   'document_case_sync_failed',
