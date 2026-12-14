@@ -68,6 +68,8 @@ function html(): string {
 interface Display {
   /** document.referrer（このページを開く直前のページ）。 */
   referrer?: string;
+  /** 現在の pathname（資料ページ直開きのシミュレーション）。 */
+  pathname?: string;
   /** Navigation Timing の初回の文書の URL。今の URL と違えばページ内遷移（View Transitions）で来たことになる。 */
   initialDocument?: string | null;
   /** false は crypto.getRandomValues が無い環境。 */
@@ -77,6 +79,13 @@ interface Display {
 function mount(options: Display = {}) {
   document.body.innerHTML = html();
   Object.defineProperty(document, 'referrer', { value: options.referrer ?? '', configurable: true });
+  if (options.pathname) {
+    vi.stubGlobal('location', {
+      ...window.location,
+      pathname: options.pathname,
+      href: `${ORIGIN}${options.pathname}`,
+    });
+  }
   if (options.initialDocument !== undefined) {
     // performance のオブジェクト全体は置き換えない（happy-dom の Event が performance.now を使う）。この関数だけ差し替える。
     const entries = options.initialDocument === null ? [] : [{ name: options.initialDocument }];
@@ -208,13 +217,47 @@ describe('資料請求の元のページ（どのページから来たか）', (
     expect(body.pagePath).not.toContain('#');
   });
 
+  it.each(['/contact/materials/', '/en/contact/materials/'])(
+    '資料ページ直開き %s でも現在の path を送る',
+    (path) => {
+      expect(mount({ referrer: '', pathname: path }).pathInput?.value).toBe(path);
+    },
+  );
+
+  it.each(['', '/en'].map((prefix) => `${prefix}/contact/materials/`))(
+    '資料ページ %s から来たときは、query と hash を除いた path を送る',
+    async (path) => {
+      const { fetchMock, submit, pathInput } = mount({
+        referrer: `${ORIGIN}${path}?utm_source=x&email=taro@example.com#form`,
+      });
+      expect(pathInput?.value).toBe(path);
+      respond(fetchMock, SUCCESS);
+      submit();
+      await flush();
+
+      const body = await sentBody(fetchMock);
+      expect(body.pagePath).toBe(path);
+      expect(body.pagePath).not.toContain('?');
+      expect(body.pagePath).not.toContain('#');
+    },
+  );
+
   it.each(['', '/en'].flatMap((prefix) =>
-    ['/company/', ...INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
+    ['/company/', '/contact/materials/', ...INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
   ))('公開ページ %s の標準パスを送る', (path) => {
     expect(mount({ referrer: ORIGIN + path }).pathInput?.value).toBe(path);
   });
 
-  it.each(['/members/fixturemember/', '/ja/company/', '/blog/company/', '/en/industries/notpublished/'])(
+  it.each([
+    '/members/fixturemember/',
+    '/ja/company/',
+    '/blog/company/',
+    '/en/industries/notpublished/',
+    '/ja/contact/materials/',
+    '/fr/contact/materials/',
+    '/contact/materials/extra/',
+    '/en/contact/materials/download/',
+  ])(
     '同一 origin でも公開起点でない %s を送らない', (path) => {
       expect(mount({ referrer: ORIGIN + path }).pathInput?.value).toBe('');
     }

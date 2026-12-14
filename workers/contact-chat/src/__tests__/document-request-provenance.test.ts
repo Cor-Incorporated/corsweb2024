@@ -93,8 +93,23 @@ describe('資料請求の来歴: どのページのどの業種か', () => {
     });
   });
 
+  it.each(['/contact/materials/', '/en/contact/materials/'])(
+    '資料ページ %s から来た申請は path（query・hash を除く）を保存する',
+    async (canonical) => {
+      const db = openDatabase();
+      const { env } = envFor(db);
+      const res = await worker.fetch(post({
+        ...valid,
+        formToken: TOKEN_A,
+        pagePath: `${canonical}?utm_source=x&email=taro@example.com#cta`,
+      }, '198.51.100.204'), env);
+      expect(res.status).toBe(200);
+      expect(row(db, 'SELECT entry_path FROM submission_intake')).toEqual({ entry_path: canonical });
+    },
+  );
+
   it.each(['', '/en'].flatMap((prefix) =>
-    ['/company/', ...DOCUMENT_REQUEST_INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
+    ['/company/', '/contact/materials/', ...DOCUMENT_REQUEST_INDUSTRIES.map((slug) => `/industries/${slug}/`)].map((path) => prefix + path)
   ))('公開ページ %s の標準パスを受付に保存する', async (pagePath) => {
     const db = openDatabase();
     const { env } = envFor(db);
@@ -370,6 +385,8 @@ describe('資料請求の来歴: schema migration と既存の行', () => {
       '0011_document_version.sql',
       '0012_inquiry_entry_route.sql',
       '0013_chat_usage_breakdown.sql',
+      '0014_document_notice_resend_digest.sql',
+      '0015_document_notice_provider_attempt_at.sql',
     ]);
   });
 
