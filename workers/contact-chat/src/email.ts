@@ -13,6 +13,11 @@ import { logContactFailure } from './log';
 // --- メール送信プロバイダ抽象化 ---
 // 既定実装は Resend API。将来 SendGrid / SES 等を足すときは EmailProvider を実装するだけ。
 // replyTo: 問い合わせ者のメール（担当者が「返信」で直接顧客に届くようにする）。
+export interface EmailSendOptions {
+  /** Resend POST /emails の Idempotency-Key。資料請求の社内通知だけ付ける。 */
+  idempotencyKey?: string;
+}
+
 export interface EmailProvider {
   send(
     to: string | readonly string[],
@@ -21,6 +26,7 @@ export interface EmailProvider {
     text: string,
     replyTo?: string,
     cc?: readonly string[],
+    options?: EmailSendOptions,
   ): Promise<EmailSendResult>;
 }
 
@@ -41,7 +47,9 @@ class ResendProvider implements EmailProvider {
     from: string,
     subject: string,
     text: string,
-    replyTo?: string, cc?: readonly string[],
+    replyTo?: string,
+    cc?: readonly string[],
+    options?: EmailSendOptions,
   ): Promise<EmailSendResult> {
     // 重要(セキュリティ): 本文は必ず `text` のみで送る。`html` は使わない。
     // reply は LLM 出力ではないが（ここは /submit のPII本文）、staff の webmail での
@@ -50,12 +58,15 @@ class ResendProvider implements EmailProvider {
     // reply_to は isValidEmail 済み（単一アドレス・CRLFなし）なのでヘッダ注入の心配なし。
     if (replyTo) payload.reply_to = replyTo;
     if (cc?.length) payload.cc = [...cc];
+    const headers: Record<string, string> = {
+      authorization: `Bearer ${this.apiKey}`,
+      'content-type': 'application/json',
+    };
+    const idempotencyKey = options?.idempotencyKey?.trim();
+    if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
     const res = await fetch(RESEND_URL, {
       method: 'POST',
-      headers: {
-        authorization: `Bearer ${this.apiKey}`,
-        'content-type': 'application/json',
-      },
+      headers,
       body: JSON.stringify(payload),
     });
     if (!res.ok) {
@@ -317,19 +328,113 @@ export function createMockEmailProvider(): EmailProvider {
   };
 }
 
+async function sha256Hex(value: string): Promise<string> {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** 論理上 1 件の資料請求社内通知に固定。PII は含めない（submission UUID のみ）。 */
+export function documentInternalNoticeResendIdempotencyKey(submissionId: string): string {
+  const id = submissionId.trim().toLowerCase();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)) {
+    throw new Error('invalid submission id');
+  }
+  return `cor-doc-notice-internal/${id}`;
+}
+
+export interface DocumentNoticeSendPlan {
+  to: string;
+  from: string;
+  subject: string;
+  text: string;
+  replyTo: string;
+  cc: readonly string[];
+  idempotencyKey: string;
+  payloadDigest: string;
+}
+
+export async function buildDocumentNoticeSendPlan(
+  env: Env,
+  notice: DocumentNotice,
+  submissionId: string,
+): Promise<DocumentNoticeSendPlan> {
+  const to = env.CONTACT_TO_EMAIL || 'cloudia@cor-jp.com';
+  const from = env.CONTACT_FROM_EMAIL;
+  const subject = buildDocumentRequestSubject(notice);
+  const text = buildDocumentRequestBody(notice);
+  const cc = getInternalCcRecipients(env);
+  const payloadDigest = await sha256Hex(JSON.stringify({
+    to: to.trim().toLowerCase(),
+    from: from.trim().toLowerCase(),
+    subject,
+    text,
+    replyTo: notice.email.trim().toLowerCase(),
+    cc: [...cc].map((item) => item.toLowerCase()).sort(),
+  }));
+  return {
+    to,
+    from,
+    subject,
+    text,
+    replyTo: notice.email,
+    cc,
+    idempotencyKey: documentInternalNoticeResendIdempotencyKey(submissionId),
+    payloadDigest,
+  };
+}
+
 export async function sendDocumentRequestEmail(
   env: Env,
   provider: EmailProvider,
-  notice: DocumentNotice,
+  plan: DocumentNoticeSendPlan,
 ): Promise<EmailSendResult> {
   return provider.send(
-    env.CONTACT_TO_EMAIL || 'cloudia@cor-jp.com',
-    env.CONTACT_FROM_EMAIL,
-    buildDocumentRequestSubject(notice),
-    buildDocumentRequestBody(notice),
-    notice.email,
-    getInternalCcRecipients(env),
+    plan.to,
+    plan.from,
+    plan.subject,
+    plan.text,
+    plan.replyTo,
+    plan.cc,
+    { idempotencyKey: plan.idempotencyKey },
   );
+}
+
+/** 擬似 Resend: 同じ Idempotency-Key + 同じ本文なら同じ messageId。本文が違えば fail closed。 */
+export function createResendIdempotentMockProvider(): {
+  provider: EmailProvider;
+  acceptCount(): number;
+} {
+  const store = new Map<string, { digest: string; messageId: string }>();
+  let accepts = 0;
+  return {
+    acceptCount: () => accepts,
+    provider: {
+      async send(to, from, subject, text, replyTo, cc, options) {
+        const digest = await sha256Hex(JSON.stringify({
+          to: String(to).trim().toLowerCase(),
+          from: from.trim().toLowerCase(),
+          subject,
+          text,
+          replyTo: replyTo?.trim().toLowerCase() ?? '',
+          cc: [...(cc ?? [])].map((item) => String(item).toLowerCase()).sort(),
+        }));
+        const key = options?.idempotencyKey?.trim();
+        if (!key) {
+          accepts += 1;
+          return { messageId: `re_noid_${accepts}`, deliveryStatus: 'accepted' };
+        }
+        const prev = store.get(key);
+        if (prev) {
+          if (prev.digest !== digest) throw new Error('resend_idempotency_conflict');
+          return { messageId: prev.messageId, deliveryStatus: 'accepted' };
+        }
+        accepts += 1;
+        const messageId = `re_idem_${accepts}`;
+        store.set(key, { digest, messageId });
+        return { messageId, deliveryStatus: 'accepted' };
+      },
+    },
+  };
 }
 
 /** 問い合わせ者本人へ送る受付確認。社内CC・返信先・社内分類は付与しない。 */

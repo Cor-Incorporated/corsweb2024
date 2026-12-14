@@ -888,6 +888,82 @@ export async function claimDocumentNotificationEnqueue(env: Env, submissionId: s
   return (result.meta?.changes || 0) > 0;
 }
 
+/** migration 0014 より前に複数回 deliver 試行された行は、Resend 側の有無が不明なため自動再送しない。 */
+export const DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS = 2;
+
+export type DocumentNoticeResendFence = 'proceed' | 'already_recorded' | 'ambiguous';
+
+/**
+ * 資料請求社内通知の Resend 再送の柵。キーは submission_id から決める（別途）。
+ * 本文ダイジェストが違う・旧行の曖昧状態では fail closed。新しい鍵は作らない。
+ */
+export async function fenceDocumentNoticeResend(
+  env: Env,
+  submissionId: string,
+  payloadDigest: string,
+): Promise<DocumentNoticeResendFence> {
+  if (!env.DB) return 'proceed';
+  type Row = {
+    provider_message_id: string | null;
+    resend_payload_digest?: string;
+    attempts: number;
+    delivery_status: string;
+  };
+  let row: Row | null;
+  try {
+    row = await env.DB.prepare(`
+      SELECT provider_message_id, resend_payload_digest, attempts, delivery_status
+      FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1
+    `).bind(submissionId).first<Row>();
+  } catch {
+    return 'proceed';
+  }
+  if (!row) return 'proceed';
+  if (row.provider_message_id) return 'already_recorded';
+  const digest = row.resend_payload_digest ?? '';
+  if (digest && digest !== payloadDigest) return 'ambiguous';
+  if (
+    !digest
+    && row.attempts >= DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS
+    && row.delivery_status === 'failed'
+  ) return 'ambiguous';
+  if (digest === payloadDigest) return 'proceed';
+  try {
+    const result = await env.DB.prepare(`
+      UPDATE notification_outbox SET resend_payload_digest=?, updated_at=?
+      WHERE submission_id=? AND message_type='internal'
+        AND COALESCE(provider_message_id, '') = ''
+        AND (resend_payload_digest='' OR resend_payload_digest=?)
+    `).bind(payloadDigest, nowSeconds(), submissionId, payloadDigest).run();
+    if ((result.meta?.changes || 0) > 0) return 'proceed';
+  } catch {
+    return 'proceed';
+  }
+  const again = await env.DB.prepare(`
+    SELECT provider_message_id, resend_payload_digest, attempts, delivery_status
+    FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1
+  `).bind(submissionId).first<Row>();
+  if (!again) return 'proceed';
+  if (again.provider_message_id) return 'already_recorded';
+  const againDigest = again.resend_payload_digest ?? '';
+  if (againDigest && againDigest !== payloadDigest) return 'ambiguous';
+  if (
+    !againDigest
+    && again.attempts >= DOCUMENT_NOTICE_LEGACY_RESEND_AMBIGUOUS_ATTEMPTS
+    && again.delivery_status === 'failed'
+  ) return 'ambiguous';
+  return 'proceed';
+}
+
+export async function markOutboxResendAmbiguous(env: Env, submissionId: string): Promise<void> {
+  if (!env.DB) return;
+  await env.DB.prepare(`
+    UPDATE notification_outbox
+    SET status='pending', delivery_status='held', last_error='notify_resend_ambiguous', updated_at=?
+    WHERE submission_id=? AND message_type='internal'
+  `).bind(nowSeconds(), submissionId).run();
+}
+
 /** 投入に成功したあと、投入済みの印を付ける。 */
 export async function markDocumentNotificationEnqueueCommitted(env: Env, submissionId: string): Promise<void> {
   if (!env.DB) return;

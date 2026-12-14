@@ -30,6 +30,7 @@
 | `held` / `notify_not_released` | 送っていない。hold のまま、または解放時刻より前に作られた、解放時刻が無効 | 自動では送りません。「もう一度送らせる」の対象外です |
 | `sending` | 処理中 | 完了か失敗に変わります。15 分以上 `sending` のまま残った行は、処理が途中で止まっています。自動では回収しません。「もう一度送らせる」で戻せます |
 | `failed` / `provider_status_NNN` または `notification_failed` | 送信器が失敗した、または送信器を使えない（`RESEND_API_KEY` が無い） | Queue が最大 6 回（初回 + 再試行 5 回）まで試します。`attempts` が 6 になった行は DLQ に入り、cron も入れ直しません。「もう一度送らせる」で戻せます |
+| `held` / `notify_resend_ambiguous` | Resend の同一要求と突き合わせられない（旧行・本文不一致） | 自動再送しません。Resend ダッシュボードで**受付番号**（`receipt_id`）と送信有無を突合し、24 時間以内なら同じ `Idempotency-Key`（`cor-doc-notice-internal/<submission_id>`）で手動確認。保持を過ぎた・曖昧な行に新しい鍵を付けて自動再送しない |
 | `accepted`（`status='sent'`） | 送信器が受け付けた | 終わりです |
 
 ## 本番へ出す手順（人間ゲート）

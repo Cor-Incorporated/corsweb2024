@@ -66,6 +66,7 @@ function openDatabase(): DatabaseSync {
     '0011_document_version.sql',
     '0012_inquiry_entry_route.sql',
     '0013_chat_usage_breakdown.sql',
+    '0014_document_notice_resend_digest.sql',
   ]);
   for (const file of files) {
     db.exec(readFileSync(resolve(migrationsDir, file), 'utf8'));

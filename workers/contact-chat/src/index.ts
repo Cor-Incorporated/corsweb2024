@@ -55,6 +55,7 @@ import {
   createDocumentRequest,
   createSubmission,
   documentNotificationEnqueueLastError,
+  fenceDocumentNoticeResend,
   getSubmissionForNotification,
   isDocumentNotificationEnqueueCommitted,
   NOTIFY_ENQUEUE_IN_PROGRESS,
@@ -64,6 +65,7 @@ import {
   markOutboxHeld,
   markOutboxNotEnqueued,
   markOutboxRequeued,
+  markOutboxResendAmbiguous,
   markOutboxSent,
   newSessionId,
   normalizeIdempotencyKey,
@@ -78,7 +80,13 @@ import {
   upsertContactSession,
   type InquiryRecordContext,
 } from './storage';
-import { createMockEmailProvider, sendDocumentRequestEmail, type DocumentNotice } from './email';
+import {
+  buildDocumentNoticeSendPlan,
+  createMockEmailProvider,
+  sendDocumentRequestEmail,
+  type DocumentNotice,
+  type EmailProvider,
+} from './email';
 import {
   DOCUMENT_REQUEST_CONSENT_VERSION,
   DOCUMENT_REQUEST_ID,
@@ -934,7 +942,23 @@ async function deliverDocumentNotice(env: Env, stored: StoredSubmission): Promis
   }
   const emailProvider = getEmailProvider(env);
   if (!emailProvider.ok) throw new Error('email provider unavailable');
-  const sent = await sendDocumentRequestEmail(env, emailProvider.provider, documentNoticeFrom(stored));
+  await sendDocumentNoticeEmail(env, emailProvider.provider, stored);
+}
+
+async function sendDocumentNoticeEmail(
+  env: Env,
+  provider: EmailProvider,
+  stored: StoredSubmission,
+): Promise<void> {
+  const plan = await buildDocumentNoticeSendPlan(env, documentNoticeFrom(stored), stored.submissionId);
+  const fence = await fenceDocumentNoticeResend(env, stored.submissionId, plan.payloadDigest);
+  if (fence === 'already_recorded') return;
+  if (fence === 'ambiguous') {
+    logContactFailure('document_notice_resend_ambiguous');
+    await markOutboxResendAmbiguous(env, stored.submissionId);
+    return;
+  }
+  const sent = await sendDocumentRequestEmail(env, provider, plan);
   await markOutboxSent(env, stored.submissionId, 'internal', sent.messageId, sent.deliveryStatus, {
     updateSubmission: false,
     clearError: true,
@@ -964,12 +988,12 @@ export async function replayHeldDocumentNotice(env: Env, submissionId: string): 
       await markOutboxHeld(env, submissionId, 'internal');
       return 'left-held';
     }
-    const sent = await sendDocumentRequestEmail(env, provider, documentNoticeFrom(stored));
-    await markOutboxSent(env, submissionId, 'internal', sent.messageId, sent.deliveryStatus, {
-      updateSubmission: false,
-      clearError: true,
-    });
-    return 'replayed';
+    await sendDocumentNoticeEmail(env, provider, stored);
+    const outbox = await env.DB?.prepare(
+      "SELECT provider_message_id FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1",
+    ).bind(submissionId).first<{ provider_message_id: string | null }>();
+    if (outbox?.provider_message_id) return 'replayed';
+    return 'left-held';
   } catch {
     await markOutboxHeld(env, submissionId, 'internal');
     return 'left-held';

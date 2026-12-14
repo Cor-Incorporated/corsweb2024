@@ -6,6 +6,7 @@ import {
   getEmailProvider,
   getConversationExcerptText,
   getInternalCcRecipients,
+  buildDocumentNoticeSendPlan,
   sendDocumentRequestEmail,
   sendInquiryEmail,
   sendReceiptEmail,
@@ -340,10 +341,16 @@ describe('sendInquiryEmail with CONTACT_NOTICE_EXTRA_TO', () => {
       receiptId,
     };
 
-    await sendDocumentRequestEmail(extraEnv, { send }, document);
+    const plan = await buildDocumentNoticeSendPlan(
+      extraEnv,
+      document,
+      '11111111-1111-4111-8111-111111111111',
+    );
+    await sendDocumentRequestEmail(extraEnv, { send }, plan);
     expect(send).toHaveBeenCalledExactlyOnceWith(
       env.CONTACT_TO_EMAIL, env.CONTACT_FROM_EMAIL, `[資料請求] 受付 ${receiptId}`,
       expect.any(String), document.email, ['copy@example.test'],
+      { idempotencyKey: plan.idempotencyKey },
     );
     send.mockClear();
 
