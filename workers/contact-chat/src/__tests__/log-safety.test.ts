@@ -211,7 +211,7 @@ describe('ログは固定コードだけ', () => {
           bind(...bindings: unknown[]) {
             return {
               run: async () => {
-                if (sql.includes('last_error')) {
+                if (sql.includes("delivery_status='failed'")) {
                   stored = String(bindings[0]);
                   return { meta: { changes: 1 } };
                 }

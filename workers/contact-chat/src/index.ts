@@ -50,11 +50,16 @@ import { COMMITMENT_STATE_KEYS, type CommitmentState } from './commitment-state'
 import { restoreEscapedLineBreaks, restoreEscapedLineBreaksInValues } from './reply-text';
 import { getEmailProvider, sendInquiryEmail, sendReceiptEmail } from './email';
 import {
+  claimDocumentNotificationEnqueue,
   claimOutbox,
   createDocumentRequest,
   createSubmission,
+  documentNotificationEnqueueLastError,
   getSubmissionForNotification,
+  isDocumentNotificationEnqueueCommitted,
+  NOTIFY_ENQUEUE_IN_PROGRESS,
   listStrandedDocumentNotices,
+  markDocumentNotificationEnqueueCommitted,
   markOutboxFailed,
   markOutboxHeld,
   markOutboxNotEnqueued,
@@ -823,22 +828,13 @@ async function handleDocumentRequest(req: Request, env: Env): Promise<Response> 
 
   // 通知の投入に失敗しても保存は残す。応答は stored + pending。行には notify_not_enqueued を残し、
   // cron が Queue へ入れ直す。照会 SQL（RUNBOOK-document-request-notice.md）が未通知として見つける。
-  // formToken 付きの同一申込（#537）だけ Queue 再投入を省く。トークンなしの再送は従来どおり投入し、deliver 側で 1 通にまとめる。
-  let notification: 'queued' | 'pending' = 'pending';
-  if (created.duplicate && norm.value.formToken) {
-    notification = 'queued';
-  } else if (!env.CONTACT_NOTIFICATIONS) {
-    logContactFailure('notification_queue_unconfigured');
-    await markNotEnqueued(env, created.submissionId);
-  } else {
-    try {
-      await env.CONTACT_NOTIFICATIONS.send(queueMessage(created.submissionId, 'internal'));
-      notification = 'queued';
-    } catch {
-      logContactFailure('notification_enqueue_failed');
-      await markNotEnqueued(env, created.submissionId);
-    }
-  }
+  // formToken 付きの同一申込（#537）は、投入済み（notify_enqueued）なら再投入しない。
+  // 初回投入に失敗したときだけ、同一トークンの再送が claim で再投入できる。トークンなしは従来どおり毎回投入する。
+  const notification = await enqueueDocumentRequestInternalNotification(
+    env,
+    created.submissionId,
+    created.duplicate && !!norm.value.formToken,
+  );
   const body = documentResultBody({
     receiptId: created.receiptId,
     notification,
@@ -851,6 +847,52 @@ async function handleDocumentRequest(req: Request, env: Env): Promise<Response> 
     body,
     renderDocumentHtml({ locale, result: body }),
   );
+}
+
+async function enqueueDocumentRequestInternalNotification(
+  env: Env,
+  submissionId: string,
+  formTokenKeyedDuplicate: boolean,
+): Promise<'queued' | 'pending'> {
+  if (!env.CONTACT_NOTIFICATIONS) {
+    logContactFailure('notification_queue_unconfigured');
+    await markNotEnqueued(env, submissionId);
+    return 'pending';
+  }
+  if (formTokenKeyedDuplicate) {
+    if (await isDocumentNotificationEnqueueCommitted(env, submissionId)) {
+      return 'queued';
+    }
+    if (!await claimDocumentNotificationEnqueue(env, submissionId)) {
+      if (await isDocumentNotificationEnqueueCommitted(env, submissionId)) {
+        return 'queued';
+      }
+      const lastError = await documentNotificationEnqueueLastError(env, submissionId);
+      if (lastError === NOTIFY_ENQUEUE_IN_PROGRESS) {
+        return 'pending';
+      }
+      return 'queued';
+    }
+    try {
+      await env.CONTACT_NOTIFICATIONS.send(queueMessage(submissionId, 'internal'));
+      await markDocumentNotificationEnqueueCommitted(env, submissionId);
+      return 'queued';
+    } catch {
+      logContactFailure('notification_enqueue_failed');
+      await markNotEnqueued(env, submissionId);
+      return 'pending';
+    }
+  }
+  // 初回受付とトークンなしの再送は従来どおり毎回 Queue へ入れる（メールの二重は deliver の claim が防ぐ）。
+  try {
+    await env.CONTACT_NOTIFICATIONS.send(queueMessage(submissionId, 'internal'));
+    await markDocumentNotificationEnqueueCommitted(env, submissionId);
+    return 'queued';
+  } catch {
+    logContactFailure('notification_enqueue_failed');
+    await markNotEnqueued(env, submissionId);
+    return 'pending';
+  }
 }
 
 /** 印が付けられなくても受付は壊さない。印が無くても cron は pending/queued を拾う。 */

@@ -837,12 +837,78 @@ export async function markOutboxProcessing(env: Env, submissionId: string, messa
   await env.DB.prepare(`UPDATE notification_outbox SET status='processing', delivery_status='sending', attempts=attempts+1, updated_at=? WHERE submission_id=? AND message_type=? AND status IN ('pending','processing')`).bind(nowSeconds(), submissionId, messageType).run();
 }
 
+/** Queue へ投入済み。formToken 付きの同一申込の再送で、二重 enqueue を省く印。 */
+export const NOTIFY_ENQUEUE_COMMITTED = 'notify_enqueued';
+/** いま Queue へ投入しようとしている最中。並行した再送の claim を 1 件に絞る。 */
+export const NOTIFY_ENQUEUE_IN_PROGRESS = 'enqueue_in_progress';
+/** claim 後に Worker が落ちたとき、同じ行を再 claim できるまでの秒数（Queue send 前の in_progress 回収）。 */
+export const ENQUEUE_CLAIM_STALE_SECONDS = 120;
+
+export async function documentNotificationEnqueueLastError(
+  env: Env,
+  submissionId: string,
+): Promise<string | null> {
+  if (!env.DB) return null;
+  const row = await env.DB.prepare(
+    "SELECT last_error FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1",
+  ).bind(submissionId).first<{ last_error: string | null }>();
+  return row?.last_error ?? null;
+}
+
+export async function isDocumentNotificationEnqueueCommitted(
+  env: Env,
+  submissionId: string,
+): Promise<boolean> {
+  if (!env.DB) return false;
+  const row = await env.DB.prepare(
+    "SELECT last_error FROM notification_outbox WHERE submission_id=? AND message_type='internal' LIMIT 1",
+  ).bind(submissionId).first<{ last_error: string | null }>();
+  return row?.last_error === NOTIFY_ENQUEUE_COMMITTED;
+}
+
+/**
+ * まだ Queue へ入っていない（または投入失敗）社内通知だけが取得できる。
+ * 成功した duplicate は claim しない。
+ */
+export async function claimDocumentNotificationEnqueue(env: Env, submissionId: string): Promise<boolean> {
+  if (!env.DB) return false;
+  const now = nowSeconds();
+  const staleBefore = now - ENQUEUE_CLAIM_STALE_SECONDS;
+  const result = await env.DB.prepare(`
+    UPDATE notification_outbox
+    SET last_error=?, updated_at=?
+    WHERE submission_id=? AND message_type='internal'
+      AND status='pending' AND delivery_status='queued'
+      AND (
+        last_error IS NULL
+        OR last_error='notify_not_enqueued'
+        OR (last_error=? AND updated_at < ?)
+      )
+  `).bind(NOTIFY_ENQUEUE_IN_PROGRESS, now, submissionId, NOTIFY_ENQUEUE_IN_PROGRESS, staleBefore).run();
+  return (result.meta?.changes || 0) > 0;
+}
+
+/** 投入に成功したあと、投入済みの印を付ける。 */
+export async function markDocumentNotificationEnqueueCommitted(env: Env, submissionId: string): Promise<void> {
+  if (!env.DB) return;
+  await env.DB.prepare(`
+    UPDATE notification_outbox
+    SET last_error=?, updated_at=?
+    WHERE submission_id=? AND message_type='internal'
+      AND status='pending' AND delivery_status='queued'
+      AND (last_error IS NULL OR last_error IN (?, 'notify_not_enqueued'))
+  `).bind(NOTIFY_ENQUEUE_COMMITTED, nowSeconds(), submissionId, NOTIFY_ENQUEUE_IN_PROGRESS).run();
+}
+
 /** Atomically claims a pending message so duplicate queue deliveries cannot send twice. */
 export async function claimOutbox(env: Env, submissionId: string, messageType: NotificationType = 'internal'): Promise<boolean> {
   if (!env.DB) return false;
-  const result = await env.DB.prepare(
-    "UPDATE notification_outbox SET status='processing', delivery_status='sending', attempts=attempts+1, updated_at=? WHERE submission_id=? AND message_type=? AND status='pending'",
-  ).bind(nowSeconds(), submissionId, messageType).run();
+  const result = await env.DB.prepare(`
+    UPDATE notification_outbox
+    SET status='processing', delivery_status='sending', attempts=attempts+1, updated_at=?,
+        last_error=CASE WHEN last_error=? THEN NULL ELSE last_error END
+    WHERE submission_id=? AND message_type=? AND status='pending'
+  `).bind(nowSeconds(), NOTIFY_ENQUEUE_COMMITTED, submissionId, messageType).run();
   return (result.meta?.changes || 0) > 0;
 }
 
