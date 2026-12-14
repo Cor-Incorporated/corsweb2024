@@ -561,7 +561,10 @@ describe('受付言語', () => {
     const db = new DatabaseSync(':memory:');
     db.exec('PRAGMA foreign_keys = ON');
     const dir = resolve(__dirname, '../../migrations');
-    for (const file of readdirSync(dir).filter((name) => name.endsWith('.sql') && name < '0010').sort()) {
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.sql') && name < '0010_document_locale.sql').sort()) {
+      db.exec(readFileSync(resolve(dir, file), 'utf8'));
+    }
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.sql') && name > '0010_document_locale.sql').sort()) {
       db.exec(readFileSync(resolve(dir, file), 'utf8'));
     }
     const { env, queue } = envFor(db, live());

@@ -40,26 +40,39 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
   slug,
   label: discoveryLabels[slug],
 }));
+interface Props {
+  /** 資料ページに埋め込むときは見出しと互換リンクを省略する */
+  embedded?: boolean;
+}
+const { embedded = false } = Astro.props;
+const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/contact/materials/`;
 ---
 
-<section class="py-16 sm:py-20">
-  <div class="mx-auto max-w-xl px-4 sm:px-6">
-    <h1 class="text-3xl font-medium tracking-tight text-primary-950 dark:text-primary-200 sm:text-4xl">{copy.title}</h1>
-    <p class="mt-4 text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80">{copy.lead}</p>
-    <p class="mt-4 text-sm text-primary-950/80 dark:text-primary-200/80">
-      <a class="underline" href={COMPANY_DECK_URL} target="_blank" rel="noopener noreferrer">{copy.deckLink}</a>
-    </p>
-    <p class="mt-1 text-sm text-primary-950/70 dark:text-primary-200/70">{copy.deckNote}</p>
-    <p class="mt-2 text-sm text-primary-950/80 dark:text-primary-200/80">
-      <a class="underline" href="/assets/cor-company-profile.pdf" download>{copy.pdfDownload}</a>
-    </p>
+<section class={embedded ? 'mt-10 border-t border-primary-900/15 pt-10 dark:border-primary-300/20' : 'py-16 sm:py-20'}>
+  <div class={embedded ? '' : 'mx-auto max-w-xl px-4 sm:px-6'}>
+    {!embedded && (
+      <>
+        <h1 class="text-3xl font-medium tracking-tight text-primary-950 dark:text-primary-200 sm:text-4xl">{copy.title}</h1>
+        <p class="mt-4 text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80">{copy.lead}</p>
+        <p class="mt-4 text-sm text-primary-950/80 dark:text-primary-200/80">
+          <a class="underline" href={COMPANY_DECK_URL} target="_blank" rel="noopener noreferrer">{copy.deckLink}</a>
+        </p>
+        <p class="mt-1 text-sm text-primary-950/70 dark:text-primary-200/70">{copy.deckNote}</p>
+        <p class="mt-2 text-sm text-primary-950/80 dark:text-primary-200/80">
+          <a class="underline" href="/assets/cor-company-profile.pdf" download>{copy.pdfDownload}</a>
+        </p>
+      </>
+    )}
+    {embedded && <h2 class="text-xl font-medium text-primary-950 dark:text-primary-200 sm:text-2xl">{copy.submit}</h2>}
 
     <form
-      class="mt-8 flex flex-col gap-4"
+      class={embedded ? 'mt-6 flex flex-col gap-4' : 'mt-8 flex flex-col gap-4'}
       method="post"
       action="/api/contact/document-request"
       accept-charset="UTF-8"
       data-document-request
+      data-pdf-href="/assets/cor-company-profile.pdf"
+      data-default-page-path={materialsPath}
       data-entry-paths={DOCUMENT_REQUEST_ENTRY_PATHS.join(' ')}
       data-clarity-mask="true"
       data-msg-success={copy.success}
@@ -151,6 +164,12 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
       }
     }
     function pagePath() {
+      var entryPaths = (form.dataset.entryPaths || '').split(' ');
+      try {
+        var current = window.location.pathname;
+        var here = current.endsWith('/') ? current : current + '/';
+        if (entryPaths.includes(here)) return here;
+      } catch (e) {}
       var referrer = document.referrer;
       if (!referrer) return '';
       try {
@@ -161,7 +180,6 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
         var url = new URL(referrer);
         if (url.origin !== window.location.origin) return '';
         var path = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
-        var entryPaths = (form.dataset.entryPaths || '').split(' ');
         return entryPaths.includes(path) ? path : '';
       } catch (e) {
         return '';
@@ -186,6 +204,17 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
     if (discovery) discovery.addEventListener('change', syncDiscoveryOther);
     syncDiscoveryOther();
     var sentReceipts = Object.create(null);
+    function beginPdfFetch() {
+      var url = form.dataset.pdfHref || '';
+      if (!url) return;
+      var anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = '';
+      anchor.rel = 'noopener';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+    }
     function track(data) {
       // 重複の再申込みでは送らない。受付 ID ごとに 1 回だけ。
       if (data.duplicate === true) return;
@@ -233,6 +262,7 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
           var stored = (response.status === 200 || response.status === 202) && data && data.ok === true && data.status === 'stored' && typeof data.receiptId === 'string';
           if (stored) track(data);
           if (stored && data.delivered === false) {
+            beginPdfFetch();
             var lead = data.duplicate === true ? form.dataset.msgDuplicate : form.dataset.msgSuccess;
             var pending = data.notification === 'pending' ? ' ' + (form.dataset.msgNotifyPending || '') : '';
             show((lead || '') + ' ' + data.receiptId + pending, false);

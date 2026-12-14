@@ -30,6 +30,9 @@
 | `held` / `notify_not_released` | 送っていない。hold のまま、または解放時刻より前に作られた、解放時刻が無効 | 自動では送りません。「もう一度送らせる」の対象外です |
 | `sending` | 処理中 | 完了か失敗に変わります。15 分以上 `sending` のまま残った行は、処理が途中で止まっています。自動では回収しません。「もう一度送らせる」で戻せます |
 | `failed` / `provider_status_NNN` または `notification_failed` | 送信器が失敗した、または送信器を使えない（`RESEND_API_KEY` が無い） | Queue が最大 6 回（初回 + 再試行 5 回）まで試します。`attempts` が 6 になった行は DLQ に入り、cron も入れ直しません。「もう一度送らせる」で戻せます |
+| `held` / `notify_resend_ambiguous` | 本文不一致、または digest だけ先行して `resend_provider_attempt_at` が無い旧行、または failed で複数 claim されたのに attempt 未記録 | 自動再送しません。Resend ダッシュボードで**受付番号**（`receipt_id`）と送信有無を突合。新しい Idempotency-Key は付けない |
+| `held` / `notify_resend_expired` | `resend_provider_attempt_at` から 24 時間超（Resend の Idempotency-Key 保持外） | 自動再送しません。保持内かどうかを Resend と突合。期限後の同キー再 POST は二重送信になりうるため、ゲートで止める |
+| `held` / `notify_resend_storage_unavailable` | 送信前ゲートで D1 を読めず attempt_at を刻めない | 自動再送しません。D1 の復旧後に**同じ本文**か確認してから手動対応（無闇な再送禁止） |
 | `accepted`（`status='sent'`） | 送信器が受け付けた | 終わりです |
 
 ## 本番へ出す手順（人間ゲート）
