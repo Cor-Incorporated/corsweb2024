@@ -19,3 +19,7 @@
 # 試験専用フォームトークン（32 桁 hex。DOCUMENT_FORM_TOKEN_PATTERN の検査用）。秘密ではない。
 # この commit は develop にあり、main への PR の検査範囲に入るので、ここで除く。
 a075568579af06eee4abed5a857435f5e321b4c3:workers/contact-chat/src/__tests__/document-request-provenance.test.ts:generic-api-key:20
+
+# #761 の同一のテスト用固定値。モック側と呼び出し側の過去の2行だけを照合する。
+be1e915689ff3836a197bfe4b64e29b0ce017935:workers/contact-chat/src/__tests__/document-notice-slack-relay-binding.test.ts:generic-api-key:15
+be1e915689ff3836a197bfe4b64e29b0ce017935:workers/notice-slack-relay/src/__tests__/test-kit.ts:generic-api-key:9
