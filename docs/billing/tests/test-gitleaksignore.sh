@@ -8,7 +8,7 @@
 #      workers/contact-chat/src/__tests__/case-sync.test.ts の試験専用トークンの
 #      SHA256 定数と、
 #      workers/contact-chat/src/__tests__/document-request-provenance.test.ts の
-#      試験用フォームトークンの generic-api-key だけ（ほかのファイルや規則を除かない）
+#      試験用フォームトークンと #761 のモック用固定値2件の generic-api-key だけ（ほかのファイルや規則を除かない）
 #   2. 除く commit がこのリポジトリの履歴にある
 #   3. 除く行の中身が、どれも秘密でないと分かる形である
 #      （plans.json は今の tax_rate.id と同じ値、storage は試験の作り物の値、
@@ -104,13 +104,29 @@ while IFS= read -r line || [ -n "$line" ]; do
       ng "$commit の $lineno 行目が試験用フォームトークンでない（期待: const TOKEN_A = '<32桁hex>'; 観測: ${got}）"
     fi
     ;;
+  "workers/contact-chat/src/__tests__/document-notice-slack-relay-binding.test.ts")
+    if [ "$commit" = "be1e915689ff3836a197bfe4b64e29b0ce017935" ] && [ "$lineno" = "15" ] &&
+      [ "$(printf '%s' "$got" | shasum -a 256 | cut -d ' ' -f1)" = "b7f0da96e7fc767a1e1e8285b6b7dc55b614cc3fb1a83a3633d35930a7f76768" ]; then
+      ok "$path の試験専用の行が一致"
+    else
+      ng "$path の試験専用の行が不一致"
+    fi
+    ;;
+  "workers/notice-slack-relay/src/__tests__/test-kit.ts")
+    if [ "$commit" = "be1e915689ff3836a197bfe4b64e29b0ce017935" ] && [ "$lineno" = "9" ] &&
+      [ "$(printf '%s' "$got" | shasum -a 256 | cut -d ' ' -f1)" = "c34b2e4cf355b8aed8e475ca8046f779b3c5c65ed2b9a6d823740f8dc93fabff" ]; then
+      ok "$path の試験専用の行が一致"
+    else
+      ng "$path の試験専用の行が不一致"
+    fi
+    ;;
   *)
     ng "$commit の対象が想定の file でない（観測: ${path}）"
     ;;
   esac
 done <"$IGNORE"
 
-[ "$entries" -eq 4 ] && ok ".gitleaksignore の検出は $entries 件" || ng ".gitleaksignore の検出が 4 件でない（観測: ${entries} 件）"
+[ "$entries" -eq 6 ] && ok ".gitleaksignore の検出は $entries 件" || ng ".gitleaksignore の検出が 6 件でない（観測: ${entries} 件）"
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]
