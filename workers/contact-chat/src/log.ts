@@ -26,6 +26,8 @@ export const CONTACT_LOG_EVENTS = [
   'document_notice_resend_ambiguous',
   'document_notice_resend_expired',
   'document_notice_resend_storage_unavailable',
+  'document_notice_slack_synthetic_failed',
+  'document_notice_slack_intake_failed',
   'body_too_large',
   'body_timeout',
   'document_case_sync_failed',

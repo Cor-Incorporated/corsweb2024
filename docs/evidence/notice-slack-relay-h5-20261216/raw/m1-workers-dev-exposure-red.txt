@@ -1,0 +1,65 @@
+
+ RUN  v3.2.4 <repo-root>
+
+ ❯ src/config/__tests__/workers-dev-exposure.test.ts (31 tests | 1 failed) 30ms
+   ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > 対象の Worker がある（照合が空回りしていない） 2ms
+   ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > account-entitlements 2ms
+   ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > account-services 1ms
+   ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > contact-chat 1ms
+   ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > contact-edge 0ms
+   × workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > notice-slack-relay 7ms
+     → expected [ Array(1) ] to deeply equal []
+   ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > sveltia-cms-auth 1ms
+   ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > PUBLIC に載せたものは、実際に true にしている（一覧が古くならない） 0ms
+   ✓ 共通入口の Worker は既存の台帳と同じ D1 を結び、route は path の 1 本だけにする（#539） > D1 の database_id が account-entitlements と一致し、route は cor-jp.com/api/account/services の 1 本だけ 1ms
+   ✓ 共通入口の Worker は既存の台帳と同じ D1 を結び、route は path の 1 本だけにする（#539） > 2 つの wrangler.toml の [vars] の CLERK_ISSUER が一致する（repository variable も同じ値にする） 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > contact-chat のプレビューから workers_dev を消す（2026-10-01 の状態） 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > contact-edge の最上位から preview_urls を消す 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > contact-edge のプレビューの workers_dev を true にする 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > contact-chat のプレビューの preview_urls を true にする 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > CMS の認証 Worker の preview_urls を true にする（workers_dev は許可済みだが、プレビュー URL は許可していない） 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > contact-chat のプレビューにtrue / false 以外の値を書く 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > contact-chat のプレビューに引用符付きのキーを書く 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > contact-chat のプレビューに空白の入った [env] の見出しを書く 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > [env.x.vars] だけで書いた環境も、明示を求める（vars の下の workers_dev は数えない） 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > 最上位で env をインラインテーブルで書く（wrangler は環境として読む） 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > 最上位で env をドット付きのキーで書く（wrangler は環境として読む） 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > 最上位で env をドット付きのキーとインラインテーブルで書く（wrangler は環境として読む） 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > 最上位で env を引用符付きのキーとインラインテーブルで書く（wrangler は環境として読む） 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > 最上位で env を引用符付きのドット付きのキーで書く（wrangler は環境として読む） 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > 引用符付きの env の見出しで環境を書く 2ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > route ごとのプレビュー URL（previews_enabled）を書く 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > コメントや文字列の値の中の previews_enabled は数えない（キーとしてだけ見る） 1ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > [env-x] のような env 以外のテーブルや、[ env.preview ] の前後の空白は、今までどおり読む 2ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > コメントの中の workers_dev は数えない 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > 改行が CRLF でも同じように読む 0ms
+   ✓ F2 変異: 公開を暗黙にしたり、許可なく公開したり、読めない書き方で照合をすり抜けたりすると落ちる > wrangler.json / wrangler.jsonc で書いた Worker は照合できないので落とす 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/config/__tests__/workers-dev-exposure.test.ts > workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > notice-slack-relay
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "notice-slack-relay:top: workers_dev = true だが、公開してよい一覧（PUBLIC）に無い",
++ ]
+
+ ❯ src/config/__tests__/workers-dev-exposure.test.ts:132:31
+    130|
+    131|   it.each(workerDirs())('%s', (worker) => {
+    132|     expect(checkReal(worker)).toEqual([]);
+       |                               ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  15:09:52
+   Duration  472ms (transform 41ms, setup 11ms, collect 34ms, tests 30ms, environment 0ms, prepare 87ms)

@@ -35,6 +35,9 @@ pnpm-debug.log*
 # Link card cache
 public/remark-link-card-plus/
 
+# worker bundle artifacts for local workerd readback tests (src/__tests__/workerd-bundle.ts)
+workers/*/.test-bundle/
+
 # Playwright artifacts
 test-results/
 playwright-report/

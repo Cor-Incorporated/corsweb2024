@@ -106,6 +106,15 @@ import {
   validateDocumentRequest,
 } from './document-request';
 import type { StoredSubmission } from './storage';
+import {
+  attemptDocumentNoticeSyntheticSlack,
+  scheduleDocumentNoticeIntakeSlack,
+  type DocumentNoticeSyntheticSlackAttemptOutcome,
+} from './document-notice-slack';
+
+/** 合成 Slack（allowlist のみ）。HTTP・Queue からは呼ばない。既定 OFF。 */
+export type { DocumentNoticeSyntheticSlackAttemptOutcome };
+export { attemptDocumentNoticeSyntheticSlack };
 
 const json = (data: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response =>
   new Response(JSON.stringify(data), {
@@ -789,7 +798,7 @@ function documentResponse(form: boolean, status: number, data: unknown, html: st
   return form ? htmlResponse(html, status) : json(data, status);
 }
 
-async function handleDocumentRequest(req: Request, env: Env): Promise<Response> {
+async function handleDocumentRequest(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
   const parsed = await readDocumentRequestBody(req);
   if (!parsed.ok) {
     logBodyRejection(parsed.reason);
@@ -840,6 +849,9 @@ async function handleDocumentRequest(req: Request, env: Env): Promise<Response> 
   // cron が Queue へ入れ直す。照会 SQL（RUNBOOK-document-request-notice.md）が未通知として見つける。
   // formToken 付きの同一申込（#537）は、投入済み（notify_enqueued）なら再投入しない。
   // 初回投入に失敗したときだけ、同一トークンの再送が claim で再投入できる。トークンなしは従来どおり毎回投入する。
+  if (!created.duplicate) {
+    scheduleDocumentNoticeIntakeSlack(ctx, env, created.receiptId, DOCUMENT_REQUEST_ID);
+  }
   const notification = await enqueueDocumentRequestInternalNotification(
     env,
     created.submissionId,
@@ -1033,7 +1045,7 @@ async function requeueStrandedDocumentNotices(env: Env): Promise<void> {
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const path = url.pathname;
 
@@ -1073,7 +1085,7 @@ export default {
           }
           return tooManyRequests(documentLimit.retryAfterSeconds);
         }
-        return await handleDocumentRequest(req, env);
+        return await handleDocumentRequest(req, env, ctx);
       }
 
       return json({ error: 'Not Found' }, 404);

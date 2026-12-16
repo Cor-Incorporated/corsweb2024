@@ -1,0 +1,9 @@
+
+ RUN  v3.2.4 <repo-root>
+
+ ✓ src/config/__tests__/workers-dev-exposure.test.ts (31 tests) 14ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  15:10:08
+   Duration  265ms (transform 28ms, setup 8ms, collect 21ms, tests 14ms, environment 0ms, prepare 50ms)

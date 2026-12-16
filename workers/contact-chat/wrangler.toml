@@ -104,11 +104,19 @@ dead_letter_queue = "cor-contact-notifications-preview-dlq"
 # service = "cor-os-workbench"
 # entrypoint = "DocumentRequestCaseSync"
 
+# 未適用。資料請求の合成 Slack（#case-call）。運用者承認後にだけ次を有効化する（既定 OFF・リレー未配備でも contact-chat は deploy 可能）。
+#   [vars] DOCUMENT_REQUEST_NOTICE_SLACK_MODE = "synthetic"
+#   [vars] DOCUMENT_REQUEST_NOTICE_SLACK_ALLOWLIST_RECEIPT = "<新しい架空 COR-…>"（COR-20261214-ABCDEF12 は禁止）
+#   [[services]] binding = "DOCUMENT_REQUEST_NOTICE_SLACK_RELAY" / service = "cor-notice-slack-relay"
+#   secret DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET（リレー SLACK_RELAY_SECRET と同値）
+# リレー側は SLACK_SYNTHETIC_ALLOWLIST_RECEIPT に同じ allowlist を入れる。
+
 # シークレットは `wrangler secret put <NAME>` で登録（値はコードに出ない）:
 #   ANTHROPIC_API_KEY   ... Claude（LLM_PROVIDER=anthropic のとき必須。未設定なら fail closed）
 #   VERTEX_GATEWAY_URL  ... Cloud Run Gatewayの /generateContent URL
 #   VERTEX_GATEWAY_SECRET ... Gatewayと共有するHMAC secret
 #   RESEND_API_KEY      ... Resend のAPIキー（/submit の送信に必須。未設定なら 503 fail closed）
+#   DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET ... 資料請求の合成 Slack。リレー側 SLACK_RELAY_SECRET と同値（Bitwarden 台帳 → secret put のみ）
 #   CONTACT_NOTICE_EXTRA_TO ... 任意。社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定、または有効な宛先が 1 件も無いときは何も送らない。不正な項目（改行を含む値など）は捨てる（宛先の値はここに書かない）
 #   TURNSTILE_SECRET    ... 置かない。Cloudia がトークンを送るまで未設定（検証スキップ）。入れるとトークン無しの /submit は 400。
 # ↑ 選択したプロバイダの認証情報が未設定だと /chat を拒否（fail closed）。

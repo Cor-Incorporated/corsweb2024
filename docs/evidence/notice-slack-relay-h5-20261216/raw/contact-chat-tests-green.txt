@@ -1,0 +1,15 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.0.5 <repo-root>/workers/contact-chat
+
+
+ Test Files  43 passed (43)
+      Tests  722 passed (722)
+   Start at  15:11:10
+   Duration  1.52s (tests 67%, import 27%, transform 5%, worker 1%)
+
+    Isolate  43 workers spawned · ~135ms startup each (spawn + environment, per file)
+             at least ~252ms faster with isolate: false — reuses workers across files instead of one per file

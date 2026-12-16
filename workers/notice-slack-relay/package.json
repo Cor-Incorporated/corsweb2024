@@ -1,0 +1,18 @@
+{
+  "name": "cor-notice-slack-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:local-integration": "vitest run src/__tests__/contact-chat-binding-local-integration.test.ts",
+    "deploy:dry": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@cloudflare/workers-types": "^5.20261021.1",
+    "typescript": "^5.7.3",
+    "vitest": "^5.0.5",
+    "wrangler": "^4.151.3"
+  }
+}
