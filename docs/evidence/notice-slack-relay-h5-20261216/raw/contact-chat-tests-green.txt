@@ -3,7 +3,7 @@
 > vitest run
 
 
- RUN  v5.0.5 /Users/teradakousuke/Developer/.cor-wed-20261214/cor/.worktrees/cursor/notice-524-release-scope/workers/contact-chat
+ RUN  v5.0.5 <repo-root>/workers/contact-chat
 
 
  Test Files  43 passed (43)
@@ -13,4 +13,3 @@
 
     Isolate  43 workers spawned · ~135ms startup each (spawn + environment, per file)
              at least ~252ms faster with isolate: false — reuses workers across files instead of one per file
-

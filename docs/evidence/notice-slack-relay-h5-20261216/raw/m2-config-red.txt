@@ -1,5 +1,5 @@
 
- RUN  v5.0.5 /Users/teradakousuke/Developer/.cor-wed-20261214/cor/.worktrees/cursor/notice-524-release-scope/workers/contact-chat
+ RUN  v5.0.5 <repo-root>/workers/contact-chat
 
  ❯ src/__tests__/document-notice-slack-config.test.ts (3 tests | 1 failed) 5ms
    ❯ 資料請求 Slack 合成通知の wrangler 宣言（R9 既定 OFF） (3)
@@ -31,4 +31,3 @@ undefined
       Tests  1 failed | 2 passed (3)
    Start at  15:10:20
    Duration  123ms (import 40%, transform 34%, tests 15%, worker 10%)
-

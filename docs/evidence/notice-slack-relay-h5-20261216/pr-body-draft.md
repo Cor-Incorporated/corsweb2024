@@ -9,13 +9,13 @@
 - 本番リレーの deploy と Slack incoming webhook の用意、`SLACK_WEBHOOK_URL` / `SLACK_RELAY_SECRET` の投入: 寺田さんの承認後（`workers/notice-slack-relay/RUNBOOK.md` の「将来の本番リレー deploy」）
 - contact-chat 側の有効化（mode・allowlist・binding）: 別変更で OFF から進める（`wrangler.toml` の手順コメント）
 
-## 実環境貫通（C11 / Track B B1）
+## 実行環境の通し試験（C11 / Track B B1・本番ではなく手元の隔離環境）
 
-- [x] 実環境を 1 本通した。contact-chat の workerd readback 2 件（miniflare の workerd ランタイムで fixture D1 を読む）と、notice-slack-relay のローカル統合 2 件（service binding → /notify ゲート → stub Slack）を、実行環境で通した。生出力: `docs/evidence/notice-slack-relay-h5-20261216/raw/contact-chat-workerd-green.txt`、`raw/relay-local-integration-green.txt`
+- [x] 実行環境を 1 本通した。これは手元の隔離環境で、本番とは別物です（本番の deploy はしない、実 D1 も実 Slack も使わない。本番 Cloudflare Workers・本番ルート・実 webhook は関与しない）。contact-chat の workerd readback 2 件は、miniflare が手元で起動する workerd ランタイムに fixture D1 を読ませたもの。notice-slack-relay のローカル統合 2 件は、service binding → /notify ゲート → stub Slack を同じ手元の workerd の中で動かしたもの（stub は検証用の偽物で、Slack 本体には届かない）。生出力: `docs/evidence/notice-slack-relay-h5-20261216/raw/contact-chat-workerd-green.txt`、`raw/relay-local-integration-green.txt`
 
 ## 未知の依存・API（C16 / Track B B4）
 
-- [x] `miniflare@5.20261019.1-beta`（devDependencies・workerd readback 試験用）を初めて足した。実物照合: `npm run test:workerd` が 2 件 green（実 workerd ランタイムで動いた。`raw/contact-chat-workerd-green.txt`）。relay の devDependencies は既存の 5 パッケージ（vitest / typescript / wrangler / @cloudflare/workers-types / @types/node）だけで、実行時依存は 0
+- [x] `miniflare@5.20261019.1-beta`（devDependencies・workerd readback 試験用）を初めて足した。実物照合: `npm run test:workerd` が 2 件 green（miniflare が手元で起動するローカルの workerd ランタイムで動いた。本番 Cloudflare Workers の実行ではない。`raw/contact-chat-workerd-green.txt`）。relay の devDependencies は既存の 5 パッケージ（vitest / typescript / wrangler / @cloudflare/workers-types / @types/node）だけで、実行時依存は 0
 
 ## 完了条件の形式（Track B B2）
 

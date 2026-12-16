@@ -1,5 +1,5 @@
 
- RUN  v3.2.4 /Users/teradakousuke/Developer/.cor-wed-20261214/cor/.worktrees/cursor/notice-524-release-scope
+ RUN  v3.2.4 <repo-root>
 
  ❯ src/config/__tests__/workers-dev-exposure.test.ts (31 tests | 1 failed) 30ms
    ✓ workers.dev とプレビュー URL の公開は wrangler.toml で明示し、許可したものだけにする（#362） > 対象の Worker がある（照合が空回りしていない） 2ms
@@ -49,12 +49,12 @@ AssertionError: expected [ Array(1) ] to deeply equal []
 + ]
 
  ❯ src/config/__tests__/workers-dev-exposure.test.ts:132:31
-    130| 
+    130|
     131|   it.each(workerDirs())('%s', (worker) => {
     132|     expect(checkReal(worker)).toEqual([]);
        |                               ^
     133|   });
-    134| 
+    134|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
@@ -63,4 +63,3 @@ AssertionError: expected [ Array(1) ] to deeply equal []
       Tests  1 failed | 30 passed (31)
    Start at  15:09:52
    Duration  472ms (transform 41ms, setup 11ms, collect 34ms, tests 30ms, environment 0ms, prepare 87ms)
-

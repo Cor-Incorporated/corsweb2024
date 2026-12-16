@@ -1,4 +1,4 @@
-H5: structural paths in the diff: .github/workflows/ci.yml 
+H5: structural paths in the diff: .github/workflows/ci.yml
 H5: guard/verifier PR detected — checking 3-point admission fee
 H5-FAIL: admission fee incomplete: negative-test-evidence ledger-wiring retirement-condition subtraction-gate
 H5-FAIL: found: H5-NEGATIVE: none counted / H5-LEDGER: none counted / H5-RETIRE: none counted (each needs >= 20 chars on the same line)

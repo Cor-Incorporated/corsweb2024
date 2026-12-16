@@ -21,7 +21,7 @@
 
 ## 本文の下書き（コピーして使う）
 
-`pr-body-draft.md` が PR #761 の本文の下書きです。実測 B で、この本文の全体をそのまま `H5_PR_BODY` に渡して exit 0 を測りました。要約や人間ゲートの文は、merge 前の状態に合わせて読み替えてください。
+`pr-body-draft.md` が PR #761 の本文の下書きです。実測 B で、この本文の全体をそのまま `H5_PR_BODY` に渡して exit 0 を測りました。要約や人間ゲートの文は、merge 前の状態に合わせて読み替えてください。なお実測 B が渡したのは表現整理前の版（SHA-256 `b87c5499…57d8bd0d`、手元に保持）です。その後、実行環境の節の言い回しを「手元の隔離環境（miniflare の workerd・fixture D1・stub Slack）。本番の deploy・実 D1・実 Slack は使っていない」と読み取れるように直した版（SHA-256 `6be57a2b…868b9eb6`）でも、同じ手順と同じ差分入力（`raw/diff-files.txt` の 48 ファイル）で再実行して exit 0（`H5-PASS`、台帳 0 行）を確認しました（2026-12-16）。
 
 ## 監督者の再実行手順（ネットワーク・gh・実台帳は使わない）
 
@@ -59,9 +59,39 @@ npx vitest run scripts/__tests__/h5-admission-check.test.mjs
 - `workers/contact-chat/src/types.ts`: `DOCUMENT_REQUEST_NOTICE_SLACK_MODE` の契約コメントに `intake` を書き足し（旧コメントは `mock / synthetic` 以外は呼ばないとしていて、`intake` を設定すると実受付が動くことが読めなかった）
 - `workers/contact-chat/src/document-notice-slack.ts`: モジュール先頭のコメントから、実在しない `notice-slack-relay/src/driver` の参照を消し、intake の有効条件を書いた
 
+## 生ログの正規化（2026-12-16・コミット副本のみ）
+
+測定の事実（テスト名・エラー文・件数・終了コード）は 1 字も変えずに、生出力の**コミット副本だけ**を次のように整えました。差分の全行を照合し、変更は下記の 3 種類だけのことを確認済みです（テスト名・エラー文・件数の行は無変更）。
+
+- 実行マシンの絶対パス（`/Users/<user>/Developer/` 配下のこの worktree を指すパス。正規化前の文字列は保持フォルダの生ログで確認できる）を `<repo-root>` に置き換え（9 ファイルの `RUN` ヘッダー行のみ。worker ディレクトリ名は残す）
+- 行末の空白を削除（`expA-h5-red.txt` と `expB-h5-green.txt` の 1 行目、`m1-workers-dev-exposure-red.txt` のコードフレームの空行 2 行）
+- 末尾を改行 1 つに整える（9 ファイルの末尾の空行 1 行を削除）。`diff-files.txt` は最終行に改行が無かったので足した（エントリは 48 のまま）
+- `raw/ledger-green.jsonl` と `raw/ledger-red.jsonl` は 1 バイトも変えていない
+
+正規化前の生出力はコミットせず、手元に保持しています: `/private/var/folders/dd/vmc5ws8n6r7_gnm11y5zzsgw0000gn/T/opencode/notice-524-h5-raw-originals/`（`raw/` 14 ファイル、正規化前の `pr-body-draft.md` と `README.md`、`SHA256SUMS-at-c29eeea8.txt`）。保持フォルダは揮発するので、正規化前のハッシュをここにも記録しておきます（先頭 8 文字のみ。全長は保持フォルダの `SHA256SUMS-at-c29eeea8.txt`）。
+
+| raw/ のファイル | 正規化前の SHA-256（先頭 8） | 正規化の種類 |
+|---|---|---|
+| contact-chat-after-comments-green.txt | `0633f61f` | パス置換＋末尾空行 |
+| contact-chat-tests-green.txt | `1ac24058` | パス置換＋末尾空行 |
+| contact-chat-workerd-green.txt | `c3461719` | パス置換＋末尾空行 |
+| diff-files.txt | `44461f3c` | 最終行に改行を追加 |
+| expA-h5-red.txt | `52684063` | 行末空白 1 行 |
+| expB-h5-green.txt | `e430db51` | 行末空白 1 行 |
+| ledger-green.jsonl | `e3b0c442` | 無変更（0 バイト） |
+| ledger-red.jsonl | `d6d50c01` | 無変更 |
+| m1-workers-dev-exposure-green.txt | `4ae0986f` | パス置換＋末尾空行 |
+| m1-workers-dev-exposure-red.txt | `270af8a7` | パス置換＋行末空白 2 行＋末尾空行 |
+| m2-config-green.txt | `6b15b172` | パス置換＋末尾空行 |
+| m2-config-red.txt | `81ba5f0f` | パス置換＋末尾空行 |
+| relay-local-integration-green.txt | `ef3cd434` | パス置換＋末尾空行 |
+| relay-tests-green.txt | `1a64e182` | パス置換＋末尾空行 |
+
+（再実行の出力 `expB2-rerun-after-revision.txt` も同じ保持フォルダに置いた。コミットはしていない。）
+
 ## 測定の条件
 
 - 測定日時: 2026-12-16（JST 午後）。worktree: `.worktrees/cursor/notice-524-release-scope`（HEAD = be1e9156 + この修正）
-- H5 チェックは `H5_DIFF_FILES` に実 PR の差分（47 ファイル、`raw/diff-files.txt`）を渡して走らせた（fetch も gh も使わない。CI と同じ判定経路）
+- H5 チェックは `H5_DIFF_FILES` に実 PR の差分（48 ファイル、`raw/diff-files.txt`）を渡して走らせた（fetch も gh も使わない。CI と同じ判定経路）。ファイル数は 48 が正（`wc -l` が 47 と出ていたのは、最終行に改行が無かったため。上の節の正規化で最終行に改行を足した。エントリそのものは変えていない）。なお測定後の `origin/develop` は測定時より進んでいるので、今この手順を打つと `git diff --name-only origin/develop...HEAD` は関係ないファイルも拾う。再実行のときは `raw/diff-files.txt` の中身をそのまま `H5_DIFF_FILES` に渡すのが測定と同じ入力になる
 - 実台帳（`~/.claude/hooks/ledger/guard-ledger.jsonl`）には 1 行も書いていない（すべて `H5_LEDGER_PATH` の一時ファイル）
 - 実 Slack・実 D1・実 deploy・secret は使っていない。mutation 試験のファイルは測定のたびに戻し、`git status` で clean を確認した
