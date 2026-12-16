@@ -1,0 +1,17 @@
+name = "cor-notice-slack-relay"
+main = "src/index.ts"
+compatibility_date = "2026-07-13"
+account_id = "9973f2d2304b58a1f90d4d9409e9f8cc"
+
+# 合成通知だけを受ける専用 Worker。公開ルートは付けない（ドライバーが HTTPS + Bearer で呼ぶ）。
+routes = []
+workers_dev = false
+preview_urls = false
+
+[env.preview]
+name = "cor-notice-slack-relay-preview"
+routes = []
+workers_dev = false
+preview_urls = false
+
+# SLACK_RELAY_SECRET / SLACK_WEBHOOK_URL は wrangler secret put のみ。git や vars には書かない。

@@ -51,6 +51,16 @@ export interface Env {
   DOCUMENT_REQUEST_SYNC_PRINCIPAL_ID?: string;
   DOCUMENT_REQUEST_SYNC_TOKEN?: string;
   DOCUMENT_REQUEST_CASE_SYNC?: DocumentRequestCaseSyncBinding;
+  /**
+   * 合成 Slack 通知（cor-notice-slack-relay）。mock / synthetic 以外は binding があっても呼ばない。
+   * secret はリレー側の SLACK_RELAY_SECRET と同値。公開 URL と binding の併用は拒否する。
+   */
+  DOCUMENT_REQUEST_NOTICE_SLACK_MODE?: string;
+  /** 運用者承認後のみ。RETIRED の COR-20261214-ABCDEF12 は拒否。未設定なら送出なし。 */
+  DOCUMENT_REQUEST_NOTICE_SLACK_ALLOWLIST_RECEIPT?: string;
+  DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET?: string;
+  DOCUMENT_REQUEST_NOTICE_SLACK_URL?: string;
+  DOCUMENT_REQUEST_NOTICE_SLACK_RELAY?: DocumentNoticeSlackRelayBinding;
 }
 
 export type DocumentRequestSyncIndustry =
@@ -125,6 +135,11 @@ export interface DocumentRequestSyncResult {
   receiptId?: string;
   caseId?: string;
 }
+
+/** cor-notice-slack-relay への service binding。未接続のまま型だけ置く。 */
+export type DocumentNoticeSlackRelayBinding = {
+  fetch: typeof fetch;
+};
 
 /** cor-os-workbench の DocumentRequestCaseSync。未接続のまま型だけ置く。 */
 export interface DocumentRequestCaseSyncBinding {

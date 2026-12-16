@@ -68,6 +68,7 @@ function openDatabase(): DatabaseSync {
     '0013_chat_usage_breakdown.sql',
     '0014_document_notice_resend_digest.sql',
     '0015_document_notice_provider_attempt_at.sql',
+    '0016_document_notice_slack_synthetic_claim.sql',
   ]);
   for (const file of files) {
     db.exec(readFileSync(resolve(migrationsDir, file), 'utf8'));
