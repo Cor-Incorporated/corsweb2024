@@ -1,0 +1,3 @@
+.test-bundle/
+node_modules/
+.wrangler/

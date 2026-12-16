@@ -94,6 +94,7 @@ jobs:
             workers/contact-chat/package-lock.json
             workers/contact-edge/package-lock.json
             workers/account-entitlements/package-lock.json
+            workers/notice-slack-relay/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -115,6 +116,14 @@ jobs:
         run: |
           npm ci --prefix workers/contact-chat --ignore-scripts --no-audit --no-fund
           npm test --prefix workers/contact-chat
+          npm run test:workerd --prefix workers/contact-chat
+
+      - name: notice-slack-relay worker tests
+        run: |
+          npm ci --prefix workers/notice-slack-relay --ignore-scripts --no-audit --no-fund
+          npm test --prefix workers/notice-slack-relay
+          npm run test:local-integration --prefix workers/notice-slack-relay
+          npm run typecheck --prefix workers/notice-slack-relay
 
       - name: Cloudia Vertex Gateway contract tests
         id: cloudia-gateway

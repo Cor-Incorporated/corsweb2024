@@ -7,6 +7,7 @@
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:workerd": "vitest run --config vitest.workerd.config.ts",
     "knowledge:sync": "node scripts/sync-public-knowledge.mjs",
     "knowledge:sync:dry-run": "node scripts/sync-public-knowledge.mjs --dry-run",
     "knowledge:test": "node --test scripts/sync-public-knowledge.test.mjs"
@@ -17,6 +18,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261021.1",
     "@types/node": "^22.20.5",
+    "miniflare": "^5.20261019.1-beta",
     "typescript": "^5.7.3",
     "vitest": "^5.0.5",
     "wrangler": "^4.151.3"
