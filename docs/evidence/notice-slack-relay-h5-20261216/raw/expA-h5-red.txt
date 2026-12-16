@@ -1,0 +1,9 @@
+H5: structural paths in the diff: .github/workflows/ci.yml 
+H5: guard/verifier PR detected — checking 3-point admission fee
+H5-FAIL: admission fee incomplete: negative-test-evidence ledger-wiring retirement-condition subtraction-gate
+H5-FAIL: found: H5-NEGATIVE: none counted / H5-LEDGER: none counted / H5-RETIRE: none counted (each needs >= 20 chars on the same line)
+H5-FAIL: not counted: <...> placeholders, and lines containing intentionally missing / expect red / do not merge / falsification only / 未記入 / TODO 陰性 / TODO 台帳 / TODO 廃止
+H5-FAIL: sections accepted (heading text exactly): 陰性テスト|negative test / 台帳|ledger|防御台帳 / 廃止条件|retirement (>= 20 chars of content)
+H5-FAIL: ledger from code: a changed hooks/** or scripts/h5* file that runs the ledger append helper as a command, or appends (>>) to a *LEDGER* path
+H5-FAIL: Required: (1) 陰性テスト red 実測記録 (2) H6 台帳配線 (3) 廃止条件宣言 — in PR body and/or code
+H5-FAIL: See design/ops/harness/h5-negative-test-gate.md

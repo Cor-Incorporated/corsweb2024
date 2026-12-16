@@ -1,0 +1,13 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/teradakousuke/Developer/.cor-wed-20261214/cor/.worktrees/cursor/notice-524-release-scope/workers/notice-slack-relay
+
+
+ Test Files  3 passed (3)
+      Tests  28 passed (28)
+   Start at  15:11:03
+   Duration  139ms (tests 41%, import 29%, transform 22%, worker 7%)
+

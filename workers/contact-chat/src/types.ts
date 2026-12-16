@@ -52,8 +52,10 @@ export interface Env {
   DOCUMENT_REQUEST_SYNC_TOKEN?: string;
   DOCUMENT_REQUEST_CASE_SYNC?: DocumentRequestCaseSyncBinding;
   /**
-   * 合成 Slack 通知（cor-notice-slack-relay）。mock / synthetic 以外は binding があっても呼ばない。
-   * secret はリレー側の SLACK_RELAY_SECRET と同値。公開 URL と binding の併用は拒否する。
+   * 資料請求の Slack 通知（cor-notice-slack-relay）のモード。`intake`（実受付・allowlist を使わない）、
+   * `synthetic`（合成・運用者承認後・allowlist 1 件）、`mock`（試験）の 3 値だけ有効。
+   * 未設定を含むほかの値は binding があっても呼ばない。secret はリレー側の SLACK_RELAY_SECRET と
+   * 同値。公開 URL と binding の併用は拒否する。wrangler.toml には書かない（既定 OFF・RUNBOOK 参照）。
    */
   DOCUMENT_REQUEST_NOTICE_SLACK_MODE?: string;
   /** 運用者承認後のみ。RETIRED の COR-20261214-ABCDEF12 は拒否。未設定なら送出なし。 */

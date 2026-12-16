@@ -1,0 +1,13 @@
+
+> test:local-integration
+> vitest run src/__tests__/contact-chat-binding-local-integration.test.ts
+
+
+ RUN  v5.1.2 /Users/teradakousuke/Developer/.cor-wed-20261214/cor/.worktrees/cursor/notice-524-release-scope/workers/notice-slack-relay
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:11:04
+   Duration  135ms (tests 38%, transform 28%, import 28%, worker 5%)
+

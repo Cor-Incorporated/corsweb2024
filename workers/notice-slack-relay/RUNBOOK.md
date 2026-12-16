@@ -17,8 +17,8 @@
 
 - 本番 `workers/contact-chat/wrangler.toml` に Slack モード・allowlist・`[[services]]` は **未設定**。
 - **Queue / メール / 公開フォームから Slack は既定で呼ばない**。
-- 実受付（R15）: 資料請求保存後、`waitUntil` で `attemptDocumentNoticeIntakeSlack`（D1 クレーム＋ binding 1 回 POST）。`DOCUMENT_REQUEST_NOTICE_SLACK_INTAKE_MODE` と binding・secret がそろったときだけ。
-- 合成（R14）: `attemptDocumentNoticeSyntheticSlack`。`DOCUMENT_REQUEST_NOTICE_SLACK_MODE` と allowlist・binding がそろったときだけ。HTTP 入口は無い。
+- 実受付（R15）: 資料請求保存後、`waitUntil` で `attemptDocumentNoticeIntakeSlack`（D1 クレーム＋ binding 1 回 POST）。`DOCUMENT_REQUEST_NOTICE_SLACK_MODE = intake` と binding・secret がそろったときだけ（allowlist は使わない）。
+- 合成（R14）: `attemptDocumentNoticeSyntheticSlack`。`DOCUMENT_REQUEST_NOTICE_SLACK_MODE`（運用は `synthetic`、試験は `mock`）と allowlist・binding がそろったときだけ。HTTP 入口は無い。
 
 ## ローカル検証
 

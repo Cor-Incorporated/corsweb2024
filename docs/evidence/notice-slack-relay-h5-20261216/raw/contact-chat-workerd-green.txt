@@ -1,0 +1,13 @@
+
+> test:workerd
+> vitest run --config vitest.workerd.config.ts
+
+
+ RUN  v5.0.5 /Users/teradakousuke/Developer/.cor-wed-20261214/cor/.worktrees/cursor/notice-524-release-scope/workers/contact-chat
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:11:12
+   Duration  3.48s (tests 93%, import 6%, transform 1%)
+

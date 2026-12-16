@@ -1,8 +1,9 @@
 /**
- * 資料請求の合成 Slack 通知（notice-slack-relay）向けの service binding クライアント。
- * 既定は送出なし（env 未設定）。mock（試験）または synthetic（運用者承認後）かつ
- * binding・secret・allowlist がそろったときだけ動く。Queue / メール / D1 は触らない。
- * 送出は私有ドライバ（notice-slack-relay/src/driver）か、将来の運用手動のみ。
+ * 資料請求の Slack 通知（notice-slack-relay）向けの service binding クライアント。
+ * 既定は送出なし（env 未設定）。実受付（intake）は `DOCUMENT_REQUEST_NOTICE_SLACK_MODE = intake`
+ * で binding・secret がそろったときだけ（allowlist を使わない）。合成（synthetic・運用者承認後の
+ * allowlist 1 件、試験は mock）は binding・secret・allowlist がそろったときだけ動く。
+ * Queue / メール / D1 は触らない。合成の送出は試験と将来の運用手動だけが `index` の export で呼ぶ。
  */
 
 import { DOCUMENT_REQUEST_ID } from './document-request';

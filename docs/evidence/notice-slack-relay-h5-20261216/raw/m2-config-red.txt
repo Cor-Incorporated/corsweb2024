@@ -1,0 +1,34 @@
+
+ RUN  v5.0.5 /Users/teradakousuke/Developer/.cor-wed-20261214/cor/.worktrees/cursor/notice-524-release-scope/workers/contact-chat
+
+ ❯ src/__tests__/document-notice-slack-config.test.ts (3 tests | 1 failed) 5ms
+   ❯ 資料請求 Slack 合成通知の wrangler 宣言（R9 既定 OFF） (3)
+     × 本番・preview とも Slack モードと allowlist を書かない 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/document-notice-slack-config.test.ts > 資料請求 Slack 合成通知の wrangler 宣言（R9 既定 OFF） > 本番・preview とも Slack モードと allowlist を書かない
+AssertionError: expected 'synthetic' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"synthetic"
+
+ ❯ src/__tests__/document-notice-slack-config.test.ts:33:30
+     31|     const prod = varsOf(toml, 'vars') ?? {};
+     32|     const preview = varsOf(toml, 'env.preview.vars') ?? {};
+     33|     expect(prod[SLACK_MODE]).toBeUndefined();
+       |                              ^
+     34|     expect(prod[SLACK_ALLOWLIST]).toBeUndefined();
+     35|     expect(preview[SLACK_MODE]).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:10:20
+   Duration  123ms (import 40%, transform 34%, tests 15%, worker 10%)
+
