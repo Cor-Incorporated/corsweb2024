@@ -158,7 +158,7 @@ test.describe('Cloudia contact routing', () => {
       await expect(noJs.locator('main')).toContainText(CLOUDIA_UNAVAILABLE_COPY.ja.javascript, { useInnerText: true });
       await expect(noJs.locator('[data-cloudia-nojs-en]')).toContainText(CLOUDIA_UNAVAILABLE_COPY.en.javascript);
       await expect(noJs.locator('[data-cloudia-nojs-en]')).toContainText(CLOUDIA_UNAVAILABLE_COPY.en.unavailable);
-      await expect(noJs.locator('body a')).toHaveCount(2);
+      await expect(noJs.locator('a[href^="tel:"]:visible')).toHaveCount(2);
       await expect(noJs.locator('a[href="/en/"]')).toBeVisible();
       await expect(noJs.locator('a[href="/"]')).toBeVisible();
     } finally {
@@ -505,7 +505,7 @@ test.describe('Cloudia contact routing', () => {
 // 「受け付けられないと分かる形で止まる（link を出さない終わりの文）」。黙って何も起きない・
 // 同じ壊れた画面へ戻るだけ、は不合格。電話の行は定数の後ろで、既定では出さない。
 const INDUSTRY_SLUGS = ['medical', 'shigyo', 'construction', 'manufacturing', 'education'] as const;
-const FRAME_FAILED_JA = 'この枠ではチャットを開けませんでした。別の画面で開き直してください。';
+const FRAME_FAILED_JA = CLOUDIA_UNAVAILABLE_COPY.ja.frameFailed;
 const UNAVAILABLE_JA = CLOUDIA_UNAVAILABLE_COPY.ja.unavailable;
 
 type ChatStub = 'frame-denied' | 'redirect-contact' | 'empty-root' | 'drawn-root' | 'ready-message';
@@ -553,8 +553,8 @@ async function expectStopped(page: import('@playwright/test').Page) {
   const fallback = page.locator('#cloudia-launcher-fallback');
   await expect(fallback).toBeVisible();
   await expect(fallback.locator('[data-cloudia-fallback-message]')).toHaveText(UNAVAILABLE_JA);
-  await expect(fallback.locator('a')).toHaveCount(0);
-  await expect(fallback.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(fallback.locator('[data-cloudia-fallback-link]')).toHaveCount(0);
+  await expect(fallback.locator('a[href^="tel:"]')).toHaveCount(1);
 }
 
 test.describe('Cloudia が開けないときの終わり方（業種のページの浮きボタン）', () => {
@@ -743,8 +743,9 @@ test.describe('/contact/chat/ の代わりのページの言語', () => {
         CLOUDIA_UNAVAILABLE_COPY[locale].unavailable
       );
       await expect(unavailablePage.locator('h1')).toHaveCount(1);
-      await expect(page.locator('body a')).toHaveCount(1);
-      await expect(unavailablePage.locator('a')).toHaveAttribute('href', '/en/');
+      await expect(unavailablePage.locator('[data-cloudia-home]')).toHaveAttribute('href', '/en/');
+      await expect(unavailablePage.locator('a:visible')).toHaveCount(4);
+      await expect(unavailablePage.locator('a[href="/en/line/"]:visible')).toHaveCount(1);
     });
   }
 
@@ -752,7 +753,7 @@ test.describe('/contact/chat/ の代わりのページの言語', () => {
     test(`知らない・重なった locale（${search}）は ja のまま`, async ({ page }) => {
       await page.goto(`/contact/chat/${search}`);
       await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
-      await expect(page.locator('[data-cloudia-unavailable-page] h1')).toHaveText('AIチャットを準備しています');
+      await expect(page.locator('[data-cloudia-unavailable-page] h1')).toHaveText('AIチャットをご利用いただけません');
       await expect(page.locator('[data-cloudia-unavailable-message]')).toHaveText(UNAVAILABLE_JA);
       await expect(page.locator('[data-cloudia-unavailable-page] img')).toHaveCount(0);
     });

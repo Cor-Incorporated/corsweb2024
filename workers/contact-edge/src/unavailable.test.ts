@@ -6,6 +6,11 @@ import {
 } from '../../../src/components/contact/chat/cloudiaUnavailableCopy';
 import { CLOUDIA_CHAT_PLACEHOLDER_TITLES } from '../../../src/config/contact-guards';
 import { fetchContactEdge } from './index';
+import {
+  CONTACT_ALTERNATIVE_EMAIL,
+  CONTACT_ALTERNATIVE_TEL_DISPLAY,
+  CONTACT_ALTERNATIVE_TEL_HREF,
+} from '../../../src/config/contact-alternatives';
 import { UNAVAILABLE_PAGE_TITLES, renderUnavailablePage } from './unavailable';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -43,7 +48,7 @@ describe('Cloudia の画面も代わりのページも配れないとき（文�
       expect(body).toContain(CLOUDIA_UNAVAILABLE_COPY[locale].unavailable);
       expect(body).toContain(CLOUDIA_UNAVAILABLE_COPY[locale].javascript);
       expect(body).toContain(locale === 'ja' ? '機密情報' : 'confidential information');
-      expect(body).not.toMatch(/href=|<a\b|<script|<form|<iframe|id="root"|mailto:|tel:/i);
+      expect(body).not.toMatch(/<script|<form|<iframe|id="root"|href="(?!mailto:|tel:)/i);
     });
   }
 
@@ -101,14 +106,13 @@ describe('Cloudia の画面も代わりのページも配れないとき（文�
   });
 });
 
-describe('電話の行', () => {
-  it('edge は電話の行をまだ描かない（定数が true になったら、edge の描き方を先に決めて足す）', () => {
-    expect(
-      CLOUDIA_UNAVAILABLE_PHONE_VISIBLE,
-      'CLOUDIA_UNAVAILABLE_PHONE_VISIBLE が true になった。edge（workers/contact-edge）は電話の行をまだ描かない。出すなら edge の描き方を先に決めて足す',
-    ).toBe(false);
-    for (const locale of UNAVAILABLE_LOCALES) {
-      expect(renderUnavailablePage(locale)).not.toMatch(/tel:|電話|phone|电话|전화|teléfono/i);
-    }
+describe('ほかの連絡の手段', () => {
+  it.each(UNAVAILABLE_LOCALES)('%s: メールと電話を、サイトと同じ値で出す。サイト内への link は出さない', (locale) => {
+    const html = renderUnavailablePage(locale);
+    expect(CLOUDIA_UNAVAILABLE_PHONE_VISIBLE).toBe(true);
+    expect(html).toContain(`<a href="mailto:${CONTACT_ALTERNATIVE_EMAIL}">${CONTACT_ALTERNATIVE_EMAIL}</a>`);
+    expect(html).toContain(`<a href="${CONTACT_ALTERNATIVE_TEL_HREF}">${CONTACT_ALTERNATIVE_TEL_DISPLAY[locale]}</a>`);
+    expect(html).toContain(CLOUDIA_UNAVAILABLE_COPY[locale].phoneLead);
+    expect([...html.matchAll(/href="([^"]*)"/g)].map(([, href]) => href.split(':')[0])).toEqual(['mailto', 'tel']);
   });
 });

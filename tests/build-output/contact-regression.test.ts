@@ -310,10 +310,9 @@ describe.runIf(EXPECT_CALENDAR !== undefined)('ビルド条件どおりの会社
   });
 });
 
-// /contact/chat/ の代わりのページも、電話の行は定数（CLOUDIA_UNAVAILABLE_PHONE_VISIBLE、既定 false）の後ろにある。
-// ページが定数でなく true を渡す事故は、関数の単体の試験では見えないので、build の出力で見る。
+// /contact/chat/ の代わりのページで電話を書いてよいのは、data-contact-alternatives の塊の中だけ（ADR-0025 の 2026-12-22 の改訂）。
 // ランチャーの無いページなので、静的な HTML が表示される文と同じ。
-describe('B-1 /contact/chat/ の代わりのページに電話導線が無い', () => {
+describe('B-1 /contact/chat/ の代わりのページは、連絡先の塊の外に電話導線が無い', () => {
   it('プレースホルダページ', () => {
     const { document } = loadDistPage(CLOUDIA_CHAT_PATH);
     expect(findPhoneLeads(document)).toEqual([]);
@@ -334,11 +333,10 @@ describe('/contact/chat/ の代わりのページは、locale の query の言�
     expect(findPhoneLeads(run.document)).toEqual([]);
   });
 
-  it('埋めた文は ja 以外の公開言語で、電話の行の定数が false のあいだは電話の欄を持たない', () => {
+  it('埋めた文は ja 以外の公開言語で、電話の欄を持たない（連絡先は ContactAlternatives の塊に置く）', () => {
     const page = loadDistPage(CLOUDIA_CHAT_PATH).document.querySelector('[data-cloudia-unavailable-page]');
     const copies = JSON.parse(page?.getAttribute('data-unavailable-copies') ?? '{}') as Record<string, object>;
     expect(Object.keys(copies).sort()).toEqual([...others].sort());
-    expect(CLOUDIA_UNAVAILABLE_PHONE_VISIBLE).toBe(false);
     for (const copy of Object.values(copies)) expect(Object.keys(copy).sort()).toEqual(['message', 'title']);
   });
 
@@ -380,13 +378,46 @@ describe('/contact/chat/ の代わりのページは、locale の query の言�
   });
 });
 
+// 障害のときに「連絡の手段が 1 つも無い」に戻らないことを、build の出力と、script を動かした後の DOM で見る。
+describe('AI チャットが使えないとき、メール・LINE・電話が出る（ADR-0025 の 2026-12-22 の改訂）', () => {
+  const hrefs = (root: ParentNode) => Array.from(root.querySelectorAll('a[href]'), (link) => link.getAttribute('href'));
+  const expected = {
+    ja: ['mailto:company@cor-jp.com', '/line/', 'tel:+815017929351'],
+    en: ['mailto:company@cor-jp.com', '/en/line/', 'tel:+815017929351'],
+  } as const;
+
+  it.each(LOCALES)('%s: /contact/chat/ の代わりのページは、その言語の塊だけを見せる', (locale) => {
+    const run = runUnavailablePage(`?locale=${locale}`);
+    const lists = Array.from(run.document.querySelectorAll('[data-cloudia-unavailable-page] > [data-contact-alternatives]'));
+    const shown = lists.filter((list) => !list.hasAttribute('hidden'));
+    expect(run.errors).toEqual([]);
+    expect(lists).toHaveLength(LOCALES.length);
+    expect(shown.map((list) => list.getAttribute('data-contact-alternatives'))).toEqual([locale]);
+    expect(hrefs(shown[0])).toEqual(expected[locale]);
+  });
+
+  it.each(LOCALES)('%s: 浮きボタンの枠は、障害と分かってから電話を足す', (locale) => {
+    const page = loadDistPage(CONTACT_PAGE_PATHS[locale]);
+    const before = runLauncher(page, page.pageUrl).document.querySelector('#cloudia-launcher-fallback [data-contact-alternatives]');
+    expect(before && hrefs(before)).toEqual(expected[locale].slice(0, 2));
+    const after = runLauncherUnavailable(page).document.querySelector('#cloudia-launcher-fallback [data-contact-alternatives]');
+    expect(after && hrefs(after)).toEqual(expected[locale]);
+  });
+
+  it.each(LOCALES)('%s: JavaScript が無いとき、/contact の noscript に同じ連絡先がある', (locale) => {
+    const { document } = loadDistPage(CONTACT_PAGE_PATHS[locale]);
+    const list = document.querySelector('noscript [data-contact-alternatives]');
+    expect(list && hrefs(list)).toEqual(expected[locale]);
+  });
+});
+
 describe('B-3 /contact/chat/ の <main> から /contact/ へ送り返さない', () => {
   it('プレースホルダページ', () => {
     const { document, pageUrl } = loadDistPage(CLOUDIA_CHAT_PATH);
     expect(document.querySelectorAll('main').length).toBeGreaterThan(0);
     expect(findContactSelfLoops(document, pageUrl)).toEqual([]);
     expect(document.querySelectorAll('body a[href*="/contact"], form, #cloudia-launcher')).toHaveLength(0);
-    expect(document.querySelector('main [lang="en"]')?.textContent).toContain(CLOUDIA_UNAVAILABLE_COPY.en.javascript);
+    expect(document.querySelector('main [data-cloudia-nojs-en]')?.textContent).toContain(CLOUDIA_UNAVAILABLE_COPY.en.javascript);
     expect(document.querySelector('main')?.textContent).toContain(CLOUDIA_UNAVAILABLE_COPY.ja.javascript);
   });
 });

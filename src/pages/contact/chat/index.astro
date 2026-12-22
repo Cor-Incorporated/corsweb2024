@@ -6,6 +6,7 @@ import {
   type UnavailableLocale,
 } from '../../../components/contact/chat/cloudiaUnavailableCopy';
 import { buildUnavailableNotice } from '../../../components/contact/chat/cloudiaUnavailableNotice';
+import ContactAlternatives from '../../../components/contact/chat/ContactAlternatives.astro';
 import LbText from '../../../components/common/LbText.astro';
 import { CALL_CENTER_TEL_HREF } from '../../../config/contact';
 import Layout from '../../../layouts/Layout.astro';
@@ -15,7 +16,7 @@ import { getTranslations } from '../../../utils/i18n';
 // SSG では query が読めない。JS が無効なら両言語、使える場合は locale の言語だけを出す。
 // 見出しの文は src/config/__tests__/contact-guards.test.ts が `title: '…'` の形でこの file と照らす。
 const HEADINGS: ReadonlyArray<{ locale: UnavailableLocale; title: string }> = [
-  { locale: 'ja', title: 'AIチャットを準備しています' },
+  { locale: 'ja', title: 'AIチャットをご利用いただけません' },
   { locale: 'en', title: 'The AI chat is unavailable' },
 ];
 const headingFor = (locale: UnavailableLocale) => HEADINGS.find((heading) => heading.locale === locale)?.title ?? null;
@@ -38,9 +39,6 @@ const localizedCopies = Object.fromEntries(
       {
         title: headingFor(locale),
         message: localized.message,
-        ...(localized.phone
-          ? { phoneLead: localized.phone.lead, phoneLabel: localized.phone.label, phoneDisplay: localized.phone.display }
-          : {}),
       },
     ];
   })
@@ -68,21 +66,15 @@ const localizedCopies = Object.fromEntries(
     <noscript>
       <LbText class="max-w-[40em] [overflow-wrap:anywhere]" text={CLOUDIA_UNAVAILABLE_COPY.ja.javascript} />
     </noscript>
-    {
-      notice.phone && (
-        <p data-cloudia-unavailable-phone class="max-w-lg text-base leading-relaxed text-primary-950/70 dark:text-primary-200/70">
-          <span data-cloudia-unavailable-phone-lead>{notice.phone.lead}</span>
-          <br />
-          <span data-cloudia-unavailable-phone-label>{notice.phone.label}</span>:{' '}
-          <a href={notice.phone.href} data-cloudia-unavailable-phone-display class="font-semibold underline underline-offset-2">{notice.phone.display}</a>
-        </p>
-      )
-    }
+    {/* 言語は script が locale の query で選ぶ。JavaScript が無いときは ja の塊と、下の en の節を出す。 */}
+    <ContactAlternatives locale="ja" phone={notice.phone} />
+    <ContactAlternatives locale="en" phone={noticeFor('en').phone} hidden />
     <a data-cloudia-home data-label-en={homeLabel('en')} href="/" class={homeClass}>{homeLabel('ja')}</a>
     <noscript>
       <section data-cloudia-nojs-en lang="en" class="max-w-[40em] space-y-4 border-t border-primary-300 pt-5">
         <p>{CLOUDIA_UNAVAILABLE_COPY.en.unavailable}</p>
         <p>{CLOUDIA_UNAVAILABLE_COPY.en.javascript}</p>
+        <ContactAlternatives locale="en" phone={noticeFor('en').phone} />
         <a href="/en/" class={homeClass}>{homeLabel('en')}</a>
       </section>
     </noscript>
@@ -119,13 +111,9 @@ const localizedCopies = Object.fromEntries(
       }
       const message = page.querySelector('[data-cloudia-unavailable-message]');
       if (message) message.textContent = copy.message;
-      const setText = (selector, text) => {
-        const element = page.querySelector(selector);
-        if (element && text) element.textContent = text;
-      };
-      setText('[data-cloudia-unavailable-phone-lead]', copy.phoneLead);
-      setText('[data-cloudia-unavailable-phone-label]', copy.phoneLabel);
-      setText('[data-cloudia-unavailable-phone-display]', copy.phoneDisplay);
+      for (const list of page.querySelectorAll(':scope > [data-contact-alternatives]')) {
+        list.hidden = list.dataset.contactAlternatives !== locales[0];
+      }
     })();
   </script>
 </Layout>
