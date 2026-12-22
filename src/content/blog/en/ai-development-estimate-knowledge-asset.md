@@ -1,7 +1,7 @@
 ---
-title: "Why AI and Contract Development Cost Estimation Becomes Dependent on Individuals: How to Turn the Basis for Estimates into Corporate Assets"
-description: "This article explains why contract development estimates vary from person to person, and how to keep an explainable basis by recording the breakdown and the assumptions. The estimation-support web app ended in September 2026. Current consultations are for AI contract development and adoption support."
-summary: "Contract development estimates become dependent on individuals because the necessary information is scattered across past projects, sales reps' memories, and individual team members' experience. By structuring project information and recording it with every estimate, that basis can be transformed into a corporate asset and reused for subsequent projects. The discussion of the estimation-support web app is kept as what was published at the time."
+title: "Why AI and Contract Development Estimates Become Person-Dependent: Turning Estimation Rationales into Company Assets"
+description: "We explain why contract development estimates vary depending on the person, and how to create explainable estimation rationales by preserving man-hour breakdowns and assumptions. The estimation support web app ended service in September 2026. We currently accept inquiries for preliminary research on in-house development support."
+summary: "Contract development estimates become person-dependent because the necessary information is scattered across past projects, sales representatives' memories, and individual team members' experiences. By structuring project information and recording it during each estimate, you can turn estimation rationales into company assets that can be reused for future projects. Mentions of the estimation support web app reflect the status at the time of publication."
 pubDate: 2026-06-20
 updatedDate: 2026-10-29
 author: "Terisuke"
@@ -11,66 +11,66 @@ tags: ["見積もり", "受託開発", "Grift", "ナレッジ"]
 lang: "en"
 featured: false
 isDraft: false
-translationSourceHash: "54fd9961a8e3adc315fd55d633d30e2c5122cbfb1084b183e011211a3063db2f"
-translatedAt: "2026-10-29T05:20:00.000Z"
-translationModel: "manual-i18n-sync"
+translationSourceHash: "bc3a87fbec3ec239b353fc0355e123944938080acc99a58b9b0268406acd2cf2"
+translatedAt: "2026-12-22T10:53:45.352Z"
+translationModel: "gemini-3.8-flash"
 ---
 
-Why do estimates in contract development become reliant on specific individuals? The reason is simple: the information needed for estimation is scattered across past projects, GitHub, work-hour logs, risks, sales reps' memories, and the personal experience of the team members involved. As long as this information remains trapped in individuals' heads, the quality of a team's proposals cannot stay consistent.
+Why do estimates in contract development become so reliant on specific individuals? The reason is simple: the information needed for an estimate is scattered across past projects, GitHub, work-hour logs, risks, the sales team's memory, and the personal experience of the person in charge. If this remains inside individual heads, the team's proposal quality cannot stay consistent.
 
-> **Update: October 20, 2026**
-> Grift ceased offering its estimation-support web application in September 2026, and its direction has shifted to an open-source CLI ([griftai.org](https://griftai.org)) that extracts verifiable facts from engineers' git histories. The descriptions of Grift in this article reflect what was current at the time of publication. For consultations regarding contract development and AI development estimates, please reach out via [Contact Us](/contact?intent=contract-dev) under our AI contract development services.
+> **October 20, 2026 Addendum**
+> In September 2026, Grift ended the provision of its web app for estimation support, and its direction has now shifted to an open-source CLI ([griftai.org](https://griftai.org)) that extracts verifiable facts from engineers' git histories. The descriptions of Grift in this article reflect the content at the time of publication. Consultations regarding contract development estimates are accepted through our [Contact Form](/contact?intent=contract-dev) as preliminary research for in-house enablement support.
 
-The first edition of this article introduced the Grift estimation-support web app that was offered at the time. That offering ended in September 2026. The current Grift CLI is a different form: it organizes facts that can be checked from development records. This article keeps the thinking about estimates and updates where to ask now. The current place to ask is AI contract development and adoption support.
+The first edition of this article introduced the Grift estimation support web app available at the time. Its provision ended in September 2026. The current Grift CLI is a different form of offering that organizes verifiable facts from development records. This article preserves the philosophy behind estimation while updating where to reach out for consultations. Currently, we accept inquiries as preliminary research for in-house enablement support.
 
-The service page is [AI infrastructure and contract development](/services/ai-development/).
+The service page can be found at [In-House Enablement & Contract Development](/services/ai-development/).
 
-Inquiries start from [contact](/contact?intent=contract-dev). This is a different point of contact from consultations regarding pilot implementations of Grift.
+Consultations proceed via the [Contact Form](/contact?intent=contract-dev). This is a different point of contact from consultations regarding Grift test deployments.
 
-At Cor.Inc., we believe that an estimate is not just a calculation of an amount, but a foundation for building trust with clients. The question is not whether a quote is cheap or expensive, but whether you can explain *why* it costs that much. If you cannot answer that, business negotiations turn into mere price haggling.
+At Cor.Inc., we believe an estimate is not merely a price calculation, but an exercise in building trust with clients. Rather than whether it is cheap or expensive, the question is whether you can explain "why it costs this much." If you cannot answer this, business discussions quickly turn into price bargaining.
 
-> **Objective Data Assumed in This Article**
-> - The Grift landing page at the time of publication stated that it cross-referenced GitHub track records with market rates, structured specifications through 5 to 10 AI-driven interview sessions, and generated comparison reports between market standards and the company's proposals.
-> - GitHub Octoverse 2025 noted that generative AI is becoming standard in software development, with AI, agents, and typed languages driving the largest development shift in over a decade. In the report, "2025" means 1 September 2024 through 31 August 2025. A developer means a person with a GitHub account, and metrics without a special note are public activity.
+> **Objective Data Used as Premises for This Article**
+> - On the Grift landing page at the time of publication, it was explained that the tool cross-referenced GitHub track records with market rates, structured specifications through 5 to 10 AI interview sessions, and generated comparison reports between market standards and the company's own proposal.
+> - GitHub Octoverse 2025 highlights that generative AI is becoming standard in development, with AI, agents, and typed languages driving the largest development shifts in over a decade. In the report, "2025" refers to September 1, 2024 through August 31, 2025. Developers refers to individuals holding GitHub accounts, and unless otherwise specified, metrics reflect public activity.
 > - At the time of publication, Cor.'s track record page positioned Grift as an "in-house AI estimation and evaluation platform that generates explainable reference estimates from GitHub track records and market rates."
 
-## Three Reasons Why Estimation Becomes Person-Dependent
+## 3 Causes of Estimates Becoming Reliant on Specific Individuals
 
-- Past projects are hard to find, and even when a similar project exists, it lingers only in someone's memory.
-- The breakdown among frontend, backend, infrastructure, PM, and QA/testing is ambiguous, making it impossible to justify the basis for the hours.
-- Undefined specifications, third-party integrations, review iterations, and review delays on the client side are omitted from estimates, leaving risks unreflected in the pricing.
+- Past projects are hard to find, and even when a similar project exists, it remains only in someone's memory.
+- The breakdown across frontend, backend, infrastructure, PM, and testing is vague, leaving the basis for the required work-hours unexplainable.
+- Undetermined specifications, external integrations, the number of review cycles, and client-side confirmation delays are not factored into the estimate, failing to reflect risks in the pricing.
 
-In this state, a company cannot make proposals without relying on senior veterans. Even if orders increase, growth halts as soon as the personnel responsible for estimating run out of capacity.
+In this state, a company cannot make proposals without seasoned veterans. Even if orders increase, growth halts once the estimators become overwhelmed.
 
-## Transforming the Rationale into a Company Asset
+## How to Turn Rationale into a Company Asset
 
-To turn estimates into corporate assets, information must be structured on a per-project basis. If you continuously document the project overview, functional requirements, non-functional requirements, work-hour breakdown, risks, similar projects, past code, and client-facing explanations every time you estimate, they can be reused for the next project.
+To turn estimates into corporate assets, information from each project must be structured. If you document the project overview, functional requirements, non-functional requirements, work-hour breakdown, risks, similar projects, production code, and explanatory text for the client with every estimate, they can be reused for the next project.
 
-The role of AI is not to decide the price, but to organize scattered information and provide the material for humans to make informed decisions. The final judgment should always be made by humans.
+The role of AI is not to decide the price, but to organize scattered information and provide materials upon which humans can make decisions. The final judgment should be made by humans.
 
-## What We Aimed for with Grift
+## What Grift Aimed to Achieve
 
-What Grift aimed to do at the time of publication was not to replace the person responsible for estimating, but to turn the rationale behind estimates into a company asset and create a state where quotes could be clearly explained to clients.
+What Grift aimed for at the time of publication was not to replace estimators, but to turn the rationale behind estimates into company assets, creating a state where everything could be clearly explained to clients.
 
-Specifically, the plan was to analyze a team's development velocity from their GitHub track record, compare it with market rates, and generate project-by-project work-hour breakdown reports. The goal was to enable contract teams to explain, "Given these conditions, this is the price," rather than relying on rough hunches.
+Specifically, the plan was to assess team development velocity from GitHub track records, cross-reference it with market rates, and generate project-by-project work-hour breakdown reports. The goal was to enable contract development teams to explain their figures not on a hunch, but with clear rationale: "under these conditions, this is the price."
 
 ## Frequently Asked Questions
 
-### Q. Is Grift a tool that automatically finalizes estimate amounts?
+### Q. Is Grift a tool that automatically finalizes the estimated amount?
 
-A. At the time of publication, Grift was not designed to automatically finalize binding quotes; rather, it was a tool for creating reference estimates and explanatory materials based on AI interviews, GitHub track records, and market rates. Grift ceased offering its estimation-support web application in September 2026, and is currently an open-source CLI that extracts verifiable facts from engineers' git histories.
+A. Grift at the time of publication was not a tool that automatically finalized formal amounts, but rather a tool for creating reference estimates and explanatory materials based on AI interviews, GitHub track records, and market rates. Grift ended the provision of its estimation support web app in September 2026, and is currently an open-source CLI that extracts verifiable facts from engineers' git histories.
 
 ### Q. What are the benefits of using it in a contract development team?
 
-A. The benefits highlighted at the time of publication were reducing variance in estimates across different individuals, reusing past projects and development track records, and making it easier to explain the basis of pricing to clients.
+A. The benefits stated at the time of publication were reducing estimate variance across different individuals, reusing past projects and development track records, and making it easier to explain the pricing rationale to clients.
 
-### Q. Can we leave estimation entirely to AI?
+### Q. Can estimation be left entirely to AI?
 
-A. While initial organizing and the generation of supporting documentation can be left to AI, adjustments taking into account the final pricing, risk assessments, and the relationship with the client should be made by humans.
+A. While primary organization and the generation of supporting documents can be left to AI, final pricing, risk assessments, and adjustments that account for client relationships should be handled by humans.
 
-## References
+## Reference Materials
 
-- [Grift LP](https://griftai.org/) - Reviewed the landing page at the time of publication, confirming cross-referencing of GitHub track records with market rates, 5–10 AI-driven interview sessions, comparison reports, and alpha-stage market research at the time.
-- [GitHub Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/) - The period is 1 September 2024 through 31 August 2025. The population is developers with a GitHub account; metrics without a special note are public activity. 80% of new developers use Copilot within one week. TypeScript has become the most widely used language on GitHub.
-- [Cor. Website: Track Record & Case Studies](https://cor-jp.com/works/) - Reviewed Engineer Cafe Navigator, Grift, AI SaaS, legacy core database migrations, architectural AI, and more.
-- [Cor. Website: AI × CO-CREATION / Business Overview](https://cor-jp.com/) - Reviewed Cor.'s business areas, Grift, local LLMs/secure AI, AI-driven development, and co-creation messaging.
+- [Grift LP](https://griftai.org/) - Confirmed on the landing page at the time of publication: cross-referencing GitHub track records with market rates, 5–10 AI interview sessions, comparison reports, market research during the alpha version at the time, etc.
+- [GitHub Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/) - Target period: September 1, 2024 – August 31, 2025. Population: developers holding a GitHub account; metrics reflect public activity unless otherwise specified. 80% of new developers used Copilot within one week. TypeScript became the most used language on GitHub.
+- [Cor. HP: Track Record & Case Studies](https://cor-jp.com/works/) - Confirmed Engineer Cafe Navigator, Grift, AI SaaS, legacy core database migration, architectural AI, etc.
+- [Cor. HP: AI × CO-CREATION / Business Overview](https://cor-jp.com/) - Confirmed Cor.'s business domains, Grift, local LLMs/secure AI, AI-driven development, and co-creation messaging.

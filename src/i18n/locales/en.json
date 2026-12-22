@@ -247,12 +247,12 @@
       "items": [
         {
           "challenge": "Data organization and system renewal",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "From organizing data to cloud migration and connecting in-hospital systems, we move forward together from requirements definition through implementation and operation."
         },
         {
           "challenge": "Inquiries and guidance",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We help you design guidance experiences using voice-enabled AI, AI trained on internal documents, and autonomous workflows — drawing on our experience implementing multilingual AI reception."
         },
         {
@@ -267,7 +267,7 @@
         },
         {
           "challenge": "Organizing estimates and internal buy-in",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We prepare estimates that make the requirements, assumptions, risks, and scope of work clear, and you can consult us from the stage of drafting a starting point for approval and budgeting. The formal price and timeline are confirmed after we review your requirements."
         }
       ]
@@ -597,12 +597,12 @@
         },
         {
           "title": "We set up the plumbing for data linkage and automatic transcription between systems",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We support automating transcription work, such as mapping client data into application formats. Together we build a flow that prevents entry errors and cuts the time spent checking."
         },
         {
           "title": "We guide you toward reassuring management through automated alerts and reminders",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "Linked to your calendar and task management, we propose a setup so important deadlines don't slip by. We build multiple guardrails together that don't rely solely on human eyes, aiming to ease the psychological load."
         },
         {
@@ -907,17 +907,17 @@
       "items": [
         {
           "title": "Schedule simulation and visualization of operation logs",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We work with you to build setups for calmer site operations — reworking complex schedules and gently detecting bottlenecks from each site's operation logs."
         },
         {
           "title": "Automatic extraction of changes and instant suggestions to stakeholders",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We compare updated drawing and spec data and have AI summarize and extract the key changes in an easy-to-grasp way. We help build an environment to reliably relay and share them with stakeholders, drawing on our experience implementing drawing processing."
         },
         {
           "title": "Context-aware hazard prediction and high-accuracy multilingual translation",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We walk with you toward safe team-building on site — with AI suggesting concrete hazard-prediction hints for the day's trade and weather, and high-accuracy multilingual translation that captures the nuance of safety manuals."
         },
         {
@@ -1232,7 +1232,7 @@
       "items": [
         {
           "title": "Helping organize visual-inspection standards into a form usable on site",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We work with you to organize inspection criteria and reference images and build a setup that curbs inconsistency in judgments. On the premise that a person makes the final call, we aim to ease the burden of initial screening."
         },
         {
@@ -1242,7 +1242,7 @@
         },
         {
           "title": "Exploring a setup to catch early signs from equipment data",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We work with you to build a setup that catches early signs of anomalies from data you can capture on site, such as abnormal noise, vibration, and operation logs. We support a gradual shift from reactive to preventive maintenance."
         },
         {
@@ -1554,12 +1554,12 @@
       "items": [
         {
           "title": "Rethinking the exam-period workload with you, starting from organizing it",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We help build setups — on the premise that a person makes the final check — for drafting test questions, assisting with grading, and compiling grade data."
         },
         {
           "title": "Turning scattered parent communication into a clearer flow",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We work with you to design a flow that eases the burden of after-hours responses, including communication channels and drafting reply templates."
         },
         {
@@ -1569,7 +1569,7 @@
         },
         {
           "title": "Pulling roster-to-ICT-tool linkage out of manual work",
-          "service": "AI contract development",
+          "service": "In-house enablement & contract development",
           "description": "We work with you to set up automation and linkage for roster transcription and account registration, moving toward fewer entry errors and omissions — drawing on our experience with education-sector data migration."
         }
       ]
@@ -1583,7 +1583,7 @@
     },
     "proposal": {
       "eyebrow": "Education",
-      "title": "AI adoption support for schools and universities, starting with data integration for school administration and academic affairs.",
+      "title": "Support for schools and universities, starting with data integration for school administration and academic affairs.",
       "lead": [
         {
           "p": "In a vocational school core data migration, the first thing we dealt with was scattered data."
@@ -1817,7 +1817,7 @@
       },
       {
         "name": "Development of a generative-AI SaaS platform that handles images and text together",
-        "tag": "AI platform development",
+        "tag": "SaaS development",
         "description": "A SaaS platform that combines multiple AI models to automate content generation for each purpose. Challenge: producing content that combines images and text required a large amount of human effort. Design & implementation: we designed an API integration platform that unifies several multimodal AI models and generates output matching the requirements consistently. Operation: we provided an interface that end users can operate intuitively and built an operating structure that allows continuous feature expansion.",
         "href": null,
         "nda": true,
@@ -1840,8 +1840,8 @@
         "note": "* For confidentiality reasons, we withhold information that could identify the project."
       },
       {
-        "name": "Proof of concept for AI that automatically generates architectural drawings and floor plans",
-        "tag": "PoC / 0→1 development",
+        "name": "Prototype of software that helps draft floor plans",
+        "tag": "Prototype",
         "description": "A validation combining specialist knowledge from the architecture industry with AI to support drawing work in the early design phase. Challenge: preparing floor-plan proposals in the early design phase took time, which held back the speed of client proposals. Design & implementation: we defined data-shaping rules so that AI could work with building standards and industry-specific design rules, and designed and built a prototype. Operation: we set out a flow in which people carry out the final check of the generated drawings, and assessed whether it could be incorporated into day-to-day work.",
         "href": null,
         "nda": true,
@@ -1892,9 +1892,9 @@
     "news": "News",
     "grift": "Grift",
     "services": "Services",
-    "serviceAssessment": "Confidential-data AI assessment",
+    "serviceAssessment": "Pre-study and assessment",
     "serviceLocalLlm": "Self-running foundation build (pilot production rollout)",
-    "serviceAiDev": "AI platform & contract development",
+    "serviceAiDev": "In-house enablement & contract development",
     "industries": "Industries",
     "consult": "Contact Us",
     "press": "Press releases"
@@ -1914,10 +1914,10 @@
         "consultationType": "Consultation Type",
         "consultationTypePlaceholder": "Please select consultation type",
         "consultationOptions": [
-          "Confidential-data AI assessment",
+          "Pre-study and assessment",
           "Grift",
           "Secure in-house environment (local AI, etc.)",
-          "AI contract development / adoption support",
+          "In-house enablement & contract development",
           "AI training / speaker request",
           "Other"
         ],
@@ -2331,24 +2331,24 @@
       "description": "Page not found. Please check the URL in the address bar and try again."
     },
     "industryMedical": {
-      "title": "AI for medical institutions: nursing records, referrals | Cor.Inc.",
-      "description": "For referral letters, nursing and medication summaries: Cor. reviews patient data handling and EMR formats, then designs and builds with you, including local AI options."
+      "title": "Less copying for hospital referral letters and records | Cor.Inc.",
+      "description": "For hospitals and clinics: we settle how patient data is handled first, then build drafting support that fits your own forms and review steps."
     },
     "industryShigyo": {
-      "title": "AI for licensed professional firms: drafting answers | Cor.Inc.",
-      "description": "For offices of certified public tax accountants, lawyers and labor and social security attorneys: step-by-step AI for drafting answers you can check against past records."
+      "title": "Trace answers back to their sources | Law and tax firms | Cor.Inc.",
+      "description": "For tax, law and labor offices in Japan: search past advice and internal files together, and check the source behind every draft answer."
     },
     "industryConstruction": {
-      "title": "AI for construction | Less re-keying of daily reports | Cor.Inc.",
-      "description": "Same details entered for each prime contractor? Cor. helps you gradually automate re-keying and drafting of daily reports and documents, with human checks and approval."
+      "title": "Stop retyping construction daily reports | Cor.Inc.",
+      "description": "Reuse the output of the apps you already have. We cut retyping of daily reports and contractor forms while keeping human checks in place."
     },
     "industryManufacturing": {
       "title": "In-house enablement for manufacturers | Keep inspection records, drawings and skills in-house | Cor.Inc.",
       "description": "In-house enablement for small and medium-sized manufacturers, primarily in Kyushu and western Japan. We make confidential knowledge such as inspection records, drawings and processing conditions usable in an environment that runs in-house. We develop internal owners and step away when the company can operate independently."
     },
     "industryEducation": {
-      "title": "Data integration and AI for schools and universities | Cor.Inc.",
-      "description": "Drawing on our experience managing the data platform for a vocational school core data migration, we support AI adoption in schools starting with a review of current conditions. We work with you on organizing school data, integrating existing systems and implementing local AI."
+      "title": "Connect school attendance and grade data | Cor.Inc.",
+      "description": "For schools with scattered student data. We start with a review, drawing on our work on the data platform for a vocational school migration."
     },
     "home": {
       "title": "Cor., the development firm for in-house enablement | For manufacturers and other SMEs across Japan from Fukuoka | Cor.Inc.",
@@ -2378,7 +2378,7 @@
     },
     "works": {
       "title": "Works | Cor.Inc.",
-      "description": "Case studies from Cor.Inc.: business challenges we solved in Grift, secure in-house environments that keep data inside the company (including local AI), and AI contract development & adoption support, presented through the problem, design, implementation, and operations. We work with you starting from information design, before AI is even used."
+      "description": "Case studies from Cor.Inc.: business challenges we solved in Grift, secure in-house environments that keep data inside the company (including local AI), and data migration and business systems, presented through the problem, design, implementation, and operations. We work with you starting from information design, before AI is even used."
     },
     "press": {
       "title": "Press releases | Cor.Inc.",
@@ -2389,15 +2389,15 @@
       "description": "Company profile of Cor.Inc. (Fukuoka City), covering location, establishment, capital, director, activities and information security."
     },
     "serviceAssessment": {
-      "title": "Confidential-data AI assessment | Cor.Inc.",
-      "description": "If you are unsure whether you can share contracts or customer information with external AI, the confidential-data AI assessment starts with reviewing operations, classifying data and assessing risks. We give you the information you need to decide whether to build a new system."
+      "title": "Pre-study and assessment | Cor.Inc.",
+      "description": "If you are unsure whether you can share contracts or customer information with external AI, our pre-study and assessment starts with reviewing operations, classifying data and assessing risks. We give you the information you need to decide whether to build a new system."
     },
     "serviceLocalLlm": {
       "title": "Self-running foundation build (pilot production rollout) | Cor.Inc.",
       "description": "When the pre-study and assessment confirms a clear need, we run the first workflow in production through a pilot rollout. In up to three months, we work with your internal owners to set up a secure in-house environment that keeps data inside the company (local AI, etc.) and establish operating rules."
     },
     "serviceAiDev": {
-      "title": "AI platform & contract development | Cor.Inc.",
+      "title": "In-house enablement & contract development | Cor.Inc.",
       "description": "Contract development from defining the problem through design, implementation and operation, leaving the methods in-house. We use generative AI, AI that answers from internal material (RAG), AI agents, and image and audio processing."
     }
   },
@@ -2815,7 +2815,7 @@
       "grift": "Grift",
       "confidential-ai": "Confidential-data AI",
       "local-llm": "Local AI",
-      "ai-contract": "AI contract development",
+      "ai-contract": "Contract development & data migration",
       "tech-culture": "Tech culture"
     },
     "ctas": {

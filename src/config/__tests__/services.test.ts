@@ -63,7 +63,7 @@ describe('SERVICE_PAGES（正本）', () => {
       const template = getTranslations(locale).servicePages.common.serviceLinkLabel;
       expect(template.split('{service}').length - 1, `${locale}: ${template}`).toBe(1);
     }
-    expect(formatServiceLinkLabel('{service}について詳しく見る', '機密データAI活用診断')).toBe('機密データAI活用診断について詳しく見る');
+    expect(formatServiceLinkLabel('{service}について詳しく見る', '事前調査・見極め')).toBe('事前調査・見極めについて詳しく見る');
   });
 
   it('URL は ja が接頭辞なし、ほかの言語は /<lang>/services/<slug>', () => {

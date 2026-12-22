@@ -1,6 +1,6 @@
 ---
 title: "I Founded a Company to Make \"Ah, They Understood\" an Everyday Experience"
-description: "This is the story of how our representative, Kousuke Terada—a former trumpet player diagnosed with ASD at age 28—founded the AI company Cor.Inc. after working in sales at a musical instrument manufacturer and Recruit. He writes about why he is using technology to give shape to what words alone cannot convey."
+description: "This is the story of how our representative, Kousuke Terada—a former trumpet player diagnosed with ASD at age 28—founded Cor.Inc., an engineering firm for in-house capability, after working in sales at a musical instrument manufacturer and Recruit. He writes about why he is using technology to give shape to what words alone cannot convey."
 summary: "Cor.Inc. representative Kousuke Terada is a former trumpet player. Having navigated the worlds of music and sales while grappling with the pain of words failing to reach others, he encountered code and AI, ultimately founding the company in December 2023. To build up the small joy of \"Ah, they understood\" in everyday life, he starts by listening to find out where the other person is getting stuck."
 pubDate: 2026-10-25
 updatedDate: 2026-10-29
@@ -119,7 +119,7 @@ That is why Cor. never jumps straight into building. First, we listen to find ou
 
 I want to accumulate those small moments of realization—"Ah, it finally got through"—in our work, and in our everyday lives.
 
-That is why I, a former trumpet player, run an AI company.
+That is why I, a former trumpet player, run Cor.Inc..
 
 ## References
 

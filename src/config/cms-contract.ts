@@ -134,12 +134,12 @@ export const blogCategoryOptions = [
 
 /** ADR-0014 の CONTACT_INTENTS と同じ並び。表示名は管理画面用。 */
 export const blogCtaIntentOptions = [
-  { label: '機密データAI活用診断', value: 'confidential-ai-assessment' },
+  { label: '事前調査・見極め', value: 'confidential-ai-assessment' },
   { label: '自走基盤構築（パイロット本番導入）', value: 'local-llm-poc' },
   { label: 'Grift（テスト導入・CLI）', value: 'grift-team-beta' },
   { label: 'Grift（旧・有料トライアル）', value: 'grift-paid-trial' },
   { label: '見積監査（旧）', value: 'estimate-audit' },
-  { label: 'AI受託開発', value: 'contract-dev' },
+  { label: '内製化支援・受託開発', value: 'contract-dev' },
   { label: '取材・登壇・その他', value: 'press-speaking-other' },
 ] as const satisfies readonly CmsChoice[];
 
@@ -214,7 +214,7 @@ export const blogFields = [
     label: '記事の下で案内する相談',
     widget: 'select',
     required: false,
-    hint: '空のままならカテゴリの既定（AI は機密データAI活用診断、エンジニアリングは受託開発、創業とラボは取材・登壇）を案内します（ADR-0020）。',
+    hint: '空のままならカテゴリの既定（AI は事前調査・見極め、エンジニアリングは受託開発、創業とラボは取材・登壇）を案内します（ADR-0020）。',
     options: blogCtaIntentOptions,
   },
   {
