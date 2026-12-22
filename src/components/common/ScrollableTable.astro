@@ -1,22 +1,28 @@
 ---
 interface Props {
-  labelledBy: string;
+  /** 表の題の id。題の要素が無い表は、代わりに label を渡す。 */
+  labelledBy?: string;
+  label?: string;
+  /** 項目名の列を広く取る表（会社概要など）だけ true。 */
+  wideRowHead?: boolean;
 }
 
-const { labelledBy } = Astro.props;
+const { labelledBy, label, wideRowHead = true } = Astro.props;
 ---
 
 <scrollable-table
   class="block scroll-mt-24 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-700 dark:focus-visible:outline-primary-200"
   role="region"
   aria-labelledby={labelledBy}
+  aria-label={label}
+  data-wide-row-head={wideRowHead ? '' : undefined}
   tabindex="0"
 >
   <slot />
 </scrollable-table>
 
 <style>
-  scrollable-table :global(tbody th) {
+  scrollable-table[data-wide-row-head] :global(tbody th) {
     /* Leave room for both the field name and its value on small screens. */
     width: 38%;
     padding-inline-end: 1rem;

@@ -376,7 +376,7 @@ for (const locale of LOCALES) {
     for (const width of [375, 1280]) {
       await page.setViewportSize({ width, height: 812 });
       await page.goto(homePath(locale));
-      const font = locale === 'ja' ? /^"Hiragino Sans"/ : /^system-ui/;
+      const font = /^"Noto Sans JP Variable"/;
       for (const selector of ['body', 'header', 'footer']) {
         await expect(page.locator(selector).first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
         await expect(page.locator(selector).first()).toHaveCSS('font-family', font);
@@ -386,7 +386,7 @@ for (const locale of LOCALES) {
       );
       expect(left).toHaveLength(3);
       expect(Math.max(...left) - Math.min(...left)).toBeLessThanOrEqual(1);
-      await expect(page.locator(PRIMARY_CTA_SELECTOR)).toHaveCSS('background-color', 'rgb(0, 87, 133)');
+      await expect(page.locator(PRIMARY_CTA_SELECTOR)).toHaveCSS('background-color', 'rgb(26, 77, 160)');
     }
   });
   test(`${locale}: 文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {

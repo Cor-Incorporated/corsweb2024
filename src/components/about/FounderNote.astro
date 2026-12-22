@@ -70,9 +70,9 @@ const story = await getFounderStoryLink(locale);
         <ol class="flex flex-col divide-y divide-primary-900/10 dark:divide-primary-300/10" data-testid="founder-timeline">
           {
             t.aboutPage.founderTimeline.map((item) => (
-              <li class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6">
+              <li class="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:gap-x-6">
                 <span class="shrink-0 text-sm font-medium text-primary-600 dark:text-primary-400 sm:w-40">{item.when}</span>
-                <LbText as="span" class="type-copy text-base text-primary-950/80 dark:text-primary-200/80" text={item.what} />
+                <LbText as="span" class="type-copy min-w-0 text-base sm:flex-1 sm:basis-64 text-primary-950/80 dark:text-primary-200/80" text={item.what} />
               </li>
             ))
           }

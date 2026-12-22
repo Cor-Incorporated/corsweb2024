@@ -81,7 +81,7 @@ const serviceLink = relatedService
   <div class="mt-5 flex flex-col gap-3 sm:flex-row">
     <a
       href={href}
-      class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#2d4a6b] px-5 py-3 text-base font-medium text-white transition hover:bg-[#1e3350] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d4a6b]"
+      class="inline-flex min-h-[48px] items-center justify-center rounded-full site-action px-5 py-3 text-base font-medium transition"
     >
       {primaryLabel}
     </a>
@@ -101,7 +101,7 @@ const serviceLink = relatedService
       <a
         href={serviceLink.href}
         data-testid="blog-cta-service"
-        class="type-action mt-4 inline-block min-h-[44px] py-2.5 text-base font-medium text-[#2d4a6b] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2d4a6b] dark:text-stone-200"
+        class="type-action mt-4 inline-block min-h-[44px] py-2.5 text-base font-medium text-[color:var(--site-action)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--site-action)]"
       >
         {serviceLink.label}<span aria-hidden="true">&nbsp;→</span>
       </a>
