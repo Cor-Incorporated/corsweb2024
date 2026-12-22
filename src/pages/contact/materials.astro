@@ -6,6 +6,6 @@ import { getCurrentLocale, getTranslations } from '../../utils/i18n';
 const copy = getTranslations(getCurrentLocale(Astro.url)).documentRequest;
 ---
 
-<Layout title={copy.metaTitle} description={copy.metaDescription}>
+<Layout title={copy.metaTitle} description={copy.metaDescription} cloudiaLauncher="desktop">
   <CompanyMaterials />
 </Layout>

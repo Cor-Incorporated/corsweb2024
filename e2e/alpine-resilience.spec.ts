@@ -246,7 +246,7 @@ test.describe('Alpine interactions', () => {
       // 遷移で <html> の属性が差し替わっても配色・js と書体が保たれ、新しい body の Alpine ディレクティブが動く
       await expect(html(page)).toHaveClass(/(^|\s)dark(\s|$)/);
       await expect(html(page)).toHaveClass(/(^|\s)js(\s|$)/);
-      await expect(page.locator('body')).toHaveCSS('font-family', /Hiragino Sans/);
+      await expect(page.locator('body')).toHaveCSS('font-family', /Noto Sans JP/);
       await expect(page.locator('link[href*="fonts.gstatic.com"]')).toHaveCount(0);
       await expect(html(page)).not.toHaveAttribute('x-cloak');
       const list = page.locator('ul[aria-label="Language"]');

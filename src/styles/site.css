@@ -1,26 +1,15 @@
-/* 日英とも端末にある書体で初回から表示する。 */
+/* 色と書体の値は tokens.css（griftai・cloudia と同じ中身）にある。ここは、このサイトでの呼び名だけを置く。 */
 :root {
-  --site-action: #005785;
-  --site-action-label: #fff;
-  --site-control: #62788a;
-  --site-muted: #3c4757;
+  --site-action: var(--color-action);
+  --site-action-label: var(--color-on-action);
+  --site-control: var(--color-control);
+  --site-muted: var(--color-muted);
   --site-gutter: min(1rem, 5vw);
 }
 
-:root.dark {
-  --site-action: #a6dbff;
-  --site-action-label: #10293c;
-  --site-control: #8ba4b8;
-  --site-muted: #c6d5e2;
-}
-
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #161c24;
-}
-
-html:lang(ja) body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  font-family: var(--font-base);
+  color: var(--color-ink);
 }
 
 /* 共通ナビ、トップの各節、フッターで左右の端をそろえる。 */
@@ -44,6 +33,7 @@ html:lang(ja) body {
 }
 
 .site-action:hover {
+  background-color: var(--color-action-hover);
   text-decoration: underline;
   text-underline-offset: .25em;
 }

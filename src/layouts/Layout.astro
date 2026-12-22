@@ -15,6 +15,8 @@ import { ORGANIZATION_NAMES } from '../config/organization';
 import { OG_LOCALES } from '../config/og-locales';
 import { isNoindexPath } from '../config/indexing';
 import { SERVICE_PAGES, getServiceBasePath, getServiceOgSlug } from '../config/services';
+import '@fontsource-variable/noto-sans-jp/wght.css';
+import '../styles/tokens.css';
 import '../styles/content-width.css';
 import '../styles/site.css';
 
@@ -249,10 +251,9 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
         z-index: 60;
         transform: scaleX(0);
         transform-origin: 0 50%;
-        background: #2d4a6b;
+        background: var(--color-action);
         pointer-events: none;
       }
-      .dark .scroll-progress { background: #7c9cbf; }
 
       /* アクセシビリティ: モーションを抑えたいユーザーには演出を完全無効化（即表示） */
       @media (prefers-reduced-motion: reduce) {
