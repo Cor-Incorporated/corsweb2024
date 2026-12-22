@@ -1,6 +1,6 @@
 # 資料請求の社内通知: 手順書
 
-対象は `POST /api/contact/document-request` の受付と、担当への社内通知です。受付は保存、通知は別の段階です。この手順書にある本番向けの操作は、実行していません。
+対象は `POST /api/contact/document-request` の受付と、担当への社内通知（メール）です。Slack への通知は別の仕組みで、[送り役の RUNBOOK](../notice-slack-relay/RUNBOOK.md) にあります。受付は保存、通知は別の段階です。この手順書にある本番向けの操作は、実行していません。
 
 ## 決まっていること、決まっていないこと
 

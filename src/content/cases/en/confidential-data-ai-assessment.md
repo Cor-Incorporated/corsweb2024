@@ -1,43 +1,43 @@
 ---
-title: "Confidential Data AI Utilization Assessment — Organizing how to handle your data together before putting it out there"
-description: "Introducing our assessment service, where we collaborate with you from the information architecture stage before utilizing confidential data, such as contracts and customer information, in AI."
+title: "Preliminary Assessment & Evaluation — Organizing How Data Is Handled Together Before Deployment"
+description: "Discover what our preliminary assessment covers, working together on information architecture before leveraging confidential data such as contracts and customer details for AI."
 category: "confidential-ai"
-tags: ["Confidential Data", "AI Utilization Assessment", "Local AI", "Security"]
+tags: ["Confidential Data", "Preliminary Assessment", "Local AI", "Security"]
 publishedAt: 2026-07-02
 updatedAt: 2026-10-23
-summary: "You want to use contracts, meeting minutes, and customer information for AI, but cannot feed them directly into external AI services. Rather than jumping straight into development, this assessment service addresses those concerns starting with organizing your information."
+summary: "You want to leverage contracts, meeting minutes, and customer data with AI, but cannot send them directly to external AI services. Rather than jumping straight into development, this preliminary assessment tackles the challenge by first organizing your information."
 relatedSlugs: ["local-llm-poc"]
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "85c8066a8f77e550eded1440ce538ed1fceb04dbf9047fbe77c38886c42dc3f2"
-translatedAt: "2026-10-23T06:26:49.425Z"
+translationSourceHash: "1f5d324c4d8d3a9abf03a97411dc59364f726720afeaf553faae5653b2acfe0b"
+translatedAt: "2026-12-22T10:54:04.357Z"
 translationModel: "gemini-3.8-flash"
 ---
 
 ## Challenges
 
-Contracts, meeting minutes, customer information, price quotes, and internal knowledge. We frequently hear from companies that while they have plenty of internal information that could be leveraged with AI, they cannot determine whether it is safe to send to external cloud AIs. Time passes without knowing where to start, and consulting a vendor immediately leads to talks of large-scale development from day one. This assessment is designed for business leaders and administrative department managers at small and medium-sized enterprises facing these exact situations.
+Contracts, meeting minutes, customer information, estimates, and internal knowledge. We often hear from businesses that while their companies possess an abundance of information that could be leveraged with AI, they cannot determine whether it is safe to send that data directly to external cloud AI services. Time simply slips by without knowing where to begin, and when consulting vendors, the conversation immediately turns into large-scale development from the outset. This preliminary assessment is designed for business owners and administrative departments at such small and medium-sized enterprises.
 
-## Our Approach
+## Approach
 
-At Cor., we value the philosophy of "designing the information to be handled before using AI." We do not jump straight into building. Information comes with varying levels of confidentiality; it is divided into what can be sent to external cloud AIs and what should be handled by local AI running on-premises without letting data leave the company. We begin by organizing this distinction together. If the assessment leads to the conclusion that "it is better not to build yet," we will communicate that conclusion with complete impartiality.
+At Cor., we value the philosophy of "designing the information to be handled before using AI." We do not jump straight into building. Every piece of information has its own level of confidentiality; some can be sent to external cloud AI, while others should be handled using local AI that runs on-premise without letting data leave the company. We begin by working together to establish this framework for distinguishing between the two. If our preliminary assessment leads to the conclusion that "it is better not to build yet," we will convey that conclusion objectively and impartially.
 
 ## Implementation
 
-The assessment proceeds according to the following flow:
+The preliminary assessment proceeds through the following steps:
 
 - Understanding operations and pain points through on-site interviews
 - Investigating existing workflows and taking inventory of tasks that can be automated with AI
 - Classifying data to be handled (organizing confidentiality levels)
-- Segmenting between cloud AI and local AI
-- Outlining risks (based on four design perspectives: input boundaries, access permissions, operation logs, and human approval)
-- Formulating a policy on whether to proceed to the Self-running foundation build (pilot production rollout)
+- Segregating cloud AI and local AI use cases
+- Organizing risks (four design perspectives: input boundaries, access privileges, operation logs, and human approval)
+- Formulating a direction on whether to proceed with Building a Self-Sustaining Foundation (pilot production deployment)
 
 Rather than starting with technical discussions, we prioritize articulating what should be handled and how.
 
 ## Deliverables
 
-Upon completion of the assessment, you will receive documentation you can use for subsequent decisions. The contents of this documentation include an inventory of candidate tasks for AI adoption, classification and handling policies for data, risks and mitigation policies, and a proposed direction should you decide to proceed with the Self-running foundation build (pilot production rollout). If we determine that it is necessary for the assessment, we build a working MVP (a prototype for assessment) to verify the facts. The MVP is not for production use or delivery.
+Upon completion of the preliminary assessment, you will receive materials that can be used for your next decisions. These materials include the inventory results of candidate tasks for AI adoption, the classification and handling policies for data, risks and mitigation strategies, and a proposed direction should you proceed to Building a Self-Sustaining Foundation (pilot production deployment). When we determine it is necessary for evaluation, we will build a working MVP (prototype for verification) to ascertain the facts. The MVP is not intended for production use or delivery.
 
-Following the assessment, there are three options: proceed to the Self-running foundation build (pilot production rollout) (From ¥3.7M (excl. tax, up to 3 months)), use existing systems or SaaS without building anything new, or decide not to build anything for now. Whichever path you choose, the assessment is designed to serve as material that helps you determine your next step. The fee is ¥300k (excl. tax, up to 1 month).
+There are three paths forward after the preliminary assessment: proceeding to Building a Self-Sustaining Foundation (pilot production deployment) (from ¥3.7 million (excluding tax), up to 3 months); leveraging existing systems or SaaS without building anything new; or deciding not to build anything for now. Whichever path you choose, the preliminary assessment itself is designed to serve as the foundation for deciding your next step. The fee is ¥300,000 (excluding tax), and the duration is up to 1 month.

@@ -73,6 +73,7 @@ import {
   normalizeIdempotencyKey,
   normalizeSessionId,
   newReceiptId,
+  SUBMISSION_TTL_SECONDS,
   purgeExpiredData,
   queueMessage,
   readTrustedSession,
@@ -108,7 +109,8 @@ import {
 import type { StoredSubmission } from './storage';
 import {
   attemptDocumentNoticeSyntheticSlack,
-  scheduleDocumentNoticeIntakeSlack,
+  notifyDocumentIntakeSlack,
+  purgeExpiredDocumentNotices,
   type DocumentNoticeSyntheticSlackAttemptOutcome,
 } from './document-notice-slack';
 
@@ -850,7 +852,14 @@ async function handleDocumentRequest(req: Request, env: Env, ctx?: ExecutionCont
   // formToken 付きの同一申込（#537）は、投入済み（notify_enqueued）なら再投入しない。
   // 初回投入に失敗したときだけ、同一トークンの再送が claim で再投入できる。トークンなしは従来どおり毎回投入する。
   if (!created.duplicate) {
-    scheduleDocumentNoticeIntakeSlack(ctx, env, created.receiptId, DOCUMENT_REQUEST_ID);
+    await notifyDocumentIntakeSlack(ctx, env, {
+      receiptId: created.receiptId,
+      document: DOCUMENT_REQUEST_ID,
+      locale: norm.value.locale,
+      company: norm.value.company,
+      entryPath: norm.value.entryPath,
+      requestedAt: Math.floor(Date.now() / 1000),
+    });
   }
   const notification = await enqueueDocumentRequestInternalNotification(
     env,
@@ -1145,6 +1154,7 @@ export default {
   async scheduled(_event: ScheduledEvent, env: Env): Promise<void> {
     try {
       await purgeExpiredData(env);
+      await purgeExpiredDocumentNotices(env, SUBMISSION_TTL_SECONDS);
     } catch {
       logContactFailure('retention_cleanup_failed');
     }

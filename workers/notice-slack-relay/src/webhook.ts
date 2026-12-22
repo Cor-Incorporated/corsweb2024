@@ -25,7 +25,19 @@ export function validateWebhookUrl(raw: string | undefined): string | null {
 
 export type SlackPostOutcome =
   | { readonly ok: true; readonly ts: string }
-  | { readonly ok: false; readonly reason: 'slack_delivery_failed' | 'slack_timeout' | 'slack_redirect' };
+  | {
+      readonly ok: false;
+      readonly reason: 'slack_delivery_failed' | 'slack_rate_limited' | 'slack_timeout' | 'slack_redirect';
+      /** Slack が 429 で返した待ち時間（秒）。 */
+      readonly retryAfterSeconds?: number;
+    };
+
+const MAX_RETRY_AFTER_SECONDS = 6 * 60 * 60;
+
+function parseRetryAfter(raw: string | null): number | undefined {
+  if (raw === null || !/^\d{1,6}$/.test(raw.trim())) return undefined;
+  return Math.min(Number(raw.trim()), MAX_RETRY_AFTER_SECONDS);
+}
 
 async function readBoundedResponseBody(response: Response): Promise<string> {
   const reader = response.body?.getReader();
@@ -104,6 +116,15 @@ export async function postToSlack(webhookUrl: string, payload: string): Promise<
         /* 捨てる */
       }
       return { ok: false, reason: 'slack_redirect' };
+    }
+    if (response.status === 429) {
+      try {
+        await response.body?.cancel();
+      } catch {
+        /* 捨てる */
+      }
+      const retryAfterSeconds = parseRetryAfter(response.headers.get('retry-after'));
+      return { ok: false, reason: 'slack_rate_limited', ...(retryAfterSeconds === undefined ? {} : { retryAfterSeconds }) };
     }
     const bodyText = await readBoundedResponseBody(response);
     return classifySlackBody(response.status, bodyText);

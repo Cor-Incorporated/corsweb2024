@@ -63,6 +63,9 @@ export const DOCUMENT_REQUEST_DISCOVERY_SOURCES = [
 export const DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX = 100;
 export type DocumentRequestDiscoverySource = (typeof DOCUMENT_REQUEST_DISCOVERY_SOURCES)[number];
 
+/** 公開中の会社紹介 PDF。画面のフォーム（DocumentRequestForm.astro の data-pdf-href）と同じ path。 */
+export const COMPANY_PROFILE_PDF_PATH = '/assets/cor-company-profile.pdf';
+
 /** 公開スライド。src/config/site.ts の COMPANY_DECK_URL とパリティテストで揃える。 */
 export const DOCUMENT_DECK_URL =
   'https://docs.google.com/presentation/d/1bl7eyuHc_pohcdyzWzOWibWisz-IQFe3/preview';
@@ -320,11 +323,12 @@ export function renderDocumentHtml(input: {
   }
   if (input.result) {
     const lead = input.result.duplicate ? copy.duplicate : copy.success;
-    const pending = input.result.notification === 'pending' ? `<p>${escapeHtml(copy.notifyPending)}</p>` : '';
+    // JavaScript が無いときは自動でダウンロードが始まらないので、公開中の PDF へのリンクを置く。
+    const pdf = `<p><a href="${COMPANY_PROFILE_PDF_PATH}" download>${escapeHtml(copy.pdfLink)}</a></p>`;
     return htmlPage(
       input.locale,
       copy.title,
-      `<h1>${escapeHtml(lead)}</h1><p>${escapeHtml(copy.receiptLabel)}</p><p>${escapeHtml(input.result.receiptId)}</p>${pending}${deck}${back}`,
+      `<h1>${escapeHtml(lead)}</h1><p>${escapeHtml(copy.receiptLabel)}</p><p>${escapeHtml(input.result.receiptId)}</p>${pdf}${deck}${back}`,
     );
   }
   const message = input.code === 'storage'

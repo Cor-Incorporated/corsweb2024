@@ -1,10 +1,12 @@
 ---
 import { CONTACT_CALENDAR_ANCHOR, CONTACT_CALENDAR_SOURCE, CONTACT_INTENTS, getContactCalendarUrl, getContactUrl, getGeneralConsultationUrl } from '../../config/site';
 import { INDUSTRY_SLUGS, industryContactSource } from '../../config/industry-context';
-import { CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
-import { CLOUDIA_UNAVAILABLE_COPY } from './chat/cloudiaUnavailableCopy';
+import { CALL_CENTER_TEL_HREF, CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
+import { CLOUDIA_UNAVAILABLE_COPY, CLOUDIA_UNAVAILABLE_PHONE_VISIBLE } from './chat/cloudiaUnavailableCopy';
+import { buildUnavailableNotice } from './chat/cloudiaUnavailableNotice';
+import ContactAlternatives from './chat/ContactAlternatives.astro';
 import { LAUNCHER_COPY } from './cloudia-launcher-copy';
-import { getCurrentLocale, getLocalizedUrl } from '../../utils/i18n';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
 
 const locale = getCurrentLocale(Astro.url);
 const generalChat = getGeneralConsultationUrl(locale, 'contact-legacy');
@@ -19,6 +21,13 @@ const sources = [
   'grift-lp-pricing-trial', 'grift-lp-estimate',
 ];
 const chatLabel = LAUNCHER_COPY[locale].label;
+// JavaScript が無いと AI チャットは動かないので、ほかの連絡の手段を noscript の中にだけ出す。
+const outage = buildUnavailableNotice({
+  kind: 'unavailable',
+  locale,
+  phoneVisible: CLOUDIA_UNAVAILABLE_PHONE_VISIBLE,
+  phone: { display: getTranslations(locale).contactInfo.phone.value, href: CALL_CENTER_TEL_HREF },
+});
 ---
 
 <script define:vars={{ generalChat, calendar, location, chat, sources, intents: CONTACT_INTENTS, calendarAnchor: CONTACT_CALENDAR_ANCHOR, calendarSource: CONTACT_CALENDAR_SOURCE }} data-astro-rerun>
@@ -55,4 +64,5 @@ const chatLabel = LAUNCHER_COPY[locale].label;
     <span class="block">{CLOUDIA_UNAVAILABLE_COPY[locale].javascript}</span>
     <a data-legacy-chat-link href={generalChat} class="inline-flex min-h-[44px] items-center font-medium underline">{chatLabel}</a>
   </p>
+  <ContactAlternatives locale={locale} phone={outage.phone} class="mx-auto mb-6 max-w-3xl px-4 sm:px-6" />
 </noscript>

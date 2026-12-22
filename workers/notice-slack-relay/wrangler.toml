@@ -1,12 +1,35 @@
 name = "cor-notice-slack-relay"
-main = "src/index.ts"
+main = "src/relay-entry.ts"
 compatibility_date = "2026-07-13"
 account_id = "9973f2d2304b58a1f90d4d9409e9f8cc"
 
-# 合成通知だけを受ける専用 Worker。公開ルートは付けない（ドライバーが HTTPS + Bearer で呼ぶ）。
+# 資料請求の通知の送り役。cor-jp.com と griftai.org が service binding で呼ぶ。公開ルートは付けない。
 routes = []
 workers_dev = false
 preview_urls = false
+
+# 15 分ごとの再送と、毎朝 9 時（日本時間。協定世界時の 0 時）の点検。
+[triggers]
+crons = ["*/15 * * * *", "0 0 * * *"]
+
+[vars]
+# Slack に届かないときのメールと、毎朝の点検の宛先（contact-chat の CONTACT_TO_EMAIL / CONTACT_CC_EMAILS と同じ）。
+NOTICE_TO_EMAILS = "cloudia@cor-jp.com,company@cor-jp.com,nagisa.terada@cor-jp.com"
+NOTICE_FROM_EMAIL = "noreply@cor-jp.com"
+# griftai.org の通知メールの再送を頼む先。
+GRIFT_NOTICE_URL = "https://griftai.org/api/contact/document-notice"
+
+# cor-jp.com の受付（contact-chat と同じ D1）。migration は contact-chat の側だけで管理する。
+[[d1_databases]]
+binding = "COR_DB"
+database_name = "cor-contact-chat-prod"
+database_id = "f6a1c052-9dac-46e4-9547-ecf0bc3236ef"
+
+# griftai.org の受付（griftai の Pages と同じ D1）。migration は griftai の側だけで管理する。
+[[d1_databases]]
+binding = "GRIFT_DB"
+database_name = "grift-document-request"
+database_id = "10584d6e-4de6-45ef-bc94-0b015a226459"
 
 [env.preview]
 name = "cor-notice-slack-relay-preview"
@@ -14,4 +37,8 @@ routes = []
 workers_dev = false
 preview_urls = false
 
-# SLACK_RELAY_SECRET / SLACK_WEBHOOK_URL は wrangler secret put のみ。git や vars には書かない。
+# preview では定期実行をしない（本番の受付の控えに触らない）。
+[env.preview.triggers]
+crons = []
+
+# SLACK_RELAY_SECRET / SLACK_WEBHOOK_URL / RESEND_API_KEY は wrangler secret put のみ。git や vars には書かない。

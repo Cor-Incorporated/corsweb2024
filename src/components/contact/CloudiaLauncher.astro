@@ -10,6 +10,7 @@ import { industryContactSource, industrySlugFromPath } from '../../config/indust
 import { LAUNCHER_COPY, type LauncherCopy } from './cloudia-launcher-copy';
 import { CLOUDIA_UNAVAILABLE_PHONE_VISIBLE } from './chat/cloudiaUnavailableCopy';
 import { buildUnavailableNotice } from './chat/cloudiaUnavailableNotice';
+import ContactAlternatives from './chat/ContactAlternatives.astro';
 
 interface Props {
   desktopOnly?: boolean;
@@ -35,7 +36,7 @@ separateChatUrl.searchParams.set(
 );
 separateChatUrl.searchParams.set('locale', currentLocale);
 const separateChatHref = `${separateChatUrl.pathname}${separateChatUrl.search}`;
-// 電話の行は定数の後ろ（既定は出さない）。番号は既存の定義から読み、ここに書かない。
+// 電話の行は定数の後ろ。番号は既存の定義から読み、ここに書かない。
 const unavailablePhone = {
   display: getTranslations(currentLocale).contactInfo.phone.value,
   href: CALL_CENTER_TEL_HREF,
@@ -43,8 +44,7 @@ const unavailablePhone = {
 const frameFailedNotice = buildUnavailableNotice({
   kind: 'frame-failed',
   locale: currentLocale,
-  phoneVisible: CLOUDIA_UNAVAILABLE_PHONE_VISIBLE,
-  phone: unavailablePhone,
+  phoneVisible: false,
   separateHref: separateChatHref,
 });
 const unavailableNotice = buildUnavailableNotice({
@@ -118,18 +118,8 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
             </a>
           )
         }
-        {
-          frameFailedNotice.phone && (
-            <p data-cloudia-fallback-phone class="text-sm leading-relaxed text-primary-950/75 dark:text-primary-200/75">
-              {frameFailedNotice.phone.lead}
-              <br />
-              {frameFailedNotice.phone.label}:{' '}
-              <a href={frameFailedNotice.phone.href} class="font-semibold underline underline-offset-2">
-                {frameFailedNotice.phone.display}
-              </a>
-            </p>
-          )
-        }
+        {/* 電話の行は、受け付けられないと分かってから足す（template の間は表示も読み上げもしない）。 */}
+        <ContactAlternatives locale={currentLocale} phone={unavailableNotice.phone} deferPhone class="text-sm leading-relaxed text-primary-950/75 dark:text-primary-200/75" />
       </div>
     </div>
   </div>
@@ -237,10 +227,12 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
     };
 
     // 受け付けられないと分かったら、別の画面への link を消し、終わりの文に替える。
-    // 電話の行（定数で出すときだけ在る）は残す。同じ壊れた画面へ戻す link を残さない。
+    // 電話の行（定数で出すときだけ在る）は、ここで template から足す。同じ壊れた画面へ戻す link を残さない。
     const switchToUnavailable = () => {
       fallbackLink?.remove();
       fallbackLink = null;
+      const phoneTemplate = fallback.querySelector('[data-contact-alternative-phone-template]');
+      if (phoneTemplate) phoneTemplate.replaceWith(phoneTemplate.content.cloneNode(true));
       const text = launcher.dataset.unavailableMessage;
       // 同じ文を書き直さない（見えている間に書くと、読み上げが同じ文をくり返す）。
       if (fallbackMessage && text && fallbackMessage.textContent !== text) fallbackMessage.textContent = text;

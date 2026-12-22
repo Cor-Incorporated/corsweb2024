@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { RETIRED_SYNTHETIC_RECEIPT_ID, SYNTHETIC_LABEL, parseAllowlistReceipt } from '../schema';
 import { MOCK_ALLOWLIST_RECEIPT_ID } from './test-kit';
 import { SLACK_FETCH_TIMEOUT_MS } from '../webhook';
+import { DAILY_CRON } from '../daily-check';
 
 const root = resolve(__dirname, '../..');
 const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
@@ -43,6 +44,17 @@ describe('notice-slack-relay 契約', () => {
     const runbook = read('RUNBOOK.md');
     expect(runbook).toContain('test:local-integration');
     expect(runbook).toContain('test:workerd');
-    expect(runbook).toContain('attemptDocumentNoticeIntakeSlack');
+    expect(runbook).toContain('notifyDocumentIntakeSlack');
+  });
+
+  it('定期実行は 15 分ごとと、毎朝の点検の 2 つ。preview では動かさない', () => {
+    const toml = read('wrangler.toml');
+    expect(toml).toContain(`crons = ["*/15 * * * *", "${DAILY_CRON}"]`);
+    expect(toml).toMatch(/\[env\.preview\.triggers\]\ncrons = \[\]/);
+  });
+
+  it('Worker の入口に default 以外の export が無い（workerd が handler と取り違える）', () => {
+    expect(read('wrangler.toml')).toContain('main = "src/relay-entry.ts"');
+    expect(read('src/relay-entry.ts').match(/^export /gm)).toEqual(['export ']);
   });
 });

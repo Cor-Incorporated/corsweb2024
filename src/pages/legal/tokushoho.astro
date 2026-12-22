@@ -16,11 +16,7 @@ import { ORGANIZATION_NAMES } from '../../config/organization';
 
     <LbText
       class="mb-8 text-base leading-[1.8] text-primary-950/80 dark:text-primary-200/80 sm:text-lg"
-      parts={[
-        { text: '本ページには、月額サービスおよび受託開発などの役務に関する表記と、会社所有の中古機材を販売する際の表記を分けて記載しています。中古機材の売却条件は、' },
-        { text: '中古機材の売却について', href: '#used-equipment' },
-        { text: 'をご覧ください。' },
-      ]}
+      text="受託開発・事前調査などの役務に関する表記です。"
     />
 
     <ScrollableTable labelledBy="legal-notice-title">
@@ -35,12 +31,12 @@ import { ORGANIZATION_NAMES } from '../../config/organization';
     </table>
     </ScrollableTable>
 
-    <LbHeading as="h2" id="monthly-services" class="mb-6 mt-12 text-xl font-medium tracking-tight sm:text-2xl" text="月額・受託サービスについて" />
+    <LbHeading as="h2" id="services" class="mb-6 mt-12 text-xl font-medium tracking-tight sm:text-2xl" text="役務について" />
 
-    <ScrollableTable labelledBy="monthly-services">
+    <ScrollableTable labelledBy="services">
     <table class="w-full table-fixed border-collapse text-left [overflow-wrap:anywhere] sm:table-auto">
       <tbody class="divide-y divide-primary-200 dark:divide-primary-800">
-        <tr><th class="py-4 pr-6 align-top font-medium">販売価格</th><td class="py-4">月額でご提供するサービス：1&nbsp;サービスにつき月額&nbsp;10,000&nbsp;円（税別）。サービスとプランはご契約の際にお示しします。設計開発費用がかかる場合は、その金額とお支払いの回数もご契約の際にお示しします。<br />それ以外のサービス：サービスごと、または案件ごとに個別にお見積もりいたします。お見積もりのご依頼は、お問い合わせページよりご連絡ください。</td></tr>
+        <tr><th class="py-4 pr-6 align-top font-medium">販売価格</th><td class="py-4">事前調査・見極め：30万円（税別）。<br />自走基盤構築（パイロット本番導入）：370万円〜（税別）。<br />そのほかは、案件ごとにお見積もりいたします。お見積もりのご依頼は、お問い合わせページよりご連絡ください。</td></tr>
         <tr><th class="py-4 pr-6 align-top font-medium">商品代金以外の必要料金</th><td class="py-4">
           <ul class="list-disc list-inside space-y-1">
             <li>消費税</li>
@@ -48,40 +44,15 @@ import { ORGANIZATION_NAMES } from '../../config/organization';
             <li>その他、サーバー費用やドメイン費用など、開発以外で実費が発生する場合は、お見積もり時に明示いたします。</li>
           </ul>
         </td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">支払方法</th><td class="py-4">クレジットカード決済（Stripe）／銀行振込<br />月額でご提供するサービスは、クレジットカードで毎月自動でお支払いいただきます。</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">支払時期</th><td class="py-4">月額でご提供するサービス：毎月末日で締め、翌月末日にお支払いいただきます。初月は、ご利用の開始日にかかわらず&nbsp;1&nbsp;か月分をご請求します。<br />それ以外のサービス：原則として、納品月の末日締め、翌月末日払いとさせていただきます。ただし、ご契約内容によっては着手金をいただいたり、お支払い時期が変動したりする場合がございます。詳細は個別のご契約書にて定めます。</td></tr>
+        <tr><th class="py-4 pr-6 align-top font-medium">支払方法</th><td class="py-4">銀行振込<br />ブログの投げ銭：クレジットカード（Stripe）</td></tr>
+        <tr><th class="py-4 pr-6 align-top font-medium">支払時期</th><td class="py-4">原則として、納品月の末日締め、翌月末日払いとさせていただきます。ただし、ご契約内容によっては着手金をいただいたり、お支払い時期が変動したりする場合がございます。詳細は個別のご契約書にて定めます。</td></tr>
         <tr><th class="py-4 pr-6 align-top font-medium">商品の引渡時期・役務提供時期</th><td class="py-4">個別のご契約書にて定める納期に基づき、提供いたします。</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">返品・交換・キャンセル</th><td class="py-4">月額でご提供するサービス：お支払い済みの料金は返金いたしません。解約の条件は「定期購入・サブスクリプションの解約条件」のとおりです。<br />それ以外のサービス：サービスの性質上、制作着手後のキャンセル・返金は原則としてお受けできません。契約解除の条件につきましては、個別のご契約書に定めます。</td></tr>
+        <tr><th class="py-4 pr-6 align-top font-medium">返品・交換・キャンセル</th><td class="py-4">サービスの性質上、制作着手後のキャンセル・返金は原則としてお受けできません。契約解除の条件につきましては、個別のご契約書に定めます。</td></tr>
         <tr><th class="py-4 pr-6 align-top font-medium">不良品の取扱い</th><td class="py-4">納品した制作物に、ご契約内容と異なる重大な不具合（瑕疵）が発見された場合、納品後3ヶ月以内に限り、無償で修正対応をいたします。</td></tr>
         <tr><th class="py-4 pr-6 align-top font-medium">販売数量の制限</th><td class="py-4">特に無し</td></tr>
         <tr><th class="py-4 pr-6 align-top font-medium">動作環境</th><td class="py-4">納品するWebサイト・Webアプリケーションは、原則として以下のブラウザの最新バージョンでの動作を保証します。Google&nbsp;Chrome、Safari、Firefox、Microsoft&nbsp;Edge</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">定期購入・サブスクリプションの解約条件</th><td class="py-4">月額でご提供するサービスの最低利用期間は、ご契約から&nbsp;1&nbsp;年間です。その後は、解約のお申し出がない限り、1&nbsp;か月ごとに自動で更新されます。解約はメール（company@cor-jp.com）でお申し出ください。当社がお申し出を受理した日の&nbsp;1&nbsp;か月後の同じ日（同じ日が無い月は、その月の末日）をもって終了します。例えば&nbsp;11&nbsp;月&nbsp;5&nbsp;日に受理した場合は、12&nbsp;月&nbsp;5&nbsp;日に終了します。終了日を含む月の利用料は、終了日までの日割りで計算し、その月の末日の締めでご請求します。終了日がご契約から&nbsp;1&nbsp;年未満の場合は、残りの期間分の利用料（ご契約から&nbsp;1&nbsp;年までの残りの期間の利用料）と、設計開発費用の分割払いの残りを、終了日を含む月の末日の締めで一括してご請求します。お支払い済みの料金は返金いたしません。詳細は個別のご契約書に定めます。</td></tr>
         <tr><th class="py-4 pr-6 align-top font-medium">特別な販売条件</th><td class="py-4">該当なし</td></tr>
         <tr><th class="py-4 pr-6 align-top font-medium">古物営業法の許可番号</th><td class="py-4">該当なし</td></tr>
-      </tbody>
-    </table>
-    </ScrollableTable>
-
-    <LbHeading as="h2" id="used-equipment" class="mb-6 mt-12 text-xl font-medium tracking-tight sm:text-2xl" text="中古機材の売却について" />
-
-    <LbText
-      class="mb-6 text-base leading-[1.8] text-primary-950/80 dark:text-primary-200/80 sm:text-lg"
-      text="本セクションは、会社所有の中古機器を販売する場合に適用されます。商品・販売価格・販売数量・配送方法は、販売のつど、告知および決済ページに表示します。月額サービスおよび受託開発などの役務の条件は、上の「月額・受託サービスについて」をご覧ください。"
-    />
-
-    <ScrollableTable labelledBy="used-equipment">
-    <table class="w-full table-fixed border-collapse text-left [overflow-wrap:anywhere] sm:table-auto">
-      <tbody class="divide-y divide-primary-200 dark:divide-primary-800">
-        <tr><th class="py-4 pr-6 align-top font-medium">商品</th><td class="py-4">当社が業務で使用していた中古機器です。商品の名称・仕様・付属品・状態は、販売のつど、告知および決済ページに表示します</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">販売価格</th><td class="py-4">販売のつど、税込みの金額を告知および決済ページに表示します</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">商品代金以外の必要料金</th><td class="py-4">なし（送料は販売価格に含みます。お届けは日本国内のみ）</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">支払方法</th><td class="py-4">クレジットカード決済（Stripe）</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">支払時期</th><td class="py-4">ご注文時（決済ページでの決済完了時）にお支払いいただきます</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">商品の引渡時期</th><td class="py-4">決済の完了を当社が確認した日から3営業日以内に発送します。配送方法は、販売のつど、告知および決済ページに表示します</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">販売数量</th><td class="py-4">販売のつど、告知および決済ページに表示します（先着順）。表示した数量の決済が完了した時点で販売を終了します</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">返品・交換・キャンセル</th><td class="py-4">本商品は中古品です。初期不良がない場合の返品・交換・キャンセルには応じません。商品到着後7日以内にご連絡いただいた初期不良については、当社の負担で返品をお受けし、お支払いいただいた代金を Stripe の返金機能によりご購入時の決済方法へ返金します。</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">初期不良のご連絡先</th><td class="py-4">company@cor-jp.com（商品到着後7日以内）</td></tr>
-        <tr><th class="py-4 pr-6 align-top font-medium">古物営業法の許可番号</th><td class="py-4">該当なし（当社が業務で使用していた機器の売却です）</td></tr>
       </tbody>
     </table>
     </ScrollableTable>

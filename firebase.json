@@ -10,12 +10,12 @@
     "redirects": [
       {
         "source": "/pricing",
-        "destination": "/works",
+        "destination": "/#fees",
         "type": 301
       },
       {
         "source": "/pricing/",
-        "destination": "/works",
+        "destination": "/#fees",
         "type": 301
       },
       {
