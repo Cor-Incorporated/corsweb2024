@@ -397,7 +397,7 @@ for (const locale of LOCALES) {
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
       const overflow = await page.evaluate(() => {
         const boxes = [document.documentElement, ...document.querySelectorAll(
-          '.home-pad li, [data-industry-paths] a, [data-company-materials-entry] p'
+          '.home-pad li, main a[data-line-add], main ol li, [data-industry-paths] a, [data-company-materials-entry] p'
         )];
         return boxes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.tagName);
       });

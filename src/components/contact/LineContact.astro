@@ -16,8 +16,10 @@ const link = 'inline-flex min-h-[48px] items-center font-medium text-[color:var(
 <div class="mx-auto max-w-reading px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
   <LbHeading as="h1" class="type-heading text-3xl font-medium tracking-tight sm:text-4xl" text={copy.title} />
   <LbText class="mt-5 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.lead} />
-  <div class="mt-8 flex flex-col gap-8 sm:flex-row sm:items-center">
-    <div class="sm:order-2 sm:flex-1">
+  <LbText class="mt-4 max-w-[40em] text-base leading-relaxed" text={copy.caution} />
+  {/* 文字を拡大すると画面の幅にかかわらず縦に並ぶよう、折り返しで切り替える。 */}
+  <div class="mt-8 flex flex-wrap items-center gap-8">
+    <div class="min-w-0 flex-[1_1_18rem]">
       <a
         class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-transparent site-action px-5 py-3 text-center font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-fit"
         href={LINE_ADD_FRIEND_URL}
@@ -31,13 +33,12 @@ const link = 'inline-flex min-h-[48px] items-center font-medium text-[color:var(
         {copy.steps.map((step) => <li>{step}</li>)}
       </ol>
     </div>
-    <figure class="mx-auto w-48 max-w-full shrink-0 text-center sm:mx-0">
+    <figure class="mx-auto w-48 max-w-full text-center">
       <div role="img" aria-label={copy.qrAlt} class="overflow-hidden rounded-2xl bg-white" set:html={qr} />
       <figcaption class="mt-2 text-sm">{copy.qrCaption}</figcaption>
     </figure>
   </div>
-  <LbText class="mt-8 max-w-[40em] text-base leading-relaxed" text={copy.caution} />
-  <a class={link} href={getLocalizedUrl('/privacy/', locale)}>{copy.privacy}</a>
+  <a class={`mt-6 ${link}`} href={getLocalizedUrl('/privacy/', locale)}>{copy.privacy}</a>
   <section class="mt-10 border-t border-primary-900/15 pt-8 dark:border-primary-300/20">
     <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.otherHeading} />
     <ul class="mt-2">
