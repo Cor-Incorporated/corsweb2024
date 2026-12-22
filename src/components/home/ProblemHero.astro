@@ -1,5 +1,6 @@
 ---
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+import { LINE_CONTACT_PATH } from '../../config/line-contact';
 import { getContactUrl } from '../../config/site';
 import IndustryEntry from './IndustryEntry.astro';
 
@@ -28,6 +29,7 @@ const primaryHref = getContactUrl(currentLocale, { intent: 'confidential-ai-asse
       <IndustryEntry />
       <div class="hero-actions" data-reveal>
         <a href={primaryHref} class="home-button" data-hero-primary-cta>{hero.primaryCta}</a>
+        <a href={getLocalizedUrl(LINE_CONTACT_PATH, currentLocale)}>{t.lineContact.entryLabel}</a>
         <a href={getLocalizedUrl('/contact/materials/', currentLocale)}>{t.documentRequest.entryLabel}</a>
       </div>
     </div>
@@ -133,7 +135,8 @@ const primaryHref = getContactUrl(currentLocale, { intent: 'confidential-ai-asse
     :global(html[lang=en]) h1 { font-size: 1.5rem; line-height: 1.15; }
     .rates { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
     :global(html[lang=en]) .rates strong { font-size: 1.55em; }
-    :global(html[lang=en]) .hero-actions { font-size: .8125rem; gap: .5rem; }
+    :global(html[lang=en]) .rates { margin-block: .6rem .4rem; }
+    :global(html[lang=en]) .hero-actions { font-size: .8125rem; margin-top: .25rem; gap: 0 .5rem; }
     .rates > span:nth-child(2) { padding-right: 0; }
   }
 </style>
