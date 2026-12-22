@@ -47,7 +47,7 @@
    npx wrangler d1 migrations apply cor-contact-chat-prod --remote
    ```
 
-4. `wrangler.toml` の `GRIFT_DB` のコメントを外し、`database_id` に Cloudflare の管理画面の値を入れる（専用の PR）。**次の deploy の前にマージする。** つながないと、griftai.org の再送・毎朝の点検・90 日の削除が動かない
+4. griftai.org の D1 は `wrangler.toml` の `GRIFT_DB` につないである。**手順 3 の `0002_notice.sql` を当ててから送り役を deploy する。** 当てる前だと、griftai.org の再送・毎朝の点検・90 日の削除が失敗する
 5. 最新の `main` から送り役を deploy し、秘密の値を 3 つ登録する
 
    ```bash

@@ -16,7 +16,7 @@ crons = ["*/15 * * * *", "0 0 * * *"]
 # Slack に届かないときのメールと、毎朝の点検の宛先（contact-chat の CONTACT_TO_EMAIL / CONTACT_CC_EMAILS と同じ）。
 NOTICE_TO_EMAILS = "cloudia@cor-jp.com,company@cor-jp.com,nagisa.terada@cor-jp.com"
 NOTICE_FROM_EMAIL = "noreply@cor-jp.com"
-# griftai.org の通知メールの再送を頼む先。GRIFT_DB をつなぐまでは呼ばない。
+# griftai.org の通知メールの再送を頼む先。
 GRIFT_NOTICE_URL = "https://griftai.org/api/contact/document-notice"
 
 # cor-jp.com の受付（contact-chat と同じ D1）。migration は contact-chat の側だけで管理する。
@@ -25,11 +25,11 @@ binding = "COR_DB"
 database_name = "cor-contact-chat-prod"
 database_id = "f6a1c052-9dac-46e4-9547-ecf0bc3236ef"
 
-# griftai.org の受付。database_id は Cloudflare の管理画面で確かめ、有効にする PR で入れる（RUNBOOK の「有効にする順番」）。
-# [[d1_databases]]
-# binding = "GRIFT_DB"
-# database_name = "grift-document-request"
-# database_id = "<管理画面の値>"
+# griftai.org の受付（griftai の Pages と同じ D1）。migration は griftai の側だけで管理する。
+[[d1_databases]]
+binding = "GRIFT_DB"
+database_name = "grift-document-request"
+database_id = "10584d6e-4de6-45ef-bc94-0b015a226459"
 
 [env.preview]
 name = "cor-notice-slack-relay-preview"
