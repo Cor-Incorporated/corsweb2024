@@ -2,7 +2,7 @@
 # with PRINT_COMMITMENT_GOLDEN=1 and -t 'off request body matches the golden' --silent=false.
 # Copy the rows between BEGIN_REQUEST_BODY_GOLDEN and END_REQUEST_BODY_GOLDEN.
 # Each row holds the case name, UTF-8 byte length, and SHA-256 of the raw fetch body.
-ja-single	12098	f2fd9ab8ba340e11fb256cd32557966becaa67a21a2cbca897f1bfb532388370
-en-single	12093	d5ff43cb1f3f633ccc2b9d6800fbf536e7ab839a67fa67a08d3faa48a214f405
-ja-industry-history	13749	3a4c34a927486543107cb031cc0a7553160463b1dbc1cfd564123972b4a38f13
-en-intent-history	12568	2859d84306a62743491d8eaaaccfddb2fa5bbcff93a6b84eecdc81e3a6a86d82
+ja-single	14946	f9c53c738caae02ee03d1f26ceed228533d063f6e6b304ad4b06d106ec20e3b5
+en-single	14941	2e0ccc514b961144b84f0e629f525967bde4dec3ecd3ab5dcd09b714a6a1bbbc
+ja-industry-history	16597	02f7d16909f1f92485a1958e51561e3490d4610128d20976181758e04b7fd14c
+en-intent-history	15416	2928a7c8b93208f75fb383de926022f95d31ff0841d3e2993acd4a096bdce7dd
