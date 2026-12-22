@@ -104,39 +104,39 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       </div>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-name">
         {copy.name}
-        <input id="document-request-name" name="name" type="text" required autocomplete="name" maxlength="100" class="min-h-[48px] rounded border border-primary-950/20 bg-white px-3 text-base text-primary-950 dark:border-primary-200/20 dark:bg-primary-950 dark:text-primary-200" />
+        <input id="document-request-name" name="name" type="text" required autocomplete="name" maxlength="100" class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200" />
       </label>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-email">
         {copy.email}
-        <input id="document-request-email" name="email" type="email" required autocomplete="email" maxlength="254" class="min-h-[48px] rounded border border-primary-950/20 bg-white px-3 text-base text-primary-950 dark:border-primary-200/20 dark:bg-primary-950 dark:text-primary-200" />
+        <input id="document-request-email" name="email" type="email" required autocomplete="email" maxlength="254" class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200" />
       </label>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-company">
         {copy.company}
-        <input id="document-request-company" name="company" type="text" autocomplete="organization" maxlength="200" class="min-h-[48px] rounded border border-primary-950/20 bg-white px-3 text-base text-primary-950 dark:border-primary-200/20 dark:bg-primary-950 dark:text-primary-200" />
+        <input id="document-request-company" name="company" type="text" autocomplete="organization" maxlength="200" class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200" />
       </label>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-industry">
         {copy.industry}
-        <select id="document-request-industry" name="industry" class="min-h-[48px] rounded border border-primary-950/20 bg-white px-3 text-base text-primary-950 dark:border-primary-200/20 dark:bg-primary-950 dark:text-primary-200">
+        <select id="document-request-industry" name="industry" class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200">
           <option value="">{copy.industryEmpty}</option>
           {industries.map((item) => <option value={item.slug}>{item.label}</option>)}
         </select>
       </label>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-discovery">
         {copy.discovery}
-        <select id="document-request-discovery" name="discoverySource" data-discovery-source class="min-h-[48px] rounded border border-primary-950/20 bg-white px-3 text-base text-primary-950 dark:border-primary-200/20 dark:bg-primary-950 dark:text-primary-200">
+        <select id="document-request-discovery" name="discoverySource" data-discovery-source class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200">
           <option value="">{copy.discoveryEmpty}</option>
           {discoveries.map((item) => <option value={item.slug}>{item.label}</option>)}
         </select>
       </label>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-discovery-other" data-discovery-other-field hidden>
         {copy.discoveryOther}
-        <input id="document-request-discovery-other" name="discoveryOther" data-discovery-other type="text" maxlength={DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX} class="min-h-[48px] rounded border border-primary-950/20 bg-white px-3 text-base text-primary-950 dark:border-primary-200/20 dark:bg-primary-950 dark:text-primary-200" />
+        <input id="document-request-discovery-other" name="discoveryOther" data-discovery-other type="text" maxlength={DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX} class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200" />
       </label>
       <label class="flex min-h-[48px] items-start gap-3 text-sm leading-relaxed text-primary-950 dark:text-primary-200" for="document-request-consent">
         <input id="document-request-consent" name="consent" type="checkbox" value="yes" required class="mt-1 h-5 w-5" />
         <span>{consentParts ? <>{consentParts.before}<a class="underline" href={privacyHref}>{consentParts.term}</a>{consentParts.after}</> : <><a class="underline" href={privacyHref}>{copy.privacyLink}</a>{` ${copy.consent}`}</>}</span>
       </label>
-      <button type="submit" class="min-h-[48px] rounded bg-primary-950 px-4 text-base font-medium text-white dark:bg-primary-200 dark:text-primary-950">{copy.submit}</button>
+      <button type="submit" class="site-action min-h-[48px] rounded-lg px-4 text-base font-semibold">{copy.submit}</button>
       <div id="document-request-result" role="status" aria-live="polite" tabindex="-1" class="text-base text-primary-950 outline-none dark:text-primary-200"></div>
     </form>
   </div>

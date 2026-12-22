@@ -5,6 +5,7 @@
 // - note と founder の中身は同じ部品で描く（Astro.self）。
 import type { IndustrySlug } from '../../config/industry-context';
 import { getCurrentLocale } from '../../utils/i18n';
+import ScrollableTable from '../common/ScrollableTable.astro';
 import ProposalHeading from './ProposalHeading.astro';
 import ProposalInline, { type Citation } from './ProposalInline.astro';
 import { PROPOSAL_LINKS, isInternalHref, resolveProposalHref } from './proposal-links';
@@ -66,7 +67,8 @@ const citationsFor = (numbers: readonly number[] = []): Citation[] =>
       );
     if ('table' in block)
       return (
-        <div class="mt-6 overflow-x-auto first:mt-0">
+        <div class="mt-6 first:mt-0">
+          <ScrollableTable label={block.table.head.join(' / ')} wideRowHead={false}>
           <table class="w-full border-collapse text-left text-base leading-relaxed">
             <thead>
               <tr class="border-b border-primary-900/20 dark:border-primary-300/20">
@@ -87,6 +89,7 @@ const citationsFor = (numbers: readonly number[] = []): Citation[] =>
               ))}
             </tbody>
           </table>
+          </ScrollableTable>
         </div>
       );
     if ('sourceLink' in block)

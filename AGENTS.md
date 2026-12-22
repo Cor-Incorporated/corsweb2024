@@ -240,7 +240,7 @@ Pages use a consistent pattern:
   executed scripts and `<script src>` from unpkg, esm.sh, Skypack, jspm, cdnjs and
   jsDelivr (exception: the vendor analytics tags in Analytics.astro)
 - Critical CSS inlining for above-the-fold content
-- Local system fonts for Japanese and English in `src/styles/site.css`
+- Noto Sans JP for Japanese and English, self-hosted from npm (`@fontsource-variable/noto-sans-jp`, `font-display: swap`); colors, type and spacing values are in `src/styles/tokens.css`, kept identical in griftai and cloudia
 
 ### Alpine.js Integration
 

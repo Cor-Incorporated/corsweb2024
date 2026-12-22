@@ -1,0 +1,120 @@
+/* cor-jp.com・griftai.org・Cloudia 共通のデザイントークン（v1、2026-12-22）
+   3 つのリポジトリに同じ中身で置く。値を変えるときは 3 つとも変える。
+   px と rem の使い分け: 文字と操作部品の高さは rem（文字の拡大に合わせて広がる）。
+   節・カードの余白と左右の余白は px（文字を200%にしても本文の幅を削らない）。 */
+
+:root {
+  /* 1. 色（資料の濃紺 #111842 と青 #1a4da0 に合わせる） */
+  --color-page: #ffffff;
+  --color-alt: #f4f6f9; /* 淡グレーの帯 */
+  --color-tint: #e8eef8; /* 比較表の Cor. 列、選択中のタブ */
+  --color-band: #111842; /* 濃紺の反転帯。1ページに1回 */
+  --color-ink: #161c24; /* 見出し・本文 */
+  --color-muted: #3c4757; /* 注記・補足。これより薄い文字は使わない */
+  --color-action: #1a4da0; /* 主CTAの塗り、リンク、アウトラインボタン */
+  --color-action-hover: #123a7c;
+  --color-on-action: #ffffff;
+  --color-control: #62788a; /* 入力枠・タブ・図解の識別枠（3:1以上） */
+  --color-line: #c8d2dc; /* 飾りの罫線だけ。操作部品の枠に使わない */
+  --color-on-band: #ffffff;
+  --color-on-band-muted: #c6d0e4;
+  --color-on-band-link: #a9c7ff;
+  --color-error: #b3261e;
+  --color-error-bg: #fdf1f0;
+  --color-ok: #1b6b3a;
+  --color-pending: #7a4f00;
+  --color-focus: #1a4da0;
+  --color-focus-gap: #ffffff;
+
+  /* 2. 余白（近接） */
+  --space-unit: 4px; /* 数値と単位 */
+  --space-label: 8px; /* 数値とラベル、ラベルと入力欄 */
+  --space-heading: 16px; /* h2 と直下 */
+  --space-subheading: 12px; /* h3 と直下 */
+  --space-before-h3: 40px; /* h3 の上。下の2倍以上 */
+  --space-card: 24px; /* カード間 */
+  --space-section: 56px; /* 節の上下 */
+  --gutter: 16px;
+
+  /* 3. 文字の階層 */
+  /* 日本語・英数字・数字を同じ書体にそろえる。後ろは読み込むまでの代わり。
+     ファイルは自分のサイトから配る（@fontsource-variable/noto-sans-jp。OFL-1.1）。 */
+  --font-base:
+    'Noto Sans JP Variable', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic', Meiryo, sans-serif;
+  --text-h1: clamp(1.75rem, 1.3rem + 2vw, 3.25rem);
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --text-h3: 1.25rem;
+  --text-lead: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem; /* 注記の下限。これより小さい文字は使わない */
+  --text-price: 2.5rem; /* 本文の2.5倍 */
+  --text-figure: 3rem; /* 本文の3倍 */
+  --leading-heading: 1.35;
+  --leading-body: 1.8;
+  --leading-figure: 1.1;
+  --weight-heading: 700;
+  --weight-action: 600;
+
+  /* 4. 幅・角・線 */
+  --width-content: 80rem;
+  --width-reading: 40em; /* 全角40字 */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-status: 999px; /* 提供中・準備中などの札だけ */
+  --rule: 1px;
+  --rule-strong: 2px; /* 選択中、エラー、Cor. 列 */
+
+  /* 5. 操作とフォーカス */
+  --target-min: 1.5rem; /* 24px。文中のリンクを除くすべて */
+  --target-touch: 2.75rem; /* 44px。ボタン・タブ・チップ・折りたたみ */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* 6. 固定部品の退避 */
+  --header-height: 4rem;
+  --launcher-height: 3rem;
+  --launcher-inset: 16px;
+}
+
+/* 境は 640 / 1024 / 1280px（既定の文字サイズのとき）。em で書く。 */
+@media (min-width: 40em) {
+  :root {
+    --gutter: 24px;
+    --space-card: 32px;
+    --space-section: 80px;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --gutter: 32px;
+    --space-section: 96px;
+    --text-body: 1.125rem;
+    --text-lead: 1.25rem;
+    --text-h3: 1.375rem;
+    --text-price: 2.875rem; /* 本文の約2.6倍 */
+    --text-figure: 3.5rem; /* 本文の約3.1倍 */
+  }
+}
+
+/* 暗い配色。いま切り替えがあるのは cor-jp.com だけ */
+:root.dark {
+  --color-page: #0c111f;
+  --color-alt: #131a2e;
+  --color-tint: #1d2a4d;
+  --color-band: #1a2450;
+  --color-ink: #edf1f7;
+  --color-muted: #c1ccdc;
+  --color-action: #a9c7ff;
+  --color-action-hover: #c9dbff;
+  --color-on-action: #111842;
+  --color-control: #8295ae;
+  --color-line: #33405a;
+  --color-error: #ffb4ab;
+  --color-error-bg: #3a1614;
+  --color-ok: #8fd6a8;
+  --color-pending: #f0c677;
+  --color-focus: #a9c7ff;
+  --color-focus-gap: #0c111f;
+}
