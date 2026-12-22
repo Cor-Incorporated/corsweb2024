@@ -16,12 +16,9 @@ function sitePhone(locale: (typeof UNAVAILABLE_LOCALES)[number]) {
 const PHONE_WORDS = /電話|phone|电话|전화|teléfono|tel:/i;
 
 describe('Cloudia が開けないときの案内', () => {
-  // 2 つを別々に切り替える決めは無い。片方だけを変えると、両方の名前と値を挙げて落ちる。
-  it('電話の行を出すかどうかは、サイトの電話の旗（CALL_CENTER_PHONE_VISIBLE）と同じ値', () => {
-    expect(
-      CLOUDIA_UNAVAILABLE_PHONE_VISIBLE,
-      `CLOUDIA_UNAVAILABLE_PHONE_VISIBLE=${CLOUDIA_UNAVAILABLE_PHONE_VISIBLE} CALL_CENTER_PHONE_VISIBLE=${CALL_CENTER_PHONE_VISIBLE}`,
-    ).toBe(CALL_CENTER_PHONE_VISIBLE);
+  // ADR-0025 の 2026-12-22 の改訂: 障害のときの案内にだけ電話を添え、通常の /contact には出さない。
+  it('障害のときの電話の行は出し、通常の /contact の電話の旗は false のまま', () => {
+    expect({ outage: CLOUDIA_UNAVAILABLE_PHONE_VISIBLE, contactPage: CALL_CENTER_PHONE_VISIBLE }).toEqual({ outage: true, contactPage: false });
   });
 
   it.each(UNAVAILABLE_LOCALES)('定数が false のとき、%s の案内に番号・tel・電話の語が 1 つも無い', (locale) => {

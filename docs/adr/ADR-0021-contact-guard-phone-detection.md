@@ -27,6 +27,8 @@
 - `tel:` リンクは文字列ではなく、属性（`a` / `area` の `href`）で別に見る。
 - JSON-LD の `telephone` / `faxNumber` は電話導線として検出する（語と番号の両方が当たる）。入れるなら特商法ページ固有の JSON-LD に限り、全ページ共通の Organization には入れない。変えるときは本 ADR を改訂する。
 
+- **例外（2026-12-22 の改訂、ADR-0025）**: `data-contact-alternatives` を付けた塊（AI チャットが使えないときだけ出す連絡先）は `/contact`・`/contact/chat/` の判定から除く。塊の外と `/privacy` の判定は変えない。
+
 ### 2. 電話番号
 
 - 区切り文字は列挙せず、文字クラスで扱う。

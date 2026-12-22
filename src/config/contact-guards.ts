@@ -167,13 +167,28 @@ export type PhoneLeadFinding = {
  * /contact 用（語レベル）。readableTextOf の文字列に PHONE_LEAD_PATTERNS と電話番号の判定を当て、
  * 加えて tel: リンクを属性で拾う。match / context は正規化後の文字列（全角は半角になっている）。
  */
-export function findPhoneLeads(document: Document): PhoneLeadFinding[] {
+export function findPhoneLeads(input: Document): PhoneLeadFinding[] {
+  const document = withoutContactAlternatives(input);
   const text = readableTextOf(document);
   return [
     ...findingsIn(text, combineGlobal({ ...PHONE_LEAD_PATTERNS, ...RETIRED_PHONE_LEAD_PATTERNS }), 'text'),
     ...phoneNumberFindingsIn(text),
     ...telLinkFindingsIn(document),
   ];
+}
+
+/**
+ * AI チャットが使えないときだけ出す連絡先の塊（ContactAlternatives.astro）の印。電話を書いてよいのはこの中だけ
+ * （ADR-0025 の 2026-12-22 の改訂）。塊の外に電話が出たら、これまでどおり回帰として落とす。
+ */
+export const CONTACT_ALTERNATIVES_SELECTOR = '[data-contact-alternatives]';
+
+function withoutContactAlternatives(document: Document): Document {
+  const copy = document.cloneNode(true) as Document;
+  for (const element of Array.from(copy.querySelectorAll(CONTACT_ALTERNATIVES_SELECTOR))) {
+    element.parentNode?.removeChild(element);
+  }
+  return copy;
 }
 
 /** 句レベルだけの判定（/privacy の判定の一部。ユニットテストで句パターン単体を検証するのに使う）。 */
@@ -407,7 +422,7 @@ export const CLOUDIA_SPA_ENTRY_SCRIPT_PATH = /^\/contact\/chat\/assets\/index-[\
  * 出ないことを「生きている」の根拠にしない（アセット 404 の部分障害を取り逃がすため）。
  */
 export const CLOUDIA_CHAT_PLACEHOLDER_TITLES = {
-  ja: 'AIチャットを準備しています',
+  ja: 'AIチャットをご利用いただけません',
   en: 'The AI chat is unavailable',
 } as const satisfies Partial<Record<Locale, string>>;
 
