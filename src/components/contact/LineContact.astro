@@ -1,0 +1,55 @@
+---
+import QRCode from 'qrcode';
+import { LINE_ADD_FRIEND_URL } from '../../config/line-contact';
+import { getGeneralConsultationUrl } from '../../config/site';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+import LbHeading from '../common/LbHeading.astro';
+import LbText from '../common/LbText.astro';
+
+const locale = getCurrentLocale(Astro.url);
+const copy = getTranslations(locale).lineContact;
+// 暗い配色でも読み取れるよう、QR は常に白地に黒で描く。
+const qr = await QRCode.toString(LINE_ADD_FRIEND_URL, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
+const link = 'inline-flex min-h-[48px] items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-200';
+---
+
+<div class="mx-auto max-w-reading px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+  <LbHeading as="h1" class="type-heading text-3xl font-medium tracking-tight sm:text-4xl" text={copy.title} />
+  <LbText class="mt-5 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.lead} />
+  <LbText class="mt-4 max-w-[40em] text-base leading-relaxed" text={copy.caution} />
+  {/* 文字を拡大すると画面の幅にかかわらず縦に並ぶよう、折り返しで切り替える。 */}
+  <div class="mt-8 flex flex-wrap items-center gap-8">
+    <div class="min-w-0 flex-[1_1_18rem]">
+      <a
+        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-transparent site-action px-5 py-3 text-center font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-fit"
+        href={LINE_ADD_FRIEND_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-line-add
+      >
+        <span>{copy.addFriend}</span><span aria-hidden="true">↗</span>
+      </a>
+      <ol class="mt-6 list-decimal space-y-2 pl-6 text-base leading-relaxed">
+        {copy.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+    <figure class="mx-auto w-48 max-w-full text-center">
+      <div role="img" aria-label={copy.qrAlt} class="overflow-hidden rounded-2xl bg-white" set:html={qr} />
+      <figcaption class="mt-2 text-sm">{copy.qrCaption}</figcaption>
+    </figure>
+  </div>
+  <a class={`mt-6 ${link}`} href={getLocalizedUrl('/privacy/', locale)}>{copy.privacy}</a>
+  <section class="mt-10 border-t border-primary-900/15 pt-8 dark:border-primary-300/20">
+    <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.otherHeading} />
+    <ul class="mt-2">
+      <li><a class={link} href={getGeneralConsultationUrl(locale, 'line')}>{copy.otherChat}</a></li>
+      <li><a class={link} href={getLocalizedUrl('/contact/materials/', locale)}>{getTranslations(locale).documentRequest.entryLabel}</a></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+  import { recordLineAddClick } from './lineAnalytics';
+  // ページ遷移のたびにリンクが入れ替わるため、同じリスナーを文書に一度だけ登録する。
+  document.addEventListener('click', recordLineAddClick);
+</script>

@@ -1931,6 +1931,25 @@
       "noticeBody": "This form is for inquiries and estimate requests about our services. Please refrain from sending sales, marketing, or solicitation messages. We may be unable to respond to solicitations, false statements, or any contact we deem inappropriate; in malicious or persistent cases, we will keep records and respond firmly in accordance with applicable laws."
     }
   },
+  "lineContact": {
+    "metaTitle": "Contact us on LINE",
+    "metaDescription": "Add the official Cor.Inc. LINE account and send us a message. A member of our team will read it and reply in Japanese.",
+    "entryLabel": "Message our team on LINE",
+    "title": "Contact us on LINE",
+    "lead": "Add our official account and tell us how we can help. A member of our team will read your message and reply in Japanese.",
+    "addFriend": "Add us on LINE",
+    "steps": [
+      "Add the official Cor. account on LINE",
+      "Send your company name and what you would like to discuss",
+      "Wait for a reply from our team"
+    ],
+    "qrAlt": "QR code to add the official Cor. account on LINE",
+    "qrCaption": "Scan with your phone",
+    "caution": "Replies may take some time. Please do not send passwords, customer data, contracts or other confidential information on LINE.",
+    "privacy": "Privacy policy",
+    "otherHeading": "If you do not use LINE",
+    "otherChat": "Describe your needs in the AI chat"
+  },
   "documentRequest": {
     "metaTitle": "Company profile",
     "metaDescription": "See how Cor. helps teams run their own systems and what it costs. View the slides or download the PDF in Japanese without signing up.",

@@ -13,7 +13,7 @@
 - Cor.inc に関わる**すべての問い合わせ導線**（corsweb 主 CTA・業種別 LP・Grift LP・ブログ CTA・将来の 050 AI 受付）の終着点を、次の**ペア**に固定する:
   1. **UI**: Cloudia（Cor-Incorporated/cloudia、LINE 風チャット + 8 表情）— corsweb の `/contact/chat/` を単独で開くか、業種・目的付きの受付で同一オリジンの埋込みとして開く（#254）
   2. **API**: `workers/contact-chat`（本リポ配下の Cloudflare Worker、`/api/contact/*`）— 問い合わせ処理の正本（#250）
-- 「一極集中」の実体は **Worker への集約**であり、UI 実装が何であれ問い合わせデータは contact-chat を必ず経由する。
+- 「一極集中」の実体は **Worker への集約**であり、UI 実装が何であれ問い合わせデータは contact-chat を必ず経由する。（2026-12-22 から、試験導入する公式LINEの相談だけは例外。ADR-0025 の改訂を参照）
 
 ### ~~fallback フォームの維持（単一障害点の回避）~~ → 撤回（2026-09-13 改訂）
 - ~~SSGFORM ベースの従来フォームは **恒久的に fallback として維持**する（cloudia #19）。~~ → **撤回（2026-09-13）**。問い合わせ導線を Cloudia に一本化し、単一障害点となるリスクは認識したうえで受容した。検知手段・撤回条件は （ADR-0005「2026-09-13 改訂: 問い合わせ導線の Cloudia 一本化」を参照）

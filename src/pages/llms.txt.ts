@@ -14,7 +14,7 @@ import { getJaTranslations } from '../utils/i18n';
  * Grift CLI の版は正本（src/config/grift-cli.ts、ADR-0023）から入れ、行に公開日を書く。版だけが変わったときは
  * CONTENT_AS_OF を変えない。
  */
-const CONTENT_AS_OF = '2026-12-13';
+const CONTENT_AS_OF = '2026-12-22';
 
 export const GET: APIRoute = () => {
   const site = (import.meta.env.SITE || 'https://cor-jp.com').replace(/\/$/, '');
@@ -60,6 +60,7 @@ ${serviceLines}
 
 - [トップ](${site}/): 製造業での内製化支援の例、社員への引き継ぎ、支援の条件と実績、5つの事業、FAQ
 - [料金と契約条件](${site}/#fees): 事前調査と本番導入は別契約。調査時の試作品は検証用で、本番運用・納品の対象外
+- [公式LINEで相談する](${site}/line/): 友だち追加のあと、トークで会社名と相談したいことを送ると、担当者が返信する
 - [会社紹介資料](${site}/contact/materials/): 申し込みなしでスライドとPDFを閲覧できる
 - [会社概要](${site}/company/): 所在地・設立・資本金・代表者・5つの事業・情報セキュリティ・選出・お付き合いしたい方とCor.が負う4つの責任
 - [Cor.株式会社について](${site}/about/): ミッション・ビジョン・バリュー・代表の想い
