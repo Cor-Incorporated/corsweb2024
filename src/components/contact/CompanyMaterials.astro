@@ -1,6 +1,7 @@
 ---
 import { LINE_CONTACT_PATH } from '../../config/line-contact';
 import { COMPANY_DECK_URL, getGeneralConsultationUrl } from '../../config/site';
+import { DOCUMENT_REQUEST_FORM_VISIBLE } from '../../config/document-request';
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
 import DocumentRequestForm from './DocumentRequestForm.astro';
 import LbHeading from '../common/LbHeading.astro';
@@ -34,7 +35,7 @@ const action = 'inline-flex min-h-[48px] items-center justify-center gap-2 round
       {copy.pdfDownload}
     </a>
   </div>
-  <DocumentRequestForm embedded />
+  {DOCUMENT_REQUEST_FORM_VISIBLE && <DocumentRequestForm embedded />}
   <section class="mt-12 border-t border-primary-900/15 pt-8 dark:border-primary-300/20">
     <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.consultHeading} />
     <LbText class="mt-3 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.consultNote} />

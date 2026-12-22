@@ -306,7 +306,7 @@ export function buildDocumentRequestSubject(notice: DocumentNotice): string {
 export function buildDocumentRequestBody(notice: DocumentNotice): string {
   return [
     'cor-jp.com の資料請求を記録しました。',
-    'これは社内への連絡です。請求者へ資料は送っていません。送り方は未確定です。',
+    'これは社内への連絡です。請求した方の画面では、送信のあとに公開中のPDFのダウンロードが始まります。資料をメールでは送っていません。',
     '',
     `受付番号: ${notice.receiptId}`,
     `資料ID: ${notice.documentId}`,

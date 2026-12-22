@@ -19,7 +19,6 @@ function mount() {
       method="post"
       data-msg-success="受け付けました"
       data-msg-duplicate="受け付け済み"
-      data-msg-notify-pending="通知待ち"
       data-msg-uncertain="不明"
       data-msg-error-name="名前"
       data-msg-error-email="メール"
