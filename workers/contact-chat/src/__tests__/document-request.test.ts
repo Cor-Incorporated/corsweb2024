@@ -279,7 +279,7 @@ describe('document request intake', () => {
       consentVersion: DOCUMENT_REQUEST_CONSENT_VERSION,
       receiptId: 'COR-20261108-ABCD1234',
     });
-    expect(text).toContain('資料は送っていません');
+    expect(text).toContain('資料をメールでは送っていません');
     expect(text).not.toContain('送付しました');
     expect(text).not.toContain('お送りしました');
   });
@@ -378,7 +378,7 @@ describe('document request intake', () => {
       }),
     }), env);
     expect(same.status).toBe(200);
-    expect(await same.text()).toContain('資料は送っていません');
+    expect(await same.text()).toContain('資料の準備ができました');
     const saved = db.prepare('SELECT COUNT(*) AS n FROM submission_intake').get() as { n: number };
     expect(saved.n).toBe(1);
   });
@@ -435,7 +435,8 @@ describe('document request intake', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('text/html');
     const html = await res.text();
-    expect(html).toContain('資料は送っていません');
+    expect(html).toContain('資料の準備ができました');
+    expect(html).toContain('href="/assets/cor-company-profile.pdf"');
     expect(html).toContain('COR-');
     expect(html).not.toContain('taro@example.com');
     expect(html).not.toContain('送付しました');
@@ -563,11 +564,11 @@ describe('document request intake', () => {
       const json = JSON.parse(readFileSync(resolve(root, `src/i18n/locales/${locale}.json`), 'utf8')) as {
         documentRequest: DocumentRequestCopy;
       };
-      expect(json.documentRequest.success).toBe(DOCUMENT_REQUEST_COPY[locale].success);
-      expect(json.documentRequest.duplicate).toBe(DOCUMENT_REQUEST_COPY[locale].duplicate);
-      expect(json.documentRequest.notifyPending).toBe(DOCUMENT_REQUEST_COPY[locale].notifyPending);
-      expect(json.documentRequest.errorConsent).toBe(DOCUMENT_REQUEST_COPY[locale].errorConsent);
-      expect(json.documentRequest.deckNote).toBe(DOCUMENT_REQUEST_COPY[locale].deckNote);
+      // 同じ文を 2 か所に持つので、画面と Worker の全部の項目を照らす（pdfLink は画面の pdfDownload）。
+      const { pdfLink, ...shared } = DOCUMENT_REQUEST_COPY[locale];
+      expect(json.documentRequest).toMatchObject(shared);
+      expect((json.documentRequest as unknown as { pdfDownload: string }).pdfDownload).toBe(pdfLink);
+      expect(JSON.stringify(json.documentRequest)).not.toMatch(/請求を記録|送っていません|送ったことにはなりません|were not sent|has not been sent/);
       expect(json.documentRequest.success).not.toMatch(/送付しました|already sent/i);
     }
   });

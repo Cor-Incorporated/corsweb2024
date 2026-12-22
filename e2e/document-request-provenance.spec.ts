@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { DOCUMENT_REQUEST_FORM_VISIBLE } from '../src/config/document-request';
 
 const SLIDES = /^https:\/\/docs\.google\.com\/presentation\/d\/[a-zA-Z0-9_-]+\/preview$/;
 
@@ -30,7 +31,7 @@ for (const locale of ['ja', 'en'] as const) {
     await expect(company.locator(`a[href="${prefix}/works/"]`)).toBeVisible();
     await page.locator(`nav[aria-labelledby="company-links"] a[href="${path}"]`).click();
     await expect(page).toHaveURL(path);
-    await expect(page.locator('main form, main input')).toHaveCount(0);
+    await expect(page.locator('main form')).toHaveCount(DOCUMENT_REQUEST_FORM_VISIBLE ? 1 : 0);
     await expect(page.locator('main a[href*="source=materials"]')).toHaveAttribute('href', `/contact/chat/?source=materials&locale=${locale}`);
 
     const [preview] = await Promise.all([
@@ -57,7 +58,7 @@ for (const locale of ['ja', 'en'] as const) {
       await expect(page.locator(`footer a[href="${path}"]`)).toBeVisible();
       await page.locator(`[data-proposal-cta] a[href="${path}"]`).click();
       await expect(page).toHaveURL(path);
-      await expect(page.locator('main form, main input')).toHaveCount(0);
+      await expect(page.locator('main form')).toHaveCount(DOCUMENT_REQUEST_FORM_VISIBLE ? 1 : 0);
       await expect(page.locator('main a[data-company-material="slides"]')).toHaveAttribute('href', SLIDES);
       const [pdf] = await Promise.all([
         page.waitForEvent('download'),

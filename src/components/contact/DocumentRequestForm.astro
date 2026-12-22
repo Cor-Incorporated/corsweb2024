@@ -63,7 +63,12 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
         </p>
       </>
     )}
-    {embedded && <h2 class="text-xl font-medium text-primary-950 dark:text-primary-200 sm:text-2xl">{copy.submit}</h2>}
+    {embedded && (
+      <>
+        <h2 class="text-xl font-medium text-primary-950 dark:text-primary-200 sm:text-2xl">{copy.formHeading}</h2>
+        <p class="mt-3 text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80">{copy.formLead}</p>
+      </>
+    )}
 
     <form
       class={embedded ? 'mt-6 flex flex-col gap-4' : 'mt-8 flex flex-col gap-4'}
@@ -77,7 +82,7 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       data-clarity-mask="true"
       data-msg-success={copy.success}
       data-msg-duplicate={copy.duplicate}
-      data-msg-notify-pending={copy.notifyPending}
+      data-msg-sending={copy.sending}
       data-msg-uncertain={copy.uncertain}
       data-msg-error-name={copy.errorName}
       data-msg-error-email={copy.errorEmail}
@@ -88,7 +93,6 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       data-msg-error-storage={copy.errorStorage}
       data-msg-error-rate={copy.errorRate}
     >
-      <p class="text-sm text-primary-950/70 dark:text-primary-200/70">{copy.noscript}</p>
       <input type="hidden" name="locale" value={locale} />
       {/* #537: トークンと元のページの path は、フォームを表示したときに下の script が入れる。
           静的な HTML には値を置かない（ビルドした瞬間に全員共通になるため）。JS が無いときは空のまま送られる。 */}
@@ -231,6 +235,8 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       event.preventDefault();
       var button = form.querySelector('button[type="submit"]');
       if (button) button.disabled = true;
+      // 送信中であることを読み上げにも伝える。結果が出たら show() が書き換える。
+      if (result) result.textContent = form.dataset.msgSending || '';
       var payload = new FormData(form);
       var body = {
         name: String(payload.get('name') || ''),
@@ -264,11 +270,13 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
           if (stored && data.delivered === false) {
             beginPdfFetch();
             var lead = data.duplicate === true ? form.dataset.msgDuplicate : form.dataset.msgSuccess;
-            var pending = data.notification === 'pending' ? ' ' + (form.dataset.msgNotifyPending || '') : '';
-            show((lead || '') + ' ' + data.receiptId + pending, false);
+            show((lead || '') + ' ' + data.receiptId, false);
             return;
           }
-          if (response.status === 200 && data && data.ok === true && !data.receiptId) return;
+          if (response.status === 200 && data && data.ok === true && !data.receiptId) {
+            if (result) result.textContent = '';
+            return;
+          }
           if (response.status === 400) {
             var errors = {
               name: form.dataset.msgErrorName,
