@@ -3,7 +3,7 @@ import type { Translations } from '../../src/utils/i18n';
 export const japaneseCompanyStructureCopy = {
   aboutPage: {
     structuralChallenges: {
-      title: '単なる「AIへの興味」ではなく、経営と現場のこんな構造課題を抱えていませんか？',
+      title: '経営と現場が抱えている構造課題',
       items: [
         {
           title: '先々の姿が描けない',
