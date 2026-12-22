@@ -7,7 +7,7 @@
 
 `CONTACT_ORIGIN` は `firebase`（既定）または `pages` のみを受け付けます。Pagesを有効化しても、Pagesが5xx・404・通信失敗の場合はFirebaseへ一度だけフォールバックします。
 
-Pages も Firebase も応えないとき、文書の要求（`/contact/chat/` と `/contact/chat/ambassador/` の GET・HEAD）には、その場で 503 の終わりのページを返します。`/contact/` へは戻しません（`/contact/` の主ボタンも同じチャットを開くので、戻すと同じ所を回る。#352）。URL と query は残り、読み込み直せば同じ文脈で試し直せます。文は浮きボタンと代わりのページと同じ `src/components/contact/chat/cloudiaUnavailableCopy.ts` から読み、要求の値は本文に写しません。言語は query の `locale` が 1 つで、許可した 2 言語（ja・en）のどれかのときだけ採り、ほかは ja にします（代わりのページと同じ決め方）。電話の行はまだ描きません。資産の要求は短い 503 の text のままです。
+Pages も Firebase も応えないとき、文書の要求（`/contact/chat/` と `/contact/chat/ambassador/` の GET・HEAD）には、その場で 503 の終わりのページを返します。`/contact/` へは戻しません（`/contact/` の主ボタンも同じチャットを開くので、戻すと同じ所を回る。#352）。URL と query は残り、読み込み直せば同じ文脈で試し直せます。文は浮きボタンと代わりのページと同じ `src/components/contact/chat/cloudiaUnavailableCopy.ts` から読み、要求の値は本文に写しません。言語は query の `locale` が 1 つで、許可した 2 言語（ja・en）のどれかのときだけ採り、ほかは ja にします（代わりのページと同じ決め方）。メールと電話の案内も、同じファイルの文で出します。資産の要求は短い 503 の text のままです。
 
 受付の文書を読み込むときは、本文のある 200 を使います。HEAD の 200 とキャッシュの再検証で返る 304 は本文がなくても通します。空の 204 や 205、転送は配信失敗として扱い、同じ窓口を回るのを防ぎます。Pages と Firebase に渡す URL には、相談の種類と元のリンクの情報を残します。JavaScript が無効のときは、Firebase の静的ページでは日英を併記し、両方の配信が止まったときは指定言語で再読み込みの手順を示します。どちらも機密情報や個人情報をチャットに書かないよう案内します。
 
