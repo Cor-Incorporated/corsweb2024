@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
+import { DOCUMENT_REQUEST_FORM_VISIBLE } from '../../src/config/document-request';
 import { COMPANY_DECK_URL } from '../../src/config/site';
 import ja from '../../src/i18n/locales/ja.json';
 import en from '../../src/i18n/locales/en.json';
@@ -15,13 +16,20 @@ describe.each([
   const materials = `${prefix}/contact/materials/`;
   const page = (path: string) => readFileSync(resolve(dist, path.slice(1), 'index.html'), 'utf8');
 
-  it('フォーム受付と互換の直接ダウンロードを同じ画面に置き、送付待ちの案内は出さない', () => {
+  it('直接ダウンロードをいつも置き、請求のフォームは旗（DOCUMENT_REQUEST_FORM_VISIBLE）のとおりに出し入れする', () => {
     const html = page(materials);
     const doc = new JSDOM(html).window.document;
     const form = doc.querySelector('main [data-document-request]');
-    expect(form?.getAttribute('action')).toBe('/api/contact/document-request');
-    expect(form?.getAttribute('data-pdf-href')).toBe('/assets/cor-company-profile.pdf');
-    expect(html).toContain('formToken');
+    if (DOCUMENT_REQUEST_FORM_VISIBLE) {
+      expect(form?.getAttribute('action')).toBe('/api/contact/document-request');
+      expect(form?.getAttribute('data-pdf-href')).toBe('/assets/cor-company-profile.pdf');
+      expect(form?.querySelector('input[name="formToken"]')).not.toBeNull();
+      expect(form?.querySelector('button[type="submit"]')?.textContent).toBe(t.documentRequest.submit);
+    } else {
+      expect(form).toBeNull();
+      expect(doc.querySelectorAll('main form, main input')).toHaveLength(0);
+    }
+    expect(html).not.toMatch(/請求を記録|資料は送っていません|Record the request|were not sent/);
     expect(html).not.toMatch(/送付の依頼|request the company introduction.*by mail/i);
     expect(doc.querySelector('h1')?.textContent).toBe(t.documentRequest.title);
     const legacyPdf = doc.querySelector('main a[data-company-material="pdf"][download]');

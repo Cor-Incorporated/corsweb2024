@@ -31,7 +31,6 @@ function html(industry = 'medical'): string {
       method="post"
       data-msg-success="受け付けました"
       data-msg-duplicate="受け付け済みです"
-      data-msg-notify-pending="通知は後で送ります"
       data-msg-uncertain="わかりません"
       data-msg-error-name="名前"
       data-msg-error-email="メール"

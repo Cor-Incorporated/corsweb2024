@@ -7,6 +7,13 @@ import { INDUSTRY_SLUGS, industryPagePath } from './industry-context';
  */
 export const DOCUMENT_REQUEST_ID = 'company-deck';
 
+/**
+ * 会社紹介資料のページに、請求のフォームを出すか。
+ * 社内への Slack の通知が動き出すまでは false にし、スライドと PDF の公開のリンクだけを出す（ADR-0025 の 2026-12-22 の改訂）。
+ * true にするのは、通知を有効にする PR と同じとき。
+ */
+export const DOCUMENT_REQUEST_FORM_VISIBLE: boolean = false;
+
 /** 同意チェックの版。文言を変えたら版も変える。法務の確定前の仮の版。 */
 export const DOCUMENT_REQUEST_CONSENT_VERSION = 'document-request-1';
 
