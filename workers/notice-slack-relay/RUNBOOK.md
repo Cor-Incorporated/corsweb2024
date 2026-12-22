@@ -48,18 +48,17 @@
    ```
 
 4. griftai.org の D1 は `wrangler.toml` の `GRIFT_DB` につないである。**手順 3 の `0002_notice.sql` を当ててから送り役を deploy する。** 当てる前だと、griftai.org の再送・毎朝の点検・90 日の削除が失敗する
-5. 最新の `main` から送り役を deploy し、秘密の値を 3 つ登録する
+5. 最新の `main` から送り役を deploy し、秘密の値をまとめて登録する。`scripts/setup-secrets.command` を Mac で 1 回実行すると、送り役、`contact-chat`、griftai.org の Pages の 3 か所に入る（手順 6 と 7 の値も含む）。聞かれるのは Slack の URL と Resend の API キーだけで、残りの値はその場で作る。`PII_ENCRYPTION_KEY` は Bitwarden に控える
 
    ```bash
    cd workers/notice-slack-relay && npm ci --ignore-scripts && npx wrangler deploy --env=""
-   npx wrangler secret put SLACK_RELAY_SECRET --env=""   # openssl rand -base64 48 で作る。-hex は断られる。控えは Bitwarden
-   npx wrangler secret put SLACK_WEBHOOK_URL --env=""
-   npx wrangler secret put RESEND_API_KEY --env=""
+   DRY_RUN=1 ./scripts/setup-secrets.command   # 登録せずに、送る項目の名前だけを見る
+   ./scripts/setup-secrets.command
    ```
 
    ここから手順 7 までの間は、毎朝の点検が「控えなし」と知らせることがある。通知を始める前の受付なので、受付番号を見て手で対応する
-6. griftai.org の Pages に、暗号化の鍵、binding `NOTICE_RELAY`（送り役）、秘密の値、宛先の変数をまとめて登録し、そのあとでポリシーと通知を同じリリースで公開する。手順は griftai の `docs/document-request-form-release.md`
-7. cor-jp.com の `contact-chat` に `DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET`（`SLACK_RELAY_SECRET` と同じ値）を登録してから、`wrangler.toml` の mode と binding を有効にする PR を出して deploy する
+6. griftai.org の Pages に、暗号化の鍵、binding `NOTICE_RELAY`（送り役）、秘密の値、宛先の変数が入っていることを確かめ、そのあとでポリシーと通知を同じリリースで公開する。手順は griftai の `docs/document-request-form-release.md`
+7. cor-jp.com の `contact-chat` に `DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET`（`SLACK_RELAY_SECRET` と同じ値）が入っていることを確かめてから、`wrangler.toml` の mode と binding を有効にする PR を出して deploy する
 8. 両サイトから 1 件ずつ、会社名「テスト」で申し込む。2 分以内に Slack と通知メールへ届くことを確かめ、テストの行を消す
 
 ## 止め方
