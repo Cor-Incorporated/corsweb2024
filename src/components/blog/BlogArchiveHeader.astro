@@ -25,7 +25,7 @@ const {
 } = Astro.props;
 ---
 
-<header class="mx-auto max-w-3xl py-12 text-center sm:py-16 lg:max-w-content">
+<header class="mx-auto max-w-3xl py-12 sm:py-16 lg:max-w-content">
   {backHref && backLabel && (
     <div class="mb-5">
       <a
@@ -42,10 +42,10 @@ const {
     {eyebrow}
   </p>
   <LbHeading as="h1" class="text-balance text-3xl font-semibold leading-tight text-stone-950 dark:text-stone-50 sm:text-5xl" text={title} />
-  <LbText class="mx-auto mt-5 max-w-[40em] text-pretty text-base leading-8 text-stone-600 dark:text-stone-300 sm:text-lg" text={description} />
+  <LbText class="mt-5 max-w-[40em] text-pretty text-base leading-8 text-stone-600 dark:text-stone-300 sm:text-lg" text={description} />
 
   {(countLabel || rssHref) && (
-    <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-stone-500 dark:text-stone-400">
+    <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-stone-500 dark:text-stone-400">
       {countLabel && <span class="tabular-nums">{countLabel}</span>}
       {countLabel && rssHref && <span aria-hidden="true">/</span>}
       {rssHref && rssLabel && (
