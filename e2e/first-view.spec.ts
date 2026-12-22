@@ -389,10 +389,11 @@ for (const locale of LOCALES) {
       await expect(page.locator(PRIMARY_CTA_SELECTOR)).toHaveCSS('background-color', 'rgb(0, 87, 133)');
     }
   });
-  test(`${locale}: 幅320px、文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {
+  test(`${locale}: 文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width: 320, height: 800 });
-    for (const path of ['', 'industries/manufacturing/', 'contact/materials/', 'line/']) {
+    // LINE の窓口は、横並びに切り替わる 640px でも確かめる
+    for (const [path, width] of [['', 320], ['industries/manufacturing/', 320], ['contact/materials/', 320], ['line/', 320], ['line/', 640]] as const) {
+      await page.setViewportSize({ width, height: 800 });
       await page.goto(homePath(locale) + path);
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
       const overflow = await page.evaluate(() => {
@@ -401,7 +402,7 @@ for (const locale of LOCALES) {
         )];
         return boxes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.tagName);
       });
-      expect(overflow, path).toEqual([]);
+      expect(overflow, `${path} ${width}px`).toEqual([]);
     }
   });
 }
