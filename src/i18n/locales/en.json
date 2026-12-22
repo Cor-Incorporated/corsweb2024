@@ -2405,7 +2405,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdate": "Effective date: December 22, 2026 (Version 1.1)",
+    "lastUpdate": "Effective date: December 23, 2026 (Version 1.1)",
     "note": "The Japanese version is the authoritative text. This English translation is provided for convenience.",
     "intro": "Cor. Inc. (hereinafter referred to as \"the Company\") recognizes the importance of the personal information it handles and, in accordance with the Act on the Protection of Personal Information (hereinafter the \"APPI\") and other relevant laws and regulations and guidelines, as well as the information security management system based on ISO/IEC 27001:2022 (JIS Q 27001:2023), handles the personal information of customers, employees, job applicants, and all other individuals appropriately. The Company protects personal information in accordance with the following policy.",
     "businessTitle": "1. Business Information",
@@ -2642,7 +2642,7 @@
           "(3) Outsourcing: To the extent necessary to receive and respond to Document Requests, the Company outsources all or part of the handling of personal information to the following businesses (see Section 3)."
         ],
         "list": [
-          "Internal notifications: Slack. Used to alert the Company's staff that a request has arrived. The information sent is the company name, role, purpose, document name, page language, page you came from, receipt number, and date and time of receipt. Your name and email address are not sent.",
+          "Internal notifications: Slack (provider: Slack Technologies Limited / Ireland). Used to alert the Company's staff that a request has arrived. The information sent is the company name, role, purpose, document name, page language, page you came from, receipt number, and date and time of receipt. Your name and email address are not sent.",
           "Email delivery service: Resend (provider: Plus Five Five, Inc. / United States). Used to send notification emails to the Company's staff (containing the details of the request) and reply emails to the person who made the request (using the email address and receipt number).",
           "Cloud infrastructure: Cloudflare (provider: Cloudflare, Inc. / United States). Used to receive requests, store their contents, and manage notification delivery. It may also be used to deliver documents."
         ],
@@ -2671,7 +2671,7 @@
     "securityLinkPrefix": "For our information security framework, see also our ",
     "securityLinkText": "Security",
     "securityLinkSuffix": " page.",
-    "footer": "Version 1.1 / Effective date: December 22, 2026 / Prepared by: Cor. Inc. / Responsible: Personal Information Protection Manager (ISMS Management Officer, Nagisa Terada)",
+    "footer": "Version 1.1 / Effective date: December 23, 2026 / Prepared by: Cor. Inc. / Responsible: Personal Information Protection Manager (ISMS Management Officer, Nagisa Terada)",
     "footerNote": "* This Policy is a summary and mapping of the internal rule \"Personal Information and Specific Personal Information Handling Regulations\" for the purpose of external publication. Where the content of the two differs, it shall be interpreted in accordance with laws and regulations and the intent of said regulations."
   },
   "security": {
