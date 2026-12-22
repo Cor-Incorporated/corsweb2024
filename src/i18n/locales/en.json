@@ -2404,7 +2404,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdate": "Effective date: December 23, 2026 (Version 1.1)",
+    "lastUpdate": "Effective date: December 23, 2026 (Version 1.2)",
     "note": "The Japanese version is the authoritative text. This English translation is provided for convenience.",
     "intro": "Cor. Inc. (hereinafter referred to as \"the Company\") recognizes the importance of the personal information it handles and, in accordance with the Act on the Protection of Personal Information (hereinafter the \"APPI\") and other relevant laws and regulations and guidelines, as well as the information security management system based on ISO/IEC 27001:2022 (JIS Q 27001:2023), handles the personal information of customers, employees, job applicants, and all other individuals appropriately. The Company protects personal information in accordance with the following policy.",
     "businessTitle": "1. Business Information",
@@ -2431,7 +2431,7 @@
       },
       {
         "label": "Inquiries",
-        "value": "Through the contact point set forth in Section 11."
+        "value": "Through the contact point set forth in Section 12."
       }
     ],
     "purposeTitle": "2. Personal Information We Collect and Purposes of Use",
@@ -2455,6 +2455,10 @@
           {
             "label": "When requesting documents",
             "value": "The information collected when you request our company profile or other documents, its purposes of use, and the manner of its handling are as set out in Section 10."
+          },
+          {
+            "label": "When using Cor. Desk",
+            "value": "The information collected through Cor. Desk (reception on the official LINE account and the contract website), its purposes of use, and how it is handled are set out in Section 11."
           }
         ]
       },
@@ -2649,9 +2653,29 @@
           "(4) Storage and retention periods: The Company stores the company name, name, and email address in encrypted form. The information in (1)(i) to (iii) is automatically deleted 90 days after receipt. However, notification emails received by the Company's staff, Slack notifications, and subsequent correspondence are not subject to this automatic deletion; they are handled within the scope of the purposes of use in Section 2 (1) and are disposed of in accordance with Section 6 once they are no longer needed. The outsourcing contractors in (3) may also retain information for a certain period, as specified by each business.",
           "(5) Handling overseas: Resend and Cloudflare are U.S. businesses (including their affiliates). Information sent to Slack may also be handled outside Japan, including in the United States. The Company handles the provision of data to these businesses appropriately by the methods set out in Section 4 (Use of Cloud Services and Provision to Third Parties Located Overseas)."
         ]
+      },
+      {
+        "title": "11. Handling of Personal Information in Cor. Desk",
+        "body": [
+          "For corporate customers, the Company provides a consultation service on its official LINE account and a website for reviewing quotations, consenting to the terms, paying, and checking contracts (together, \"Cor. Desk\"). The handling of personal information in Cor. Desk is governed by this Section and by the other provisions of this Policy.",
+          "(1) Information collected: (i) your user identifier on the official LINE account and your answers at reception (company name, industry, number of employees, consultation details, desired service, authority to place an order, etc.); (ii) information used to confirm the person who logs in and the company they belong to; (iii) the billing company name, contact name, email address, and address; and (iv) records of quotations, consent, payments, and contracts. Consent records include the date and time of consent, the versions of the terms and quotation displayed, the IP address, and browser information. Card numbers are entered on the Stripe payment page and are not stored by the Company.",
+          "(2) Purposes of use: (i) receiving consultations and making preliminary checks; (ii) presenting quotations, and concluding and performing contracts; (iii) confirming your identity and the company you belong to; (iv) billing, confirming payment, and issuing qualified invoices; (v) contacting you about your project; and (vi) preventing misuse.",
+          "(3) Services used: To the extent necessary to operate Cor. Desk, the Company uses the services of the following businesses (see Section 3)."
+        ],
+        "list": [
+          "Reception of consultations and project notifications: LINE Official Account (provider: LY Corporation)",
+          "Login and confirmation of the company you belong to: Clerk (provider: Clerk, Inc. / United States)",
+          "Payment and billing: Stripe (contracting party: Stripe Japan, Inc.)",
+          "Cloud infrastructure: Cloudflare (provider: Cloudflare, Inc. / United States). Used to provide the website and store reception and contract records."
+        ],
+        "bodyAfter": [
+          "Please do not enter personal information about third parties, credentials such as passwords, customer materials, or production environment information in the consultation.",
+          "(4) Unlinking LINE and retention: You can remove the link used for project notifications by sending \"Cor. DeskのLINE連携を解除\" to the official LINE account. When 90 days have passed since you unfriended or blocked the official LINE account, reception details that did not lead to a quotation are automatically deleted. Records of quotations, contracts, and billing are kept for the period necessary to manage transactions and fulfill legal obligations, and are disposed of in accordance with Section 6 once they are no longer needed. The businesses in (3) may also retain information for a certain period, as specified by each business.",
+          "(5) Handling overseas: Clerk and Cloudflare are U.S. businesses (including their affiliates). Information provided to Stripe may also be handled outside Japan. The Company handles the provision of data to these businesses appropriately by the methods set out in Section 4 (Use of Cloud Services and Provision to Third Parties Located Overseas)."
+        ]
       }
     ],
-    "inquiryTitle": "11. Contact Point for Inquiries",
+    "inquiryTitle": "12. Contact Point for Inquiries",
     "inquiryLead": "Requests for the disclosure of retained personal data and complaints or consultations regarding the handling of personal information are accepted at the following contact point.",
     "inquiryTable": [
       {
@@ -2663,14 +2687,14 @@
         "value": "For requests for disclosure and the like (Section 7), please contact us at company@cor-jp.com, attaching documents that verify your identity. Complaints and consultations regarding the handling of personal information are also accepted via Cloudia (AI chat) on our contact page."
       }
     ],
-    "revisionTitle": "12. Revision of This Policy",
+    "revisionTitle": "13. Revision of This Policy",
     "revisionBody": [
       "The Company may revise this Policy due to amendments to laws and regulations, changes in business activities, or other circumstances. When revised, the Company will publish the revised content on the Company's website or by other means. When making important changes, the Company will make them known by appropriate means."
     ],
     "securityLinkPrefix": "For our information security framework, see also our ",
     "securityLinkText": "Security",
     "securityLinkSuffix": " page.",
-    "footer": "Version 1.1 / Effective date: December 23, 2026 / Prepared by: Cor. Inc. / Responsible: Personal Information Protection Manager (ISMS Management Officer, Nagisa Terada)",
+    "footer": "Version 1.2 / Effective date: December 23, 2026 / Prepared by: Cor. Inc. / Responsible: Personal Information Protection Manager (ISMS Management Officer, Nagisa Terada)",
     "footerNote": "* This Policy is a summary and mapping of the internal rule \"Personal Information and Specific Personal Information Handling Regulations\" for the purpose of external publication. Where the content of the two differs, it shall be interpreted in accordance with laws and regulations and the intent of said regulations."
   },
   "security": {
