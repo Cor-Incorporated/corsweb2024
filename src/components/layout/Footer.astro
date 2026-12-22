@@ -3,6 +3,7 @@ import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/
 import Fukuoka100Emblem from '../common/Fukuoka100Emblem.astro';
 import { getContactCalendarUrl, getGeneralConsultationUrl } from '../../config/site';
 import { CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
+import { LINE_CONTACT_PATH } from '../../config/line-contact';
 import { ORGANIZATION_NAMES, SOCIAL_LINKS } from '../../config/organization';
 import { SERVICE_PAGES, getServiceUrl } from '../../config/services';
 import { CURRENT_SITE, SITE_CHROME, commonLinksFor, siteChromeYear } from '../../config/site-chrome';
@@ -61,6 +62,11 @@ const bottomLinks = [
       {
         name: t.footer.links.contact,
         href: getGeneralConsultationUrl(currentLocale, 'footer'),
+        isExternal: false,
+      },
+      {
+        name: t.lineContact.entryLabel,
+        href: getLocalizedUrl(LINE_CONTACT_PATH, currentLocale),
         isExternal: false,
       },
       {

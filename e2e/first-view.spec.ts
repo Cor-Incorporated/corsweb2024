@@ -392,7 +392,7 @@ for (const locale of LOCALES) {
   test(`${locale}: 幅320px、文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 320, height: 800 });
-    for (const path of ['', 'industries/manufacturing/', 'contact/materials/']) {
+    for (const path of ['', 'industries/manufacturing/', 'contact/materials/', 'line/']) {
       await page.goto(homePath(locale) + path);
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
       const overflow = await page.evaluate(() => {
