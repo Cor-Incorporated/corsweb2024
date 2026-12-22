@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { convertV4MiniflareOptions, Miniflare } from 'miniflare';
-import { DOCUMENT_INTAKE_DOCUMENT_ID } from '../../../notice-slack-relay/src/schema';
+import { DOCUMENT_REQUEST_ID } from '../document-request';
+import { INTAKE_LABEL } from '../../../notice-slack-relay/src/schema';
 import {
   TEST_RELAY_SECRET,
   TEST_WEBHOOK_URL,
@@ -126,7 +127,18 @@ describe('資料請求 intake Slack（workerd fetch + waitUntil）', () => {
   it('relay 単体: intake wire が workerd service 経由で Slack まで届く', async () => {
     mf = createHarness();
     const relay = await mf.getWorker('relay');
-    const wire = { receiptId: 'COR-20261221-ABCD1234', label: DOCUMENT_INTAKE_DOCUMENT_ID };
+    const wire = {
+      receiptId: 'COR-20261221-ABCD1234',
+      label: INTAKE_LABEL,
+      site: 'cor-jp.com',
+      document: DOCUMENT_REQUEST_ID,
+      locale: 'ja',
+      company: '例株式会社',
+      role: '',
+      purpose: '',
+      entryPath: '/company/',
+      requestedAt: 1798000000,
+    };
     // miniflare の Worker.fetch は miniflare 独自の Request 型を受けるので、URL 文字列 + init で渡す。
     const res = await relay.fetch('https://cor-notice-slack-relay.internal/notify', {
       method: 'POST',
@@ -140,7 +152,7 @@ describe('資料請求 intake Slack（workerd fetch + waitUntil）', () => {
     expect(slackPosts).toBe(1);
   });
 
-  it('POST 後 waitUntil で delivered・Slack 1 回・wire に PII なし', async () => {
+  it('POST 後 waitUntil で控えが sent・Slack 1 回', async () => {
     mf = createHarness();
     const db = await mf.getD1Database('DB', 'contact');
     await applyMigrations(db);
@@ -163,10 +175,10 @@ describe('資料請求 intake Slack（workerd fetch + waitUntil）', () => {
     await vi.waitFor(
       async () => {
         const claim = await db
-          .prepare('SELECT state FROM document_notice_slack_synthetic_claim WHERE receipt_id = ?')
+          .prepare('SELECT state FROM document_notice WHERE receipt_id = ?')
           .bind(body.receiptId)
           .first<{ state: string }>();
-        expect(claim?.state).toBe('delivered');
+        expect(claim?.state).toBe('sent');
         expect(slackPosts).toBe(1);
       },
       { timeout: 5_000, interval: 25 }

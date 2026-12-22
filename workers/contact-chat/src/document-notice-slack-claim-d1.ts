@@ -1,9 +1,6 @@
 import {
-  postDocumentNoticeIntake,
-  postDocumentNoticeIntake as postIntake,
   postDocumentNoticeSynthetic,
   postDocumentNoticeSynthetic as postSynthetic,
-  type DocumentNoticeIntakeRelayConfig,
   type DocumentNoticeSlackRelayConfig,
 } from './document-notice-slack';
 import type { Env } from './types';
@@ -180,44 +177,6 @@ export async function postDocumentNoticeSyntheticOnceD1(
   let post: Awaited<ReturnType<typeof postDocumentNoticeSynthetic>>;
   try {
     post = await postSynthetic(config, receiptId);
-  } catch {
-    await d1SyntheticClaimMarkAmbiguousHold(env, receiptId);
-    return 'failed';
-  }
-  if (post === 'skipped') {
-    await d1SyntheticClaimReleaseInFlight(env, receiptId);
-    return 'skipped_receipt';
-  }
-  if (post === 'delivered') {
-    const stamped = await d1SyntheticClaimMarkDelivered(env, receiptId);
-    if (stamped !== 'ok') {
-      await d1SyntheticClaimMarkAmbiguousHold(env, receiptId);
-      return 'failed';
-    }
-    return 'delivered';
-  }
-  await d1SyntheticClaimMarkAmbiguousHold(env, receiptId);
-  return 'failed';
-}
-
-/** 実受付 Slack（R15）。クレーム表は合成と共有（receipt 単位で 1 回）。 */
-export async function postDocumentNoticeIntakeOnceD1(
-  env: Pick<Env, 'DB'>,
-  config: DocumentNoticeIntakeRelayConfig,
-  receiptId: string,
-  documentId: string,
-): Promise<SyntheticPostOnceOutcome | 'storage_unavailable'> {
-  if (validateSyntheticClaimReceipt(receiptId) !== 'ok') {
-    return 'invalid_fixture';
-  }
-  const claim = await d1SyntheticClaimTry(env, receiptId);
-  if (claim === 'storage_unavailable') return 'storage_unavailable';
-  if (claim === 'duplicate_delivered') return 'duplicate_delivered';
-  if (claim === 'ambiguous_hold') return 'ambiguous_hold';
-
-  let post: Awaited<ReturnType<typeof postDocumentNoticeIntake>>;
-  try {
-    post = await postIntake(config, receiptId, documentId);
   } catch {
     await d1SyntheticClaimMarkAmbiguousHold(env, receiptId);
     return 'failed';

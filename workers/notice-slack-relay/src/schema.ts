@@ -1,5 +1,6 @@
 /**
- * 受け付ける JSON はキー 2 つだけ。氏名・メール等はスキーマに無い。
+ * 受け付ける JSON は 2 種類。合成（キー 2 つ）と、実受付（下の INTAKE_FIELDS のキーちょうど）。
+ * 氏名とメールアドレスのキーはどちらにも無い。余分なキーがあれば拒む。
  */
 
 /** preview で一度使った合成番号。再送・再登録しない（R9）。 */
@@ -7,25 +8,79 @@ export const RETIRED_SYNTHETIC_RECEIPT_ID = 'COR-20261214-ABCDEF12' as const;
 
 export const SYNTHETIC_LABEL = 'document-notice-synthetic' as const;
 
-/** 資料請求の資料種別。contact-chat / src/config の DOCUMENT_REQUEST_ID とパリティで揃える。 */
-export const DOCUMENT_INTAKE_DOCUMENT_ID = 'company-deck' as const;
+/** 実受付の通知。両サイトが同じ値を送る。 */
+export const INTAKE_LABEL = 'document-request' as const;
 
 export const COR_RECEIPT_ID_PATTERN = /^COR-\d{8}-[0-9A-F]{8}$/;
+export const GRIFT_RECEIPT_ID_PATTERN = /^R-\d{8}-[0-9a-f]{4}$/;
 
-const ALLOWED_INTAKE_LABELS: readonly string[] = [DOCUMENT_INTAKE_DOCUMENT_ID];
-const ALLOWED_LABELS: readonly string[] = [SYNTHETIC_LABEL, ...ALLOWED_INTAKE_LABELS];
-const BODY_FIELDS = ['receiptId', 'label'] as const;
+export const NOTICE_SITES = ['cor-jp.com', 'griftai.org'] as const;
+export type NoticeSite = (typeof NOTICE_SITES)[number];
+
+/** 資料の ID と、サイトごとに受け付ける資料。各サイトの DOCUMENT_REQUEST_ID と試験で揃える。 */
+export const DOCUMENT_TITLES: Readonly<Record<NoticeSite, Readonly<Record<string, string>>>> = {
+  'cor-jp.com': { 'company-deck': '会社紹介資料' },
+  'griftai.org': { 'grift-cli-overview': 'Grift 導入検討資料' },
+};
+
+export const ROLE_LABELS: Readonly<Record<string, string>> = {
+  executive: '経営者・役員',
+  manager: '部門の責任者',
+  staff: '担当者',
+  engineer: 'エンジニア本人',
+  other: 'その他',
+};
+
+export const PURPOSE_LABELS: Readonly<Record<string, string>> = {
+  review: '業務を見直したい',
+  cost: '費用と進め方を知りたい',
+  internal: '社内説明に使う',
+  trial: 'テスト導入を検討',
+  howto: '推薦・採用の進め方を知りたい',
+  partner: '協業・取材',
+  other: 'その他',
+};
+
+const SYNTHETIC_FIELDS = ['receiptId', 'label'] as const;
+const INTAKE_FIELDS = [
+  'receiptId',
+  'label',
+  'site',
+  'document',
+  'locale',
+  'company',
+  'role',
+  'purpose',
+  'entryPath',
+  'requestedAt',
+] as const;
 const MAX_BODY_BYTES = 4096;
+const MAX_COMPANY_LEN = 200;
+const ENTRY_PATH_PATTERN = /^\/(?:[A-Za-z0-9_-]+\/)*$/;
+const MAX_ENTRY_PATH_LEN = 160;
 
-export type RelayRequest =
-  | {
-      readonly receiptId: string;
-      readonly label: typeof SYNTHETIC_LABEL;
-    }
-  | {
-      readonly receiptId: string;
-      readonly label: typeof DOCUMENT_INTAKE_DOCUMENT_ID;
-    };
+export type SyntheticNotice = {
+  readonly receiptId: string;
+  readonly label: typeof SYNTHETIC_LABEL;
+};
+
+export type IntakeNotice = {
+  readonly receiptId: string;
+  readonly label: typeof INTAKE_LABEL;
+  readonly site: NoticeSite;
+  readonly document: string;
+  readonly locale: 'ja' | 'en';
+  /** 入力されたままの会社名。Slack へ出す前に message.ts が変換する。null は再送（控えに会社名を残さない）。 */
+  readonly company: string | null;
+  /** いまのフォームに欄が無い間は ''。 */
+  readonly role: string;
+  readonly purpose: string;
+  readonly entryPath: string;
+  /** 受付の時刻（unix 秒）。 */
+  readonly requestedAt: number;
+};
+
+export type RelayRequest = SyntheticNotice | IntakeNotice;
 
 export type ParseResult = { readonly ok: true; readonly body: RelayRequest } | { readonly ok: false };
 
@@ -94,31 +149,47 @@ async function readBoundedBody(request: Request): Promise<string | null> {
   return new TextDecoder().decode(bytes);
 }
 
-function isClaimableReceiptId(receiptId: string): boolean {
-  if (!COR_RECEIPT_ID_PATTERN.test(receiptId)) return false;
-  if (receiptId === RETIRED_SYNTHETIC_RECEIPT_ID) return false;
-  return true;
+function isNoticeSite(value: unknown): value is NoticeSite {
+  return typeof value === 'string' && (NOTICE_SITES as readonly string[]).includes(value);
 }
 
-export function isIntakeDocumentLabel(label: string): label is typeof DOCUMENT_INTAKE_DOCUMENT_ID {
-  return (ALLOWED_INTAKE_LABELS as readonly string[]).includes(label);
+export function isReceiptIdOf(site: NoticeSite, receiptId: string): boolean {
+  if (site === 'griftai.org') return GRIFT_RECEIPT_ID_PATTERN.test(receiptId);
+  return COR_RECEIPT_ID_PATTERN.test(receiptId) && receiptId !== RETIRED_SYNTHETIC_RECEIPT_ID;
+}
+
+/** 決まった語の表にあるか、''（欄が無い・未回答）だけを通す。 */
+function isKnownOrEmpty(labels: Readonly<Record<string, string>>, value: unknown): value is string {
+  return typeof value === 'string' && (value === '' || Object.prototype.hasOwnProperty.call(labels, value));
+}
+
+function validateSynthetic(record: Record<string, unknown>, allowlist: string | null): SyntheticNotice | null {
+  if (!hasExactKeys(record, SYNTHETIC_FIELDS)) return null;
+  if (allowlist === null || record.receiptId !== allowlist) return null;
+  return { receiptId: allowlist, label: SYNTHETIC_LABEL };
+}
+
+export function validateIntake(record: Record<string, unknown>): IntakeNotice | null {
+  if (!hasExactKeys(record, INTAKE_FIELDS)) return null;
+  const { receiptId, site, document, locale, company, role, purpose, entryPath, requestedAt } = record;
+  if (!isNoticeSite(site)) return null;
+  if (typeof receiptId !== 'string' || !isReceiptIdOf(site, receiptId)) return null;
+  if (typeof document !== 'string' || !Object.prototype.hasOwnProperty.call(DOCUMENT_TITLES[site], document)) return null;
+  if (locale !== 'ja' && locale !== 'en') return null;
+  if (company !== null && (typeof company !== 'string' || company.length > MAX_COMPANY_LEN)) return null;
+  if (!isKnownOrEmpty(ROLE_LABELS, role) || !isKnownOrEmpty(PURPOSE_LABELS, purpose)) return null;
+  if (typeof entryPath !== 'string' || entryPath.length > MAX_ENTRY_PATH_LEN) return null;
+  if (entryPath !== '' && !ENTRY_PATH_PATTERN.test(entryPath)) return null;
+  if (typeof requestedAt !== 'number' || !/^[1-9]\d{9}$/.test(String(requestedAt))) return null;
+  return { receiptId, label: INTAKE_LABEL, site, document, locale, company, role, purpose, entryPath, requestedAt };
 }
 
 function validateRecord(value: unknown, syntheticAllowlistReceipt: string | null): RelayRequest | null {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
   const record = value as Record<string, unknown>;
-  if (!hasExactKeys(record, BODY_FIELDS)) return null;
-  const receiptId = record.receiptId;
-  const label = record.label;
-  if (typeof receiptId !== 'string' || typeof label !== 'string') return null;
-  if (!ALLOWED_LABELS.includes(label)) return null;
-  if (label === SYNTHETIC_LABEL) {
-    if (syntheticAllowlistReceipt === null || receiptId !== syntheticAllowlistReceipt) return null;
-    return { receiptId, label: SYNTHETIC_LABEL };
-  }
-  if (!isIntakeDocumentLabel(label)) return null;
-  if (!isClaimableReceiptId(receiptId)) return null;
-  return { receiptId, label: DOCUMENT_INTAKE_DOCUMENT_ID };
+  if (record.label === SYNTHETIC_LABEL) return validateSynthetic(record, syntheticAllowlistReceipt);
+  if (record.label === INTAKE_LABEL) return validateIntake(record);
+  return null;
 }
 
 export async function parseRelayRequest(

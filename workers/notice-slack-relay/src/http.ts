@@ -17,6 +17,10 @@ export const relayResponses = {
   unavailable: (): Response => jsonResponse(500, '{"error":"relay_unavailable"}'),
   delivered: (ts: string, receiptId: string): Response =>
     jsonResponse(200, JSON.stringify({ ok: true, ts, receiptId })),
-  deliveryFailed: (error: 'slack_delivery_failed' | 'slack_timeout' | 'slack_redirect'): Response =>
-    jsonResponse(502, JSON.stringify({ ok: false, error })),
+  /** retryAfterSeconds は、Slack が待ち時間を返したときだけ付く。呼び出し側は次の再送の時刻に使う。 */
+  deliveryFailed: (
+    error: 'slack_delivery_failed' | 'slack_rate_limited' | 'slack_timeout' | 'slack_redirect',
+    retryAfterSeconds?: number,
+  ): Response =>
+    jsonResponse(502, JSON.stringify({ ok: false, error, ...(retryAfterSeconds === undefined ? {} : { retryAfterSeconds }) })),
 } as const;
