@@ -59,6 +59,7 @@ const routeMatches = (source, requestPath) => {
   if (source === '**/*.@(jpg|jpeg|png|gif|webp|avif|svg)') {
     return /\.(jpg|jpeg|png|gif|webp|avif|svg)$/i.test(requestPath);
   }
+  if (source === '**/*.pdf') return /\.pdf$/i.test(requestPath);
   if (source === '**/*.html') return /\.html$/i.test(requestPath);
   if (source === '**/*.@(json|xml|txt|svg)') return /\.(json|xml|txt|svg)$/i.test(requestPath);
   return false;
@@ -124,6 +125,9 @@ const main = async () => {
     'Cache-Control',
     /immutable/
   );
+  // 資料の PDF は同じ URL のまま差し替える。Cloudflare のゾーンの Browser Cache TTL は 1 年で、これより短い max-age は
+  // 1 年に書き換わる。no-cache にして、開くたびに配信元から取り直させる（Firebase は no-cache のとき 304 を返さない）。
+  requireRouteHeader(violations, headers, '**/*.pdf', 'Cache-Control', 'no-cache');
   requireRouteHeader(violations, headers, '/images/blog/uploads/**', 'X-Content-Type-Options', 'nosniff');
   // リンクカードのキャッシュの SVG は、直接開くと cor-jp.com のオリジンで文書として動くので、sandbox で無害化する（#340）。
   requireRouteHeader(violations, headers, '/remark-link-card-plus/**', 'Content-Security-Policy', /\bsandbox\b/);
@@ -150,6 +154,7 @@ const main = async () => {
     requireEffectiveHeader(violations, headers, font, 'Cache-Control', /immutable/);
   }
   requireEffectiveHeader(violations, headers, '/og/page/home.png', 'Cache-Control', /immutable/);
+  requireEffectiveHeader(violations, headers, '/assets/grift-cli-overview.pdf', 'Cache-Control', 'no-cache');
   requireEffectiveHeader(violations, headers, '/sitemap-index.xml', 'Cache-Control', /max-age=86400/);
 
   // ページ（/）に効く CSP だけを見る。/images/blog/**/*.svg の sandbox はページの CSP ではない。
