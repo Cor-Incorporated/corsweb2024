@@ -42,7 +42,7 @@ describe('Japanese company and product copy', () => {
     [
       '79',
       education?.h2,
-      'AI活用の相談が、実際はデータ整備から始まりました。事実を一か所にそろえることがすべての土台でした。',
+      'AI活用の相談は、データ整備から始まった',
     ],
     ['80', ja.works.items[4].description, '期間：約8か月／役割：データ基盤の移行・設計・整備'],
     ['81', education?.body[1].p, '教務システム刷新と将来のAI活用に向けた相談から開始しました。'],
