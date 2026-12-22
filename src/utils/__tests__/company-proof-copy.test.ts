@@ -183,22 +183,15 @@ describe('Japanese company and product copy', () => {
     expect(enBody).toContain('The ISMS scope is “Contract development and operation of software.”');
   });
 
-  it('names the dedicated engineer, not the representative, as the one who does the work (ja.json, no exceptions)', () => {
-    // 仕事をする主語は「専任エンジニア」。「代表」は人の紹介と署名にだけ使う。
-    // 例外は置かない。/about のチームの題と、会社概要の体制の行も、主語は「専任エンジニア」にする。
-    const pattern = /代表が|代表は|代表も|代表自ら|代表みずから|代表の寺田が|代表による|代表一貫/;
-    const hits: string[] = [];
-    const walk = (value: unknown, path: string): void => {
-      if (typeof value === 'string') {
-        if (pattern.test(value)) hits.push(`${path}: ${value}`);
-      } else if (Array.isArray(value)) {
-        value.forEach((item, index) => walk(item, `${path}[${index}]`));
-      } else if (value && typeof value === 'object') {
-        for (const [key, item] of Object.entries(value)) walk(item, path ? `${path}.${key}` : key);
-      }
-    };
-    walk(ja, '');
-    expect(hits, `「代表」を仕事の主語にしている行:\n${hits.join('\n')}`).toEqual([]);
+  it('names 代表の寺田 as the one who does the work, and never says "dedicated engineer" (ja, en and llms.txt)', () => {
+    // 2026-12-22 の代表の決定（ADR-0022 の改訂）。会社資料と同じ書き方にそろえる。
+    const llms = readFileSync(resolve('src/pages/llms.txt.ts'), 'utf8');
+    for (const text of [JSON.stringify(ja), llms]) expect(text).not.toContain('専任エンジニア');
+    expect(JSON.stringify(en)).not.toMatch(/dedicated engineer/i);
+    expect(ja.meta.home.description).toContain('代表の寺田が一貫して伴走し');
+    expect(ja.companyPage.lead).toContain('代表の寺田が一貫して伴走し');
+    expect(llms).toContain('代表の寺田が一貫して伴走し');
+    expect(en.meta.home.description).toContain('Our founder, Kousuke Terada, works with you throughout');
   });
 
   it('has no staffing item in the company profile table, and does not list it in the page description or llms.txt (ja and en)', () => {
@@ -214,9 +207,9 @@ describe('Japanese company and product copy', () => {
     expect(readFileSync(resolve('src/pages/llms.txt.ts'), 'utf8')).not.toContain('代表者・体制');
   });
 
-  it('makes the dedicated engineer the subject of the team title (ja and en)', () => {
-    expect(ja.aboutPage.teamTitle).toBe('専任エンジニアが、計画から内製化まで伴走します。');
-    expect(en.aboutPage.teamTitle).toBe('Our dedicated engineer works with you from planning to in-house operation.');
+  it('makes the founder the subject of the team title (ja and en)', () => {
+    expect(ja.aboutPage.teamTitle).toBe('代表の寺田が、計画から内製化まで伴走します。');
+    expect(en.aboutPage.teamTitle).toBe('Our founder, Kousuke Terada, works with you from planning to in-house operation.');
     expect(en.aboutPage.teamTitle).not.toContain('CEO');
   });
 
