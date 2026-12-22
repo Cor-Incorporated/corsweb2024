@@ -37,6 +37,8 @@ CONTACT_FROM_EMAIL = "noreply@cor-jp.com"
 # 送らない。配備が終わる予定より後の時刻にする。時刻が動く時は、この 1 行だけを直す。
 DOCUMENT_REQUEST_NOTIFY_MODE = "live"
 DOCUMENT_REQUEST_NOTIFY_RELEASED_AT = "1795238100"   # 2026-11-21 14:15 JST
+# 資料請求の Slack 通知。"intake" で、受付のたびに送り役（下の service binding）を呼ぶ。止めるときはこの行を消して配り直す。
+DOCUMENT_REQUEST_NOTICE_SLACK_MODE = "intake"
 
 # D1 stores redacted session metadata and encrypted, short-lived submit data.
 [[d1_databases]]
@@ -104,11 +106,13 @@ dead_letter_queue = "cor-contact-notifications-preview-dlq"
 # service = "cor-os-workbench"
 # entrypoint = "DocumentRequestCaseSync"
 
-# 未適用。資料請求の Slack 通知（cor-notice-slack-relay）。既定 OFF。運用者承認のあと、送り役の RUNBOOK の「有効にする順番」で進める。
-# 送り役が未配備のうちに [[services]] を書くと deploy が失敗するので、コメントのままにする。
-#   [vars] DOCUMENT_REQUEST_NOTICE_SLACK_MODE = "intake"
-#   [[services]] binding = "DOCUMENT_REQUEST_NOTICE_SLACK_RELAY" / service = "cor-notice-slack-relay"
-#   secret DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET（送り役の SLACK_RELAY_SECRET と同値）
+# 資料請求の Slack 通知の送り役。運用者承認のあと、送り役の RUNBOOK の「有効にする順番」で配る。
+# 送り役が未配備だと、この Worker の deploy は失敗する。先に送り役を配り、secret
+# DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET（送り役の SLACK_RELAY_SECRET と同値）を登録する。
+[[services]]
+binding = "DOCUMENT_REQUEST_NOTICE_SLACK_RELAY"
+service = "cor-notice-slack-relay"
+
 # つながりだけを確かめる合成の通知は mode を "synthetic" にし、DOCUMENT_REQUEST_NOTICE_SLACK_ALLOWLIST_RECEIPT に
 # 新しい架空の受付番号を入れる（COR-20261214-ABCDEF12 は使用済みで禁止）。
 
@@ -117,7 +121,7 @@ dead_letter_queue = "cor-contact-notifications-preview-dlq"
 #   VERTEX_GATEWAY_URL  ... Cloud Run Gatewayの /generateContent URL
 #   VERTEX_GATEWAY_SECRET ... Gatewayと共有するHMAC secret
 #   RESEND_API_KEY      ... Resend のAPIキー（/submit の送信に必須。未設定なら 503 fail closed）
-#   DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET ... 資料請求の合成 Slack。リレー側 SLACK_RELAY_SECRET と同値（Bitwarden 台帳 → secret put のみ）
+#   DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET ... 資料請求の Slack 通知。リレー側 SLACK_RELAY_SECRET と同値（Bitwarden 台帳 → secret put のみ）
 #   CONTACT_NOTICE_EXTRA_TO ... 任意。社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定、または有効な宛先が 1 件も無いときは何も送らない。不正な項目（改行を含む値など）は捨てる（宛先の値はここに書かない）
 #   TURNSTILE_SECRET    ... 置かない。Cloudia がトークンを送るまで未設定（検証スキップ）。入れるとトークン無しの /submit は 400。
 # ↑ 選択したプロバイダの認証情報が未設定だと /chat を拒否（fail closed）。
