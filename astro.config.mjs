@@ -6,6 +6,7 @@ import compress from 'astro-compress';
 import compressor from "astro-compressor";
 import { defineConfig } from 'astro/config';
 import { accountServicesRoute } from './src/config/account-services-route.mjs';
+import { devOnlyRoutes } from './src/config/dev-only-routes.mjs';
 import { remarkHasMath } from './src/utils/remark-has-math';
 import { remarkArticleSources } from './src/utils/remark-article-sources';
 import { rehypeBlogTitle } from './src/utils/rehype-blog-title';
@@ -133,6 +134,7 @@ export default defineConfig({
   },
   integrations: [
     accountServicesRoute,
+    devOnlyRoutes,
     {
       name: 'tailwind-base',
       hooks: {
