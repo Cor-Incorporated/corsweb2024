@@ -1,4 +1,4 @@
-// wrangler の Slack 合成通知は既定 OFF。運用者承認までは binding も mode も書かない。
+// 資料請求の Slack 通知は本番だけで動かす。preview は送り役を呼ばない。
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -24,29 +24,28 @@ function varsOf(toml: string, header: string): Record<string, string> | null {
   return vars;
 }
 
-describe('資料請求 Slack 合成通知の wrangler 宣言（R9 既定 OFF）', () => {
+describe('資料請求の Slack 通知の wrangler 宣言', () => {
   const toml = read('wrangler.toml');
+  const active = toml.split('\n').filter((line) => line.trim() && !line.trim().startsWith('#'));
 
-  it('本番・preview とも Slack モードと allowlist を書かない', () => {
+  it('本番は受付のたびに知らせ、合成通知の allowlist は書かない', () => {
     const prod = varsOf(toml, 'vars') ?? {};
-    const preview = varsOf(toml, 'env.preview.vars') ?? {};
-    expect(prod[SLACK_MODE]).toBeUndefined();
+    expect(prod[SLACK_MODE]).toBe('intake');
     expect(prod[SLACK_ALLOWLIST]).toBeUndefined();
-    expect(preview[SLACK_MODE]).toBeUndefined();
-    expect(preview[SLACK_ALLOWLIST]).toBeUndefined();
   });
 
-  it('NOTICE_SLACK の service binding はコメントのまま（リレー未配備でも deploy 可能）', () => {
-    const active = toml.split('\n').filter((line) => {
-      const trimmed = line.trim();
-      return (
-        trimmed.length > 0 &&
-        !trimmed.startsWith('#') &&
-        (trimmed.includes('binding = "DOCUMENT_REQUEST_NOTICE_SLACK_RELAY"') ||
-          trimmed.includes('service = "cor-notice-slack-relay"'))
-      );
-    });
-    expect(active).toEqual([]);
+  it('preview は通知しない', () => {
+    const preview = varsOf(toml, 'env.preview.vars') ?? {};
+    expect(preview[SLACK_MODE]).toBeUndefined();
+    expect(preview[SLACK_ALLOWLIST]).toBeUndefined();
+    expect(active.join('\n')).not.toContain('[[env.preview.services]]');
+  });
+
+  it('送り役の binding は 1 つだけで、秘密の値は書かない', () => {
+    expect(active.filter((line) => line.includes(`binding = "${SLACK_BINDING}"`))).toHaveLength(1);
+    expect(active.filter((line) => line.includes('service = "cor-notice-slack-relay"'))).toHaveLength(1);
+    expect(active.join('\n')).not.toContain(`${SLACK_BINDING}_SECRET`);
+    expect(toml).not.toContain('hooks.slack.com');
   });
 
   it('手順コメントに退役 receipt と運用者ゲートを書いている', () => {
