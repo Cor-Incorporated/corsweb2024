@@ -104,12 +104,13 @@ dead_letter_queue = "cor-contact-notifications-preview-dlq"
 # service = "cor-os-workbench"
 # entrypoint = "DocumentRequestCaseSync"
 
-# 未適用。資料請求の合成 Slack（#case-call）。運用者承認後にだけ次を有効化する（既定 OFF・リレー未配備でも contact-chat は deploy 可能）。
-#   [vars] DOCUMENT_REQUEST_NOTICE_SLACK_MODE = "synthetic"
-#   [vars] DOCUMENT_REQUEST_NOTICE_SLACK_ALLOWLIST_RECEIPT = "<新しい架空 COR-…>"（COR-20261214-ABCDEF12 は禁止）
+# 未適用。資料請求の Slack 通知（cor-notice-slack-relay）。既定 OFF。運用者承認のあと、送り役の RUNBOOK の「有効にする順番」で進める。
+# 送り役が未配備のうちに [[services]] を書くと deploy が失敗するので、コメントのままにする。
+#   [vars] DOCUMENT_REQUEST_NOTICE_SLACK_MODE = "intake"
 #   [[services]] binding = "DOCUMENT_REQUEST_NOTICE_SLACK_RELAY" / service = "cor-notice-slack-relay"
-#   secret DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET（リレー SLACK_RELAY_SECRET と同値）
-# リレー側は SLACK_SYNTHETIC_ALLOWLIST_RECEIPT に同じ allowlist を入れる。
+#   secret DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET（送り役の SLACK_RELAY_SECRET と同値）
+# つながりだけを確かめる合成の通知は mode を "synthetic" にし、DOCUMENT_REQUEST_NOTICE_SLACK_ALLOWLIST_RECEIPT に
+# 新しい架空の受付番号を入れる（COR-20261214-ABCDEF12 は使用済みで禁止）。
 
 # シークレットは `wrangler secret put <NAME>` で登録（値はコードに出ない）:
 #   ANTHROPIC_API_KEY   ... Claude（LLM_PROVIDER=anthropic のとき必須。未設定なら fail closed）

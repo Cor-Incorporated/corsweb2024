@@ -19,14 +19,6 @@ export async function handleRelayRequest(request: Request, env: RelayEnv): Promi
   if (!parsed.ok) return relayResponses.invalidRequest();
   const payload = buildSlackPayload(parsed.body);
   const outcome = await postToSlack(webhookUrl, payload);
-  if (!outcome.ok) return relayResponses.deliveryFailed(outcome.reason);
+  if (!outcome.ok) return relayResponses.deliveryFailed(outcome.reason, outcome.retryAfterSeconds);
   return relayResponses.delivered(outcome.ts, parsed.body.receiptId);
 }
-
-const worker = {
-  fetch(request: Request, env: RelayEnv): Promise<Response> {
-    return handleRelayRequest(request, env);
-  },
-};
-
-export default worker;

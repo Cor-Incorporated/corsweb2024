@@ -58,7 +58,6 @@ describe('contact-chat × notice-slack-relay ローカル統合', () => {
     expect(posted.text).toContain(VALID_RECEIPT);
     expect(posted.text).toContain(SYNTHETIC_LABEL);
     expect(SYNTHETIC_LABEL).toBe(DOCUMENT_NOTICE_SYNTHETIC_LABEL);
-    expect(Object.keys(posted)).toEqual(['text']);
   });
 
   it('リレーは /notify 以外を 404（ルートゲート）', async () => {

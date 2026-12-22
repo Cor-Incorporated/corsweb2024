@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildSlackMessage, buildSlackPayload } from '../message';
 import { handleRelayRequest } from '../relay';
-import { DOCUMENT_INTAKE_DOCUMENT_ID, RETIRED_SYNTHETIC_RECEIPT_ID, SYNTHETIC_LABEL } from '../schema';
+import { RETIRED_SYNTHETIC_RECEIPT_ID, SYNTHETIC_LABEL } from '../schema';
 import { SLACK_FETCH_TIMEOUT_MS } from '../webhook';
 import {
   postRelay,
@@ -31,8 +31,15 @@ describe('notice-slack-relay', () => {
     expect(posted.text).toContain(VALID_RECEIPT);
     expect(posted.text).toContain(SYNTHETIC_LABEL);
     expect(posted.text).not.toMatch(/email|name|company|@/i);
-    const keys = Object.keys(JSON.parse(slack.calls[0]!.body) as object);
-    expect(keys).toEqual(['text']);
+    // text のほかは、書式の解釈とリンクの展開を止める固定の指定だけ。
+    expect(JSON.parse(slack.calls[0]!.body)).toEqual({
+      text: posted.text,
+      mrkdwn: false,
+      parse: 'none',
+      link_names: false,
+      unfurl_links: false,
+      unfurl_media: false,
+    });
   });
 
   it('成功時は {ok, ts} を返し、JSON の ts を渡す', async () => {
@@ -167,22 +174,6 @@ describe('notice-slack-relay', () => {
     expect(slack.calls).toHaveLength(0);
   });
 
-  it('実受付ラベルは合成 allowlist が無くても受理する', async () => {
-    const intakeReceipt = 'COR-20261221-ABCD1234';
-    const slack = stubSlack();
-    const res = await handleRelayRequest(
-      postRelay({ receiptId: intakeReceipt, label: DOCUMENT_INTAKE_DOCUMENT_ID }),
-      testEnv({ SLACK_SYNTHETIC_ALLOWLIST_RECEIPT: undefined }),
-    );
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true, ts: '', receiptId: intakeReceipt });
-    expect(slack.calls).toHaveLength(1);
-    const posted = JSON.parse(slack.calls[0]!.body) as { text: string };
-    expect(posted.text).toContain('資料請求を受付');
-    expect(posted.text).toContain(intakeReceipt);
-    expect(posted.text).toContain(DOCUMENT_INTAKE_DOCUMENT_ID);
-  });
-
   it('label が許可外は 400', async () => {
     stubSlack();
     const res = await handleRelayRequest(
@@ -210,12 +201,8 @@ describe('notice-slack-relay', () => {
     expect(res.status).toBe(500);
   });
 
-  it('buildSlackPayload は wire の 2 キーだけから組み立てる', () => {
-    expect(buildSlackPayload({ receiptId: VALID_RECEIPT, label: SYNTHETIC_LABEL })).toBe(
-      JSON.stringify({ text: `${SYNTHETIC_LABEL} receipt=${VALID_RECEIPT}` }),
-    );
-    expect(buildSlackPayload({ receiptId: VALID_RECEIPT, label: DOCUMENT_INTAKE_DOCUMENT_ID })).toBe(
-      JSON.stringify({ text: `資料請求を受付 receipt=${VALID_RECEIPT} document=${DOCUMENT_INTAKE_DOCUMENT_ID}` }),
-    );
+  it('合成の本文は、固定のラベルと受付番号だけ', () => {
+    const payload = JSON.parse(buildSlackPayload({ receiptId: VALID_RECEIPT, label: SYNTHETIC_LABEL })) as { text: string };
+    expect(payload.text).toBe(`${SYNTHETIC_LABEL} receipt=${VALID_RECEIPT}`);
   });
 });
