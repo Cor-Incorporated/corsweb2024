@@ -2405,7 +2405,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdate": "Effective date: November 7, 2026 (Version 1.0)",
+    "lastUpdate": "Effective date: December 23, 2026 (Version 1.1)",
     "note": "The Japanese version is the authoritative text. This English translation is provided for convenience.",
     "intro": "Cor. Inc. (hereinafter referred to as \"the Company\") recognizes the importance of the personal information it handles and, in accordance with the Act on the Protection of Personal Information (hereinafter the \"APPI\") and other relevant laws and regulations and guidelines, as well as the information security management system based on ISO/IEC 27001:2022 (JIS Q 27001:2023), handles the personal information of customers, employees, job applicants, and all other individuals appropriately. The Company protects personal information in accordance with the following policy.",
     "businessTitle": "1. Business Information",
@@ -2432,7 +2432,7 @@
       },
       {
         "label": "Inquiries",
-        "value": "Through the contact point set forth in Section 10."
+        "value": "Through the contact point set forth in Section 11."
       }
     ],
     "purposeTitle": "2. Personal Information We Collect and Purposes of Use",
@@ -2452,6 +2452,10 @@
           {
             "label": "When using the AI Reception",
             "value": "The information collected through the AI Reception (Cloudia) on the contact page, its purposes of use, and the manner of its handling are as set out in Section 9."
+          },
+          {
+            "label": "When requesting documents",
+            "value": "The information collected when you request our company profile or other documents, its purposes of use, and the manner of its handling are as set out in Section 10."
           }
         ]
       },
@@ -2628,9 +2632,27 @@
           "However, notification emails received by the Company's staff and subsequent correspondence with you are not subject to the automatic deletion above; they are handled within the scope of the purposes of use in Section 2 (1) and are disposed of in accordance with Section 6 once they are no longer needed. In addition, the outsourcing contractors in (3) may also retain information for a certain period, as specified by each business, for purposes such as providing their services and preventing misuse.",
           "(6) Handling overseas: Of the businesses in (3), Anthropic, Resend and Cloudflare are U.S. businesses (including their affiliates), and the Company handles the provision of data to them appropriately by the methods set out in Section 4 (Use of Cloud Services and Provision to Third Parties Located Overseas). Google Cloud Japan G.K. is a business in Japan, but as stated in (3), processing may take place outside Japan; the Company therefore implements security control measures based on its understanding of the external environment described in Section 6 (Security Control Measures)."
         ]
+      },
+      {
+        "title": "10. Handling of Personal Information in Document Requests",
+        "body": [
+          "The Company accepts requests for its company profile and other documents through a form (hereinafter \"Document Requests\"). The handling of personal information in Document Requests is governed by this Section and by the other provisions of this Policy.",
+          "(1) Information collected: The Company may collect the following information: (i) the company name, name, email address, role, purpose of viewing the document, industry, and how you heard about the Company, as entered in the form; (ii) the type of document requested, the language of the page, and the page you came from; (iii) the receipt number, the date and time of receipt, and the dates, times, and number of times the document was downloaded; and (iv) information such as IP addresses obtained in the course of communications for the prevention of misuse.",
+          "(2) Purposes of use: (i) providing the requested document (including sending a download link by email) and contacting you about the document; (ii) notifying the Company's staff and managing the response; and (iii) preventing misuse. The Company may send a download link to the email address you enter.",
+          "(3) Outsourcing: To the extent necessary to receive and respond to Document Requests, the Company outsources all or part of the handling of personal information to the following businesses (see Section 3)."
+        ],
+        "list": [
+          "Internal notifications: Slack (provider: Slack Technologies Limited / Ireland). Used to alert the Company's staff that a request has arrived. The information sent is the company name, role, purpose, document name, page language, page you came from, receipt number, and date and time of receipt. Your name and email address are not sent.",
+          "Email delivery service: Resend (provider: Plus Five Five, Inc. / United States). Used to send notification emails to the Company's staff (containing the details of the request) and reply emails to the person who made the request (using the email address and receipt number).",
+          "Cloud infrastructure: Cloudflare (provider: Cloudflare, Inc. / United States). Used to receive requests, store their contents, and manage notification delivery. It may also be used to deliver documents."
+        ],
+        "bodyAfter": [
+          "(4) Storage and retention periods: The Company stores the company name, name, and email address in encrypted form. The information in (1)(i) to (iii) is automatically deleted 90 days after receipt. However, notification emails received by the Company's staff, Slack notifications, and subsequent correspondence are not subject to this automatic deletion; they are handled within the scope of the purposes of use in Section 2 (1) and are disposed of in accordance with Section 6 once they are no longer needed. The outsourcing contractors in (3) may also retain information for a certain period, as specified by each business.",
+          "(5) Handling overseas: Resend and Cloudflare are U.S. businesses (including their affiliates). Information sent to Slack may also be handled outside Japan, including in the United States. The Company handles the provision of data to these businesses appropriately by the methods set out in Section 4 (Use of Cloud Services and Provision to Third Parties Located Overseas)."
+        ]
       }
     ],
-    "inquiryTitle": "10. Contact Point for Inquiries",
+    "inquiryTitle": "11. Contact Point for Inquiries",
     "inquiryLead": "Requests for the disclosure of retained personal data and complaints or consultations regarding the handling of personal information are accepted at the following contact point.",
     "inquiryTable": [
       {
@@ -2642,14 +2664,14 @@
         "value": "For requests for disclosure and the like (Section 7), please contact us at company@cor-jp.com, attaching documents that verify your identity. Complaints and consultations regarding the handling of personal information are also accepted via Cloudia (AI chat) on our contact page."
       }
     ],
-    "revisionTitle": "11. Revision of This Policy",
+    "revisionTitle": "12. Revision of This Policy",
     "revisionBody": [
       "The Company may revise this Policy due to amendments to laws and regulations, changes in business activities, or other circumstances. When revised, the Company will publish the revised content on the Company's website or by other means. When making important changes, the Company will make them known by appropriate means."
     ],
     "securityLinkPrefix": "For our information security framework, see also our ",
     "securityLinkText": "Security",
     "securityLinkSuffix": " page.",
-    "footer": "Version 1.0 / Effective date: November 7, 2026 / Prepared by: Cor. Inc. / Responsible: Personal Information Protection Manager (ISMS Management Officer, Nagisa Terada)",
+    "footer": "Version 1.1 / Effective date: December 23, 2026 / Prepared by: Cor. Inc. / Responsible: Personal Information Protection Manager (ISMS Management Officer, Nagisa Terada)",
     "footerNote": "* This Policy is a summary and mapping of the internal rule \"Personal Information and Specific Personal Information Handling Regulations\" for the purpose of external publication. Where the content of the two differs, it shall be interpreted in accordance with laws and regulations and the intent of said regulations."
   },
   "security": {
