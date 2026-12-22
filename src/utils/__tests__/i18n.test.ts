@@ -477,12 +477,12 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     const names = pillarNames(locale).map((name) => name.toLowerCase());
     const description = getTranslations(locale).meta.works.description;
     if (locale === 'ja') {
-      // The works description keeps this name on purpose (the old name of pillar 4).
-      expect(description, locale).toEqual('Cor.株式会社の実績紹介。Grift、社外に出さないセキュアな社内環境（ローカルAI等）、AI受託開発・導入支援の分野で業務課題を解決した事例を、課題・設計・実装・運用の軸で掲載しています。AIを使う前の情報設計から伴走します。');
-      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI受託開発・導入支援'.toLowerCase();
+      // 柱 4（内製化支援・受託開発）は、/works では実績の中身で書く（ADR-0022 の 2026-12-22 の改訂）。
+      expect(description, locale).toEqual('Cor.株式会社の実績紹介。Grift、社外に出さないセキュアな社内環境（ローカルAI等）、データ移行、業務システムの分野で業務課題を解決した事例を、課題・設計・実装・運用の軸で掲載しています。AIを使う前の情報設計から伴走します。');
+      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'データ移行、業務システム';
     } else if (locale === 'en') {
-      // The English works description retains the existing name for contract development and adoption support.
-      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'AI contract development & adoption support'.toLowerCase();
+      // Same as ja: pillar 4 is described by what the case studies cover.
+      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'data migration and business systems';
     }
     const expected = names.filter((_, index) => withCases.has(index));
     expect(pillarsInTextOrder(description, names), locale).toEqual(expected);

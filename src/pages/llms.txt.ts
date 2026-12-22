@@ -68,7 +68,7 @@ ${serviceLines}
 - [Grift の事例と開発の経緯](${site}/works/grift/)
 - [Engineer Cafe Navigator](${site}/works/engineer-cafe-navigator/): 福岡市エンジニアカフェ向け多言語音声AI受付（OSS）
 - [自走基盤構築（パイロット本番導入）の進め方](${site}/works/local-llm-poc/)
-- [機密データAI活用診断の進め方](${site}/works/confidential-data-ai-assessment/)
+- [事前調査・見極めの進め方](${site}/works/confidential-data-ai-assessment/)
 - [セキュリティ方針](${site}/security/)
 - [ニュース](${site}/news/)
 - [ブログ](${site}/blog/)

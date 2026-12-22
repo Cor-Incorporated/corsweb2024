@@ -79,9 +79,13 @@ export function getCloudiaGriftHandoffAllowedOrigins(): readonly string[] {
 export const CLOUDIA_GRIFT_HANDOFF_ALLOWED_ORIGINS = getCloudiaGriftHandoffAllowedOrigins();
 
 const CONSULTATION_OPTION_VALUES: Readonly<Partial<Record<string, string>>> = {
+  "事前調査・見極めについて": "機密データAI活用診断について",
   "社外に出さないセキュアな社内環境（ローカルAI等）について": "ローカルLLM / セキュアAIについて",
   "自走基盤構築（パイロット本番導入）について": "AI基盤PoCについて",
+  "内製化支援・受託開発について": "AI開発・導入支援について",
+  "Pre-study and assessment": "Confidential-data AI assessment",
   "Secure in-house environment (local AI, etc.)": "Local LLM / secure AI",
+  "In-house enablement & contract development": "AI contract development / adoption support",
   "安全的内部环境（本地AI等）": "本地LLM / 安全AI",
   "보안 사내 환경(로컬 AI 등)": "로컬 LLM / 보안 AI",
   "Entorno interno seguro (IA local, etc.)": "LLM local / IA segura",
