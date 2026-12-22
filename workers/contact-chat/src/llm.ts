@@ -290,7 +290,7 @@ export function requiresUserLastTurn(env: Env): boolean {
 }
 
 const INTENT_LABELS: Record<ContactIntent, string> = {
-  'confidential-ai-assessment': 'Confidential-data AI assessment consultation',
+  'confidential-ai-assessment': 'Pre-study and assessment consultation (事前調査・見極め)',
   'local-llm-poc': 'Self-running foundation build (pilot production rollout) consultation',
   // intent キーは契約（ADR-0014）のまま。2026-10 以降は Grift（CLI・テスト導入）全般の相談。2026-10-26 から自社開発企業の採用担当も含む（ADR-0022）。
   'grift-team-beta': 'Grift inquiry (Grift CLI, or a trial for recruiting/SES agencies or in-house hiring teams)',

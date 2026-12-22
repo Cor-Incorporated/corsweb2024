@@ -329,7 +329,7 @@ WAF の画面設定と readback、1,000 req/s の負荷試験、本番とプレ�
 
 | intent | 意味 | 処理（#250 時点） |
 |---|---|---|
-| `confidential-ai-assessment` | 機密データAI活用診断 | メール通知（人間対応） |
+| `confidential-ai-assessment` | 事前調査・見極め | メール通知（人間対応） |
 | `local-llm-poc` | ローカルLLM / セキュアAI PoC | メール通知 |
 | `grift-team-beta` | Grift Team Beta | メール通知 |
 | `grift-paid-trial` | Grift Paid Trial | メール通知 |

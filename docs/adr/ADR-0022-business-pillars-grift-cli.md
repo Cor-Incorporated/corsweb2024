@@ -1,6 +1,6 @@
 # ADR-0022 事業の柱を5本にし、Grift を CLI（OSS）＋紹介会社向けテスト導入として扱う
 
-## ステータス: Accepted (2026-10-27)（Proposed 2026-10-20。代表が承認）/ 改訂 2026-10-26（Grift の対象に自社開発企業の採用担当を加える）/ 改訂 2026-12-09（福岡市の名前の扱い）
+## ステータス: Accepted (2026-10-27)（Proposed 2026-10-20。代表が承認）/ 改訂 2026-10-26（Grift の対象に自社開発企業の採用担当を加える）/ 改訂 2026-12-09（福岡市の名前の扱い）/ 改訂 2026-12-22（担い手の呼び方と、会社でのテスト導入の書き方、サービスの名前）
 
 **一部置換**: 公開する言語を ja・en の 2 つにした（ADR-0030）。この ADR の「5 言語」「zh / ko / es」の記述は、ADR-0030 に置き換えられている。
 
@@ -66,3 +66,27 @@
 - 所在地・住所・会社概要の「福岡市」（本社の所在地）は、この決まりの対象ではない。
 - この決まりを機械で止める検査は、これまで無かった。宣言の写しは `CLAUDE.md`・`AGENTS.md`（`scripts/__tests__/agents-md-parity.test.mjs` が両者を結ぶ）にあり、この改訂で両方を直した。`src/config/__tests__/adr-0022-partner-names.test.ts` が、この ADR と `CLAUDE.md` の言い方が食い違わないことを見る。
 - `.claude/skills/cor-voice/SKILL.md` の「名前を出してよい連携先はエンジニアカフェだけ」は、griftai と同じ写しを保つ決まりのため、corsweb2024 と griftai の両方で同じ文に直す。corsweb2024 の側は、2026-12-09 の PR で直した。griftai の側は、同じ文の対の PR で直す（griftai の CI が、corsweb2024 の develop の写しと同じであることを照らす）。直した文は「名前を出してよい連携先はエンジニアカフェ（Engineer Cafe）だけ。その運営主体として福岡市を、会社説明の資料と同じ書き方（「福岡市エンジニア支援施設」）で書いてよい。」
+
+### 改訂（2026-12-22）: 担い手は「代表の寺田」、Grift の会社でのテスト導入は「相談を受け付けています」
+
+代表の決定（2026-12-22）で、2 つの書き方を会社資料とそろえる。
+
+- 仕事をする人は「代表の寺田」（en は「our founder, Kousuke Terada」）と書く。「専任エンジニア」は使わない。HP・`/llms.txt`・受付の会社知識（`workers/contact-chat/src/company-knowledge.ts`）で同じにする。会社資料は代表の名前で書いており、サイトだけ別の人が担当するように読めたため。
+- `/company/` の Grift の状況は「会社でのテスト導入（PoC）の相談を受け付けています」にする。Grift のサイトが相談を受け付けているのに「準備しています」のままだった。費用は個別見積で、金額は書かない。
+- `/works/` の下にあった「さらに実績を見る」は、実績ではなくブログの一覧へ向いていたので外す。`/pricing` の転送先は、料金を載せているトップの欄（`/#fees`）にする。
+- 検査: `src/utils/__tests__/company-proof-copy.test.ts`、`workers/contact-chat/src/__tests__/company-knowledge-voice.test.ts`、`src/config/__tests__/firebase-redirects.test.ts`。
+
+### 改訂（2026-12-22）: サービスの名前から「AI」の看板を外す
+
+代表の決定（2026-12-22）で、AI を看板にした名前と題名をやめる。何をする会社かは「内製化支援」で伝え、AI は手段として本文に書く。
+
+| 場所 | 前 | 後（ja） | 後（en） |
+|---|---|---|---|
+| ナビ・フッター・サービスのページ・ブログの CTA・管理画面 | 機密データAI活用診断 | 事前調査・見極め | Pre-study and assessment |
+| 同上 | AI基盤構築・AI受託 / AI受託開発 | 内製化支援・受託開発 | In-house enablement & contract development |
+| 実績の分類 | AI受託開発 | 受託開発・データ移行 | Contract development & data migration |
+| `/works` の説明文 | AI受託開発・導入支援 | データ移行、業務システム | data migration and business systems |
+
+- URL、intent のキー（`confidential-ai-assessment`・`contract-dev`）、分類のキー（`ai-contract`）は変えない（ADR-0014）。
+- 問い合わせのフォームが送る値は前のまま残し、表示だけを変える（`src/config/contact.ts` の `consultationOptionValue`）。集計が途中で割れないようにするため。
+- 情報セキュリティ基本方針（`security.basicPolicy`）の事業の列挙は、決定 7 のとおり ISMS の手順で直す。この変更では触らない。

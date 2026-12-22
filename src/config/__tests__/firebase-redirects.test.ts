@@ -11,6 +11,15 @@ const redirects = firebase.hosting.redirects;
 const RETIRED_SOURCE = /^\/(?:zh|ko|es)(?:$|[/{])|^\/og\/(?:zh|ko|es)\//;
 
 describe('firebase.json の転送の規則', () => {
+  it('/pricing は、トップの料金の欄（#fees）へ向く。欄の id が変わったら落ちる', () => {
+    const pricing = redirects.filter(({ source }) => source === '/pricing' || source === '/pricing/');
+    expect(pricing).toEqual([
+      { source: '/pricing', destination: '/#fees', type: 301 },
+      { source: '/pricing/', destination: '/#fees', type: 301 },
+    ]);
+    expect(readFileSync(path.resolve('src/components/home/ServicesReframed.astro'), 'utf8')).toContain('<section id="fees"');
+  });
+
   // 本番の Firebase Hosting は、数字を含むパラメータ名（:s0 など）の規則を効かせない（preview で実測。
   // 手元の emulator では効くので、emulator だけでは気づけない）。名前は英字だけにする。
   it('パラメータの名前は英字だけ（数字を含む名前は本番で効かない）', () => {

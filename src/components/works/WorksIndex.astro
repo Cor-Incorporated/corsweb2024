@@ -33,11 +33,6 @@ const workItems = (t.works.items as readonly WorkItem[]).map((item) => {
   const href = resolved?.startsWith('/') ? getLocalizedUrl(resolved, currentLocale) : resolved;
   return { ...item, href };
 });
-
-// moreHref は ja 基準のサイト内パス（/blog）。現在ロケールの版へ向ける（ja は素通り）。
-const moreHref = t.works.moreHref.startsWith('/')
-  ? getLocalizedUrl(t.works.moreHref, currentLocale)
-  : t.works.moreHref;
 ---
 
 <div class="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20 lg:max-w-content lg:px-8">
@@ -98,16 +93,6 @@ const moreHref = t.works.moreHref.startsWith('/')
       })
     }
   </ul>
-
-  <div class="mt-10">
-    <a
-      class="type-action inline-flex items-center gap-1 text-sm text-primary-950/60 underline-offset-4 transition hover:text-primary-950 hover:underline dark:text-primary-200/60 dark:hover:text-primary-100"
-      href={moreHref}
-    >
-      {t.works.moreLabel}
-      <span aria-hidden="true">→</span>
-    </a>
-  </div>
 
 </div>
 

@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
   ).join('\n');
   const body = `# Cor.株式会社（Cor.Inc.）
 
-> 内製化支援に特化した福岡の開発ファーム。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで専任エンジニアが一貫して伴走し、お客さまが自分の手で回せるようになったら手を離す。製造業をはじめとする中小企業を、福岡から全国に支援している。
+> 内製化支援に特化した福岡の開発ファーム。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで代表の寺田が一貫して伴走し、お客さまが自分の手で回せるようになったら手を離す。製造業をはじめとする中小企業を、福岡から全国に支援している。
 
 Cor.株式会社（読み: コー株式会社、英文表記: Cor.Inc.）は福岡市に本社を置く開発ファーム。メイン見出しは「覚悟に応え、自走へ導く。内製化支援の開発ファーム、Cor.」。情報は${CONTENT_AS_OF}時点。
 
@@ -68,7 +68,7 @@ ${serviceLines}
 - [Grift の事例と開発の経緯](${site}/works/grift/)
 - [Engineer Cafe Navigator](${site}/works/engineer-cafe-navigator/): 福岡市エンジニアカフェ向け多言語音声AI受付（OSS）
 - [自走基盤構築（パイロット本番導入）の進め方](${site}/works/local-llm-poc/)
-- [機密データAI活用診断の進め方](${site}/works/confidential-data-ai-assessment/)
+- [事前調査・見極めの進め方](${site}/works/confidential-data-ai-assessment/)
 - [セキュリティ方針](${site}/security/)
 - [ニュース](${site}/news/)
 - [ブログ](${site}/blog/)

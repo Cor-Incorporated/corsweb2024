@@ -37,26 +37,28 @@
 
 順番を守ってください。プライバシーポリシーより先に通知を始めると、書いていない委託先へ情報が渡ります。
 
-1. 両サイトで、Slack と通知メールを書いたプライバシーポリシーを公開する
+1. cor-jp.com で、Slack と通知メールを書いたプライバシーポリシーを公開する。griftai.org のポリシーは、手順 6 で通知と同じリリースに入れる
 2. Slack で、対応する人だけの非公開チャンネルを用意し、Incoming Webhook の URL を作る
-3. cor-jp.com の D1 に migration 0017 を、griftai.org の D1 に `migrations/document-request/0002_notice.sql` を当てる
+3. cor-jp.com の D1 に migration 0017 を、griftai.org の D1 に `migrations/document-request/0002_notice.sql` を当てる。0017 は、この変更の入った `contact-chat` を配備する前に当てる（毎日の期限切れの削除が、この表を使う）
 
    ```bash
-   cd workers/contact-chat && npx wrangler d1 migrations apply cor-contact-chat-prod --remote
+   cd workers/contact-chat
+   npx wrangler d1 migrations list cor-contact-chat-prod --remote    # 当たっていないものを見る
+   npx wrangler d1 migrations apply cor-contact-chat-prod --remote
    ```
 
-4. `wrangler.toml` の `GRIFT_DB` のコメントを外し、`database_id` に Cloudflare の管理画面の値を入れる（専用の PR）
-5. 送り役を deploy し、秘密の値を 3 つ登録する
+4. griftai.org の D1 は `wrangler.toml` の `GRIFT_DB` につないである。**手順 3 の `0002_notice.sql` を当ててから送り役を deploy する。** 当てる前だと、griftai.org の再送・毎朝の点検・90 日の削除が失敗する
+5. 最新の `main` から送り役を deploy し、秘密の値をまとめて登録する。`scripts/setup-secrets.command` を Mac で 1 回実行すると、送り役、`contact-chat`、griftai.org の Pages の 3 か所に入る（手順 6 と 7 の値も含む）。聞かれるのは Slack の URL と Resend の API キーだけで、残りの値はその場で作る。`PII_ENCRYPTION_KEY` は Bitwarden に控える
 
    ```bash
-   cd workers/notice-slack-relay && npx wrangler deploy
-   npx wrangler secret put SLACK_RELAY_SECRET   # 32 文字以上。大文字・小文字・数字を混ぜる。控えは Bitwarden
-   npx wrangler secret put SLACK_WEBHOOK_URL
-   npx wrangler secret put RESEND_API_KEY
+   cd workers/notice-slack-relay && npm ci --ignore-scripts && npx wrangler deploy --env=""
+   DRY_RUN=1 ./scripts/setup-secrets.command   # 登録せずに、送る項目の名前だけを見る
+   ./scripts/setup-secrets.command
    ```
 
-6. griftai.org の Pages に、binding `NOTICE_RELAY`（送り役）と秘密の値を登録する。手順は griftai の `docs/document-request-form-release.md`
-7. cor-jp.com の `contact-chat` に `DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET`（`SLACK_RELAY_SECRET` と同じ値）を登録してから、`wrangler.toml` の mode と binding を有効にする PR を出して deploy する
+   ここから手順 7 までの間は、毎朝の点検が「控えなし」と知らせることがある。通知を始める前の受付なので、受付番号を見て手で対応する
+6. griftai.org の Pages に、暗号化の鍵、binding `NOTICE_RELAY`（送り役）、秘密の値、宛先の変数が入っていることを確かめ、そのあとでポリシーと通知を同じリリースで公開する。手順は griftai の `docs/document-request-form-release.md`
+7. cor-jp.com の `contact-chat` に `DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET`（`SLACK_RELAY_SECRET` と同じ値）が入っていることを確かめてから、`wrangler.toml` の mode と binding を有効にする PR を出して deploy する
 8. 両サイトから 1 件ずつ、会社名「テスト」で申し込む。2 分以内に Slack と通知メールへ届くことを確かめ、テストの行を消す
 
 ## 止め方
