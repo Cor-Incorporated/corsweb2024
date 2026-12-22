@@ -65,7 +65,7 @@ it('旧URLのPDF直リンクはフォームなしで同じオリジンから取�
 });
 
 // 公開する資料の上限は 35MB（目安は 10MB）。差し替えたときに、重い版や下書きの題名のまま出さない。
-it.each(['cor-company-profile.pdf', 'grift-cli-overview.pdf'])('公開の資料 %s は PDF で、10MB 以下', (name) => {
+it.each(['cor-company-profile.pdf', 'grift-cli-overview.pdf', 'grift-product-guide-en.pdf'])('公開の資料 %s は PDF で、10MB 以下', (name) => {
   const pdf = readFileSync(resolve(dist, 'assets', name));
   expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
   expect(pdf.byteLength).toBeGreaterThanOrEqual(50 * 1024);
