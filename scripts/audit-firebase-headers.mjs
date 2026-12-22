@@ -126,7 +126,7 @@ const main = async () => {
     /immutable/
   );
   // 資料の PDF は同じ URL のまま差し替える。Cloudflare のゾーンの Browser Cache TTL は 1 年で、これより短い max-age は
-  // 1 年に書き換わる。no-cache にして、開くたびに ETag で新しい版かを確かめさせる。
+  // 1 年に書き換わる。no-cache にして、開くたびに配信元から取り直させる（Firebase は no-cache のとき 304 を返さない）。
   requireRouteHeader(violations, headers, '**/*.pdf', 'Cache-Control', 'no-cache');
   requireRouteHeader(violations, headers, '/images/blog/uploads/**', 'X-Content-Type-Options', 'nosniff');
   // リンクカードのキャッシュの SVG は、直接開くと cor-jp.com のオリジンで文書として動くので、sandbox で無害化する（#340）。
