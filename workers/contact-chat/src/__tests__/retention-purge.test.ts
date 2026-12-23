@@ -70,6 +70,7 @@ function openDatabase(): DatabaseSync {
     '0015_document_notice_provider_attempt_at.sql',
     '0016_document_notice_slack_synthetic_claim.sql',
     '0017_document_notice.sql',
+    '0018_document_download.sql',
   ]);
   for (const file of files) {
     db.exec(readFileSync(resolve(migrationsDir, file), 'utf8'));

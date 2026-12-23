@@ -614,7 +614,7 @@ describe('状態を読み替えない', () => {
     for (const body of [first, second]) {
       expect(body.delivered).toBe(false);
       expect(body.status).toBe('stored');
-      expect(Object.keys(body).sort()).toEqual(['delivered', 'duplicate', 'notification', 'ok', 'receiptId', 'status']);
+      expect(Object.keys(body).sort()).toEqual(['delivered', 'downloadUrl', 'duplicate', 'notification', 'ok', 'receiptId', 'status']);
     }
     expect(JSON.stringify([first, second])).not.toMatch(/sent|received|opened|accepted|送付|受取/);
   });
