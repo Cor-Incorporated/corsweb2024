@@ -576,7 +576,7 @@ export async function createDocumentRequest(
   const submissionId = crypto.randomUUID();
   const receiptId = newReceiptId();
   const createdAt = Math.floor(now.getTime() / 1000);
-  const summary = '資料請求を記録した。資料は送っていない。';
+  const summary = '資料請求を記録した。';
   const [name, email, company, message, summaryCipher, excerpt, emailHash] = await Promise.all([
     encryptText(env.PII_ENCRYPTION_KEY, record.name),
     encryptText(env.PII_ENCRYPTION_KEY, record.email),

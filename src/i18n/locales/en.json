@@ -1954,7 +1954,7 @@
     "discoveryEvent": "Event",
     "discoveryOtherOption": "Other",
     "discoveryOther": "Other (please specify, optional, up to 100 characters)",
-    "consent": "I have read the privacy policy and agree to this request being recorded",
+    "consent": "I agree to the Privacy Policy, to receive the document link by email, and to be contacted about this document.",
     "privacyLink": "Privacy policy",
     "submit": "Download the PDF",
     "sending": "Preparing…",
@@ -1973,6 +1973,9 @@
     "errorDelivery": "We received your request but could not load the PDF. Please try again later. Your receipt number is:",
     "errorExpired": "This link is no longer valid. Please submit the form again.",
     "errorUnavailable": "We could not load the PDF. Please try again later.",
+    "confirmLead": "Press the button below to download the PDF.",
+    "confirmButton": "Download the PDF",
+    "mailNotice": "We will also email you a link that works for 7 days.",
     "receiptLabel": "Receipt number"
   },
   "contactConsent": {
@@ -2631,7 +2634,7 @@
         "list": [
           "Internal notifications: Slack (provider: Slack Technologies Limited / Ireland). Used to alert the Company's staff that a request has arrived. The information sent is the company name, role, purpose, document name, page language, page you came from, receipt number, and date and time of receipt. Your name and email address are not sent.",
           "Email delivery service: Resend (provider: Plus Five Five, Inc. / United States). Used to send notification emails to the Company's staff (containing the details of the request) and reply emails to the person who made the request (using the email address and receipt number).",
-          "Cloud infrastructure: Cloudflare (provider: Cloudflare, Inc. / United States). Used to receive requests, store their contents, and manage notification delivery. It may also be used to deliver documents."
+          "Cloud infrastructure: Cloudflare (provider: Cloudflare, Inc. / United States). Used to receive requests, store their contents, manage notification delivery, and prevent misuse. It may also be used to deliver documents."
         ],
         "bodyAfter": [
           "(4) Storage and retention periods: The Company stores the company name, name, and email address in encrypted form. The information in (1)(i) to (iii) is automatically deleted 90 days after receipt. However, notification emails received by the Company's staff, Slack notifications, and subsequent correspondence are not subject to this automatic deletion; they are handled within the scope of the purposes of use in Section 2 (1) and are disposed of in accordance with Section 6 once they are no longer needed. The outsourcing contractors in (3) may also retain information for a certain period, as specified by each business.",

@@ -38,6 +38,8 @@ export const CONTACT_LOG_EVENTS = [
   'document_case_sync_failed',
   'document_link_unavailable',
   'document_download_unavailable',
+  'document_applicant_mail_failed',
+  'document_applicant_mail_storage_failed',
   'daily_cap_reached',
   'daily_cap_unavailable',
   'daily_cap_without_db',

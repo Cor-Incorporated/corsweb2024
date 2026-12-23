@@ -90,7 +90,8 @@ Worker は履歴を整えた直後に、日英の追記を過去の返信から�
 
 受付のあとに資料の PDF を渡す（`src/document-link.ts`、ADR-0025 の 2026-12-23 の改訂）。
 
-- 鍵は `v1.<受付番号>.<slug>.<期限>.<署名>`。署名は `DOCUMENT_LINK_SECRET`（32 文字以上）の HMAC-SHA256。1 時間、10 回まで。
+- 鍵は `<用途>.<受付番号>.<slug>.<期限>.<署名>`。署名は `DOCUMENT_LINK_SECRET`（32 文字以上）の HMAC-SHA256。用途は、画面で渡す `v1`（1 時間）と、自動返信のメールで渡す `m1`（7 日間）。取得は合わせて 10 回まで。
+- `m1` は GET で確認ページを返し、ページのボタン（同じ URL への POST）で PDF を渡す。メールの安全検査がリンクを自動で開くため。確認ページは送信元を伏せるので、この POST は `Origin: null` で届く。`Origin` は見ず、鍵だけで確かめる。
 - 応答: PDF 200 / 鍵が違う 404 / 期限か回数を過ぎた、または受付の記録が無い 410 / R2 か設定が使えない 503。200 以外は、資料のページへ戻る案内の HTML。
 - どの応答にも `private, no-store`、`no-referrer`、`noindex, nofollow`、`nosniff` を付ける。
 - PDF の差し替えは、R2 の `cor-documents` の `documents/<slug>/current.pdf` に上書きする。slug は `cor-company-profile-ja` と `cor-company-profile-en`。
@@ -107,12 +108,13 @@ Worker は履歴を整えた直後に、日英の追記を過去の返信から�
   - 画面のトークンは表示のたびに発行する。静的な HTML には置かない（ビルドした瞬間に全員共通になるため）。JS 無しではトークンを作れないので、上の「ないとき」の規則になる。
 - `entry_path` には、同じ origin にある会社情報・5業種の各2言語の標準パスだけを記録する。query と hash は省き、対象外や不明の参照元は空にする。資料ID は `document_id`、版は `document_version`（migration 0011）。現行の公開スライドは同じURLで中身が変わるため、新規受付の版は空。版を設定できるのは、配布する実物が固定URLまたは配布元の不変revisionで特定でき、フォームと受付で同じ版を確認できる場合。既存の版付き受付は書き換えない。0011 が未適用でも受付は止まらない。
   - 元のページが分かるのは、資料請求のページを通常のページ読み込みで開いたときだけ。View Transitions のページ内遷移で開いたときは `document.referrer` が初回の読み込みのまま残るため、画面は空を送る。JS 無しも空。
-- この POST は他の `/api/contact/*` と同じく、`Origin` が `cor-jp.com` か `www.cor-jp.com` のときだけ通る。別サイトのブラウザ投稿は 403。Origin が無い POST も 403。クッキーは使わないので CSRF nonce は置かない。Turnstile は非JSの送信を止めるので置かない。
+- この POST は他の `/api/contact/*` と同じく、`Origin` が `cor-jp.com` か `www.cor-jp.com` のときだけ通る。別サイトのブラウザ投稿は 403。Origin が無い POST も 403。クッキーは使わないので CSRF nonce は置かない。Turnstile のトークン（`turnstileToken`、action は `document-request`）は任意で、無くても、検証に失敗しても受け付ける。
 - Queue へ出すのは `{ submissionId, messageType: "internal" }` だけ。氏名やメールは載せない。登録に失敗しても保存は残し、応答は `status: "stored"` と `notification: "pending"`。
-- 社内通知は `DOCUMENT_REQUEST_NOTIFY_MODE` と `DOCUMENT_REQUEST_NOTIFY_RELEASED_AT` で決まる。この変更は、どちらも wrangler.toml に書かない（未設定 = hold = 送らない）。live にするときは、専用の PR で、本番側の `[vars]` に 2 つを対で書く（`keep_vars` が無いので dashboard の値は次の配備で消える）。片方だけ、preview の `[vars]` に live、10 桁でない解放時刻は、`document-notice-config.test.ts` が落とす。mode は小文字の `live` だけ。解放時刻は配備が終わる予定より後にし、止めて再び live にするときは必ず新しくする。`live` で、行が解放時刻（10 桁の unix 秒）以降に作られているときだけ、キュー消費が既存の問い合わせと同じ送信器・宛先（`CONTACT_TO_EMAIL` / `CONTACT_CC_EMAILS`）へ送る。解放時刻より前の行（hold の時期の受付）は、重複の再申込みでも cron でも送らず `held` のまま。送れても `accepted` は送信器の受付で、担当が読んだことではない。請求者への受付メールは作らない。
+- 社内通知は `DOCUMENT_REQUEST_NOTIFY_MODE` と `DOCUMENT_REQUEST_NOTIFY_RELEASED_AT` で決まる。この変更は、どちらも wrangler.toml に書かない（未設定 = hold = 送らない）。live にするときは、専用の PR で、本番側の `[vars]` に 2 つを対で書く（`keep_vars` が無いので dashboard の値は次の配備で消える）。片方だけ、preview の `[vars]` に live、10 桁でない解放時刻は、`document-notice-config.test.ts` が落とす。mode は小文字の `live` だけ。解放時刻は配備が終わる予定より後にし、止めて再び live にするときは必ず新しくする。`live` で、行が解放時刻（10 桁の unix 秒）以降に作られているときだけ、キュー消費が既存の問い合わせと同じ送信器・宛先（`CONTACT_TO_EMAIL` / `CONTACT_CC_EMAILS`）へ送る。解放時刻より前の行（hold の時期の受付）は、重複の再申込みでも cron でも送らず `held` のまま。送れても `accepted` は送信器の受付で、担当が読んだことではない。請求者への自動返信は、下の項のとおり。
 - 送信器の失敗と `RESEND_API_KEY` の欠落は `failed` にして Queue が最大 6 回まで再試行する。Queue へ入れられなかった受付は `notify_not_enqueued` を残し、cron（15 分ごと）が入れ直す。未通知の受付の確認（運用担当が毎営業日、読み取りだけの SQL 1 本）と、本番へ出す手順（人間ゲート）は `RUNBOOK-document-request-notice.md`。cron の 1 回の入れ直しは最大 50 件で、入れ直した行は後回しになり、順に回る。
 - 受付言語は `submission_intake.locale`（migration 0010）に保存し、通知に「ページの言語」「返信の言語」（ja は日本語、それ以外は英語）を書く。0010 が未適用でも受付は止まらない。
 - 再処理の関数 `replayHeldDocumentNotice` と合成 Slack の `attemptDocumentNoticeSyntheticSlack` は、この波では HTTP／CLI 入口が無い（試験からだけ呼ぶ）。後者は `DOCUMENT_REQUEST_NOTICE_SLACK_*` と binding が運用でそろったときだけ D1 クレームで 1 回 POST し、Queue・メールとは独立。届かなかった通知は、`DLQ` に入った行（`failed` で `attempts` 6 以上）と `sending` のまま 15 分以上残った行に限り、手順書の「もう一度送らせる」（D1 の outbox の行を投入待ちに戻す SQL、人間ゲート）で、既存の cron と consumer に送り直させる。`held` は対象外。申込者の連絡先を人が読む入口は作らない（担当は届いた通知の「返信」で連絡する）。
+- 自動返信（`src/document-mail.ts`、ADR-0025）: Turnstile を通った新しい受付にだけ、7 日間使えるリンクを申込者へ 1 通送る。応答の `mail` が `true` のとき。宣伝と、入力された名前・会社名は本文に入れない。同じ宛先へは同じ資料につき 24 時間に 1 通。控えは `document_applicant_mail`（migration 0019。無い間は送らない）。失敗は 15 分ごとの cron が 1 回だけ送り直し、それでもだめなら `failed` にして、送り役の毎朝の点検が受付番号を知らせる。止めるときは、`document-mail.ts` を呼ばない版を配備する（`TURNSTILE_SECRET` を消すと `/submit` の検証も止まる）。
 - LLM と GA4 にはフォームの入力を渡さない。
 - 保存のあと、受付番号で元の行から `documentId`、初回の業種（未選択は空文字）、同意の版、初回の記録時刻だけを読む。暗号文は読まない。氏名、メール、本文は cor-os へ送らない。`DOCUMENT_REQUEST_CASE_SYNC_MODE` が `mock` で、専用の principal と token と binding があるときだけ、テスト用の `acceptStored` を呼ぶ。未設定や `live` では binding があっても呼ばない。記録済みとして保存する応答には、同じ受付番号・UUID 形式の案件 ID・保存済みの受付と記録済みの同期状態が必要。照合に失敗しても公開受付の保存と受付番号は維持する。`retry` は状態が `retry_scheduled` のときだけ。公開の HTTP は増やしていない。service binding は wrangler ではコメントのまま。
 
@@ -229,7 +231,7 @@ npx wrangler d1 execute cor-contact-chat-prod --remote --json --command "SELECT 
 | `ANTHROPIC_API_KEY` | Anthropic時必須 | ロールバック用Claude API key |
 | `RESEND_API_KEY` | `/submit` で必須 | Resend のAPIキー。未設定なら `/submit` を **503（fail closed）** |
 | `CONTACT_NOTICE_EXTRA_TO` | 任意 | 社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定、または有効な宛先が 1 件も無いときは何も送らない（不正な項目は捨て、有効な宛先にだけ送る）。元の To・CC・reply_to には足さない。対象は問い合わせの社内向けの知らせだけで、**資料請求の通知と、問い合わせ者本人への受付確認には送らない** |
-| `TURNSTILE_SECRET` | 本番で使う | Cloudflare Turnstile（ボットを見分ける検証）。ウィジェット `cor-contact-submit`（cor-jp.com 専用）の secret。**`/submit` のみ**（`/chat` では検証しない＝トークン単回使用のため）。未設定なら検証スキップ（turnstile のみ fail open）。設定すると、トークンの無い送信は 400、action か hostname が違うトークンは 403 になる。応答の `code` は `turnstile_required`・`turnstile_failed`・`turnstile_unavailable` |
+| `TURNSTILE_SECRET` | 本番で使う | Cloudflare Turnstile（ボットを見分ける検証）。ウィジェット `cor-contact-submit`（cor-jp.com 専用）の secret。**`/submit` と `/document-request`**（`/chat` では検証しない＝トークン単回使用のため）。未設定なら検証スキップ（turnstile のみ fail open）。`/submit` では、設定すると、トークンの無い送信は 400、action か hostname が違うトークンは 403 になる。応答の `code` は `turnstile_required`・`turnstile_failed`・`turnstile_unavailable` |
 
 追加の宛先の 1 通は、元の知らせが受理された後にだけ送り、失敗しても元の知らせの結果は変わらない（ログは固定の語 `extra_notice_send_failed` だけ）。
 

@@ -19,6 +19,8 @@ export interface DocumentRequestCopy {
   errorDelivery: string;
   errorExpired: string;
   errorUnavailable: string;
+  confirmLead: string;
+  confirmButton: string;
 }
 
 /** 画面の i18n と同じ文。パリティテストが locales/*.json の documentRequest と照合する。 */
@@ -41,6 +43,8 @@ export const DOCUMENT_REQUEST_COPY: Record<DocumentLocale, DocumentRequestCopy> 
     errorDelivery: '受け付けましたが、資料を表示できませんでした。時間をおいて、もう一度お試しください。受付番号は次のとおりです。',
     errorExpired: 'このリンクは使えなくなりました。もう一度ご入力ください。',
     errorUnavailable: '資料を表示できませんでした。時間をおいて、もう一度お試しください。',
+    confirmLead: '下のボタンを押すと、PDFをダウンロードします。',
+    confirmButton: '資料をダウンロードする',
   },
   en: {
     title: 'Company profile',
@@ -60,5 +64,7 @@ export const DOCUMENT_REQUEST_COPY: Record<DocumentLocale, DocumentRequestCopy> 
     errorDelivery: 'We received your request but could not load the PDF. Please try again later. Your receipt number is:',
     errorExpired: 'This link is no longer valid. Please submit the form again.',
     errorUnavailable: 'We could not load the PDF. Please try again later.',
+    confirmLead: 'Press the button below to download the PDF.',
+    confirmButton: 'Download the PDF',
   },
 };

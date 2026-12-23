@@ -25,6 +25,17 @@ const GRIFT_SCHEMA = `
     email_state TEXT NOT NULL DEFAULT 'pending',
     email_attempts INTEGER NOT NULL DEFAULT 0,
     email_next_attempt_at INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE TABLE document_applicant_mail (
+    receipt_id TEXT PRIMARY KEY,
+    document_slug TEXT NOT NULL,
+    address_hmac TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'pending',
+    attempts INTEGER NOT NULL DEFAULT 0,
+    next_attempt_at INTEGER NOT NULL,
+    sent_at INTEGER,
+    last_error TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL
   );`;
 
 /** 2027-01-12（火）9:00 日本時間。 */
@@ -120,4 +131,10 @@ export function noticeOf(db: DatabaseSync, receiptId: string) {
   return db.prepare('SELECT * FROM document_notice WHERE receipt_id = ?').get(receiptId) as {
     state: string; attempts: number; next_attempt_at: number; last_error: string; sent_at: number | null;
   };
+}
+
+/** 申込者への自動返信の控え。 */
+export function addApplicantMail(db: DatabaseSync, receiptId: string, state: string, createdAt: number): void {
+  db.prepare(`INSERT INTO document_applicant_mail (receipt_id, document_slug, address_hmac, state, next_attempt_at, created_at)
+    VALUES (?, 'doc', 'h', ?, 0, ?)`).run(receiptId, state, createdAt);
 }

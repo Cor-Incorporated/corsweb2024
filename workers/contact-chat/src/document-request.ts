@@ -9,7 +9,8 @@ import {
 import { isValidEmail, MAX_COMPANY_LEN, MAX_NAME_LEN, sanitizeLine } from './validate';
 
 export const DOCUMENT_REQUEST_ID = 'company-deck';
-export const DOCUMENT_REQUEST_CONSENT_VERSION = 'document-request-1';
+/** 2: 資料のリンクをメールで受け取ることと、資料に関する連絡を受けることへの同意を足した（2026-12）。 */
+export const DOCUMENT_REQUEST_CONSENT_VERSION = 'document-request-2';
 
 export { DOCUMENT_REQUEST_VERSION };
 
@@ -132,6 +133,8 @@ export interface ValidDocumentRequest {
   locale: DocumentLocale;
   /** フォームを表示するたびに発行される乱数。JS 無し・既存のクライアントは ''（トークンなし）。 */
   formToken: string;
+  /** 画面のボットの確認（Turnstile）で得た値。無くても受け付けるが、自動返信は送らない。 */
+  turnstileToken: unknown;
   /** 元のページの path（自社の同一 origin だけ）。分からない・保存できないものは ''（記録なし）。 */
   entryPath: string;
 }
@@ -210,6 +213,7 @@ export function validateDocumentRequest(input: Record<string, unknown> | undefin
       discoveryOther,
       locale: asLocale(input.locale),
       formToken,
+      turnstileToken: input.turnstileToken,
       entryPath: sanitizeDocumentEntryPath(input.pagePath),
     },
   };
@@ -253,6 +257,8 @@ export interface DocumentRequestResultBody {
   delivered: false;
   /** 期限つきのダウンロードの URL。渡せる状態でないときは null（受付は保存済み）。 */
   downloadUrl: string | null;
+  /** 7 日間使えるリンクを、申込者へ自動のメールで送るとき true。 */
+  mail: boolean;
 }
 
 export function documentResultBody(input: {
@@ -260,6 +266,7 @@ export function documentResultBody(input: {
   notification: 'queued' | 'pending';
   duplicate: boolean;
   downloadUrl: string | null;
+  mail: boolean;
 }): DocumentRequestResultBody {
   return {
     ok: true,
@@ -269,6 +276,7 @@ export function documentResultBody(input: {
     duplicate: input.duplicate,
     delivered: false,
     downloadUrl: input.downloadUrl,
+    mail: input.mail,
   };
 }
 
@@ -284,8 +292,11 @@ function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => HTML_ESCAPE[char] ?? char);
 }
 
+/** サイトの CSS を読まない短いページ。色と書体はサイトの tokens.css に合わせる。 */
+const PAGE_STYLE = 'body{margin:0;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;line-height:1.8;color:#1c1917;background:#fff}main{max-width:40rem;margin:0 auto;padding:2rem 1.25rem}h1{font-size:1.375rem;line-height:1.5}a{color:#1a4da0}button{min-height:48px;padding:0 1.25rem;border:0;border-radius:.5rem;font:inherit;font-weight:600;color:#fff;background:#1a4da0;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #1a4da0;outline-offset:3px}';
+
 function htmlPage(locale: DocumentLocale, title: string, body: string): string {
-  return `<!DOCTYPE html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title></head><body><main>${body}</main></body></html>`;
+  return `<!DOCTYPE html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><style>${PAGE_STYLE}</style></head><body><main><p>${locale === 'ja' ? 'Cor.株式会社' : 'Cor.Inc.'}</p>${body}</main></body></html>`;
 }
 
 export function documentErrorCopy(locale: DocumentLocale, code: DocumentRequestErrorCode): string {
@@ -337,6 +348,16 @@ export function renderDocumentHtml(input: {
     ? copy.errorStorage
     : documentErrorCopy(input.locale, input.code || 'invalid');
   return htmlPage(input.locale, copy.title, `<h1>${escapeHtml(message)}</h1>${back}`);
+}
+
+/** メールのリンクを開いたときのページ。ボタンを押すと同じ URL へ POST し、PDF を返す。計測のタグは入れない。 */
+export function renderDocumentConfirm(locale: DocumentLocale): string {
+  const copy = DOCUMENT_REQUEST_COPY[locale];
+  return htmlPage(
+    locale,
+    copy.title,
+    `<h1>${escapeHtml(copy.title)}</h1><p>${escapeHtml(copy.confirmLead)}</p><form method="post"><button type="submit">${escapeHtml(copy.confirmButton)}</button></form>`,
+  );
 }
 
 /** 鍵のついた URL を開いても渡せなかったときのページ。 */
