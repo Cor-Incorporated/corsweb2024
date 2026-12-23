@@ -4,6 +4,9 @@ import {
   DOCUMENT_REQUEST_DISCOVERY_SOURCES,
   DOCUMENT_REQUEST_ENTRY_PATHS,
   DOCUMENT_REQUEST_INDUSTRIES,
+  TURNSTILE_ACTION,
+  TURNSTILE_HOST,
+  TURNSTILE_SITE_KEY,
   isDocumentRequestIndustry,
 } from '../../config/document-request';
 import { splitConsentAtPolicy } from '../../utils/consent-link';
@@ -70,6 +73,10 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       data-msg-error-storage={copy.errorStorage}
       data-msg-error-rate={copy.errorRate}
       data-msg-error-delivery={copy.errorDelivery}
+      data-msg-mail={copy.mailNotice}
+      data-turnstile-key={TURNSTILE_SITE_KEY}
+      data-turnstile-host={TURNSTILE_HOST}
+      data-turnstile-action={TURNSTILE_ACTION}
     >
       <input type="hidden" name="locale" value={locale} />
       {/* #537: トークンと元のページの path は、フォームを表示したときに下の script が入れる。
@@ -114,6 +121,8 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
         <input id="document-request-consent" name="consent" type="checkbox" value="yes" required class="mt-1 h-5 w-5" />
         <span>{consentParts ? <>{consentParts.before}<a class="underline" href={privacyHref}>{consentParts.term}</a>{consentParts.after}</> : <><a class="underline" href={privacyHref}>{copy.privacyLink}</a>{` ${copy.consent}`}</>}</span>
       </label>
+      {/* ボットの確認（Turnstile）。ふだんは何も出ず、確認が要るときだけ現れる。 */}
+      <div data-bot-check></div>
       <button type="submit" class="site-action min-h-[48px] rounded-lg px-4 text-base font-semibold">{copy.submit}</button>
       <div id="document-request-result" role="status" aria-live="polite" tabindex="-1" class="text-base text-primary-950 outline-none dark:text-primary-200"></div>
       {/* 自動のダウンロードが始まらないときの予備。受け付けたあとに、応答の期限つきの URL を入れて見せる。
@@ -123,7 +132,8 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
   </div>
 </section>
 
-<script is:inline>
+{/* data-astro-rerun: ページ内遷移で日英のページを行き来しても、移った先のフォームに処理を付ける。 */}
+<script is:inline data-astro-rerun>
   (function () {
     var form = document.querySelector('[data-document-request]');
     if (!form) return;
@@ -189,6 +199,66 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
     if (discovery) discovery.addEventListener('change', syncDiscoveryOther);
     syncDiscoveryOther();
     var sentReceipts = Object.create(null);
+    // ボットの確認。通った請求にだけ、Worker が 7 日間使えるリンクをメールで送る。
+    // 確認できなくても（読み込めない、時間がかかる、押されない）、そのまま送信して資料は渡す。
+    var bot = { started: false, done: false, token: '', widget: null, waiting: null };
+    function botResult(token) {
+      bot.token = token;
+      bot.done = true;
+      if (bot.waiting) bot.waiting();
+    }
+    function renderBotCheck() {
+      try {
+        bot.widget = window.turnstile.render(form.querySelector('[data-bot-check]'), {
+          sitekey: form.dataset.turnstileKey,
+          action: form.dataset.turnstileAction,
+          language: document.documentElement.lang || 'auto',
+          appearance: 'interaction-only',
+          size: 'flexible',
+          callback: botResult,
+          'expired-callback': function () { bot.token = ''; },
+          'before-interactive-callback': function () { botResult(''); },
+          'error-callback': function () { botResult(''); return true; }
+        });
+      } catch (e) {
+        botResult('');
+      }
+    }
+    function startBotCheck() {
+      if (bot.started) return;
+      bot.started = true;
+      // 公開キーは本番のホストだけで使える。
+      if (window.location.hostname !== form.dataset.turnstileHost) return botResult('');
+      if (window.turnstile) return renderBotCheck();
+      var script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onload = renderBotCheck;
+      script.onerror = function () { botResult(''); };
+      document.head.appendChild(script);
+    }
+    function readBotToken() {
+      startBotCheck();
+      return new Promise(function (resolve) {
+        function finish() {
+          clearTimeout(timer);
+          bot.waiting = null;
+          resolve(bot.token);
+        }
+        var timer = setTimeout(finish, 5000);
+        if (bot.done) finish();
+        else bot.waiting = finish;
+      });
+    }
+    function resetBotCheck() {
+      // 1 つのトークンは 1 回しか使えない。
+      if (bot.widget === null || bot.widget === undefined) return;
+      bot.token = '';
+      bot.done = false;
+      try { window.turnstile.reset(bot.widget); } catch (e) { botResult(''); }
+    }
+    // 読むだけの人には読み込ませない。入力を始めたときに用意する。
+    form.addEventListener('focusin', startBotCheck);
     // 応答の期限つきの URL だけを開く。別の場所の URL は使わない。
     function downloadUrl(data) {
       var url = typeof data.downloadUrl === 'string' ? data.downloadUrl : '';
@@ -243,10 +313,13 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
         result.setAttribute('role', alert ? 'alert' : 'status');
         result.focus();
       }
-      fetch(form.action, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify(body)
+      readBotToken().then(function (token) {
+        if (token) body.turnstileToken = token;
+        return fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(body)
+        });
       }).then(function (response) {
         return response.json().catch(function () { return null; }).then(function (data) {
           var code = data && typeof data.error === 'string' ? data.error : '';
@@ -265,7 +338,8 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
               download.hidden = false;
             }
             var lead = data.duplicate === true ? form.dataset.msgDuplicate : form.dataset.msgSuccess;
-            show((lead || '') + ' ' + data.receiptId, false);
+            var mail = data.mail === true ? ' ' + (form.dataset.msgMail || '') : '';
+            show((lead || '') + ' ' + data.receiptId + mail, false);
             return;
           }
           if (response.status === 200 && data && data.ok === true && !data.receiptId) {
@@ -297,6 +371,7 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       }).catch(function () {
         show(form.dataset.msgUncertain || '', true);
       }).then(function () {
+        resetBotCheck();
         if (button) button.disabled = false;
       });
     });

@@ -9,7 +9,7 @@ import { INDUSTRY_SLUGS, industryPagePath } from './industry-context';
 export const DOCUMENT_REQUEST_ID = 'company-deck';
 
 /** 同意チェックの版。文言を変えたら版も変える。法務の確定前の仮の版。 */
-export const DOCUMENT_REQUEST_CONSENT_VERSION = 'document-request-1';
+export const DOCUMENT_REQUEST_CONSENT_VERSION = 'document-request-2';
 
 // PDF は同じ URL で差し替えるため、実物の版を特定できない。
 export const DOCUMENT_REQUEST_VERSION = '';
@@ -48,3 +48,12 @@ export const DOCUMENT_REQUEST_DISCOVERY_SOURCES = [
 ] as const;
 
 export const DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX = 100;
+
+/**
+ * 資料請求フォームのボットの確認（Cloudflare Turnstile）。値はどれも公開してよい。
+ * ウィジェットは Cloudia の送信と同じもので、秘密の値は contact-chat の Worker だけが持つ。
+ * action は Worker の TURNSTILE_ACTION_DOCUMENT と揃える（試験が照合する）。
+ */
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAG9jFa779N5lZQw5';
+export const TURNSTILE_HOST = 'cor-jp.com';
+export const TURNSTILE_ACTION = 'document-request';
