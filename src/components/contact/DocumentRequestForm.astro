@@ -1,6 +1,5 @@
 ---
 import {
-  COMPANY_PROFILE_PDF_PATHS,
   DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX,
   DOCUMENT_REQUEST_DISCOVERY_SOURCES,
   DOCUMENT_REQUEST_ENTRY_PATHS,
@@ -40,7 +39,6 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
   slug,
   label: discoveryLabels[slug],
 }));
-const pdfHref = COMPANY_PROFILE_PDF_PATHS[locale];
 const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/contact/materials/`;
 ---
 
@@ -55,7 +53,6 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       action="/api/contact/document-request"
       accept-charset="UTF-8"
       data-document-request
-      data-pdf-href={pdfHref}
       data-default-page-path={materialsPath}
       data-entry-paths={DOCUMENT_REQUEST_ENTRY_PATHS.join(' ')}
       data-clarity-mask="true"
@@ -72,6 +69,7 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       data-msg-error-invalid={copy.errorInvalid}
       data-msg-error-storage={copy.errorStorage}
       data-msg-error-rate={copy.errorRate}
+      data-msg-error-delivery={copy.errorDelivery}
     >
       <input type="hidden" name="locale" value={locale} />
       {/* #537: トークンと元のページの path は、フォームを表示したときに下の script が入れる。
@@ -118,8 +116,9 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       </label>
       <button type="submit" class="site-action min-h-[48px] rounded-lg px-4 text-base font-semibold">{copy.submit}</button>
       <div id="document-request-result" role="status" aria-live="polite" tabindex="-1" class="text-base text-primary-950 outline-none dark:text-primary-200"></div>
-      {/* 自動のダウンロードが始まらないときの予備。受け付けたあとにだけ見せる。 */}
-      <a hidden data-document-download data-company-material="pdf" href={pdfHref} download class="min-h-[48px] items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 [&:not([hidden])]:inline-flex dark:text-blue-200">{copy.pdfDownload}</a>
+      {/* 自動のダウンロードが始まらないときの予備。受け付けたあとに、応答の期限つきの URL を入れて見せる。
+          開くたびに取得の回数を数えるので、先読みとページ内遷移の対象から外す。 */}
+      <a hidden data-document-download data-company-material="pdf" data-astro-reload data-astro-prefetch="false" rel="nofollow" class="min-h-[48px] items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 [&:not([hidden])]:inline-flex dark:text-blue-200">{copy.pdfDownload}</a>
     </form>
   </div>
 </section>
@@ -190,13 +189,17 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
     if (discovery) discovery.addEventListener('change', syncDiscoveryOther);
     syncDiscoveryOther();
     var sentReceipts = Object.create(null);
-    function beginPdfFetch() {
-      var url = form.dataset.pdfHref || '';
-      if (!url) return;
+    // 応答の期限つきの URL だけを開く。別の場所の URL は使わない。
+    function downloadUrl(data) {
+      var url = typeof data.downloadUrl === 'string' ? data.downloadUrl : '';
+      return url.indexOf('/api/contact/document?t=') === 0 ? url : '';
+    }
+    function beginPdfFetch(url) {
+      // download 属性は付けない。渡せなかったときの案内のページを、ファイルとして保存させないため。
       var anchor = document.createElement('a');
       anchor.href = url;
-      anchor.download = '';
       anchor.rel = 'noopener';
+      anchor.setAttribute('data-astro-reload', '');
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -250,9 +253,17 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
           var stored = (response.status === 200 || response.status === 202) && data && data.ok === true && data.status === 'stored' && typeof data.receiptId === 'string';
           if (stored) track(data);
           if (stored && data.delivered === false) {
-            beginPdfFetch();
+            var url = downloadUrl(data);
+            if (!url) {
+              show((form.dataset.msgErrorDelivery || '') + ' ' + data.receiptId, true);
+              return;
+            }
+            beginPdfFetch(url);
             var download = form.querySelector('[data-document-download]');
-            if (download) download.hidden = false;
+            if (download) {
+              download.href = url;
+              download.hidden = false;
+            }
             var lead = data.duplicate === true ? form.dataset.msgDuplicate : form.dataset.msgSuccess;
             show((lead || '') + ' ' + data.receiptId, false);
             return;

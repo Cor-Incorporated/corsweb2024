@@ -154,7 +154,7 @@ const main = async () => {
     requireEffectiveHeader(violations, headers, font, 'Cache-Control', /immutable/);
   }
   requireEffectiveHeader(violations, headers, '/og/page/home.png', 'Cache-Control', /immutable/);
-  requireEffectiveHeader(violations, headers, '/assets/grift-cli-overview.pdf', 'Cache-Control', 'no-cache, no-store, must-revalidate');
+  requireEffectiveHeader(violations, headers, '/assets/example.pdf', 'Cache-Control', 'no-cache, no-store, must-revalidate');
   requireEffectiveHeader(violations, headers, '/sitemap-index.xml', 'Cache-Control', /max-age=86400/);
 
   // ページ（/）に効く CSP だけを見る。/images/blog/**/*.svg の sandbox はページの CSP ではない。

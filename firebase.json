@@ -9,6 +9,26 @@
     ],
     "redirects": [
       {
+        "source": "/assets/cor-company-profile.pdf",
+        "destination": "/contact/materials/",
+        "type": 302
+      },
+      {
+        "source": "/assets/cor-company-profile-en.pdf",
+        "destination": "/en/contact/materials/",
+        "type": 302
+      },
+      {
+        "source": "/assets/grift-cli-overview.pdf",
+        "destination": "https://griftai.org/materials/",
+        "type": 302
+      },
+      {
+        "source": "/assets/grift-product-guide-en.pdf",
+        "destination": "https://griftai.org/en/materials/",
+        "type": 302
+      },
+      {
         "source": "/en/line{,/}",
         "destination": "/en/contact/",
         "type": 302

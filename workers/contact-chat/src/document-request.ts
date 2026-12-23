@@ -63,12 +63,6 @@ export const DOCUMENT_REQUEST_DISCOVERY_SOURCES = [
 export const DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX = 100;
 export type DocumentRequestDiscoverySource = (typeof DOCUMENT_REQUEST_DISCOVERY_SOURCES)[number];
 
-/** 言語ごとの会社紹介 PDF。src/config/document-request.ts の同名の定数とパリティテストで揃える。 */
-export const COMPANY_PROFILE_PDF_PATHS: Record<DocumentLocale, string> = {
-  ja: '/assets/cor-company-profile.pdf',
-  en: '/assets/cor-company-profile-en.pdf',
-};
-
 export type DocumentNotifyMode = 'hold' | 'mock' | 'live';
 
 export function documentNotifyMode(value: string | undefined): DocumentNotifyMode {
@@ -257,12 +251,15 @@ export interface DocumentRequestResultBody {
   notification: 'queued' | 'pending';
   duplicate: boolean;
   delivered: false;
+  /** 期限つきのダウンロードの URL。渡せる状態でないときは null（受付は保存済み）。 */
+  downloadUrl: string | null;
 }
 
 export function documentResultBody(input: {
   receiptId: string;
   notification: 'queued' | 'pending';
   duplicate: boolean;
+  downloadUrl: string | null;
 }): DocumentRequestResultBody {
   return {
     ok: true,
@@ -271,6 +268,7 @@ export function documentResultBody(input: {
     notification: input.notification,
     duplicate: input.duplicate,
     delivered: false,
+    downloadUrl: input.downloadUrl,
   };
 }
 
@@ -325,9 +323,10 @@ export function renderDocumentHtml(input: {
     return htmlPage(input.locale, copy.title, `<h1>${escapeHtml(copy.errorRate)}</h1>${back}`);
   }
   if (input.result) {
-    const lead = input.result.duplicate ? copy.duplicate : copy.success;
-    // JavaScript が無いときは自動でダウンロードが始まらないので、公開中の PDF へのリンクを置く。
-    const pdf = `<p><a href="${COMPANY_PROFILE_PDF_PATHS[input.locale]}" download>${escapeHtml(copy.pdfLink)}</a></p>`;
+    const { downloadUrl } = input.result;
+    const lead = !downloadUrl ? copy.errorDelivery : input.result.duplicate ? copy.duplicate : copy.success;
+    // JavaScript が無いときは自動でダウンロードが始まらないので、期限つきのリンクを置く。
+    const pdf = downloadUrl ? `<p><a href="${escapeHtml(downloadUrl)}">${escapeHtml(copy.pdfLink)}</a></p>` : '';
     return htmlPage(
       input.locale,
       copy.title,
@@ -338,6 +337,13 @@ export function renderDocumentHtml(input: {
     ? copy.errorStorage
     : documentErrorCopy(input.locale, input.code || 'invalid');
   return htmlPage(input.locale, copy.title, `<h1>${escapeHtml(message)}</h1>${back}`);
+}
+
+/** 鍵のついた URL を開いても渡せなかったときのページ。 */
+export function renderDocumentDownloadError(locale: DocumentLocale, reason: 'invalid' | 'expired' | 'unavailable'): string {
+  const copy = DOCUMENT_REQUEST_COPY[locale];
+  const message = reason === 'unavailable' ? copy.errorUnavailable : copy.errorExpired;
+  return htmlPage(locale, copy.title, `<h1>${escapeHtml(message)}</h1><p><a href="${materialsPath(locale)}">${escapeHtml(copy.title)}</a></p>`);
 }
 
 export function renderHoneypotHtml(locale: DocumentLocale): string {

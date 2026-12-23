@@ -86,9 +86,19 @@ Worker は履歴を整えた直後に、日英の追記を過去の返信から�
 - **PII（name/email/company/message）はメール本文にのみ載り、LLM には一切渡さない。** 会話抜粋はinternal通知だけに載せ、receiptには載せない。
 - `RESEND_API_KEY` 未設定なら **503（fail closed）**。本物の問い合わせをサイレントに握り潰さない。
 
+### GET /api/contact/document?t=<鍵>
+
+受付のあとに資料の PDF を渡す（`src/document-link.ts`、ADR-0025 の 2026-12-23 の改訂）。
+
+- 鍵は `v1.<受付番号>.<slug>.<期限>.<署名>`。署名は `DOCUMENT_LINK_SECRET`（32 文字以上）の HMAC-SHA256。1 時間、10 回まで。
+- 応答: PDF 200 / 鍵が違う 404 / 期限か回数を過ぎた、または受付の記録が無い 410 / R2 か設定が使えない 503。200 以外は、資料のページへ戻る案内の HTML。
+- どの応答にも `private, no-store`、`no-referrer`、`noindex, nofollow`、`nosniff` を付ける。
+- PDF の差し替えは、R2 の `cor-documents` の `documents/<slug>/current.pdf` に上書きする。slug は `cor-company-profile-ja` と `cor-company-profile-en`。
+- 取得した時刻と回数は `submission_intake` に残す（migration 0018。Worker より先に適用する）。
+
 ### POST /api/contact/document-request
 
-会社紹介資料（`company-deck`。PDF はサイトの `COMPANY_PROFILE_PDF_PATHS`、言語ごと。会社名・お名前・メールアドレスは必須）の請求を、問い合わせと同じ暗号化 D1 に記録する。受付の成功は保存できたときだけ。`delivered` は常に `false`。資料を送ったとは返さない。
+会社紹介資料（`company-deck`。PDF は非公開の R2、言語ごと。会社名・お名前・メールアドレスは必須）の請求を、問い合わせと同じ暗号化 D1 に記録する。受付の成功は保存できたときだけ。`delivered` は常に `false`。資料を送ったとは返さない。`downloadUrl` に、下の期限つきの URL を返す（R2 か `DOCUMENT_LINK_SECRET` が使えないときは `null`。受付は残る）。
 
 - JSON または `application/x-www-form-urlencoded`。項目は氏名、メール、会社名（任意）、業種（5つのいずれかまたは空）、同意、ハニーポット `website`。任意で、フォームを表示するたびに画面が発行する `formToken`（16 バイトの乱数を hex にした 32 文字）と、元のページの path `pagePath`。
 - 受付を 1 件にまとめる単位は 2 つある（#537）。
