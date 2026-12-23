@@ -3,18 +3,19 @@ import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
 import { getFounderStoryLink } from '../../utils/founder-story';
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
-import { LINE_CONTACT_PATH } from '../../config/line-contact';
+import { getLineContactLink } from '../../config/line-contact';
 import { getContactUrl, getGriftUrl, isContactIntent } from '../../config/site';
 import Faq from '../products/Faq.astro';
 
 const locale = getCurrentLocale(Astro.url);
-const { finalCta, homeJourney, documentRequest, lineContact } = getTranslations(locale);
+const { finalCta, homeJourney, documentRequest } = getTranslations(locale);
 const [assessment, ...others] = finalCta.items.map(({ label, intent, audience }) => {
   if (!isContactIntent(intent)) throw new Error('Unknown final CTA intent ' + intent);
   const options = { intent, source: 'final-cta' };
   const href = intent.startsWith('grift') ? getGriftUrl('/', options) : getContactUrl(locale, options);
   return { label, audience, href };
 });
+const line = getLineContactLink(locale);
 const founder = await getFounderStoryLink(locale);
 ---
 <section class="home-width home-row">
@@ -22,7 +23,7 @@ const founder = await getFounderStoryLink(locale);
     <LbHeading as="h2" text={finalCta.title} />
     <LbText text={finalCta.description} />
     <a href={assessment.href} class="home-button my-5">{assessment.label}</a>
-    <p><a href={getLocalizedUrl(LINE_CONTACT_PATH, locale)}>{lineContact.entryLabel} →</a></p>
+    {line && <p><a href={line.href}>{line.label} →</a></p>}
     <p><a href={getLocalizedUrl('/contact/materials/', locale)}>{documentRequest.entryLabel} →</a></p>
     <p data-reveal><a href={founder.href} hreflang={founder.locale} data-testid="founder-story-link">{finalCta.founderCta} →</a></p>
   </div>

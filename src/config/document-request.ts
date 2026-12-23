@@ -3,21 +3,27 @@ import { INDUSTRY_SLUGS, industryPagePath } from './industry-context';
 
 /**
  * 資料請求の固定値。Worker の同名定数とパリティテストで揃える。
- * 資料そのものは COMPANY_DECK_URL（公開スライド）。この ID は請求の種別だけを表す。
+ * 資料そのものは COMPANY_PROFILE_PDF_PATHS。この ID は請求の種別だけを表す。
  */
 export const DOCUMENT_REQUEST_ID = 'company-deck';
+
+/** 言語ごとの会社紹介 PDF。ページからは直接つながず、フォームの受付のあとに渡す（ADR-0025）。 */
+export const COMPANY_PROFILE_PDF_PATHS: Record<(typeof LOCALES)[number], string> = {
+  ja: '/assets/cor-company-profile.pdf',
+  en: '/assets/cor-company-profile-en.pdf',
+};
 
 /**
  * 会社紹介資料のページに、請求のフォームを出すか。
  * 社内への Slack の通知が動いている間だけ true にする（ADR-0025 の 2026-12-22 の改訂）。
- * false にすると、スライドと PDF の公開のリンクだけを出す。
+ * false にすると、フォームの代わりに PDF の直接のリンクを出す。
  */
 export const DOCUMENT_REQUEST_FORM_VISIBLE: boolean = true;
 
 /** 同意チェックの版。文言を変えたら版も変える。法務の確定前の仮の版。 */
 export const DOCUMENT_REQUEST_CONSENT_VERSION = 'document-request-1';
 
-// 現行の公開スライドは同じ URL で更新されるため、実物の版を特定できない。
+// PDF は同じ URL で差し替えるため、実物の版を特定できない。
 export const DOCUMENT_REQUEST_VERSION = '';
 
 export const DOCUMENT_REQUEST_INDUSTRIES = INDUSTRY_SLUGS;

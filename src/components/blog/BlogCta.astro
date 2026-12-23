@@ -4,11 +4,11 @@
 // 2 つ目のボタンは会社紹介資料（申し込みなしで見られる。問い合わせより
 // 心理的な負担の小さい資料を入口にしている）。文言は ADR-0007 / ADR-0020 の 8 に従う（「無料」を使わない）。
 import { blogCtaSource, resolveBlogCtaIntent } from '../../config/blog-cta';
-import { COMPANY_DECK_URL, getContactUrl, type ContactIntent } from '../../config/site';
+import { getContactUrl, type ContactIntent } from '../../config/site';
 import { findServiceByIntent, formatServiceLinkLabel, getServiceUrl } from '../../config/services';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
-import { getCurrentLocale, getTranslations, type Locale } from '../../utils/i18n';
+import { getCurrentLocale, getLocalizedUrl, getTranslations, type Locale } from '../../utils/i18n';
 
 interface Props {
   category: string;
@@ -86,12 +86,10 @@ const serviceLink = relatedService
       {primaryLabel}
     </a>
     <a
-      href={COMPANY_DECK_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={getLocalizedUrl('/contact/materials/', locale)}
       class="inline-flex min-h-[48px] items-center justify-center rounded-full border border-stone-300 px-5 py-3 text-base font-medium text-stone-900 transition hover:bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500 dark:border-stone-600 dark:text-stone-100 dark:hover:bg-stone-800"
     >
-      {t.nextStep.about.materialsLabel}<span aria-hidden="true" class="ml-1">↗</span>
+      {t.nextStep.about.materialsLabel}
     </a>
   </div>
   {/* type-action（句の境目で折り返し、行の長さをそろえる）。スマホの幅で「…詳しく見る」の最後の 1 文字だけが

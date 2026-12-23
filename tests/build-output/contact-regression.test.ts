@@ -383,7 +383,7 @@ describe('AI チャットが使えないとき、メール・LINE・電話が出
   const hrefs = (root: ParentNode) => Array.from(root.querySelectorAll('a[href]'), (link) => link.getAttribute('href'));
   const expected = {
     ja: ['mailto:company@cor-jp.com', '/line/', 'tel:+815017929351'],
-    en: ['mailto:company@cor-jp.com', '/en/line/', 'tel:+815017929351'],
+    en: ['mailto:company@cor-jp.com', 'tel:+815017929351'],
   } as const;
 
   it.each(LOCALES)('%s: /contact/chat/ の代わりのページは、その言語の塊だけを見せる', (locale) => {
@@ -399,7 +399,7 @@ describe('AI チャットが使えないとき、メール・LINE・電話が出
   it.each(LOCALES)('%s: 浮きボタンの枠は、障害と分かってから電話を足す', (locale) => {
     const page = loadDistPage(CONTACT_PAGE_PATHS[locale]);
     const before = runLauncher(page, page.pageUrl).document.querySelector('#cloudia-launcher-fallback [data-contact-alternatives]');
-    expect(before && hrefs(before)).toEqual(expected[locale].slice(0, 2));
+    expect(before && hrefs(before)).toEqual(expected[locale].slice(0, -1));
     const after = runLauncherUnavailable(page).document.querySelector('#cloudia-launcher-fallback [data-contact-alternatives]');
     expect(after && hrefs(after)).toEqual(expected[locale]);
   });

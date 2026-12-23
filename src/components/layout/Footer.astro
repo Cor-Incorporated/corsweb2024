@@ -3,7 +3,7 @@ import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/
 import Fukuoka100Emblem from '../common/Fukuoka100Emblem.astro';
 import { getContactCalendarUrl, getGeneralConsultationUrl } from '../../config/site';
 import { CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
-import { LINE_CONTACT_PATH } from '../../config/line-contact';
+import { getLineContactLink } from '../../config/line-contact';
 import { ORGANIZATION_NAMES, SOCIAL_LINKS } from '../../config/organization';
 import { SERVICE_PAGES, getServiceUrl } from '../../config/services';
 import { CURRENT_SITE, SITE_CHROME, commonLinksFor, siteChromeYear } from '../../config/site-chrome';
@@ -13,6 +13,7 @@ const t = getTranslations(currentLocale);
 // 一番下の行（共通の帯）の中身。link とサイト切替の URL の正本は src/config/site-chrome.json。
 const chromeLinks = commonLinksFor(currentLocale);
 const chromeSites = SITE_CHROME.sites;
+const line = getLineContactLink(currentLocale);
 
 const bottomLinks = [
   {
@@ -64,11 +65,7 @@ const bottomLinks = [
         href: getGeneralConsultationUrl(currentLocale, 'footer'),
         isExternal: false,
       },
-      {
-        name: t.lineContact.entryLabel,
-        href: getLocalizedUrl(LINE_CONTACT_PATH, currentLocale),
-        isExternal: false,
-      },
+      ...(line ? [{ name: line.label, href: line.href, isExternal: false }] : []),
       {
         name: t.documentRequest.entryLabel,
         href: getLocalizedUrl('/contact/materials/', currentLocale),

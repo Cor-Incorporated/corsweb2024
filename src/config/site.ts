@@ -188,14 +188,6 @@ export const GRIFT_CLI_GITHUB_URL = 'https://github.com/Cor-Incorporated/grift-c
 export const ENGINEER_CAFE_CASE_PATH = '/works/engineer-cafe-navigator';
 
 /**
- * 会社紹介資料（Google スライド）の公開 URL（#291）。
- * 閲覧専用の /preview を使い、共有元 URL の個人アカウント ID（ouid）等は載せない。
- * 外部リンクとして別タブで開く（利用側で target=_blank / rel=noopener を付与）。
- */
-export const COMPANY_DECK_URL =
-  'https://docs.google.com/presentation/d/1bl7eyuHc_pohcdyzWzOWibWisz-IQFe3/preview';
-
-/**
  * 福岡を代表する企業100選 公式エンブレム（#276）。
  * 掲載は運営（株式会社IOBI）の許諾条件に従う:
  *  - 条件②: エンブレムのクリックで選出企業の特設ページへ遷移させること（FUKUOKA100_PAGE_URL）

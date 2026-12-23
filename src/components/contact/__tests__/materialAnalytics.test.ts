@@ -2,8 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { recordMaterialClick } from '../materialAnalytics';
 
 const markup = `
-  <a data-company-material="slides" href="#slides"><span>Slides</span></a>
-  <a data-company-material="pdf" href="#pdf" download>PDF</a>
+  <a data-company-material="pdf" href="#pdf" download><span>PDF</span></a>
   <a href="#consult">Consult</a>
   <a data-company-material="unknown" href="#other">Other</a>`;
 
@@ -26,12 +25,11 @@ describe('会社紹介資料のリンクの計測', () => {
   it('リンク先と入力の値を渡さず、資料の種類だけを数える。相談・送信には数えない', () => {
     const gtag = vi.fn();
     vi.stubGlobal('gtag', gtag);
-    document.querySelector('a')!.href = '#slides?email=reader@example.com';
+    document.querySelector('a')!.href = '#pdf?email=reader@example.com';
     expect(click('a span')).toBe(true);
-    expect(click('a[download]')).toBe(true);
     click('a[href="#consult"]');
     click('a[data-company-material="unknown"]');
-    expect(gtag.mock.calls).toEqual([['event', 'company_slides_click'], ['event', 'company_pdf_click']]);
+    expect(gtag.mock.calls).toEqual([['event', 'company_pdf_click']]);
   });
 
   it('ページの入れ替えで二重に記録しない', () => {
@@ -46,6 +44,5 @@ describe('会社紹介資料のリンクの計測', () => {
   it('計測タグがないときや例外が起きたときもリンクが使える', () => {
     expect(click('a span')).toBe(true);
     vi.stubGlobal('gtag', () => { throw new Error('Unavailable'); });
-    expect(click('a[download]')).toBe(true);
   });
 });

@@ -31,7 +31,7 @@ function mount() {
     >
       <input name="name" value="山田太郎" />
       <input name="email" value="taro@example.com" />
-      <input name="company" value="" />
+      <input name="company" value="例株式会社" />
       <select name="industry"><option value="medical" selected>medical</option></select>
       <input type="checkbox" name="consent" value="yes" checked />
       <input type="hidden" name="locale" value="ja" />

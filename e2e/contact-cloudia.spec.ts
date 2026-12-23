@@ -744,8 +744,8 @@ test.describe('/contact/chat/ の代わりのページの言語', () => {
       );
       await expect(unavailablePage.locator('h1')).toHaveCount(1);
       await expect(unavailablePage.locator('[data-cloudia-home]')).toHaveAttribute('href', '/en/');
-      await expect(unavailablePage.locator('a:visible')).toHaveCount(4);
-      await expect(unavailablePage.locator('a[href="/en/line/"]:visible')).toHaveCount(1);
+      await expect(unavailablePage.locator('a:visible')).toHaveCount(3);
+      await expect(unavailablePage.locator('a[href*="/line/"]:visible')).toHaveCount(0);
     });
   }
 

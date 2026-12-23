@@ -2,12 +2,12 @@
 import QRCode from 'qrcode';
 import { LINE_ADD_FRIEND_URL } from '../../config/line-contact';
 import { getGeneralConsultationUrl } from '../../config/site';
-import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+import { getCurrentLocale, getJaTranslations, getLocalizedUrl } from '../../utils/i18n';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
 
 const locale = getCurrentLocale(Astro.url);
-const copy = getTranslations(locale).lineContact;
+const copy = getJaTranslations().lineContact;
 // 暗い配色でも読み取れるよう、QR は常に白地に黒で描く。
 const qr = await QRCode.toString(LINE_ADD_FRIEND_URL, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
 const link = 'inline-flex min-h-[48px] items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-200';
@@ -43,7 +43,7 @@ const link = 'inline-flex min-h-[48px] items-center font-medium text-[color:var(
     <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.otherHeading} />
     <ul class="mt-2">
       <li><a class={link} href={getGeneralConsultationUrl(locale, 'line')}>{copy.otherChat}</a></li>
-      <li><a class={link} href={getLocalizedUrl('/contact/materials/', locale)}>{getTranslations(locale).documentRequest.entryLabel}</a></li>
+      <li><a class={link} href={getLocalizedUrl('/contact/materials/', locale)}>{getJaTranslations().documentRequest.entryLabel}</a></li>
     </ul>
   </section>
 </div>

@@ -1,4 +1,7 @@
-import { DOCUMENT_REQUEST_INDUSTRIES as SITE_DOCUMENT_REQUEST_INDUSTRIES } from '../../../../src/config/document-request';
+import {
+  COMPANY_PROFILE_PDF_PATHS as SITE_COMPANY_PROFILE_PDF_PATHS,
+  DOCUMENT_REQUEST_INDUSTRIES as SITE_DOCUMENT_REQUEST_INDUSTRIES,
+} from '../../../../src/config/document-request';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
@@ -6,7 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker, { replayHeldDocumentNotice } from '../index';
 import { buildDocumentRequestBody } from '../email';
 import {
-  DOCUMENT_DECK_URL,
+  COMPANY_PROFILE_PDF_PATHS,
   DOCUMENT_REQUEST_CONSENT_VERSION,
   DOCUMENT_REQUEST_ID,
   DOCUMENT_REQUEST_INDUSTRIES,
@@ -356,6 +359,7 @@ describe('document request intake', () => {
       body: new URLSearchParams({
         name: '山田太郎',
         email: 'taro@example.com',
+        company: '例株式会社',
         consent: 'yes',
         locale: 'ja',
       }),
@@ -373,6 +377,7 @@ describe('document request intake', () => {
       body: new URLSearchParams({
         name: '山田太郎',
         email: 'taro@example.com',
+        company: '例株式会社',
         consent: 'yes',
         locale: 'ja',
       }),
@@ -426,7 +431,7 @@ describe('document request intake', () => {
       body: new URLSearchParams({
         name: '山田太郎',
         email: 'taro@example.com',
-        company: '',
+        company: '例株式会社',
         industry: '',
         consent: 'yes',
         locale: 'ja',
@@ -440,6 +445,7 @@ describe('document request intake', () => {
     expect(html).toContain('COR-');
     expect(html).not.toContain('taro@example.com');
     expect(html).not.toContain('送付しました');
+    expect(html).not.toContain('docs.google.com');
     const row = db.prepare('SELECT industry FROM submission_intake').get() as { industry: string };
     expect(row.industry).toBe('');
   });
@@ -547,6 +553,33 @@ describe('document request intake', () => {
     expect(row.discovery_other_ciphertext).toBe('');
   });
 
+  it.each([
+    ['ja', '会社名をご入力ください。'],
+    ['en', 'Enter your company name.'],
+  ] as const)('%s: 会社名が無い請求は保存せず、その言語で入力を求める', async (locale, message) => {
+    const db = openDatabase();
+    const { env } = envFor(db);
+    const res = await worker.fetch(new Request('https://cor-jp.com/api/contact/document-request', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://cor-jp.com', 'cf-connecting-ip': '198.51.100.77' },
+      body: new URLSearchParams({ name: '山田太郎', email: 'taro@example.com', company: '  ', consent: 'yes', locale }),
+    }), env);
+    expect(res.status).toBe(400);
+    expect(await res.text()).toContain(message);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM submission_intake').get()).toMatchObject({ n: 0 });
+  });
+
+  it('英語の請求には英語版の PDF を渡す', async () => {
+    const { env } = envFor(openDatabase());
+    const res = await worker.fetch(new Request('https://cor-jp.com/api/contact/document-request', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://cor-jp.com', 'cf-connecting-ip': '198.51.100.78' },
+      body: new URLSearchParams({ name: 'Taro', email: 'taro@example.com', company: 'Example Inc.', consent: 'yes', locale: 'en' }),
+    }), env);
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('href="/assets/cor-company-profile-en.pdf"');
+  });
+
   it('画面の文・業種・資料 URL がサイト側と一致する', () => {
     const root = resolve(__dirname, '../../../..');
     const config = readFileSync(resolve(root, 'src/config/document-request.ts'), 'utf8');
@@ -558,8 +591,7 @@ describe('document request intake', () => {
     expect(config).toContain(`'${DOCUMENT_REQUEST_ID}'`);
     // 資料の版（#537）もサイト側と同じ値。
     expect(config).toContain(`export const DOCUMENT_REQUEST_VERSION = '${DOCUMENT_REQUEST_VERSION}';`);
-    const site = readFileSync(resolve(root, 'src/config/site.ts'), 'utf8');
-    expect(site).toContain(`'${DOCUMENT_DECK_URL}'`);
+    expect(COMPANY_PROFILE_PDF_PATHS).toEqual(SITE_COMPANY_PROFILE_PDF_PATHS);
     for (const locale of ['ja', 'en'] as const) {
       const json = JSON.parse(readFileSync(resolve(root, `src/i18n/locales/${locale}.json`), 'utf8')) as {
         documentRequest: DocumentRequestCopy;
