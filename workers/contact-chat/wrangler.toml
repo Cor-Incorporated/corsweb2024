@@ -130,6 +130,6 @@ service = "cor-notice-slack-relay"
 #   DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET ... 資料請求の Slack 通知。リレー側 SLACK_RELAY_SECRET と同値（Bitwarden 台帳 → secret put のみ）
 #   DOCUMENT_LINK_SECRET ... 資料の期限つきリンクの署名用（32 文字以上。`openssl rand -base64 48`）。未設定なら受付だけして、リンクは渡さない
 #   CONTACT_NOTICE_EXTRA_TO ... 任意。社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定、または有効な宛先が 1 件も無いときは何も送らない。不正な項目（改行を含む値など）は捨てる（宛先の値はここに書かない）
-#   TURNSTILE_SECRET    ... 置かない。Cloudia がトークンを送るまで未設定（検証スキップ）。入れるとトークン無しの /submit は 400。
+#   TURNSTILE_SECRET    ... ボットを見分ける検証（/submit だけ）。Cloudflare のウィジェット cor-contact-submit の secret。入れるとトークン無しの /submit は 400 になるので、Cloudia がトークンを送る版より後に入れる。外すと検証をスキップする
 # ↑ 選択したプロバイダの認証情報が未設定だと /chat を拒否（fail closed）。
 #   RESEND_API_KEY 未設定だと /submit を 503（本物の問い合わせを握り潰さない）。

@@ -166,4 +166,17 @@ describe('verifyTurnstile', () => {
     if (!r.ok) expect(r.status).toBe(400);
     expect(spy).not.toHaveBeenCalled();
   });
+
+  it('action と hostname が違うトークンは拒否する', async () => {
+    const env = { TURNSTILE_SECRET: 'secret' } as unknown as Env;
+    const answer = (body: Record<string, unknown>) =>
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ success: true, ...body }))));
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    answer({ action: 'contact-submit', hostname: 'cor-jp.com' });
+    expect(await verifyTurnstile(env, 't', '1.2.3.4', { action: 'contact-submit' })).toEqual({ ok: true, skipped: false });
+    answer({ action: 'other', hostname: 'cor-jp.com' });
+    expect(await verifyTurnstile(env, 't', '1.2.3.4', { action: 'contact-submit' })).toMatchObject({ ok: false, status: 403, code: 'turnstile_failed' });
+    answer({ action: 'contact-submit', hostname: 'evil.example' });
+    expect(await verifyTurnstile(env, 't', '1.2.3.4', { action: 'contact-submit' })).toMatchObject({ ok: false, status: 403 });
+  });
 });

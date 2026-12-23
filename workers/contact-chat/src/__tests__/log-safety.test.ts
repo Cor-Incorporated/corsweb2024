@@ -244,6 +244,7 @@ describe('ログは固定コードだけ', () => {
       batch: async () => {
         throw new Error(LEAK);
       },
+      prepare: () => ({ bind: () => ({ all: async () => ({ results: [] }) }) }),
     };
     await worker.scheduled({} as ScheduledEvent, { ...ENV, DB: db } as unknown as Env);
     expectFixedLog(logs.lines());
