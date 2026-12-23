@@ -193,7 +193,7 @@ function chatLinksOn(pagePath: string): Link[] {
 
 const describeLink = (link: Link) => {
   const { searchParams } = link.url;
-  return { source: searchParams.get('source'), intent: searchParams.get('intent'), locale: searchParams.get('locale') };
+  return { source: searchParams.get('source'), intent: searchParams.get('intent'), topic: searchParams.get('topic'), locale: searchParams.get('locale') };
 };
 
 describe('サイト内の問い合わせの link（Cloudia のチャットへ直接）', () => {
@@ -344,7 +344,8 @@ describe('サイト内の問い合わせの link（Cloudia のチャットへ直
     { name: 'ja のセキュリティ', pagePath: '/security/', expected: [{ source: 'security', locale: 'ja' }] },
     { name: 'ja の投げ銭の取り消し', pagePath: '/tip-cancelled/', expected: [{ source: 'tip-cancelled', locale: 'ja' }] },
     { name: 'ja の実績の一覧', pagePath: '/works/', expected: [{ source: 'works-next', intent: 'confidential-ai-assessment', locale: 'ja' }] },
-    { name: 'ja の実績の記事', pagePath: '/works/grift/', expected: [{ source: 'works/grift', locale: 'ja' }] },
+    { name: 'ja の実績の記事', pagePath: '/works/grift/', expected: [{ source: 'works/grift', topic: 'grift-trial', locale: 'ja' }] },
+    { name: 'en の Grift の実績', pagePath: '/en/works/grift/', expected: [{ source: 'works/grift', topic: 'grift-trial', locale: 'en' }] },
     { name: 'ja の取材のページ', pagePath: '/news/press/', expected: [{ source: 'press-page', intent: 'press-speaking-other', locale: 'ja' }] },
     {
       name: 'ja のブログの記事',

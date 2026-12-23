@@ -45,10 +45,12 @@ interface Cta {
 // source は記事ごと（ブログの記事の blog/<slug> と同じ形）。intent は今までどおり付けない。
 const contactSource = `works/${toCleanSlug(entry.id)}`
 const contactHref = getContactUrl(currentLocale, { source: contactSource })
+// Grift の実績からは、最初の画面で「Griftのテスト導入」を選んだ状態で開く。
+const griftContactHref = getContactUrl(currentLocale, { source: contactSource, topic: 'grift-trial' })
 const aboutHref = getLocalizedUrl('/about', currentLocale)
 
 const CTA_MAP: Record<CtaKey, Cta[]> = {
-  grift: [{ label: t.caseStudy.ctas.grift, href: contactHref, primary: true }],
+  grift: [{ label: t.caseStudy.ctas.grift, href: griftContactHref, primary: true }],
   'confidential-ai': [
     { label: t.caseStudy.ctas['confidential-ai'], href: contactHref, primary: true },
   ],
