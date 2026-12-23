@@ -1,12 +1,13 @@
 ---
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
-import { LINE_CONTACT_PATH } from '../../config/line-contact';
+import { getLineContactLink } from '../../config/line-contact';
 import { getContactUrl } from '../../config/site';
 import IndustryEntry from './IndustryEntry.astro';
 
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
 const hero = t.homeHero;
+const line = getLineContactLink(currentLocale);
 const primaryHref = getContactUrl(currentLocale, { intent: 'confidential-ai-assessment', source: 'home-hero' });
 ---
 
@@ -29,7 +30,7 @@ const primaryHref = getContactUrl(currentLocale, { intent: 'confidential-ai-asse
       <IndustryEntry />
       <div class="hero-actions" data-reveal>
         <a href={primaryHref} class="home-button" data-hero-primary-cta>{hero.primaryCta}</a>
-        <a href={getLocalizedUrl(LINE_CONTACT_PATH, currentLocale)}>{t.lineContact.entryLabel}</a>
+        {line && <a href={line.href}>{line.label}</a>}
         <a href={getLocalizedUrl('/contact/materials/', currentLocale)}>{t.documentRequest.entryLabel}</a>
       </div>
     </div>

@@ -90,7 +90,7 @@
     "promise": "What Cor. commits to",
     "items": [
       "If you can use what you have, we explain why.",
-      "Our founder, Kousuke Terada, stays with you throughout work contracted directly to us.",
+      "We stay with you throughout work contracted directly to us, without subcontracting it.",
       "We put your first workflow into production.",
       "We document operating procedures and the reasons behind decisions."
     ],
@@ -1895,6 +1895,7 @@
     "serviceAssessment": "Pre-study and assessment",
     "serviceLocalLlm": "Self-running foundation build (pilot production rollout)",
     "serviceAiDev": "In-house enablement & contract development",
+    "allBusinesses": "See all five businesses",
     "industries": "Industries",
     "consult": "Contact Us",
     "press": "Press releases"
@@ -1929,42 +1930,21 @@
       "noticeBody": "This form is for inquiries and estimate requests about our services. Please refrain from sending sales, marketing, or solicitation messages. We may be unable to respond to solicitations, false statements, or any contact we deem inappropriate; in malicious or persistent cases, we will keep records and respond firmly in accordance with applicable laws."
     }
   },
-  "lineContact": {
-    "metaTitle": "Contact us on LINE",
-    "metaDescription": "Add the official Cor.Inc. LINE account and send us a message. A member of our team will read it and reply in Japanese.",
-    "entryLabel": "Message our team on LINE",
-    "title": "Contact us on LINE",
-    "lead": "Add our official account and tell us how we can help. A member of our team will read your message and reply in Japanese.",
-    "addFriend": "Add us on LINE",
-    "steps": [
-      "Add the official Cor. account on LINE",
-      "Send your company name and what you would like to discuss",
-      "Wait for a reply from our team"
-    ],
-    "qrAlt": "QR code to add the official Cor. account on LINE",
-    "qrCaption": "Scan with your phone",
-    "caution": "Replies may take some time. Please do not send passwords, customer data, contracts or other confidential information on LINE.",
-    "privacy": "Privacy policy",
-    "otherHeading": "If you do not use LINE",
-    "otherChat": "Describe your needs in the AI chat"
-  },
   "documentRequest": {
     "metaTitle": "Company profile",
-    "metaDescription": "See how Cor. helps teams run their own systems and what it costs. View the slides or download the PDF in Japanese without signing up.",
-    "entryLabel": "View the company profile",
-    "entryNote": "View the slides or download the PDF in Japanese. No sign-up required.",
+    "metaDescription": "How we work, what it costs, examples and company facts in one PDF. Enter your company, name and email to download it right away.",
+    "entryLabel": "Get the company profile",
+    "entryNote": "Enter your company, name and email to download the PDF right away.",
     "title": "Company profile",
-    "lead": "Learn how we help teams build and run their own systems and what it costs. Both versions are in Japanese. No sign-up required.",
-    "deckLink": "View the slides",
+    "lead": "A PDF in English covering how we work, what it costs, implementation examples and company facts.",
     "consultHeading": "Discuss your project",
     "consultNote": "Tell us about your work and where you need help. You can leave out real data and confidential documents.",
-    "pdfDownload": "Download the company profile (PDF, in Japanese)",
-    "deckNote": "Anyone can view these slides.",
+    "pdfDownload": "Download the company profile (PDF)",
     "formHeading": "Get the company profile",
     "formLead": "Download the PDF right after you submit.",
     "name": "Name",
     "email": "Email address",
-    "company": "Company (optional)",
+    "company": "Company",
     "industry": "Industry (optional)",
     "industryEmpty": "No selection",
     "discovery": "How did you hear about us? (optional)",
@@ -1978,10 +1958,11 @@
     "privacyLink": "Privacy policy",
     "submit": "Download the PDF",
     "sending": "Preparing…",
-    "success": "Thank you. Your PDF is ready. If the download does not start, use “Download the company profile (PDF, in Japanese)”. Your receipt number is:",
+    "success": "Thank you. Your PDF is ready. If the download does not start, use “Download the company profile (PDF)”. Your receipt number is:",
     "duplicate": "We already received a request from this email address today. You can download the PDF again. Your receipt number is:",
     "uncertain": "We could not confirm whether your request was received. Please try again later. If you send the same details again today, we will count them as one request.",
     "errorName": "Enter your name.",
+    "errorCompany": "Enter your company name.",
     "errorEmail": "Check the email address.",
     "errorConsent": "Please agree to the privacy policy.",
     "errorIndustry": "Choose one of the industries shown.",
@@ -2061,7 +2042,7 @@
   "aboutPage": {
     "kicker": "About Cor.Inc.",
     "title": "Chasing \"Kyousou.\"",
-    "lead": "Cor.Inc. is a development firm specializing in in-house enablement. From the start, we build systems your team can run. Our founder, Kousuke Terada, works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. AI and digital technology are tools to help your team work independently, not goals in themselves.",
+    "lead": "Cor.Inc. is a development firm specializing in in-house enablement. From the start, we build systems your team can run. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. AI and digital technology are tools to help your team work independently, not goals in themselves.",
     "kyousouTitle": "What \"Kyousou\" means.",
     "kyousouLead": "AI and systems create value only when they are used on the ground. That is why we are not simply order-takers who build whatever we are told. We face the challenge alongside our customers as equals, and when systematization is not the best path, we honestly suggest that it may be better not to build yet. We value the spirit of \"Kyousou\" — co-creating essential problem-solving together.",
     "kyousou": [
@@ -2142,7 +2123,7 @@
         },
         {
           "title": "Build together",
-          "description": "The first production pilot focuses on one high-priority workflow. We agree on how to measure its impact, and our founder, Kousuke Terada, works with your staff to build a system that runs in production and leaves them with the know-how to build it."
+          "description": "The first production pilot focuses on one high-priority workflow. We agree with you on how to measure its impact, work with your staff to build a system that runs in production, and leave them with the know-how to build it."
         },
         {
           "title": "Move to independent operation",
@@ -2256,8 +2237,8 @@
       "Wasn't there a more natural way for feelings to get through? I had been asking that since I was a child."
     ],
     "founderStoryCta": "Read the rest of the story",
-    "teamTitle": "Our founder, Kousuke Terada, works with you from planning to in-house operation.",
-    "teamBody": "For direct engagements, our founder, Kousuke Terada, works alongside you from planning through development and in-house operation without subcontracting. He does the work himself and is responsible for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
+    "teamTitle": "We work with you from planning to in-house operation.",
+    "teamBody": "For direct engagements, we work alongside you from planning through development and in-house operation without subcontracting. We take responsibility for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
     "founderYoutubeTitle": "From the Founder",
     "founderYoutubeDescription": "Delivering video content on technology and business strategy. Sharing AI use cases and behind-the-scenes product development insights.",
     "founderYoutubeMessages": {
@@ -2276,7 +2257,7 @@
     "questions": [
       {
         "question": "What can we consult Cor.Inc. about?",
-        "answer": "You can consult us about in-house enablement. Our founder, Kousuke Terada, works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. You can also consult us about contract development, Grift, our own product, and smart glasses for factories."
+        "answer": "You can consult us about in-house enablement. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. You can also consult us about contract development, Grift, our own product, and smart glasses for factories."
       },
       {
         "question": "Can we start without an IT department?",
@@ -2353,9 +2334,9 @@
     },
     "home": {
       "title": "Cor., the development firm for in-house enablement | For manufacturers and other SMEs across Japan from Fukuoka | Cor.Inc.",
-      "description": "Cor.Inc. is a Fukuoka-based development firm specializing in in-house enablement. Our founder, Kousuke Terada, works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. From Fukuoka, we support small and medium-sized businesses across Japan, including manufacturers.",
+      "description": "Cor.Inc. is a Fukuoka-based development firm specializing in in-house enablement. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. From Fukuoka, we support small and medium-sized businesses across Japan, including manufacturers.",
       "ogTitle": "We answer your resolve and guide you to run on your own. Cor., the development firm for in-house enablement. | Cor.Inc.",
-      "ogDescription": "Our founder, Kousuke Terada, works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. We are a Fukuoka-based development firm serving all of Japan."
+      "ogDescription": "We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. We are a Fukuoka-based development firm serving all of Japan."
     },
     "about": {
       "title": "About | Cor.Inc.",
@@ -2802,7 +2783,7 @@
     "about": {
       "heading": "Now that you know a little about Cor., shall we talk about your project?",
       "ctaLabel": "Talk to us",
-      "materialsLabel": "View our company deck"
+      "materialsLabel": "Get the company profile"
     },
     "contact": {
       "heading": "Before you reach out",
@@ -2860,7 +2841,7 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Company Profile",
-    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Our founder, Kousuke Terada, works with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. As our own products, we develop Grift and software for smart glasses for factories.",
+    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. As our own products, we develop Grift and software for smart glasses for factories.",
     "asOf": "As of December 6, 2026",
     "profileTitle": "Basic Information",
     "profile": [
@@ -2982,8 +2963,8 @@
           "body": "If existing tools can solve the problem, we say plainly that there is no need for a new system. When needed, we demonstrate the facts with a working prototype. The pre-study helps avoid unnecessary investment by checking what existing systems or SaaS can cover. We decide whether a prototype is needed for technical assessment or to reach agreement."
         },
         {
-          "title": "Our founder handles implementation from start to finish",
-          "body": "On projects you commission directly from us, our founder, Kousuke Terada, does the work through to completion without handing it off to a subcontractor or another person. Terada helps management, operations and technical staff understand one another."
+          "title": "We handle implementation from start to finish",
+          "body": "On projects you commission directly from us, we take responsibility for the work through to completion without handing it off to a subcontractor. We help management, operations and technical staff understand one another."
         },
         {
           "title": "No half-finished proofs of concept (PoCs). We start in production with a pilot rollout and audit-level quality.",
@@ -3009,7 +2990,7 @@
         },
         {
           "title": "Building the foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)",
-          "description": "We focus on one priority workflow. Our founder, Kousuke Terada, works with your in-house team to get your first system into production, set up a secure environment, and put what your team needs to operate independently in place within a short timeframe.*2"
+          "description": "We focus on one priority workflow. We work with your in-house team to get your first system into production, set up a secure environment, and put what your team needs to operate independently in place within a short timeframe.*2"
         },
         {
           "title": "Company-wide rollout and expansion: quoted individually",
@@ -3119,7 +3100,7 @@
     },
     "serviceLocalLlm": {
       "catch": "Start by putting one workflow into production.",
-      "lead": "We do not run throwaway proofs of concept (PoCs). We proceed only if both sides confirm the need during the pre-study and assessment. One or two people from your company join the work. Our founder, Kousuke Terada, works with them on one priority workflow to quickly deliver its first production system, set up a secure environment and help your team run it independently.²\n² The foundation build takes up to three months. Any extension or delay requires a separate contract.",
+      "lead": "We do not run throwaway proofs of concept (PoCs). We proceed only if both sides confirm the need during the pre-study and assessment. One or two people from your company join the work. We work with them on one priority workflow to quickly deliver its first production system, set up a secure environment and help your team run it independently.²\n² The foundation build takes up to three months. Any extension or delay requires a separate contract.",
       "terms": [
         {
           "term": "Local AI",
@@ -3169,7 +3150,7 @@
       },
       "results": {
         "title": "What you have after the foundation build",
-        "lead": "We put one high-priority workflow into production as a pilot. We agree on how to measure the impact, then our founder, Kousuke Terada, builds the production system with your staff and shares how it was built so that your team can continue running and improving it."
+        "lead": "We put one high-priority workflow into production as a pilot. We agree on how to measure the impact, then build the production system with your staff and share how it was built so that your team can continue running and improving it."
       },
       "next": {
         "title": "How to proceed afterward",

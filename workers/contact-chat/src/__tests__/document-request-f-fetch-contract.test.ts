@@ -62,7 +62,7 @@ describe('F取得契約（Worker）', () => {
     const base = {
       name: '山田太郎',
       email: 'same@example.com',
-      company: '',
+      company: '例株式会社',
       industry: '' as const,
       discoverySource: '' as const,
       discoveryOther: '',

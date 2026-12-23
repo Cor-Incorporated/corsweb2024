@@ -1,13 +1,12 @@
 ---
 /**
- * AI チャットが使えないときの、ほかの連絡の手段（メール・LINE・電話）。
+ * AI チャットが使えないときの、ほかの連絡の手段（メール・LINE・電話）。LINE は日本語のときだけ。
  * 通常の /contact には出さない。出してよい場所は ADR-0025 の 2026-12-22 の改訂に従う:
  * 浮きボタンの枠の「開けない」の表示、/contact/chat/ の代わりのページ、JavaScript が無いとき。
  * `data-contact-alternatives` は、電話の回帰ガード（contact-guards.ts）がこの塊だけを除く印。
  */
 import { CONTACT_ALTERNATIVE_EMAIL } from '../../../config/contact-alternatives';
-import { LINE_CONTACT_PATH } from '../../../config/line-contact';
-import { getLocalizedUrl, getTranslations } from '../../../utils/i18n';
+import { getLineContactLink } from '../../../config/line-contact';
 import { CLOUDIA_UNAVAILABLE_COPY, type UnavailableLocale } from './cloudiaUnavailableCopy';
 import type { UnavailablePhoneLine } from './cloudiaUnavailableNotice';
 
@@ -23,12 +22,13 @@ interface Props {
 
 const { locale, phone, deferPhone = false, class: className, hidden } = Astro.props;
 const copy = CLOUDIA_UNAVAILABLE_COPY[locale];
+const line = getLineContactLink(locale);
 const link = 'inline-flex min-h-[44px] items-center font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2';
 ---
 
 <ul data-contact-alternatives={locale} class:list={['[overflow-wrap:anywhere]', className]} lang={locale} hidden={hidden}>
   <li>{copy.mailLabel}: <a class={link} href={`mailto:${CONTACT_ALTERNATIVE_EMAIL}`}>{CONTACT_ALTERNATIVE_EMAIL}</a></li>
-  <li><a class={link} href={getLocalizedUrl(LINE_CONTACT_PATH, locale)}>{getTranslations(locale).lineContact.entryLabel}</a></li>
+  {line && <li><a class={link} href={line.href}>{line.label}</a></li>}
   {phone && !deferPhone && (
     <li data-contact-alternative-phone>{phone.label}: <a class={link} href={phone.href}>{phone.display}</a><span class="block">{phone.lead}</span></li>
   )}

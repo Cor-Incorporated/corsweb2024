@@ -68,7 +68,7 @@ async function resultOf(response: Response): Promise<{ status: number; receiptId
 const noTokenFields = {
   name: '山田太郎',
   email: 'taro@example.com',
-  company: '',
+  company: '例株式会社',
   industry: '',
   consent: 'yes',
   locale: 'ja',

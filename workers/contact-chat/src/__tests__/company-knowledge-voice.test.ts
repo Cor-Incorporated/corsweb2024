@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * 受付（AI 受付）が答える会社の説明で、仕事をする人は「代表の寺田」にする（2026-12-22 の代表の決定。HP・会社資料と同じ）。
+ * 受付（AI 受付）が答える会社の説明で、仕事の主語は「Cor.」にする（2026-12-23 の代表の指摘。ADR-0022 の改訂）。
  * 以前の「専任エンジニア」（a dedicated engineer）が Worker の source に残っていないことも照らす。
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -20,11 +20,18 @@ function sourceFiles(): { name: string; text: string }[] {
     .map((e) => ({ name: e.name, text: readFileSync(join(SRC_DIR, e.name), 'utf8') }));
 }
 
-describe('会社の説明で、仕事をする人は代表の寺田', () => {
-  it('会社の知識に、代表の寺田が一貫して伴走し、手を離す文がある', () => {
+describe('会社の説明で、仕事の主語は Cor.', () => {
+  it('会社の知識に、Cor. が一貫して伴走し、手を離す文がある。代表個人を担い手にしない', () => {
     expect(COMPANY_KNOWLEDGE).toContain(
-      'the founder, Kousuke Terada (代表の寺田), works alongside the client from start to finish and steps away',
+      'Cor. works alongside the client from start to finish and steps away',
     );
+    expect(COMPANY_KNOWLEDGE).not.toContain('代表の寺田');
+  });
+
+  it('会社紹介資料はフォームの入力後に渡し、LINE は日本語の会話でだけ案内する', () => {
+    expect(COMPANY_KNOWLEDGE).not.toContain('without registration');
+    expect(COMPANY_KNOWLEDGE).toContain('https://cor-jp.com/en/contact/materials/');
+    expect(COMPANY_KNOWLEDGE).toContain('mention it only when the conversation is in Japanese');
   });
 
   it('Worker の source（試験を除く）に、以前の「専任エンジニア」が残っていない', () => {

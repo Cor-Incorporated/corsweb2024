@@ -39,7 +39,6 @@ describe('isNoindexPath', () => {
     ['/en/contact/index.html', true],
     ['/contact/materials/', false],
     ['/line/', false],
-    ['/en/line/', false],
     ['/en/about/', false],
     ['/works/grift/', false],
   ])('%s → %s', (path, expected) => {

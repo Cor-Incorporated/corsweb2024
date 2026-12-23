@@ -1,6 +1,6 @@
 ---
-import { COMPANY_DECK_URL } from '../../config/site';
 import {
+  COMPANY_PROFILE_PDF_PATHS,
   DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX,
   DOCUMENT_REQUEST_DISCOVERY_SOURCES,
   DOCUMENT_REQUEST_ENTRY_PATHS,
@@ -40,43 +40,22 @@ const discoveries = DOCUMENT_REQUEST_DISCOVERY_SOURCES.map((slug) => ({
   slug,
   label: discoveryLabels[slug],
 }));
-interface Props {
-  /** 資料ページに埋め込むときは見出しと互換リンクを省略する */
-  embedded?: boolean;
-}
-const { embedded = false } = Astro.props;
+const pdfHref = COMPANY_PROFILE_PDF_PATHS[locale];
 const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/contact/materials/`;
 ---
 
-<section class={embedded ? 'mt-10 border-t border-primary-900/15 pt-10 dark:border-primary-300/20' : 'py-16 sm:py-20'}>
-  <div class={embedded ? '' : 'mx-auto max-w-xl px-4 sm:px-6'}>
-    {!embedded && (
-      <>
-        <h1 class="text-3xl font-medium tracking-tight text-primary-950 dark:text-primary-200 sm:text-4xl">{copy.title}</h1>
-        <p class="mt-4 text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80">{copy.lead}</p>
-        <p class="mt-4 text-sm text-primary-950/80 dark:text-primary-200/80">
-          <a class="underline" href={COMPANY_DECK_URL} target="_blank" rel="noopener noreferrer">{copy.deckLink}</a>
-        </p>
-        <p class="mt-1 text-sm text-primary-950/70 dark:text-primary-200/70">{copy.deckNote}</p>
-        <p class="mt-2 text-sm text-primary-950/80 dark:text-primary-200/80">
-          <a class="underline" href="/assets/cor-company-profile.pdf" download>{copy.pdfDownload}</a>
-        </p>
-      </>
-    )}
-    {embedded && (
-      <>
-        <h2 class="text-xl font-medium text-primary-950 dark:text-primary-200 sm:text-2xl">{copy.formHeading}</h2>
-        <p class="mt-3 text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80">{copy.formLead}</p>
-      </>
-    )}
+<section class="mt-10 border-t border-primary-900/15 pt-10 dark:border-primary-300/20">
+  <div>
+    <h2 class="text-xl font-medium text-primary-950 dark:text-primary-200 sm:text-2xl">{copy.formHeading}</h2>
+    <p class="mt-3 text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80">{copy.formLead}</p>
 
     <form
-      class={embedded ? 'mt-6 flex flex-col gap-4' : 'mt-8 flex flex-col gap-4'}
+      class="mt-6 flex flex-col gap-4"
       method="post"
       action="/api/contact/document-request"
       accept-charset="UTF-8"
       data-document-request
-      data-pdf-href="/assets/cor-company-profile.pdf"
+      data-pdf-href={pdfHref}
       data-default-page-path={materialsPath}
       data-entry-paths={DOCUMENT_REQUEST_ENTRY_PATHS.join(' ')}
       data-clarity-mask="true"
@@ -85,6 +64,7 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       data-msg-sending={copy.sending}
       data-msg-uncertain={copy.uncertain}
       data-msg-error-name={copy.errorName}
+      data-msg-error-company={copy.errorCompany}
       data-msg-error-email={copy.errorEmail}
       data-msg-error-consent={copy.errorConsent}
       data-msg-error-industry={copy.errorIndustry}
@@ -112,7 +92,7 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       </label>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-company">
         {copy.company}
-        <input id="document-request-company" name="company" type="text" autocomplete="organization" maxlength="200" class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200" />
+        <input id="document-request-company" name="company" type="text" required autocomplete="organization" maxlength="200" class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200" />
       </label>
       <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-industry">
         {copy.industry}
@@ -128,7 +108,7 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
           {discoveries.map((item) => <option value={item.slug}>{item.label}</option>)}
         </select>
       </label>
-      <label class="flex flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-discovery-other" data-discovery-other-field hidden>
+      <label class="flex [&[hidden]]:hidden flex-col gap-1 text-sm font-medium text-primary-950 dark:text-primary-200" for="document-request-discovery-other" data-discovery-other-field hidden>
         {copy.discoveryOther}
         <input id="document-request-discovery-other" name="discoveryOther" data-discovery-other type="text" maxlength={DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX} class="min-h-[48px] rounded border border-[color:var(--site-control)] bg-white px-3 text-base text-primary-950 dark:bg-primary-950 dark:text-primary-200" />
       </label>
@@ -138,6 +118,8 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
       </label>
       <button type="submit" class="site-action min-h-[48px] rounded-lg px-4 text-base font-semibold">{copy.submit}</button>
       <div id="document-request-result" role="status" aria-live="polite" tabindex="-1" class="text-base text-primary-950 outline-none dark:text-primary-200"></div>
+      {/* 自動のダウンロードが始まらないときの予備。受け付けたあとにだけ見せる。 */}
+      <a hidden data-document-download data-company-material="pdf" href={pdfHref} download class="min-h-[48px] items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 [&:not([hidden])]:inline-flex dark:text-blue-200">{copy.pdfDownload}</a>
     </form>
   </div>
 </section>
@@ -269,6 +251,8 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
           if (stored) track(data);
           if (stored && data.delivered === false) {
             beginPdfFetch();
+            var download = form.querySelector('[data-document-download]');
+            if (download) download.hidden = false;
             var lead = data.duplicate === true ? form.dataset.msgDuplicate : form.dataset.msgSuccess;
             show((lead || '') + ' ' + data.receiptId, false);
             return;
@@ -280,6 +264,7 @@ const materialsPath = locale === 'ja' ? '/contact/materials/' : `/${locale}/cont
           if (response.status === 400) {
             var errors = {
               name: form.dataset.msgErrorName,
+              company: form.dataset.msgErrorCompany,
               email: form.dataset.msgErrorEmail,
               consent: form.dataset.msgErrorConsent,
               industry: form.dataset.msgErrorIndustry,

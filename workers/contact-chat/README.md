@@ -87,7 +87,7 @@ Worker は履歴を整えた直後に、日英の追記を過去の返信から�
 
 ### POST /api/contact/document-request
 
-会社紹介資料（`company-deck`。公開 URL はサイトの `COMPANY_DECK_URL`）の請求を、問い合わせと同じ暗号化 D1 に記録する。受付の成功は保存できたときだけ。`delivered` は常に `false`。資料を送ったとは返さない。
+会社紹介資料（`company-deck`。PDF はサイトの `COMPANY_PROFILE_PDF_PATHS`、言語ごと。会社名・お名前・メールアドレスは必須）の請求を、問い合わせと同じ暗号化 D1 に記録する。受付の成功は保存できたときだけ。`delivered` は常に `false`。資料を送ったとは返さない。
 
 - JSON または `application/x-www-form-urlencoded`。項目は氏名、メール、会社名（任意）、業種（5つのいずれかまたは空）、同意、ハニーポット `website`。任意で、フォームを表示するたびに画面が発行する `formToken`（16 バイトの乱数を hex にした 32 文字）と、元のページの path `pagePath`。
 - 受付を 1 件にまとめる単位は 2 つある（#537）。

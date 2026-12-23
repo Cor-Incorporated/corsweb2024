@@ -63,12 +63,11 @@ export const DOCUMENT_REQUEST_DISCOVERY_SOURCES = [
 export const DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX = 100;
 export type DocumentRequestDiscoverySource = (typeof DOCUMENT_REQUEST_DISCOVERY_SOURCES)[number];
 
-/** 公開中の会社紹介 PDF。画面のフォーム（DocumentRequestForm.astro の data-pdf-href）と同じ path。 */
-export const COMPANY_PROFILE_PDF_PATH = '/assets/cor-company-profile.pdf';
-
-/** 公開スライド。src/config/site.ts の COMPANY_DECK_URL とパリティテストで揃える。 */
-export const DOCUMENT_DECK_URL =
-  'https://docs.google.com/presentation/d/1bl7eyuHc_pohcdyzWzOWibWisz-IQFe3/preview';
+/** 言語ごとの会社紹介 PDF。src/config/document-request.ts の同名の定数とパリティテストで揃える。 */
+export const COMPANY_PROFILE_PDF_PATHS: Record<DocumentLocale, string> = {
+  ja: '/assets/cor-company-profile.pdf',
+  en: '/assets/cor-company-profile-en.pdf',
+};
 
 export type DocumentNotifyMode = 'hold' | 'mock' | 'live';
 
@@ -127,7 +126,7 @@ export function materialsPath(locale: DocumentLocale): string {
   return locale === 'ja' ? '/contact/materials/' : `/${locale}/contact/materials/`;
 }
 
-export type DocumentRequestErrorCode = 'name' | 'email' | 'consent' | 'industry' | 'discovery' | 'invalid';
+export type DocumentRequestErrorCode = 'name' | 'email' | 'company' | 'consent' | 'industry' | 'discovery' | 'invalid';
 
 export interface ValidDocumentRequest {
   name: string;
@@ -167,6 +166,9 @@ export function validateDocumentRequest(input: Record<string, unknown> | undefin
 
   const email = sanitizeLine(input.email, 254);
   if (!email || !isValidEmail(email)) return { ok: false, code: 'email' };
+
+  const company = sanitizeLine(input.company, MAX_COMPANY_LEN);
+  if (!company) return { ok: false, code: 'company' };
 
   const consent = input.consent === true || input.consent === 'yes';
   if (!consent) return { ok: false, code: 'consent' };
@@ -208,7 +210,7 @@ export function validateDocumentRequest(input: Record<string, unknown> | undefin
     value: {
       name,
       email,
-      company: sanitizeLine(input.company, MAX_COMPANY_LEN),
+      company,
       industry,
       discoverySource,
       discoveryOther,
@@ -293,6 +295,8 @@ export function documentErrorCopy(locale: DocumentLocale, code: DocumentRequestE
   switch (code) {
     case 'name':
       return copy.errorName;
+    case 'company':
+      return copy.errorCompany;
     case 'email':
       return copy.errorEmail;
     case 'consent':
@@ -317,18 +321,17 @@ export function renderDocumentHtml(input: {
 }): string {
   const copy: DocumentRequestCopy = DOCUMENT_REQUEST_COPY[input.locale];
   const back = `<p><a href="${materialsPath(input.locale)}">${escapeHtml(copy.title)}</a></p>`;
-  const deck = `<p><a href="${escapeHtml(DOCUMENT_DECK_URL)}" rel="noopener noreferrer">${escapeHtml(copy.deckLink)}</a></p><p>${escapeHtml(copy.deckNote)}</p>`;
   if (input.code === 'rate') {
     return htmlPage(input.locale, copy.title, `<h1>${escapeHtml(copy.errorRate)}</h1>${back}`);
   }
   if (input.result) {
     const lead = input.result.duplicate ? copy.duplicate : copy.success;
     // JavaScript が無いときは自動でダウンロードが始まらないので、公開中の PDF へのリンクを置く。
-    const pdf = `<p><a href="${COMPANY_PROFILE_PDF_PATH}" download>${escapeHtml(copy.pdfLink)}</a></p>`;
+    const pdf = `<p><a href="${COMPANY_PROFILE_PDF_PATHS[input.locale]}" download>${escapeHtml(copy.pdfLink)}</a></p>`;
     return htmlPage(
       input.locale,
       copy.title,
-      `<h1>${escapeHtml(lead)}</h1><p>${escapeHtml(copy.receiptLabel)}</p><p>${escapeHtml(input.result.receiptId)}</p>${pdf}${deck}${back}`,
+      `<h1>${escapeHtml(lead)}</h1><p>${escapeHtml(copy.receiptLabel)}</p><p>${escapeHtml(input.result.receiptId)}</p>${pdf}${back}`,
     );
   }
   const message = input.code === 'storage'
