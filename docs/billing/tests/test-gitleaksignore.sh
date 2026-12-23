@@ -8,7 +8,8 @@
 #      workers/contact-chat/src/__tests__/case-sync.test.ts の試験専用トークンの
 #      SHA256 定数と、
 #      workers/contact-chat/src/__tests__/document-request-provenance.test.ts の
-#      試験用フォームトークンと #761 のモック用固定値2件の generic-api-key だけ（ほかのファイルや規則を除かない）
+#      試験用フォームトークンと #761 のモック用固定値2件と、
+#      workers/contact-chat/src/__tests__/industry-intake.test.ts の試験の冪等の key の generic-api-key だけ（ほかのファイルや規則を除かない）
 #   2. 除く commit がこのリポジトリの履歴にある
 #   3. 除く行の中身が、どれも秘密でないと分かる形である
 #      （plans.json は今の tax_rate.id と同じ値、storage は試験の作り物の値、
@@ -120,13 +121,21 @@ while IFS= read -r line || [ -n "$line" ]; do
       ng "$path の試験専用の行が不一致"
     fi
     ;;
+  "workers/contact-chat/src/__tests__/industry-intake.test.ts")
+    if [ "$commit" = "50d9d28e8892b6f6a39d31d6b2223500a608f2fb" ] && [ "$lineno" = "425" ] &&
+      [ "$(printf '%s\n' "$got" | shasum -a 256 | cut -d ' ' -f1)" = "973d269a9560b11de3253341fc07f9707bd81fdf6f21c86efcc2c82b0592a641" ]; then
+      ok "$path の試験の冪等の key の行が一致"
+    else
+      ng "$path の試験の冪等の key の行が不一致"
+    fi
+    ;;
   *)
     ng "$commit の対象が想定の file でない（観測: ${path}）"
     ;;
   esac
 done <"$IGNORE"
 
-[ "$entries" -eq 6 ] && ok ".gitleaksignore の検出は $entries 件" || ng ".gitleaksignore の検出が 6 件でない（観測: ${entries} 件）"
+[ "$entries" -eq 7 ] && ok ".gitleaksignore の検出は $entries 件" || ng ".gitleaksignore の検出が 7 件でない（観測: ${entries} 件）"
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]

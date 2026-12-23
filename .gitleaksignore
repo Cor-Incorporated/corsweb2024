@@ -23,3 +23,8 @@ a075568579af06eee4abed5a857435f5e321b4c3:workers/contact-chat/src/__tests__/docu
 # #761 の同一のテスト用固定値。モック側と呼び出し側の過去の2行だけを照合する。
 be1e915689ff3836a197bfe4b64e29b0ce017935:workers/contact-chat/src/__tests__/document-notice-slack-relay-binding.test.ts:generic-api-key:15
 be1e915689ff3836a197bfe4b64e29b0ce017935:workers/notice-slack-relay/src/__tests__/test-kit.ts:generic-api-key:9
+
+# 50d9d28e の workers/contact-chat/src/__tests__/industry-intake.test.ts 425 行目:
+# 試験の冪等の key（idempotencyKey に入れた作り物の UUID）。秘密ではない。
+# この commit は develop にあり、main への PR の検査範囲に入るので、ここで除く。
+50d9d28e8892b6f6a39d31d6b2223500a608f2fb:workers/contact-chat/src/__tests__/industry-intake.test.ts:generic-api-key:425
