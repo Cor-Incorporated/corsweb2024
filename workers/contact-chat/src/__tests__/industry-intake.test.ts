@@ -399,4 +399,56 @@ describe('industry source on the contact worker', () => {
     expect(row.classification).toBe('sales');
     expect(row.status).toBe('sent');
   });
+
+  it('Cloudia の伝言フォームは会話なしで受け付け、選んだ業種と相談内容を社内の通知に残す。AI は呼ばない', async () => {
+    const db = openDatabase();
+    const sent: NotificationMessage[] = [];
+    const fetchMock = vi.fn(async (url: string, _init?: RequestInit) => {
+      if (!String(url).includes('api.resend.com')) throw new Error(`unexpected fetch ${url}`);
+      return new Response(JSON.stringify({ id: 're_mock_message' }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const env = {
+      LLM_PROVIDER: 'vertex-gemini',
+      ANTHROPIC_API_KEY: '',
+      RESEND_API_KEY: 're_test',
+      TURNSTILE_SECRET: '',
+      CONTACT_TO_EMAIL: 'info@cor-jp.com',
+      CONTACT_FROM_EMAIL: 'noreply@cor-jp.com',
+      PII_ENCRYPTION_KEY: 'storage-secret',
+      PII_HMAC_KEY: 'hmac-secret',
+      DB: asD1(db),
+      CONTACT_NOTIFICATIONS: { send: async (message: NotificationMessage) => { sent.push(message); } },
+    } as unknown as Env;
+    // Cloudia の postContactSubmit（fromMessageForm）が送る形。業種のページから来た場合も shareConversation は付けない。
+    const submitted = await worker.fetch(post('/api/contact/submit', {
+      idempotencyKey: '7d0c3f0e-3a57-4c53-9a55-0f7b0f6b2f11',
+      name: '山田太郎',
+      email: 'taro@example.com',
+      company: '',
+      message: '[intent:contract-dev] 改修費を見直したいです。',
+      summaryText: '伝言フォーム / 業種: 士業 / 相談したいこと: 外注の改修費・SaaS費用を見直したい',
+      structuredLead: {
+        purpose: '外注の改修費・SaaS費用を見直したい',
+        industryRole: '士業',
+        contactReason: '伝言フォームからの連絡',
+      },
+      classification: '',
+      intent: 'contract-dev',
+      source: 'industry-shigyo',
+      website: '',
+    }, '198.51.100.72'), env);
+    expect(submitted.status).toBe(200);
+    expect((await submitted.json() as { receiptId: string }).receiptId).toMatch(/^COR-/);
+
+    await worker.queue({
+      messages: sent.map((body) => ({ body, ack() {}, retry() { throw new Error('should ack'); } })),
+    } as unknown as MessageBatch<NotificationMessage>, env);
+    const mails = fetchMock.mock.calls.map((call) => JSON.parse(String(call[1]?.body)));
+    const internal = mails.find((mail) => mail.to === 'info@cor-jp.com');
+    expect(internal.text).toContain('士業');
+    expect(internal.text).toContain('外注の改修費・SaaS費用を見直したい');
+    expect(internal.text).toContain('伝言フォーム');
+    expect(internal.text).toContain('改修費を見直したいです。');
+  });
 });

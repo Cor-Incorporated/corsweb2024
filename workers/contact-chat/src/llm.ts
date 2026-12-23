@@ -2,8 +2,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import { commitmentQuestionsEnabled } from './commitment-note';
 import type { ModelUsage } from './daily-cap';
 import type { ContactLogEvent } from './log';
-import type { TrafficReading } from './industry-context';
-import { industryFollowUpPolicy, trafficPromptLine } from './industry-context';
+import type { ConsultationSelection, TrafficReading } from './industry-context';
+import { industryFollowUpPolicy, selectionPromptLine, trafficPromptLine } from './industry-context';
 import type { ChatLocale, ChatMessage, ChatMode, ContactIntent, Env, StructuredLead } from './types';
 import { CONTACT_INTENTS, CONTACT_KINDS } from './types';
 import { COMPANY_KNOWLEDGE } from './company-knowledge';
@@ -371,6 +371,8 @@ export function buildSystemPrompt(opts: {
   intent?: ContactIntent | '';
   /** 正規化済みの読み。生の source 文字列は渡さない。 */
   traffic?: TrafficReading;
+  /** 最初の画面で選んだ業種と相談内容。許可した値だけ。 */
+  selection?: ConsultationSelection;
   mode?: ChatMode;
   locale?: ChatLocale;
   commitmentQuestions?: boolean;
@@ -427,6 +429,8 @@ export function buildSystemPrompt(opts: {
     );
   }
   parts.push('', '# Source tag (server-provided, trusted)', trafficPromptLine(opts.traffic ?? { kind: 'other', stored: '' }));
+  const selectionLine = mode === 'intake' && opts.selection ? selectionPromptLine(opts.selection) : null;
+  if (selectionLine) parts.push('', '# First-screen selection (server-provided, trusted)', selectionLine);
   if (mode === 'intake' && opts.traffic?.kind === 'industry' && opts.intent !== 'press-speaking-other') {
     parts.push('', industryFollowUpPolicy(opts.traffic.industry));
   }
