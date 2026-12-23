@@ -1,3 +1,4 @@
+import { logContactFailure } from './log';
 import type { Env } from './types';
 
 // --- IP単位の簡易レート制限（isolate内メモリ・ベストエフォート） ---
@@ -67,52 +68,61 @@ export function ctEq(a: string, b: string): boolean {
 }
 
 // --- Cloudflare Turnstile 検証（reCAPTCHA 代替） ---
-// Cloudia の画面はまだトークンを送らない（ADR-0025）。TURNSTILE_SECRET を入れると、
-// トークンの無い /submit は 400 になり、正規の問い合わせが届かなくなる。
-// ウィジェットが本番に出るまで秘密情報は置かない。必須フラグは置かない。
-// 未設定なら検証スキップ（turnstile のみ fail open）。設定済みなら success:false を拒否する。
+// TURNSTILE_SECRET が無ければ検証をスキップする（turnstile のみ fail open）。入れると、トークンの無い送信は 400 になる。
+// 画面（Cloudia）がトークンを送る版を本番に出してから、秘密情報を入れる（ADR-0025）。
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
+/** 画面のウィジェットに付ける action。別の入口で取ったトークンを流用させない。 */
+export const TURNSTILE_ACTION_SUBMIT = 'contact-submit';
+
+export type TurnstileErrorCode = 'turnstile_required' | 'turnstile_failed' | 'turnstile_unavailable';
 export type TurnstileResult =
   | { ok: true; skipped: boolean }
-  | { ok: false; status: number; error: string };
+  | { ok: false; status: number; code: TurnstileErrorCode; error: string };
+
+export interface TurnstileOptions {
+  /** 指定すると、検証の応答の action も照らす。 */
+  action?: string;
+}
 
 export async function verifyTurnstile(
   env: Env,
   token: unknown,
   ip: string,
+  options: TurnstileOptions = {},
 ): Promise<TurnstileResult> {
   const secret = env.TURNSTILE_SECRET;
-  if (!secret) {
-    // 設定されていない場合は検証をスキップ（fail open。意図的・READMEに記載）。
-    return { ok: true, skipped: true };
-  }
+  if (!secret) return { ok: true, skipped: true };
   if (typeof token !== 'string' || !token) {
-    return { ok: false, status: 400, error: 'Turnstile トークンが必要です' };
+    return { ok: false, status: 400, code: 'turnstile_required', error: 'Turnstile トークンが必要です' };
   }
   // 過大トークンを早期拒否（外部呼び出し前のガード）。
   if (token.length > 4096) {
-    return { ok: false, status: 400, error: 'Turnstile トークンが不正です' };
+    return { ok: false, status: 400, code: 'turnstile_failed', error: 'Turnstile トークンが不正です' };
   }
   const form = new URLSearchParams();
   form.set('secret', secret);
   form.set('response', token);
   if (ip && ip !== 'unknown') form.set('remoteip', ip);
 
-  let data: { success?: boolean } = {};
+  let data: { success?: boolean; action?: string; hostname?: string } = {};
   try {
     const res = await fetch(SITEVERIFY_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: form.toString(),
     });
-    data = (await res.json()) as { success?: boolean };
+    data = (await res.json()) as typeof data;
   } catch {
     // 検証サービスに到達できない場合は fail closed（安全側）。
-    return { ok: false, status: 503, error: 'Turnstile 検証に失敗しました。時間をおいて再試行してください' };
+    logContactFailure('turnstile_unavailable');
+    return { ok: false, status: 503, code: 'turnstile_unavailable', error: 'Turnstile 検証に失敗しました。時間をおいて再試行してください' };
   }
-  if (data.success !== true) {
-    return { ok: false, status: 403, error: 'Turnstile 検証に失敗しました' };
+  const actionMatches = !options.action || data.action === options.action;
+  const hostMatches = data.hostname === undefined || ALLOWED_HOSTS.has(data.hostname);
+  if (data.success !== true || !actionMatches || !hostMatches) {
+    logContactFailure('turnstile_rejected');
+    return { ok: false, status: 403, code: 'turnstile_failed', error: 'Turnstile 検証に失敗しました' };
   }
   return { ok: true, skipped: false };
 }

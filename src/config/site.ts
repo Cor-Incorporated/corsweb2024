@@ -122,6 +122,8 @@ export function getGriftUrl(path = '/', opts: GriftUrlOptions = {}): string {
 export type ContactUrlOptions = {
   intent?: ContactIntent | string;
   source?: string;
+  /** Cloudia の最初の画面で選んでおく相談内容（値は workers/contact-chat の consultation-selection.v1.json）。 */
+  topic?: 'grift-trial';
 };
 
 /**
@@ -150,6 +152,7 @@ export function getContactUrl(locale: Locale, opts: ContactUrlOptions = {}): str
     const query = params.toString();
     return query ? `${base}?${query}` : base;
   }
+  if (opts.topic) params.set('topic', opts.topic);
   params.set('locale', locale);
   return `/contact/chat/?${params.toString()}`;
 }

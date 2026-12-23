@@ -17,6 +17,7 @@ import type { InquiryClassification } from './inquiry-classification';
 import { readStoredClassification } from './inquiry-classification';
 import type { InquiryEntryContext } from './inquiry-context';
 import { readStoredEntryContext } from './inquiry-context';
+import { comparableMessage, triageInquiry, type TriageLevel } from './triage';
 import { MAX_CONVERSATION_EXCERPT_LEN, normalizeStructuredLead } from './validate';
 
 export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
@@ -70,6 +71,35 @@ export interface CreateSubmissionResult {
   submissionId: string;
   receiptId: string;
   duplicate: boolean;
+}
+
+const SAME_MESSAGE_WINDOW_SECONDS = 24 * 60 * 60;
+
+/** 社内への知らせ方を決める。同じ文面は、本文ではなく鍵付きのハッシュで数える。 */
+async function decideTriage(
+  env: Env,
+  db: D1Database,
+  inquiry: NormalizedInquiry,
+  context: InquiryRecordContext,
+  now: number,
+): Promise<{ level: TriageLevel; metadata: string }> {
+  const comparable = comparableMessage(inquiry.message);
+  const messageHash = comparable ? (await textHmac(env.PII_HMAC_KEY, `message|${comparable}`)).slice(0, 32) : '';
+  const same = messageHash
+    ? await db.prepare(`
+      SELECT COUNT(*) AS count FROM audit_events
+      WHERE created_at > ? AND event_type = 'submission_queued' AND json_extract(metadata_json, '$.messageHash') = ?
+    `).bind(now - SAME_MESSAGE_WINDOW_SECONDS, messageHash).first<{ count: number }>()
+    : null;
+  const { level, reasons } = triageInquiry({
+    message: inquiry.message,
+    // ブラウザが送った分類は使わない。サーバーが会話から決めた分類だけを見る。
+    modelClassification: context.classification.reason === 'model_sales'
+      ? 'sales'
+      : context.classification.reason === 'model_spam' ? 'spam' : '',
+    sameMessageCount: Number(same?.count ?? 0),
+  });
+  return { level, metadata: JSON.stringify({ triage: level, reasons, ...(messageHash ? { messageHash } : {}) }) };
 }
 
 const nowSeconds = (): number => Math.floor(Date.now() / 1000);
@@ -347,6 +377,7 @@ export async function createSubmission(
   ]);
   const [name, email, company, message, summary, emailHash] = pii;
   const outboxId = crypto.randomUUID();
+  const triage = await decideTriage(env, env.DB, inquiry, options.context, now);
   const statements = [
     env.DB.prepare(`
       INSERT INTO submission_intake
@@ -390,8 +421,8 @@ export async function createSubmission(
       INSERT INTO notification_outbox
         (outbox_id, submission_id, message_type, status, attempts, available_at,
          delivery_status, created_at, updated_at)
-      VALUES (?, ?, 'internal', 'pending', 0, ?, 'queued', ?, ?)
-    `).bind(outboxId, submissionId, now, now, now),
+      VALUES (?, ?, 'internal', 'pending', 0, ?, ?, ?, ?)
+    `).bind(outboxId, submissionId, now, triage.level === 'immediate' ? 'queued' : triage.level, now, now),
     env.DB.prepare(`
       INSERT INTO notification_outbox
         (outbox_id, submission_id, message_type, status, attempts, available_at,
@@ -400,8 +431,8 @@ export async function createSubmission(
     `).bind(crypto.randomUUID(), submissionId, now, now, now),
     env.DB.prepare(`
       INSERT INTO audit_events (event_id, event_type, submission_id, session_id, metadata_json, created_at)
-      VALUES (?, 'submission_queued', ?, ?, '{}', ?)
-    `).bind(crypto.randomUUID(), submissionId, sessionId, now),
+      VALUES (?, 'submission_queued', ?, ?, ?, ?)
+    `).bind(crypto.randomUUID(), submissionId, sessionId, triage.metadata, now),
   ];
   try {
     await env.DB.batch(statements);
@@ -1025,6 +1056,8 @@ export async function claimOutbox(env: Env, submissionId: string, messageType: N
     SET status='processing', delivery_status='sending', attempts=attempts+1, updated_at=?,
         last_error=CASE WHEN last_error=? THEN NULL ELSE last_error END
     WHERE submission_id=? AND message_type=? AND status='pending'
+      -- まとめで送る問い合わせは、キューの再送でも 1 通ずつ送らない（inquiry-digest.ts が送る）。
+      AND delivery_status NOT IN ('digest', 'quarantine')
   `).bind(nowSeconds(), NOTIFY_ENQUEUE_COMMITTED, submissionId, messageType).run();
   return (result.meta?.changes || 0) > 0;
 }
