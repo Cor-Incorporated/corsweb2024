@@ -219,7 +219,7 @@ npx wrangler d1 execute cor-contact-chat-prod --remote --json --command "SELECT 
 | `ANTHROPIC_API_KEY` | Anthropic時必須 | ロールバック用Claude API key |
 | `RESEND_API_KEY` | `/submit` で必須 | Resend のAPIキー。未設定なら `/submit` を **503（fail closed）** |
 | `CONTACT_NOTICE_EXTRA_TO` | 任意 | 社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定、または有効な宛先が 1 件も無いときは何も送らない（不正な項目は捨て、有効な宛先にだけ送る）。元の To・CC・reply_to には足さない。対象は問い合わせの社内向けの知らせだけで、**資料請求の通知と、問い合わせ者本人への受付確認には送らない** |
-| `TURNSTILE_SECRET` | 置かない | Cloudflare Turnstile。**`/submit` のみ**（`/chat` では検証しない＝トークン単回使用のため）。**Cloudia がトークンを送るまで未設定のままにする。** 未設定なら検証スキップ（turnstile のみ fail open）。設定するとトークンの無い送信は 400 になる |
+| `TURNSTILE_SECRET` | 本番で使う | Cloudflare Turnstile（ボットを見分ける検証）。ウィジェット `cor-contact-submit`（cor-jp.com 専用）の secret。**`/submit` のみ**（`/chat` では検証しない＝トークン単回使用のため）。未設定なら検証スキップ（turnstile のみ fail open）。設定すると、トークンの無い送信は 400、action か hostname が違うトークンは 403 になる。応答の `code` は `turnstile_required`・`turnstile_failed`・`turnstile_unavailable` |
 
 追加の宛先の 1 通は、元の知らせが受理された後にだけ送り、失敗しても元の知らせの結果は変わらない（ログは固定の語 `extra_notice_send_failed` だけ）。
 
@@ -230,6 +230,22 @@ npx wrangler d1 execute cor-contact-chat-prod --remote --json --command "SELECT 
 D1を使わない互換経路では、両通知と画面応答で番号が一致するのは1リクエスト内に限る。社内通知の送信後に本人向け受付確認が失敗すると、再送で新しい番号が発行され、担当者に番号の異なる通知が届くことがある。同じ相談の再送と確認した通知は、番号が異なっても別々の営業案件として登録しない。
 
 Queue payloadに氏名・メール・本文・会話抜粋は含めない。D1ではセッションの暗号化済み安全化抜粋をsubmissionへ引き継ぎ、Queue consumerがinternal通知時だけ復号する。receiptでは復号せず、メールにも載せない。各行にはResendの `provider_message_id` と `delivery_status`（`queued` → `sending` → `accepted`、失敗時 `failed`）を保存する。`accepted` はResend API受付済みを意味し、最終配信確認にはResendの配信イベント連携が必要。
+
+### 営業の仕分け
+
+`/submit` の社内通知は、受付のときに 3 つへ分ける（`src/triage.ts`、ADR-0025）。どれも保存し、受付確認のメールも送る。自動では捨てない。
+
+| 段階 | 対象 | 社内への知らせ |
+|---|---|---|
+| `immediate` | 下に当たらないものすべて | 今までどおり、受付のたびに 1 通 |
+| `digest` | 売り込みの決まり文句が重なるもの、AI の分類が営業か迷惑な連絡で相談の言い回しが無いもの、同じ文面の 24 時間に 3 件目以降 | 朝 9 時（JST）のまとめ |
+| `quarantine` | 宣伝の語句、3 つ以上のリンク、連投、AI の分類のうち、手がかりが重なるもの | 同じまとめの後ろに分けて載せる |
+
+- まとめは、9 時を過ぎた最初の定期実行（15 分ごと）が、直近の 9 時より前に届いた分を 1 通で送る（`src/inquiry-digest.ts`）。対象が無い日は送らない。1 通に 40 件までで、残りは次の回が送る。
+- 送れなかったときは次の回が送り直す。Resend の `Idempotency-Key` で二重の送信を防ぐ。
+- 分けた段階は `notification_outbox.delivery_status`（`digest`・`quarantine`）に、理由と、同じ文面を数えるための鍵付きのハッシュは `audit_events.metadata_json` に残す。本文は残さない。migration は要らない。
+- ブラウザが送った `classification` は使わない。
+- この版より前へ戻すと、まだ送っていないまとめが残る。戻す前に `SELECT COUNT(*) FROM notification_outbox WHERE status='pending' AND delivery_status IN ('digest','quarantine')` が 0 か確かめる。
 
 ### 通常の相談の入口
 
@@ -289,7 +305,7 @@ npx wrangler deploy --dry-run
       独立したメモリを持つため、分散クライアントは（isolate 数 N に対し）実質 N 倍まで叩ける。
       確実な上限は WAF 側のレート制限ルールで担保すること。**`/chat` は Turnstile を持たない（後述）**
       ため、`/chat` のコスト濫用（LLM 課金の暴走）対策はこの WAF レート制限ルールが本命となる。**必ず設定すること。**
-- [ ] **`TURNSTILE_SECRET` は、Cloudia がトークンを送るまで設定しない。** `/submit` は濫用の入口だが、秘密情報を先に入れるとトークンの無い正規の送信が 400 になる。いまの Cloudia にはウィジェットが無い（ADR-0025）。順番は、画面が本番に出てから秘密情報を入れる。それまでは未設定のまま検証をスキップする（turnstile だけ fail open）。必須にするフラグは置かない。`/chat` では Turnstile を検証しない（トークンは単回使用で、複数ターンでは 2 回目以降に新しいトークンが無く 403 になるため）。
+- [ ] **`TURNSTILE_SECRET` は、Cloudia がトークンを送る版（ウィジェット入り）を本番に出した後に入れる。** 先に入れると、トークンの無い正規の送信がすべて 400 になる。検証を止めるときは秘密情報を消す（`wrangler secret delete TURNSTILE_SECRET`）。`/chat` では検証しない（トークンは単回使用で、複数ターンでは 2 回目以降に新しいトークンが無く 403 になるため）。
       POST など状態を変えるリクエストは `Origin` が無いと 403 になる（#362）。ブラウザの fetch は
       そのリクエストに `Origin` を付けるので、cor-jp.com 上のウィジェットは通る。`Origin` を
       `https://cor-jp.com` と書いた非ブラウザの呼び出しは、この検査だけでは止まらない。
@@ -300,7 +316,7 @@ npx wrangler deploy --dry-run
       `reply` は攻撃者が誘導可能な LLM 出力であり、`innerHTML` や「markdown→HTML」で描画すると
       XSS の発火点になる。HTML として解釈させないこと（リンク化等も信用しない）。
 
-WAF の画面設定と readback、1,000 req/s の負荷試験、本番とプレビューの秘密情報の分離は、このリポジトリの変更では確認しない。`TURNSTILE_SECRET` を必須にすることと、#259 の E2E を待つ機能フラグをオンにすることも、ここでは行わない。
+WAF の画面設定と readback、1,000 req/s の負荷試験、本番とプレビューの秘密情報の分離は、このリポジトリの変更では確認しない。#259 の E2E を待つ機能フラグをオンにすることも、ここでは行わない。
 
 ## セキュリティ設計
 
@@ -312,7 +328,7 @@ WAF の画面設定と readback、1,000 req/s の負荷試験、本番とプレ�
 - **レート制限**: IP単位（isolate内メモリ・ベストエフォート）。chat=1分20回 / submit=10分5回。超過は **429** と `Retry-After`（残りの窓を秒で切り上げ、最短 1 秒）。本命は Cloudflare WAF。`/chat` は Turnstile を持たないため、コスト濫用対策はこの WAF レート制限ルールが本命。画面のルールと readback は、このリポジトリの外で確認する。
 - **LLM の出力上限**: 1 回 4096 token（`MAX_OUTPUT_TOKENS`）。
 - **Grift への HTTP**: この Worker は Grift を呼ばない。`GRIFT_HTTP_CALL_CAP = 0`（0 は無制限ではない）。`AUTO_HANDOFF_INTENTS` は定数のままで、呼び出しも機能フラグも増やさない。
-- **Turnstile は `/submit` のみ**: トークンは単回使用であり、複数ターン会話の `/chat` に付与すると2ターン目以降に 403 になる。そのため PII を扱う `/submit` でのみ Turnstile を検証し、`/chat` はレート制限＋同一オリジン＋WAF で守る。Cloudia がトークンを送るまで `TURNSTILE_SECRET` は空のままにする。
+- **Turnstile は `/submit` のみ**: トークンは単回使用であり、複数ターン会話の `/chat` に付与すると2ターン目以降に 403 になる。そのため PII を扱う `/submit` でのみ Turnstile を検証し、`/chat` はレート制限＋同一オリジン＋WAF で守る。ウィジェットの action（`contact-submit`）と hostname も照らす。
 - **ハニーポット**: `website` フィールドで bot を検出し、サイレントにドロップ。
 - **ボディ**: Content-Type が JSON でなければ拒否。本文はストリームで読み、**64KiB** を超えたチャンクで打ち切る。`Content-Length` が 64KiB を超える場合は本文を読む前に拒否する。チャンクの待ちは 5 秒、読み始めからの上限は 8 秒で、遅い body も打ち切る。
 - **ログ**: 失敗ログは `contact-chat:` に続く固定のコードだけ。`error.message` は連結しない。PII、トークン、URL、テナント、案件 ID、送信 ID は出さない。

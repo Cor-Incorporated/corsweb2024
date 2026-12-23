@@ -34,10 +34,12 @@ import {
   clientIp,
   consumeRateLimit,
   isSameOrigin,
+  TURNSTILE_ACTION_SUBMIT,
   verifyTurnstile,
 } from './security';
 import { MAX_BODY_BYTES, readJsonBody, type JsonBodyFailure } from './body';
 import { syncStoredDocumentRequest } from './case-sync';
+import { sendInquiryDigest } from './inquiry-digest';
 import { chatDailyModelCallLimit, jstDay, recordModelUsage, reserveDailyModelCall, type ModelUsage } from './daily-cap';
 import { logCommitmentNoteAdded, logCommitmentStateFailed, logContactFailure, notificationFailureCode } from './log';
 import {
@@ -737,8 +739,8 @@ async function handleSubmit(req: Request, env: Env): Promise<Response> {
 
   // Turnstile（シークレットがあれば検証）。
   const ip = clientIp(req);
-  const ts = await verifyTurnstile(env, body.turnstileToken, ip);
-  if (!ts.ok) return json({ error: ts.error }, ts.status);
+  const ts = await verifyTurnstile(env, body.turnstileToken, ip, { action: TURNSTILE_ACTION_SUBMIT });
+  if (!ts.ok) return json({ error: ts.error, code: ts.code }, ts.status);
 
   const norm = normalizeInquiry(body as InquiryInput);
   if (!norm.ok) {
@@ -1186,6 +1188,11 @@ export default {
       await requeueStrandedDocumentNotices(env);
     } catch {
       logContactFailure('notification_enqueue_failed');
+    }
+    try {
+      await sendInquiryDigest(env);
+    } catch {
+      logContactFailure('inquiry_digest_failed');
     }
   },
 };

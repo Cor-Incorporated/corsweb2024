@@ -44,6 +44,9 @@ describe('getGriftUrl / getContactUrl (ADR-0010)', () => {
     expect(getContactUrl('ja', { intent: 'confidential-ai-assessment', source: 'header' })).toBe(
       '/contact/chat/?intent=confidential-ai-assessment&source=header&locale=ja',
     );
+    expect(getContactUrl('ja', { source: 'works/grift', topic: 'grift-trial' })).toBe(
+      '/contact/chat/?source=works%2Fgrift&topic=grift-trial&locale=ja',
+    );
     // path は言語で変わらず、言語は locale で渡す
     expect(getContactUrl('en', { intent: 'local-llm-poc' })).toBe(
       '/contact/chat/?intent=local-llm-poc&locale=en',
