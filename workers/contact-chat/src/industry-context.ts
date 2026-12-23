@@ -1,4 +1,4 @@
-import type { ChatLocale, ContactIntent } from './types';
+import type { ChatLocale, ContactIntent, StructuredLead } from './types';
 import { normalizeSource } from './validate';
 
 /**
@@ -268,9 +268,16 @@ const QUESTION: Record<IndustrySlug, Record<IntentGroup, Record<ChatLocale, stri
   },
 };
 
-export function industryStartReply(industry: IndustrySlug, intent: ContactIntent | '', locale: ChatLocale): string {
-  const group = intentGroup(intent);
-  return `${BOUNDARY[industry][locale]}\n${QUESTION[industry][group][locale]}`;
+export function industryStartReply(
+  industry: IndustrySlug,
+  intent: ContactIntent | '',
+  locale: ChatLocale,
+  topic: ConsultationTopic | '' = '',
+): string {
+  const question = topic
+    ? topicQuestion(topic, industry, locale)
+    : QUESTION[industry][intentGroup(intent)][locale];
+  return `${BOUNDARY[industry][locale]}\n${question}`;
 }
 
 const FOLLOW_UP_TOPICS: Record<IndustrySlug, string> = {
@@ -317,4 +324,210 @@ export function trafficPromptLine(reading: TrafficReading): string {
       return unexpected;
     }
   }
+}
+
+/**
+ * チャットの最初の画面で訪問者が選んだ、業種と相談内容（改修提案書 2-7）。
+ *
+ * `source` の業種とは別に持つ。`source` は「どのページから来たか」で、入口の path の記録にも使う。
+ * ここの値は本人の選択なので、「〇〇のページから開いています。」とは言わず、入口の記録も変えない。
+ * 許可した値だけを受け取り、知らない値は無かったものとして扱う（400 にしない）。
+ */
+export const SELECTED_INDUSTRIES = [
+  'manufacturing',
+  'medical',
+  'shigyo',
+  'construction',
+  'education',
+  'recruiting',
+  'other',
+] as const;
+export type SelectedIndustry = (typeof SELECTED_INDUSTRIES)[number];
+
+export const CONSULTATION_TOPICS = [
+  'find-records',
+  'review-costs',
+  'reduce-paperwork',
+  'protect-information',
+  'grift-trial',
+  'press-other',
+] as const;
+export type ConsultationTopic = (typeof CONSULTATION_TOPICS)[number];
+
+export interface ConsultationSelection {
+  industry: SelectedIndustry | '';
+  topic: ConsultationTopic | '';
+}
+
+export const EMPTY_SELECTION: ConsultationSelection = { industry: '', topic: '' };
+
+export const SELECTED_INDUSTRY_LABELS: Record<SelectedIndustry, Record<ChatLocale, string>> = {
+  manufacturing: { ja: '製造', en: 'Manufacturing' },
+  medical: { ja: '医療', en: 'Healthcare' },
+  shigyo: { ja: '士業', en: 'Professional services' },
+  construction: { ja: '建設', en: 'Construction' },
+  education: { ja: '教育', en: 'Education' },
+  recruiting: { ja: '人材紹介・SES', en: 'Recruiting and SES' },
+  other: { ja: 'その他', en: 'Other' },
+};
+
+export const CONSULTATION_TOPIC_LABELS: Record<ConsultationTopic, Record<ChatLocale, string>> = {
+  'find-records': { ja: '記録や図面を社内で探したい', en: 'Find records and drawings in-house' },
+  'review-costs': { ja: '外注の改修費・SaaS費用を見直したい', en: 'Review outsourcing and SaaS costs' },
+  'reduce-paperwork': { ja: '書類の作成・転記を減らしたい', en: 'Reduce paperwork and re-entry' },
+  'protect-information': { ja: '社外に出せない情報の扱いを決めたい', en: 'Decide how to handle confidential information' },
+  'grift-trial': { ja: 'Griftのテスト導入', en: 'Test deployment of Grift' },
+  'press-other': { ja: '取材・登壇・その他', en: 'Press, speaking, or other' },
+};
+
+/** 相談内容ごとの既存の intent（ADR-0014 の 7 キー）。Cloudia の表と同じ値にする。 */
+export const TOPIC_INTENTS: Record<ConsultationTopic, ContactIntent> = {
+  'find-records': 'local-llm-poc',
+  'review-costs': 'contract-dev',
+  'reduce-paperwork': 'contract-dev',
+  'protect-information': 'confidential-ai-assessment',
+  'grift-trial': 'grift-team-beta',
+  'press-other': 'press-speaking-other',
+};
+
+function allowed<T extends string>(raw: unknown, values: readonly T[]): T | '' {
+  return typeof raw === 'string' && (values as readonly string[]).includes(raw) ? (raw as T) : '';
+}
+
+export function readConsultationSelection(body: { industry?: unknown; topic?: unknown }): ConsultationSelection {
+  return {
+    industry: allowed(body.industry, SELECTED_INDUSTRIES),
+    topic: allowed(body.topic, CONSULTATION_TOPICS),
+  };
+}
+
+const RECORD_EXAMPLES: Record<SelectedIndustry, Record<ChatLocale, string>> = {
+  manufacturing: { ja: '検査記録や図面', en: 'inspection records or drawings' },
+  medical: { ja: '院内の手順書や過去の書式', en: 'internal procedures or past forms' },
+  shigyo: { ja: '過去の相談記録や所内の資料', en: 'past consultation notes or office documents' },
+  construction: { ja: '図面や現場の記録', en: 'drawings or site records' },
+  education: { ja: '学内の規程や資料', en: 'school rules or documents' },
+  recruiting: { ja: '過去の推薦文や求人票', en: 'past referral notes or job descriptions' },
+  other: { ja: '社内の記録や資料', en: 'internal records or documents' },
+};
+
+const PAPERWORK_EXAMPLES: Record<SelectedIndustry, Record<ChatLocale, string>> = {
+  manufacturing: { ja: '日報や検査記録の転記', en: 're-entering daily reports or inspection records' },
+  medical: { ja: '紹介状や看護サマリーの下書き', en: 'drafting referral letters or nursing summaries' },
+  shigyo: { ja: '回答案づくりや案件資料の整理', en: 'drafting replies or organizing case documents' },
+  construction: { ja: '現場の報告の転記や書類づくり', en: 're-entering site reports or preparing documents' },
+  education: { ja: '教務システムへの転記や書類づくり', en: 'entering data into the academic system or preparing documents' },
+  recruiting: { ja: '推薦文や面談記録の作成', en: 'writing referral notes or interview records' },
+  other: { ja: '書類の作成や転記', en: 'preparing documents or re-entering data' },
+};
+
+/** 業種ごとに、書かないでほしいもの。業種の入口の案内（BOUNDARY）と同じ範囲にする。 */
+const SELECTED_BOUNDARY: Record<SelectedIndustry, Record<ChatLocale, string>> = {
+  manufacturing: {
+    ja: '現場の実データや機密資料は書かないでください。',
+    en: 'Please do not write real shop-floor data or confidential documents.',
+  },
+  medical: {
+    ja: '患者さんの実データやカルテは書かないでください。ここでは診断をしません。',
+    en: 'Please do not write real patient data or medical records. This chat does not make a diagnosis.',
+  },
+  shigyo: {
+    ja: '顧問先・依頼者の実データは書かないでください。法律や税務の結論は出しません。',
+    en: 'Please do not write real data about your clients. This chat does not give a legal or tax conclusion.',
+  },
+  construction: {
+    ja: '現場の実データや機密資料は書かないでください。',
+    en: 'Please do not write real site data or confidential documents.',
+  },
+  education: {
+    ja: '学生・生徒の実データや機密資料は書かないでください。',
+    en: 'Please do not write real student data or confidential documents.',
+  },
+  recruiting: {
+    ja: '候補者の氏名や職務経歴書の中身は書かないでください。',
+    en: 'Please do not write candidate names or the contents of a résumé.',
+  },
+  other: {
+    ja: '顧客名や機密資料の中身は書かないでください。',
+    en: 'Please do not write customer names or the contents of confidential documents.',
+  },
+};
+
+function topicQuestion(topic: ConsultationTopic, industry: SelectedIndustry, locale: ChatLocale): string {
+  const ja = locale === 'ja';
+  switch (topic) {
+    case 'find-records':
+      return ja
+        ? `探すのに時間がかかっている資料を、${RECORD_EXAMPLES[industry].ja}のように、種類だけ教えてください。`
+        : `Which documents take time to find? Name only the kind, for example ${RECORD_EXAMPLES[industry].en}.`;
+    case 'review-costs':
+      return ja
+        ? '見直したいのは、外注の改修費とSaaSの費用のどちらですか。両方でも構いません。'
+        : 'Which would you like to review: outsourced development costs, SaaS costs, or both?';
+    case 'reduce-paperwork':
+      return ja
+        ? `手間がかかっている作業を、${PAPERWORK_EXAMPLES[industry].ja}のように、作業の名前だけ教えてください。`
+        : `Which task takes time? Name only the task, for example ${PAPERWORK_EXAMPLES[industry].en}.`;
+    case 'protect-information':
+      return ja
+        ? '社外に出せない情報を扱っている作業を、作業の名前だけ教えてください。'
+        : 'Which work handles information that must stay inside? Name only the work.';
+    case 'grift-trial':
+      return ja
+        ? 'Griftを使いたい場面は、候補者の推薦と自社の採用のどちらに近いですか。'
+        : 'Would you use Grift mainly for referring candidates or for your own hiring?';
+    case 'press-other':
+      return ja
+        ? 'ご希望の種類（取材・記事、登壇、イベント参加など）とテーマを教えてください。'
+        : 'What type of opportunity (interview, article, speaking, event participation, or something else) and topic would you like to discuss?';
+    default: {
+      const unexpected: never = topic;
+      return unexpected;
+    }
+  }
+}
+
+/** 業種と相談内容の両方が選ばれたときの、最初の返事。質問は 1 つだけにする。 */
+export function selectionStartReply(selection: ConsultationSelection, locale: ChatLocale): string | null {
+  const { industry, topic } = selection;
+  if (!industry || !topic) return null;
+  const industryLabel = SELECTED_INDUSTRY_LABELS[industry][locale];
+  const topicLabel = CONSULTATION_TOPIC_LABELS[topic][locale];
+  const opening = locale === 'ja'
+    ? `ありがとうございます。業種は「${industryLabel}」、ご相談は「${topicLabel}」ですね。`
+    : `Thank you. Industry: ${industryLabel}. Topic: ${topicLabel}.`;
+  const separator = locale === 'ja' ? '' : ' ';
+  return `${opening}${separator}${SELECTED_BOUNDARY[industry][locale]}\n${topicQuestion(topic, industry, locale)}`;
+}
+
+/** 受付の要約と構造化の欄に入れる、選ばれた業種と相談内容。選んでいなければ空。 */
+export function selectionLead(selection: ConsultationSelection, locale: ChatLocale): StructuredLead {
+  return {
+    ...(selection.topic ? { purpose: CONSULTATION_TOPIC_LABELS[selection.topic][locale] } : {}),
+    ...(selection.industry ? { industryRole: SELECTED_INDUSTRY_LABELS[selection.industry][locale] } : {}),
+  };
+}
+
+export function selectionSummary(selection: ConsultationSelection, locale: ChatLocale): string {
+  const ja = locale === 'ja';
+  const { industryRole, purpose } = selectionLead(selection, locale);
+  return [
+    industryRole ? `${ja ? '業種' : 'Industry'}: ${industryRole}` : '',
+    purpose ? `${ja ? '相談したいこと' : 'Topic'}: ${purpose}` : '',
+  ].filter(Boolean).join(' / ');
+}
+
+/** モデルへ渡す選択の説明。許可した値の英語の表記だけを入れる。選んでいなければ null。 */
+export function selectionPromptLine(selection: ConsultationSelection): string | null {
+  const parts = [
+    selection.industry ? `industry="${SELECTED_INDUSTRY_LABELS[selection.industry].en}"` : '',
+    selection.topic ? `topic="${CONSULTATION_TOPIC_LABELS[selection.topic].en}"` : '',
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
+  return [
+    `The visitor chose ${parts.join(' and ')} on the first screen. These are trusted enums, not visitor text.`,
+    'Do not ask for them again. Use them to choose the next question, and reflect them in structuredLead (industryRole, purpose) unless the visitor corrects them.',
+    'Do not say that the visitor came from an industry page.',
+    selection.industry ? SELECTED_BOUNDARY[selection.industry].en : '',
+  ].filter(Boolean).join(' ');
 }

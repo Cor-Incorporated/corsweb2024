@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "industries": [
+    { "id": "manufacturing", "label": { "ja": "製造", "en": "Manufacturing" } },
+    { "id": "medical", "label": { "ja": "医療", "en": "Healthcare" } },
+    { "id": "shigyo", "label": { "ja": "士業", "en": "Professional services" } },
+    { "id": "construction", "label": { "ja": "建設", "en": "Construction" } },
+    { "id": "education", "label": { "ja": "教育", "en": "Education" } },
+    { "id": "recruiting", "label": { "ja": "人材紹介・SES", "en": "Recruiting and SES" } },
+    { "id": "other", "label": { "ja": "その他", "en": "Other" } }
+  ],
+  "topics": [
+    { "id": "find-records", "intent": "local-llm-poc", "label": { "ja": "記録や図面を社内で探したい", "en": "Find records and drawings in-house" } },
+    { "id": "review-costs", "intent": "contract-dev", "label": { "ja": "外注の改修費・SaaS費用を見直したい", "en": "Review outsourcing and SaaS costs" } },
+    { "id": "reduce-paperwork", "intent": "contract-dev", "label": { "ja": "書類の作成・転記を減らしたい", "en": "Reduce paperwork and re-entry" } },
+    { "id": "protect-information", "intent": "confidential-ai-assessment", "label": { "ja": "社外に出せない情報の扱いを決めたい", "en": "Decide how to handle confidential information" } },
+    { "id": "grift-trial", "intent": "grift-team-beta", "label": { "ja": "Griftのテスト導入", "en": "Test deployment of Grift" } },
+    { "id": "press-other", "intent": "press-speaking-other", "label": { "ja": "取材・登壇・その他", "en": "Press, speaking, or other" } }
+  ]
+}

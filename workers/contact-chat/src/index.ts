@@ -40,7 +40,17 @@ import { MAX_BODY_BYTES, readJsonBody, type JsonBodyFailure } from './body';
 import { syncStoredDocumentRequest } from './case-sync';
 import { chatDailyModelCallLimit, jstDay, recordModelUsage, reserveDailyModelCall, type ModelUsage } from './daily-cap';
 import { logCommitmentNoteAdded, logCommitmentStateFailed, logContactFailure, notificationFailureCode } from './log';
-import { industryStartReply, readTrafficSource, type TrafficReading } from './industry-context';
+import {
+  EMPTY_SELECTION,
+  industryStartReply,
+  readConsultationSelection,
+  readTrafficSource,
+  selectionLead,
+  selectionStartReply,
+  selectionSummary,
+  type ConsultationSelection,
+  type TrafficReading,
+} from './industry-context';
 import { classifyFromModel, unclassified } from './inquiry-classification';
 import { readEntryRoute } from './entry-route';
 import { entryContextFromTraffic } from './inquiry-context';
@@ -339,6 +349,7 @@ function startReply(
   locale: ChatLocale,
   intent: ContactIntent | '' = '',
   traffic: TrafficReading = { kind: 'other', stored: '' },
+  selection: ConsultationSelection = EMPTY_SELECTION,
 ): string {
   if (mode === 'ambassador') {
     return locale === 'en'
@@ -347,7 +358,11 @@ function startReply(
   }
   // 業種の入口では、業種の案内と目的ごとの 1 問だけを返す（取材・登壇も業種の問いが主題を聞く）。
   // 一般の取材の文を前に足すと、問いが 2 つになる。
-  if (traffic.kind === 'industry') return industryStartReply(traffic.industry, intent, locale);
+  // 相談内容を選んでいれば、目的ごとの問いの代わりに、その内容の問いを返す。
+  if (traffic.kind === 'industry') return industryStartReply(traffic.industry, intent, locale, selection.topic);
+  // 一般の入口で業種と相談内容の両方を選んだときは、その組み合わせに合う 1 問を返す。
+  const selected = selectionStartReply(selection, locale);
+  if (selected) return selected;
   if (intent === 'press-speaking-other') {
     return locale === 'en'
       ? 'Thanks. This is a press, speaking, or other public-outreach request. What type of opportunity (interview, article, speaking, event participation, or something else) and topic would you like to discuss?'
@@ -399,6 +414,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
   const initialIntent = normalizeIntent(body.intent);
   const traffic = readTrafficSource(body.source);
   const source = traffic.stored;
+  const selection = readConsultationSelection(body);
   const mode: ChatMode = body.mode === 'ambassador' ? 'ambassador' : 'intake';
   if (body.mode !== undefined && body.mode !== 'intake' && body.mode !== 'ambassador') {
     return json({ error: 'mode は intake か ambassador のみ許可されます' }, 400);
@@ -427,14 +443,15 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     ? readEntryRoute(existingSession.context.entryRoute)
     : readEntryRoute(body.entryRoute);
   if (isStart) {
-    const reply = startReply(mode, locale, initialIntent, traffic);
+    const reply = startReply(mode, locale, initialIntent, traffic, selection);
+    const selectedSummary = selectionSummary(selection, locale);
     const result: ChatResult = {
       reply,
       classification: 'genuine',
       readyForContact: false,
-      summary: initialIntent
+      summary: selectedSummary || (initialIntent
         ? (locale === 'en' ? `Inquiry intent: ${initialIntent}` : `相談目的: ${initialIntent}`)
-        : EMPTY_SUMMARY[locale],
+        : EMPTY_SUMMARY[locale]),
       ...(initialIntent ? { intent: initialIntent } : {}),
       sessionId,
       stage: 'intent',
@@ -451,7 +468,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
         source,
         stage: 'intent',
         turnCount: 0,
-        structuredLead: {},
+        structuredLead: selectionLead(selection, locale),
         missingFields: ['purpose'],
         classification: 'genuine',
         summary: result.summary,
@@ -506,7 +523,7 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     logContactFailure('daily_cap_without_db');
   }
 
-  const system = buildSystemPrompt({ intent: initialIntent, traffic, mode, locale, commitmentQuestions });
+  const system = buildSystemPrompt({ intent: initialIntent, traffic, selection, mode, locale, commitmentQuestions });
 
   let raw: string;
   try {
@@ -535,6 +552,13 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
   const result = parsedChat.result;
   result.reply = normalizeCompanyNameReply(result.reply, messages);
   result.sessionId = sessionId;
+  // 選んだ業種を model が書き漏らしても、担当者へ渡る欄に残す。model が聞き取った値があればそちらを使う。
+  // purpose は埋めない。会話で聞き取る前に「項目がそろった」と判定しないため。
+  if (mode === 'intake' && selection.industry) {
+    result.structuredLead = mergeStructuredLead(result.structuredLead ?? {}, {
+      industryRole: selectionLead(selection, locale).industryRole,
+    });
+  }
   result.missingFields = leadMissingFields(result.structuredLead);
   // A direct request for the form takes precedence over optional intake questions.
   if (
