@@ -213,14 +213,17 @@ const articleJsonLd = {
 
   <!-- CTA（ctaType/category 出し分け） -->
   <div class="mt-16">
-    <NextStep
-      heading={t.caseStudy.nextHeading}
-      lead={t.caseStudy.nextLead}
-      ctas={ctas}
-      width="reading"
-    />
+    {/* 記事の列はすでに左右の余白を持つので、NextStep の余白を打ち消し、card の左端を本文に揃える */}
+    <div class="-mx-4 sm:-mx-6 lg:-mx-8">
+      <NextStep
+        heading={t.caseStudy.nextHeading}
+        lead={t.caseStudy.nextLead}
+        ctas={ctas}
+        width="reading"
+      />
+    </div>
     {serviceLink && (
-      <p class="mt-6 text-center">
+      <p class="mt-6">
         <a
           href={serviceLink.href}
           data-testid="case-service-link"
