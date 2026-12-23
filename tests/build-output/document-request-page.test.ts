@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
-import { COMPANY_PROFILE_PDF_PATHS, DOCUMENT_REQUEST_FORM_VISIBLE } from '../../src/config/document-request';
 import ja from '../../src/i18n/locales/ja.json';
 import en from '../../src/i18n/locales/en.json';
 
@@ -15,29 +14,24 @@ describe.each([
   const materials = `${prefix}/contact/materials/`;
   const page = (path: string) => readFileSync(resolve(dist, path.slice(1), 'index.html'), 'utf8');
 
-  it('フォームを通して、その言語の PDF を渡す。フォームを出さない設定のときだけ直接のリンクを置く', () => {
+  it('フォームを通してだけ資料を渡し、ページには PDF の URL を書かない', () => {
     const html = page(materials);
     const doc = new JSDOM(html).window.document;
     const form = doc.querySelector('main [data-document-request]');
-    if (DOCUMENT_REQUEST_FORM_VISIBLE) {
-      expect(form?.getAttribute('action')).toBe('/api/contact/document-request');
-      expect(form?.getAttribute('data-pdf-href')).toBe(COMPANY_PROFILE_PDF_PATHS[locale]);
-      for (const name of ['name', 'email', 'company']) {
-        expect(form?.querySelector(`input[name="${name}"]`)?.hasAttribute('required'), name).toBe(true);
-      }
-      expect(form?.querySelector('input[name="formToken"]')).not.toBeNull();
-      expect(form?.querySelector('button[type="submit"]')?.textContent).toBe(t.documentRequest.submit);
-    } else {
-      expect(form).toBeNull();
-      expect(doc.querySelectorAll('main form, main input')).toHaveLength(0);
+    expect(form?.getAttribute('action')).toBe('/api/contact/document-request');
+    for (const name of ['name', 'email', 'company']) {
+      expect(form?.querySelector(`input[name="${name}"]`)?.hasAttribute('required'), name).toBe(true);
     }
+    expect(form?.querySelector('input[name="formToken"]')).not.toBeNull();
+    expect(form?.querySelector('button[type="submit"]')?.textContent).toBe(t.documentRequest.submit);
     expect(html).not.toMatch(/請求を記録|資料は送っていません|Record the request|were not sent/);
     expect(html).not.toMatch(/送付の依頼|request the company introduction.*by mail/i);
     expect(doc.querySelector('h1')?.textContent).toBe(t.documentRequest.title);
-    const pdf = doc.querySelectorAll('main a[data-company-material="pdf"][download]');
+    expect(html).not.toMatch(/\.pdf/i);
+    const pdf = doc.querySelectorAll('main a[data-company-material="pdf"]');
     expect(pdf).toHaveLength(1);
-    expect(pdf[0].getAttribute('href')).toBe(COMPANY_PROFILE_PDF_PATHS[locale]);
-    expect(pdf[0].hasAttribute('hidden')).toBe(DOCUMENT_REQUEST_FORM_VISIBLE);
+    expect(pdf[0].hasAttribute('href')).toBe(false);
+    expect(pdf[0].hasAttribute('hidden')).toBe(true);
   });
 
   it('公開スライドへつながず、相談は同じ言語の窓口で受ける', () => {
@@ -62,17 +56,20 @@ describe.each([
   });
 });
 
-it('言語ごとのPDFを同じオリジンから取得できる', () => {
-  for (const path of Object.values(COMPANY_PROFILE_PDF_PATHS).map((value) => value.slice(1))) {
-    const pdf = readFileSync(resolve(dist, path));
-    expect(pdf.equals(readFileSync(resolve(__dirname, '../../public', path))), path).toBe(true);
-  }
+// 資料は非公開の R2 に置き、受付のあとに期限つきの URL で渡す。サイトに PDF を戻すと、フォームなしで開けてしまう。
+it('資料の PDF を公開の場所に置かない', () => {
+  const files = readdirSync(dist, { recursive: true }).map(String);
+  expect(files.filter((name) => /\.pdf$/i.test(name))).toEqual([]);
 });
 
-// 公開する資料の上限は 35MB（目安は 10MB）。差し替えたときに、重い版や下書きの題名のまま出さない。
-it.each(['cor-company-profile.pdf', 'cor-company-profile-en.pdf', 'grift-cli-overview.pdf', 'grift-product-guide-en.pdf'])('公開の資料 %s は PDF で、10MB 以下', (name) => {
-  const pdf = readFileSync(resolve(dist, 'assets', name));
-  expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
-  expect(pdf.byteLength).toBeGreaterThanOrEqual(50 * 1024);
-  expect(pdf.byteLength).toBeLessThanOrEqual(10 * 1024 * 1024);
+it('これまでの PDF の URL は、同じ言語の資料のページへ一時転送する', () => {
+  const { hosting } = JSON.parse(readFileSync(resolve(__dirname, '../../firebase.json'), 'utf8')) as {
+    hosting: { redirects: { source: string; destination: string; type: number }[] };
+  };
+  expect(hosting.redirects.filter(({ source }) => source.endsWith('.pdf'))).toEqual([
+    { source: '/assets/cor-company-profile.pdf', destination: '/contact/materials/', type: 302 },
+    { source: '/assets/cor-company-profile-en.pdf', destination: '/en/contact/materials/', type: 302 },
+    { source: '/assets/grift-cli-overview.pdf', destination: 'https://griftai.org/materials/', type: 302 },
+    { source: '/assets/grift-product-guide-en.pdf', destination: 'https://griftai.org/en/materials/', type: 302 },
+  ]);
 });

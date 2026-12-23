@@ -16,6 +16,9 @@ export interface DocumentRequestCopy {
   errorInvalid: string;
   errorStorage: string;
   errorRate: string;
+  errorDelivery: string;
+  errorExpired: string;
+  errorUnavailable: string;
 }
 
 /** 画面の i18n と同じ文。パリティテストが locales/*.json の documentRequest と照合する。 */
@@ -35,6 +38,9 @@ export const DOCUMENT_REQUEST_COPY: Record<DocumentLocale, DocumentRequestCopy> 
     errorInvalid: '入力内容をご確認のうえ、もう一度お試しください。',
     errorStorage: '受け付けできませんでした。時間をおいて、もう一度お試しください。',
     errorRate: '送信の回数が多いため、いまは受け付けられません。時間をおいて、もう一度お試しください。',
+    errorDelivery: '受け付けましたが、資料を表示できませんでした。時間をおいて、もう一度お試しください。受付番号は次のとおりです。',
+    errorExpired: 'このリンクは使えなくなりました。もう一度ご入力ください。',
+    errorUnavailable: '資料を表示できませんでした。時間をおいて、もう一度お試しください。',
   },
   en: {
     title: 'Company profile',
@@ -51,5 +57,8 @@ export const DOCUMENT_REQUEST_COPY: Record<DocumentLocale, DocumentRequestCopy> 
     errorInvalid: 'Check your details and try again.',
     errorStorage: 'We could not accept your request. Please try again later.',
     errorRate: 'Too many requests in a short time. Please try again later.',
+    errorDelivery: 'We received your request but could not load the PDF. Please try again later. Your receipt number is:',
+    errorExpired: 'This link is no longer valid. Please submit the form again.',
+    errorUnavailable: 'We could not load the PDF. Please try again later.',
   },
 };

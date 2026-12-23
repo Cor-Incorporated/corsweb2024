@@ -1,5 +1,4 @@
 import {
-  COMPANY_PROFILE_PDF_PATHS as SITE_COMPANY_PROFILE_PDF_PATHS,
   DOCUMENT_REQUEST_INDUSTRIES as SITE_DOCUMENT_REQUEST_INDUSTRIES,
 } from '../../../../src/config/document-request';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -9,13 +8,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker, { replayHeldDocumentNotice } from '../index';
 import { buildDocumentRequestBody } from '../email';
 import {
-  COMPANY_PROFILE_PDF_PATHS,
   DOCUMENT_REQUEST_CONSENT_VERSION,
   DOCUMENT_REQUEST_ID,
   DOCUMENT_REQUEST_INDUSTRIES,
   DOCUMENT_REQUEST_VERSION,
 } from '../document-request';
 import { DOCUMENT_REQUEST_COPY, type DocumentRequestCopy } from '../document-request-copy';
+import { documentBucket, LINK_SECRET } from './document-test-kit';
 import { resetRateLimits } from '../security';
 import { decryptText, purgeExpiredData, tokyoDayKey } from '../storage';
 import type { Env, NotificationMessage } from '../types';
@@ -86,6 +85,8 @@ function envFor(db: DatabaseSync, extra: Record<string, unknown> = {}): { env: E
     PII_ENCRYPTION_KEY: SECRET,
     PII_HMAC_KEY: HMAC,
     DB: asD1(db),
+    DOCUMENTS: documentBucket(),
+    DOCUMENT_LINK_SECRET: LINK_SECRET,
     CONTACT_NOTIFICATIONS: {
       send: async (message: NotificationMessage) => {
         sent.push(message);
@@ -441,7 +442,7 @@ describe('document request intake', () => {
     expect(res.headers.get('content-type')).toContain('text/html');
     const html = await res.text();
     expect(html).toContain('資料の準備ができました');
-    expect(html).toContain('href="/assets/cor-company-profile.pdf"');
+    expect(html).toMatch(/href="\/api\/contact\/document\?t=v1\.COR-[^."]+\.cor-company-profile-ja\./);
     expect(html).toContain('COR-');
     expect(html).not.toContain('taro@example.com');
     expect(html).not.toContain('送付しました');
@@ -577,7 +578,7 @@ describe('document request intake', () => {
       body: new URLSearchParams({ name: 'Taro', email: 'taro@example.com', company: 'Example Inc.', consent: 'yes', locale: 'en' }),
     }), env);
     expect(res.status).toBe(200);
-    expect(await res.text()).toContain('href="/assets/cor-company-profile-en.pdf"');
+    expect(await res.text()).toMatch(/href="\/api\/contact\/document\?t=v1\.COR-[^."]+\.cor-company-profile-en\./);
   });
 
   it('画面の文・業種・資料 URL がサイト側と一致する', () => {
@@ -591,7 +592,6 @@ describe('document request intake', () => {
     expect(config).toContain(`'${DOCUMENT_REQUEST_ID}'`);
     // 資料の版（#537）もサイト側と同じ値。
     expect(config).toContain(`export const DOCUMENT_REQUEST_VERSION = '${DOCUMENT_REQUEST_VERSION}';`);
-    expect(COMPANY_PROFILE_PDF_PATHS).toEqual(SITE_COMPANY_PROFILE_PDF_PATHS);
     for (const locale of ['ja', 'en'] as const) {
       const json = JSON.parse(readFileSync(resolve(root, `src/i18n/locales/${locale}.json`), 'utf8')) as {
         documentRequest: DocumentRequestCopy;

@@ -1,20 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { startDocumentPdfFetch } from '../documentRequestPdfFetch';
 
 const source = readFileSync(resolve(__dirname, '../DocumentRequestForm.astro'), 'utf8');
 const match = source.match(/<script is:inline>([\s\S]*?)<\/script>/);
 if (!match) throw new Error('資料請求の inline script が見つからない');
 const script = match[1];
 
-const PDF_URL = '/assets/cor-company-profile.pdf';
+const PDF_URL = '/api/contact/document?t=v1.COR-TEST-0001.cor-company-profile-ja.1800000000.sig';
 
 function mount() {
   document.body.innerHTML = `
     <form
       data-document-request
-      data-pdf-href="${PDF_URL}"
       action="/api/contact/document-request"
       method="post"
       data-msg-success="受け付けました"
@@ -28,6 +26,7 @@ function mount() {
       data-msg-error-invalid="入力"
       data-msg-error-storage="保存"
       data-msg-error-rate="回数"
+      data-msg-error-delivery="表示できません"
     >
       <input name="name" value="山田太郎" />
       <input name="email" value="taro@example.com" />
@@ -38,6 +37,7 @@ function mount() {
       <input type="hidden" name="formToken" value="${'b'.repeat(32)}" />
       <input name="website" value="" />
       <button type="submit">送信</button>
+      <a hidden data-document-download>もう一度</a>
     </form>
     <div id="document-request-result"></div>
   `;
@@ -45,9 +45,17 @@ function mount() {
   (window as unknown as { gtag: unknown }).gtag = gtag;
   const fetchMock = vi.fn();
   vi.stubGlobal('fetch', fetchMock);
-  const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const opened: string[] = [];
+  const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+    opened.push(this.getAttribute('href') ?? '');
+  });
   new Function(script)();
-  return { gtag, fetchMock, clickSpy };
+  return { gtag, fetchMock, clickSpy, opened };
+}
+
+function submit() {
+  (document.querySelector('[data-document-request]') as HTMLFormElement)
+    .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
 }
 
 async function flush() {
@@ -62,15 +70,30 @@ describe('F取得契約（フロント）', () => {
     document.body.innerHTML = '';
   });
 
-  it('startDocumentPdfFetch は click のみで保存完了イベントを送らない', () => {
-    const click = vi.fn();
-    const anchor = { href: '', download: '', rel: '', click } as unknown as HTMLAnchorElement;
-    const doc = {
-      createElement: () => anchor,
-      body: { appendChild: vi.fn(), removeChild: vi.fn() },
-    } as unknown as Document;
-    expect(startDocumentPdfFetch(PDF_URL, doc)).toBe(true);
-    expect(click).toHaveBeenCalledTimes(1);
+  it('応答の期限つきの URL を開き、予備のリンクにも同じ URL を入れる', async () => {
+    const { fetchMock, opened } = mount();
+    fetchMock.mockResolvedValueOnce({ status: 200, json: async () => ({ ok: true, status: 'stored', delivered: false, duplicate: false, receiptId: 'COR-TEST-0001', downloadUrl: PDF_URL }) });
+    submit();
+    await flush();
+    expect(opened).toEqual([PDF_URL]);
+    const link = document.querySelector('[data-document-download]') as HTMLAnchorElement;
+    expect(link.hidden).toBe(false);
+    expect(link.getAttribute('href')).toBe(PDF_URL);
+  });
+
+  it.each([
+    ['null', null],
+    ['なし', undefined],
+    ['別の場所', 'https://example.com/api/contact/document?t=x'],
+    ['別のパス', '/assets/cor-company-profile.pdf'],
+  ])('URL が%sなら何も開かず、受け付けたことと資料を渡せないことを伝える', async (_label, downloadUrl) => {
+    const { fetchMock, opened } = mount();
+    fetchMock.mockResolvedValueOnce({ status: 200, json: async () => ({ ok: true, status: 'stored', delivered: false, duplicate: false, receiptId: 'COR-TEST-0001', downloadUrl }) });
+    submit();
+    await flush();
+    expect(opened).toEqual([]);
+    expect(document.querySelector('#document-request-result')?.textContent).toBe('表示できません COR-TEST-0001');
+    expect((document.querySelector('[data-document-download]') as HTMLAnchorElement).hidden).toBe(true);
   });
 
   it('通知 pending でも受付 stored なら PDF 取得を開始し、保存完了は数えない', async () => {
@@ -84,10 +107,10 @@ describe('F取得契約（フロント）', () => {
         duplicate: false,
         notification: 'pending',
         receiptId: 'COR-TEST-0001',
+        downloadUrl: PDF_URL,
       }),
     });
-    (document.querySelector('[data-document-request]') as HTMLFormElement)
-      .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    submit();
     await flush();
     expect(clickSpy).toHaveBeenCalled();
     expect(gtag.mock.calls).toEqual([['event', 'document_request_submit_success']]);
@@ -105,10 +128,10 @@ describe('F取得契約（フロント）', () => {
         duplicate: true,
         notification: 'queued',
         receiptId: 'COR-TEST-0001',
+        downloadUrl: PDF_URL,
       }),
     });
-    (document.querySelector('[data-document-request]') as HTMLFormElement)
-      .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    submit();
     await flush();
     expect(clickSpy).toHaveBeenCalled();
     expect(gtag).not.toHaveBeenCalled();
