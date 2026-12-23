@@ -32,6 +32,8 @@ export const CONTACT_LOG_EVENTS = [
   'body_too_large',
   'body_timeout',
   'document_case_sync_failed',
+  'document_link_unavailable',
+  'document_download_unavailable',
   'daily_cap_reached',
   'daily_cap_unavailable',
   'daily_cap_without_db',

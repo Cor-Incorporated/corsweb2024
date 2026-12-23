@@ -27,6 +27,10 @@ export interface Env {
   CONTACT_NOTIFICATIONS?: Queue<NotificationMessage>;
   PII_ENCRYPTION_KEY?: string;
   PII_HMAC_KEY?: string;
+  /** 資料の PDF を置く非公開の R2。公開の URL は付けない。 */
+  DOCUMENTS?: R2Bucket;
+  /** 資料のリンクの署名用（secret、32 文字以上）。未設定なら、受付はするがリンクは渡さない。 */
+  DOCUMENT_LINK_SECRET?: string;
   /**
    * 資料請求の社内通知のモード。未設定 = hold = 送らない。この変更は wrangler.toml に書かない。
    * live にするときは、専用の PR で、本番側の [vars] に DOCUMENT_REQUEST_NOTIFY_RELEASED_AT と一緒に書く

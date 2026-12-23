@@ -1970,6 +1970,9 @@
     "errorInvalid": "Check your details and try again.",
     "errorStorage": "We could not accept your request. Please try again later.",
     "errorRate": "Too many requests in a short time. Please try again later.",
+    "errorDelivery": "We received your request but could not load the PDF. Please try again later. Your receipt number is:",
+    "errorExpired": "This link is no longer valid. Please submit the form again.",
+    "errorUnavailable": "We could not load the PDF. Please try again later.",
     "receiptLabel": "Receipt number"
   },
   "contactConsent": {

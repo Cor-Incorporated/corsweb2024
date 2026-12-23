@@ -112,10 +112,17 @@ import {
   documentResultBody,
   htmlResponse,
   readDocumentRequestBody,
+  renderDocumentDownloadError,
   renderDocumentHtml,
   renderHoneypotHtml,
   validateDocumentRequest,
 } from './document-request';
+import {
+  createDocumentDownloadUrl,
+  DOCUMENT_DOWNLOAD_HEADERS,
+  DOCUMENT_DOWNLOAD_PATH,
+  openDocumentDownload,
+} from './document-link';
 import type { StoredSubmission } from './storage';
 import {
   attemptDocumentNoticeSyntheticSlack,
@@ -894,7 +901,9 @@ async function handleDocumentRequest(req: Request, env: Env, ctx?: ExecutionCont
     receiptId: created.receiptId,
     notification,
     duplicate: created.duplicate,
+    downloadUrl: await createDocumentDownloadUrl(env, created.receiptId, norm.value.locale),
   });
+  if (!body.downloadUrl) logContactFailure('document_link_unavailable');
   await syncStoredDocumentRequest(env, created.receiptId);
   return documentResponse(
     parsed.form,
@@ -902,6 +911,17 @@ async function handleDocumentRequest(req: Request, env: Env, ctx?: ExecutionCont
     body,
     renderDocumentHtml({ locale, result: body }),
   );
+}
+
+/** 鍵のついた URL から PDF を渡す。渡せないときは、もう一度の入力へ案内する。 */
+async function handleDocumentDownload(url: URL, env: Env): Promise<Response> {
+  const download = await openDocumentDownload(env, url.searchParams.get('t') ?? '');
+  if (download.ok) return download.response;
+  if (download.reason === 'unavailable') logContactFailure('document_download_unavailable');
+  const status = { invalid: 404, expired: 410, unavailable: 503 }[download.reason];
+  const response = htmlResponse(renderDocumentDownloadError(download.locale, download.reason), status);
+  for (const [name, value] of Object.entries(DOCUMENT_DOWNLOAD_HEADERS)) response.headers.set(name, value);
+  return response;
 }
 
 async function enqueueDocumentRequestInternalNotification(
@@ -1119,6 +1139,10 @@ export default {
           return tooManyRequests(documentLimit.retryAfterSeconds);
         }
         return await handleDocumentRequest(req, env, ctx);
+      }
+
+      if (req.method === 'GET' && path === DOCUMENT_DOWNLOAD_PATH) {
+        return await handleDocumentDownload(url, env);
       }
 
       return json({ error: 'Not Found' }, 404);

@@ -1,19 +1,26 @@
 import { expect, test } from '@playwright/test';
-import { COMPANY_PROFILE_PDF_PATHS, DOCUMENT_REQUEST_FORM_VISIBLE } from '../src/config/document-request';
 
 // 会社紹介資料は、フォームを受け付けたあとにだけ渡す（ADR-0025 の 2026-12-23 の改訂）。
 // 記録の API には接続せず、受け付けた応答を返して、その言語の PDF が手に入ることを確かめる。
 for (const locale of ['ja', 'en'] as const) {
   const prefix = locale === 'ja' ? '' : '/en';
   const path = `${prefix}/contact/materials/`;
-  const filename = COMPANY_PROFILE_PDF_PATHS[locale].split('/').pop()!;
+  const filename = `cor-company-profile-${locale}.pdf`;
 
   test(`${locale} 会社概要から資料へ進み、会社名まで入力すると、その言語のPDFを受け取れる`, async ({ page, context }) => {
-    test.skip(!DOCUMENT_REQUEST_FORM_VISIBLE, 'フォームを出さない設定');
     const submissions: string[] = [];
+    const downloadUrl = `/api/contact/document?t=v1.COR-TEST-0001.cor-company-profile-${locale}.1800000000.sig`;
     await context.route('**/api/contact/**', async (route) => {
+      if (route.request().url().endsWith(downloadUrl)) {
+        await route.fulfill({
+          body: '%PDF-1.4 test',
+          contentType: 'application/pdf',
+          headers: { 'content-disposition': `attachment; filename="${filename}"` },
+        });
+        return;
+      }
       if (route.request().method() === 'POST') submissions.push(route.request().postData() ?? '');
-      await route.fulfill({ json: { ok: true, status: 'stored', delivered: false, duplicate: false, receiptId: 'COR-TEST-0001' } });
+      await route.fulfill({ json: { ok: true, status: 'stored', delivered: false, duplicate: false, receiptId: 'COR-TEST-0001', downloadUrl } });
     });
     await page.goto(`${prefix}/company/`);
     await page.locator(`nav[aria-labelledby="company-links"] a[href="${path}"]`).click();
@@ -50,9 +57,9 @@ for (const locale of ['ja', 'en'] as const) {
       await page.locator(`[data-proposal-cta] a[href="${path}"]`).click();
       await expect(page).toHaveURL(path);
       const form = page.locator('main form[action="/api/contact/document-request"][method="post"]');
-      await expect(form).toHaveCount(DOCUMENT_REQUEST_FORM_VISIBLE ? 1 : 0);
+      await expect(form).toHaveCount(1);
       await expect(page.locator('main a[href*="docs.google.com"]')).toHaveCount(0);
-      await expect(page.locator('main a[download]:visible')).toHaveCount(DOCUMENT_REQUEST_FORM_VISIBLE ? 0 : 1);
+      await expect(page.locator('main a[data-company-material="pdf"]:visible')).toHaveCount(0);
     });
   });
 }

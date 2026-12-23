@@ -52,6 +52,12 @@ migrations_dir = "migrations"
 binding = "CONTACT_NOTIFICATIONS"
 queue = "cor-contact-notifications"
 
+# 資料の PDF（documents/<slug>/current.pdf）。非公開のまま使い、公開の URL（r2.dev・独自ドメイン）は付けない。
+# griftai の Pages Functions も同じバケットを読む。
+[[r2_buckets]]
+binding = "DOCUMENTS"
+bucket_name = "cor-documents"
+
 [[queues.consumers]]
 queue = "cor-contact-notifications"
 max_batch_size = 10
@@ -122,6 +128,7 @@ service = "cor-notice-slack-relay"
 #   VERTEX_GATEWAY_SECRET ... Gatewayと共有するHMAC secret
 #   RESEND_API_KEY      ... Resend のAPIキー（/submit の送信に必須。未設定なら 503 fail closed）
 #   DOCUMENT_REQUEST_NOTICE_SLACK_RELAY_SECRET ... 資料請求の Slack 通知。リレー側 SLACK_RELAY_SECRET と同値（Bitwarden 台帳 → secret put のみ）
+#   DOCUMENT_LINK_SECRET ... 資料の期限つきリンクの署名用（32 文字以上。`openssl rand -base64 48`）。未設定なら受付だけして、リンクは渡さない
 #   CONTACT_NOTICE_EXTRA_TO ... 任意。社内向けの問い合わせの知らせを、別の 1 通でも送る追加の宛先（カンマ区切り）。未設定、または有効な宛先が 1 件も無いときは何も送らない。不正な項目（改行を含む値など）は捨てる（宛先の値はここに書かない）
 #   TURNSTILE_SECRET    ... 置かない。Cloudia がトークンを送るまで未設定（検証スキップ）。入れるとトークン無しの /submit は 400。
 # ↑ 選択したプロバイダの認証情報が未設定だと /chat を拒否（fail closed）。

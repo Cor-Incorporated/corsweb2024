@@ -58,6 +58,20 @@ export function asD1(db: DatabaseSync): D1Database {
   } as unknown as D1Database;
 }
 
+/** 資料を置く R2 の代役。キーごとの中身を持ち、無いキーは null を返す。 */
+export function documentBucket(files: Record<string, string> = {
+  'documents/cor-company-profile-ja/current.pdf': '%PDF-ja',
+  'documents/cor-company-profile-en/current.pdf': '%PDF-en',
+}): R2Bucket {
+  return {
+    get: async (key: string) => (key in files
+      ? { size: files[key].length, body: new Response(files[key]).body }
+      : null),
+  } as unknown as R2Bucket;
+}
+
+export const LINK_SECRET = 'document-link-secret-for-tests-only-0001';
+
 export interface QueueRecorder {
   sent: NotificationMessage[];
   /** true の間、send が失敗する（Queue の障害を作る）。 */
@@ -80,6 +94,8 @@ export function envFor(
     PII_ENCRYPTION_KEY: SECRET,
     PII_HMAC_KEY: HMAC,
     DB: asD1(db),
+    DOCUMENTS: documentBucket(),
+    DOCUMENT_LINK_SECRET: LINK_SECRET,
     CONTACT_NOTIFICATIONS: {
       send: async (message: NotificationMessage) => {
         if (queue.failing) throw new Error('queue down');
