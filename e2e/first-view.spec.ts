@@ -391,8 +391,8 @@ for (const locale of LOCALES) {
   });
   test(`${locale}: 文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    // LINE の窓口は、横並びに切り替わる 640px でも確かめる
-    for (const [path, width] of [['', 320], ['industries/manufacturing/', 320], ['contact/materials/', 320], ['line/', 320], ['line/', 640]] as const) {
+    // LINE の窓口（日本語だけ）は、横並びに切り替わる 640px でも確かめる
+    for (const [path, width] of [['', 320], ['industries/manufacturing/', 320], ['contact/materials/', 320], ...(locale === 'ja' ? [['line/', 320], ['line/', 640]] as const : [])] as const) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(homePath(locale) + path);
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });

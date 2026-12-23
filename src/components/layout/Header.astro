@@ -35,6 +35,8 @@ const serviceLinks = [
     href: getGriftUrl('/', { intent: 'grift-team-beta', source: 'header' }),
     isExternal: true,
   },
+  // メニューは頼めるサービスと Grift だけなので、事業の数（5つ）と食い違って見える。全体の一覧へつなぐ。
+  { name: t.nav.allBusinesses, href: `${getLocalizedUrl('/company/', currentLocale)}#business`, isExternal: false },
 ];
 
 // 会社のことが分かるページ。パソコンでは「Cor.について」のプルダウンにまとめる（ADR-0011 の改訂、2026-10-24）。

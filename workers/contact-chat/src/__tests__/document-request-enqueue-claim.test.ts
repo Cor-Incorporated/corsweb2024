@@ -36,7 +36,7 @@ function formPost(body: Record<string, string>, ip = '198.51.100.70') {
 const noTokenFields: Record<string, string> = {
   name: valid.name,
   email: 'legacy@example.com',
-  company: '',
+  company: '例株式会社',
   industry: 'medical',
   consent: 'yes',
   website: '',

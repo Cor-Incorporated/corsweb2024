@@ -183,15 +183,16 @@ describe('Japanese company and product copy', () => {
     expect(enBody).toContain('The ISMS scope is “Contract development and operation of software.”');
   });
 
-  it('names 代表の寺田 as the one who does the work, and never says "dedicated engineer" (ja, en and llms.txt)', () => {
-    // 2026-12-22 の代表の決定（ADR-0022 の改訂）。会社資料と同じ書き方にそろえる。
+  it('makes Cor. the subject of the work, not the founder or a "dedicated engineer" (ja, en and llms.txt)', () => {
+    // 2026-12-23 の代表の指摘（ADR-0022 の改訂）。一人の会社に見え、仕事が代表個人に付くように読めるため。
     const llms = readFileSync(resolve('src/pages/llms.txt.ts'), 'utf8');
-    for (const text of [JSON.stringify(ja), llms]) expect(text).not.toContain('専任エンジニア');
-    expect(JSON.stringify(en)).not.toMatch(/dedicated engineer/i);
-    expect(ja.meta.home.description).toContain('代表の寺田が一貫して伴走し');
-    expect(ja.companyPage.lead).toContain('代表の寺田が一貫して伴走し');
-    expect(llms).toContain('代表の寺田が一貫して伴走し');
-    expect(en.meta.home.description).toContain('Our founder, Kousuke Terada, works with you throughout');
+    for (const text of [JSON.stringify(ja), llms]) {
+      expect(text).not.toContain('専任エンジニア');
+      expect(text).not.toMatch(/代表の寺田(?:が|自ら)/);
+    }
+    expect(JSON.stringify(en)).not.toMatch(/dedicated engineer|our founder(?:, Kousuke Terada,)? (?:works|handles|stays|builds|does)/i);
+    for (const text of [ja.meta.home.description, ja.companyPage.lead, llms]) expect(text).toContain('一貫して伴走し');
+    expect(en.meta.home.description).toContain('We work with you throughout');
   });
 
   it('has no staffing item in the company profile table, and does not list it in the page description or llms.txt (ja and en)', () => {
@@ -207,9 +208,9 @@ describe('Japanese company and product copy', () => {
     expect(readFileSync(resolve('src/pages/llms.txt.ts'), 'utf8')).not.toContain('代表者・体制');
   });
 
-  it('makes the founder the subject of the team title (ja and en)', () => {
-    expect(ja.aboutPage.teamTitle).toBe('代表の寺田が、計画から内製化まで伴走します。');
-    expect(en.aboutPage.teamTitle).toBe('Our founder, Kousuke Terada, works with you from planning to in-house operation.');
+  it('makes Cor. the subject of the team title (ja and en)', () => {
+    expect(ja.aboutPage.teamTitle).toBe('計画から内製化まで、Cor.が一貫して伴走します。');
+    expect(en.aboutPage.teamTitle).toBe('We work with you from planning to in-house operation.');
     expect(en.aboutPage.teamTitle).not.toContain('CEO');
   });
 

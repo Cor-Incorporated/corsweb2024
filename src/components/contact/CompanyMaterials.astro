@@ -1,8 +1,8 @@
 ---
-import { LINE_CONTACT_PATH } from '../../config/line-contact';
-import { COMPANY_DECK_URL, getGeneralConsultationUrl } from '../../config/site';
-import { DOCUMENT_REQUEST_FORM_VISIBLE } from '../../config/document-request';
-import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+import { getLineContactLink } from '../../config/line-contact';
+import { getGeneralConsultationUrl } from '../../config/site';
+import { COMPANY_PROFILE_PDF_PATHS, DOCUMENT_REQUEST_FORM_VISIBLE } from '../../config/document-request';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
 import DocumentRequestForm from './DocumentRequestForm.astro';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
@@ -10,32 +10,22 @@ import LbText from '../common/LbText.astro';
 const locale = getCurrentLocale(Astro.url);
 const t = getTranslations(locale);
 const copy = t.documentRequest;
-const action = 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border px-5 py-3 text-center font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-fit';
+const line = getLineContactLink(locale);
 ---
 
 <div class="mx-auto max-w-reading px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
   <LbHeading as="h1" class="type-heading text-3xl font-medium tracking-tight sm:text-4xl" text={copy.title} />
   <LbText class="mt-5 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.lead} />
-  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+  {DOCUMENT_REQUEST_FORM_VISIBLE ? <DocumentRequestForm /> : (
     <a
-      class:list={[action, 'border-transparent site-action']}
-      href={COMPANY_DECK_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-company-material="slides"
-    >
-      <span>{copy.deckLink}</span><span aria-hidden="true">↗</span>
-    </a>
-    <a
-      class:list={[action, 'border-[color:var(--site-control)] text-[color:var(--site-action)] hover:underline']}
-      href="/assets/cor-company-profile.pdf"
+      class="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-full border border-transparent site-action px-5 py-3 text-center font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-fit"
+      href={COMPANY_PROFILE_PDF_PATHS[locale]}
       download
       data-company-material="pdf"
     >
       {copy.pdfDownload}
     </a>
-  </div>
-  {DOCUMENT_REQUEST_FORM_VISIBLE && <DocumentRequestForm embedded />}
+  )}
   <section class="mt-12 border-t border-primary-900/15 pt-8 dark:border-primary-300/20">
     <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.consultHeading} />
     <LbText class="mt-3 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.consultNote} />
@@ -45,12 +35,14 @@ const action = 'inline-flex min-h-[48px] items-center justify-center gap-2 round
     >
       {t.footer.links.contact}
     </a>
-    <a
-      href={getLocalizedUrl(LINE_CONTACT_PATH, locale)}
-      class="flex min-h-[48px] w-fit items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-200"
-    >
-      {t.lineContact.entryLabel}
-    </a>
+    {line && (
+      <a
+        href={line.href}
+        class="flex min-h-[48px] w-fit items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-200"
+      >
+        {line.label}
+      </a>
+    )}
   </section>
 </div>
 

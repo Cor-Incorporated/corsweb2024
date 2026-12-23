@@ -9,8 +9,8 @@ import MvvSection from '../../components/about/MvvSection.astro';
 import FounderNote from '../../components/about/FounderNote.astro';
 import NextStep from '../../components/common/NextStep.astro';
 import Layout from '../../layouts/Layout.astro';
-import { getCurrentLocale, getTranslations } from '../../utils/i18n';
-import { COMPANY_DECK_URL, getGeneralConsultationUrl } from '../../config/site';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+import { getGeneralConsultationUrl } from '../../config/site';
 
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
@@ -33,7 +33,7 @@ const t = getTranslations(currentLocale);
     heading={t.nextStep.about.heading}
     ctas={[
       { label: t.nextStep.about.ctaLabel, href: getGeneralConsultationUrl(currentLocale, 'about'), primary: true },
-      { label: t.nextStep.about.materialsLabel, href: COMPANY_DECK_URL, isExternal: true },
+      { label: t.nextStep.about.materialsLabel, href: getLocalizedUrl('/contact/materials/', currentLocale) },
     ]}
   />
 </Layout>

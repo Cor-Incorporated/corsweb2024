@@ -3,13 +3,12 @@ export type DocumentLocale = (typeof DOCUMENT_LOCALES)[number];
 
 export interface DocumentRequestCopy {
   title: string;
-  deckLink: string;
-  deckNote: string;
   pdfLink: string;
   receiptLabel: string;
   success: string;
   duplicate: string;
   errorName: string;
+  errorCompany: string;
   errorEmail: string;
   errorConsent: string;
   errorIndustry: string;
@@ -23,13 +22,12 @@ export interface DocumentRequestCopy {
 export const DOCUMENT_REQUEST_COPY: Record<DocumentLocale, DocumentRequestCopy> = {
   ja: {
     title: '会社紹介資料',
-    deckLink: 'スライドを見る',
-    deckNote: 'どなたでもご覧いただけるスライドです。',
     pdfLink: '会社紹介資料をダウンロード（PDF）',
     receiptLabel: '受付番号',
     success: 'ありがとうございます。資料の準備ができました。ダウンロードが始まらない場合は、「会社紹介資料をダウンロード（PDF）」を押してください。受付番号は次のとおりです。',
     duplicate: '同じメールアドレスで、本日すでに受け付けています。資料はもう一度ダウンロードできます。受付番号は次のとおりです。',
     errorName: 'お名前をご入力ください。',
+    errorCompany: '会社名をご入力ください。',
     errorEmail: 'メールアドレスの形式をご確認ください。',
     errorConsent: 'プライバシーポリシーへの同意が必要です。',
     errorIndustry: '業種は、表示されている選択肢からお選びください。',
@@ -40,13 +38,12 @@ export const DOCUMENT_REQUEST_COPY: Record<DocumentLocale, DocumentRequestCopy> 
   },
   en: {
     title: 'Company profile',
-    deckLink: 'View the slides',
-    deckNote: 'Anyone can view these slides.',
-    pdfLink: 'Download the company profile (PDF, in Japanese)',
+    pdfLink: 'Download the company profile (PDF)',
     receiptLabel: 'Receipt number',
-    success: 'Thank you. Your PDF is ready. If the download does not start, use “Download the company profile (PDF, in Japanese)”. Your receipt number is:',
+    success: 'Thank you. Your PDF is ready. If the download does not start, use “Download the company profile (PDF)”. Your receipt number is:',
     duplicate: 'We already received a request from this email address today. You can download the PDF again. Your receipt number is:',
     errorName: 'Enter your name.',
+    errorCompany: 'Enter your company name.',
     errorEmail: 'Check the email address.',
     errorConsent: 'Please agree to the privacy policy.',
     errorIndustry: 'Choose one of the industries shown.',
