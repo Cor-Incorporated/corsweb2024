@@ -20,6 +20,7 @@ HP本体（静的・Firebase）には一切触れず、`cor-jp.com/api/contact/*
 - リクエスト: `{ "messages": [{ "role": "user"|"assistant", "content": string }], "intent"?: string, "source"?: string, "mode"?: "intake"|"ambassador", "locale"?: "ja"|"en" }`
   - `intent`: ADR-0014 の 7 キー（未知は無視して従来フロー）。初期文脈として system に注入。
   - `source`: 導線タグ（例: `header-ai-dev`）。メール本文に載る。
+  - `industry`・`topic`（任意）: チャットの最初の画面で選ばれた業種と相談内容。許可した値だけを使い、知らない値は無視する（400 にしない）。両方あると `/chat/start` の最初の質問が変わり、要約と構造化の欄にも残る。`source` の業種（どのページから来たか）とは別に扱い、`industry`・`entry_path` の列には書かない。値と表記は `src/__tests__/fixtures/consultation-selection.v1.json` で Cloudia と共有する。
   - `mode`: `intake` はB2B受付、`ambassador` は公開会社情報に基づく会話調。未指定は `intake`。
   - `locale`: `ja` または `en`。未指定は `ja`。不正値は400。
 - レスポンス: `{ "reply": string, "summary": string, "classification": "genuine"|"sales"|"spam", "readyForContact": boolean, "intent"?: string, "structuredLead"?: object }`
