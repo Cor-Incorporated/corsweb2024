@@ -9,6 +9,11 @@
     ],
     "redirects": [
       {
+        "source": "/en/line{,/}",
+        "destination": "/en/contact/",
+        "type": 302
+      },
+      {
         "source": "/pricing",
         "destination": "/#fees",
         "type": 301

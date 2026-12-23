@@ -572,6 +572,7 @@ describe('document request case sync', () => {
       body: JSON.stringify({
         name: record.name,
         email: 'pre0006@example.com',
+        company: record.company,
         consent: true,
         locale: 'ja',
       }),

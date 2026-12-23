@@ -1,11 +1,11 @@
 ---
 import LineContact from '../../components/contact/LineContact.astro';
 import Layout from '../../layouts/Layout.astro';
-import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+import { getJaTranslations } from '../../utils/i18n';
 
-const copy = getTranslations(getCurrentLocale(Astro.url)).lineContact;
+const copy = getJaTranslations().lineContact;
 ---
 
-<Layout title={copy.metaTitle} description={copy.metaDescription}>
+<Layout title={copy.metaTitle} description={copy.metaDescription} availableLocales={['ja']}>
   <LineContact />
 </Layout>

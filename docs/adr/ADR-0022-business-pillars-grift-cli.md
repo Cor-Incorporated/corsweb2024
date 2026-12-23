@@ -71,7 +71,7 @@
 
 代表の決定（2026-12-22）で、2 つの書き方を会社資料とそろえる。
 
-- 仕事をする人は「代表の寺田」（en は「our founder, Kousuke Terada」）と書く。「専任エンジニア」は使わない。HP・`/llms.txt`・受付の会社知識（`workers/contact-chat/src/company-knowledge.ts`）で同じにする。会社資料は代表の名前で書いており、サイトだけ別の人が担当するように読めたため。
+- （2026-12-23 の改訂で置き換え）仕事をする人は「代表の寺田」（en は「our founder, Kousuke Terada」）と書く。「専任エンジニア」は使わない。HP・`/llms.txt`・受付の会社知識（`workers/contact-chat/src/company-knowledge.ts`）で同じにする。会社資料は代表の名前で書いており、サイトだけ別の人が担当するように読めたため。
 - `/company/` の Grift の状況は「会社でのテスト導入（PoC）の相談を受け付けています」にする。Grift のサイトが相談を受け付けているのに「準備しています」のままだった。費用は個別見積で、金額は書かない。
 - `/works/` の下にあった「さらに実績を見る」は、実績ではなくブログの一覧へ向いていたので外す。`/pricing` の転送先は、料金を載せているトップの欄（`/#fees`）にする。
 - 検査: `src/utils/__tests__/company-proof-copy.test.ts`、`workers/contact-chat/src/__tests__/company-knowledge-voice.test.ts`、`src/config/__tests__/firebase-redirects.test.ts`。
@@ -90,3 +90,13 @@
 - URL、intent のキー（`confidential-ai-assessment`・`contract-dev`）、分類のキー（`ai-contract`）は変えない（ADR-0014）。
 - 問い合わせのフォームが送る値は前のまま残し、表示だけを変える（`src/config/contact.ts` の `consultationOptionValue`）。集計が途中で割れないようにするため。
 - 情報セキュリティ基本方針（`security.basicPolicy`）の事業の列挙は、決定 7 のとおり ISMS の手順で直す。この変更では触らない。
+
+### 改訂（2026-12-23）: 仕事の主語は「Cor.」にする
+
+代表の指摘（2026-12-23）で、2026-12-22 の「担い手は代表の寺田」を置き換える。会社の案内のあちこちで「代表の寺田が」と書くと、一人の会社に見え、仕事が代表個人に付いているように読めるため。
+
+- 仕事をする主語は「Cor.」（en は we）と書く。「専任エンジニア」は引き続き使わない。いない担当者や人数を書いて、体制を大きく見せることもしない。
+- 代表の名前を残す場所: 会社概要の表、特定商取引法の表記、プライバシーポリシー、情報セキュリティ基本方針の署名、`/about/` の代表の紹介とストーリー、代表の署名がある文（業種のページ、ブログ）。
+- ヘッダーの「サービス」のメニューは、頼めるサービス 3 つと Grift のまま変えない（ADR-0024）。事業は 5 つなので、メニューの最後に `/company/#business` への「5つの事業をすべて見る」を足す。
+- 会社紹介資料の PDF（日英）には、代表が担当するという文が残っている。サイトの文が決まってから、同じ書き方に直す。
+- 検査: `src/utils/__tests__/company-proof-copy.test.ts`、`workers/contact-chat/src/__tests__/company-knowledge-voice.test.ts`。

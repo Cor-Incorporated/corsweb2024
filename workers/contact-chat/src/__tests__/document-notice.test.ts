@@ -627,7 +627,7 @@ describe('状態を読み替えない', () => {
     const res = await worker.fetch(new Request('https://cor-jp.com/api/contact/document-request', {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://cor-jp.com', 'cf-connecting-ip': '198.51.100.80' },
-      body: new URLSearchParams({ name: '山田太郎', email: 'taro@example.com', company: '', industry: '', consent: 'yes', website: '', locale: 'ja' }).toString(),
+      body: new URLSearchParams({ name: '山田太郎', email: 'taro@example.com', company: '例株式会社', industry: '', consent: 'yes', website: '', locale: 'ja' }).toString(),
     }), env);
     const html = await res.text();
     expect(res.status).toBe(200);

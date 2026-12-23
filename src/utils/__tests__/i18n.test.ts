@@ -145,10 +145,12 @@ describe('getTranslations / getJaTranslations', () => {
     expect(Object.keys(t).length).toBeGreaterThan(0);
   });
 
-  it('returns identical top-level keys across both locales', () => {
-    const reference = Object.keys(getTranslations('ja')).sort();
+  it('returns identical top-level keys across both locales, except the ja-only LINE page', () => {
+    // LINE の返信は日本語だけなので、窓口の文は ja にだけ置く（ADR-0025 の 2026-12-23 の改訂）。
+    expect(getTranslations('en')).not.toHaveProperty('lineContact');
+    const reference = Object.keys(getTranslations('ja')).filter((key) => key !== 'lineContact').sort();
     for (const locale of LOCALES) {
-      expect(Object.keys(getTranslations(locale)).sort()).toEqual(reference);
+      expect(Object.keys(getTranslations(locale)).filter((key) => key !== 'lineContact').sort()).toEqual(reference);
     }
   });
 
@@ -441,13 +443,13 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
 
   // The Japanese copy below is fixed word for word; a change must be a decision, not a side effect.
   const japaneseCopy: Record<string, string> = {
-    'faq.questions[0].answer': '内製化支援のご相談をお受けしています。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで代表の寺田が一貫して伴走し、御社が自分の手で回せるようになったら手を離します。受託開発や、自社プロダクトのGrift、工場向けスマートグラスについてもご相談いただけます。',
+    'faq.questions[0].answer': '内製化支援のご相談をお受けしています。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。受託開発や、自社プロダクトのGrift、工場向けスマートグラスについてもご相談いただけます。',
     'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、事業内容、情報セキュリティの状況を載せています。',
-    'meta.home.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで代表の寺田が一貫して伴走し、御社が自分の手で回せるようになったら手を離します。製造業をはじめとする中小企業を、福岡から全国に支援しています。',
-    'meta.home.ogDescription': '業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで代表の寺田が一貫して伴走し、御社が自分の手で回せるようになったら手を離します。福岡発・全国対応の開発ファームです。',
+    'meta.home.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。製造業をはじめとする中小企業を、福岡から全国に支援しています。',
+    'meta.home.ogDescription': '業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。福岡発・全国対応の開発ファームです。',
     'meta.about.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。ミッション・ビジョン・バリュー、代表の歩み、チームを載せています。',
     'companyPage.profile.business.value': '内製化支援（業務の見直しと既存システムの見極め、社員の教育、セキュアな社内環境の構築）、ソフトウエアの受託開発および運用、自社プロダクト（Grift、工場向けスマートグラスのソフトウェア）の開発、企業研修・技術顧問',
-    'companyPage.lead': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで代表の寺田が一貫して伴走し、御社が自分の手で回せるようになったら手を離します。自社プロダクトとして、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
+    'companyPage.lead': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。自社プロダクトとして、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
   };
 
   it.each(LOCALES)('locale %s uses the expected wording in the FAQ, meta and company profile', (locale) => {
