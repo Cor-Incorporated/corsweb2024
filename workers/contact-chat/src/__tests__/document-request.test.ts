@@ -15,7 +15,7 @@ import {
 } from '../document-request';
 import { DOCUMENT_REQUEST_COPY, type DocumentRequestCopy } from '../document-request-copy';
 import { documentBucket, LINK_SECRET } from './document-test-kit';
-import { resetRateLimits } from '../security';
+import { resetRateLimits, TURNSTILE_ACTION_DOCUMENT } from '../security';
 import { decryptText, purgeExpiredData, tokyoDayKey } from '../storage';
 import type { Env, NotificationMessage } from '../types';
 
@@ -283,7 +283,7 @@ describe('document request intake', () => {
       consentVersion: DOCUMENT_REQUEST_CONSENT_VERSION,
       receiptId: 'COR-20261108-ABCD1234',
     });
-    expect(text).toContain('資料をメールでは送っていません');
+    expect(text).toContain('7日間使えるリンクも自動のメールで送ります');
     expect(text).not.toContain('送付しました');
     expect(text).not.toContain('お送りしました');
   });
@@ -590,6 +590,7 @@ describe('document request intake', () => {
     expect(config).toContain('DOCUMENT_REQUEST_DISCOVERY_OTHER_MAX = 100');
     expect(config).toContain(`'${DOCUMENT_REQUEST_CONSENT_VERSION}'`);
     expect(config).toContain(`'${DOCUMENT_REQUEST_ID}'`);
+    expect(config).toContain(`TURNSTILE_ACTION = '${TURNSTILE_ACTION_DOCUMENT}'`);
     // 資料の版（#537）もサイト側と同じ値。
     expect(config).toContain(`export const DOCUMENT_REQUEST_VERSION = '${DOCUMENT_REQUEST_VERSION}';`);
     for (const locale of ['ja', 'en'] as const) {

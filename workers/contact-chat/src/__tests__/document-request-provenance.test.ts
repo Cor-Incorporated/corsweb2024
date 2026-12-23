@@ -174,7 +174,7 @@ describe('資料請求の来歴: どのページのどの業種か', () => {
     expect(JSON.parse(audit.metadata_json)).toEqual({
       documentId: DOCUMENT_REQUEST_ID,
       industry: 'medical',
-      consentVersion: 'document-request-1',
+      consentVersion: 'document-request-2',
       locale: 'ja',
       entryPath: '/company/',
       documentVersion: '',
@@ -390,6 +390,7 @@ describe('資料請求の来歴: schema migration と既存の行', () => {
       '0016_document_notice_slack_synthetic_claim.sql',
       '0017_document_notice.sql',
       '0018_document_download.sql',
+      '0019_document_applicant_mail.sql',
     ]);
   });
 

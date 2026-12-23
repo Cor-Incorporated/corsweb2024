@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DAILY_CRON } from '../daily-check';
 import entry from '../relay-entry';
 import { MAX_SLACK_ATTEMPTS, RETRY_DELAYS_SECONDS } from '../retry';
-import { addCorIntake, addGriftIntake, addNotice, harness, MONDAY_9AM, noticeOf, TUESDAY_9AM, type Harness } from './scheduled-kit';
+import { addCorIntake, addGriftIntake, addApplicantMail, addNotice, harness, MONDAY_9AM, noticeOf, TUESDAY_9AM, type Harness } from './scheduled-kit';
 
 const COR = 'COR-20270112-ABCD1234';
 const GRIFT = 'R-20270112-3f9a';
@@ -118,11 +118,12 @@ describe('毎朝の点検', () => {
   it('控えの行が消えていたら、受付番号を Slack とメールの両方へ知らせる', async () => {
     const h = harness();
     addCorIntake(h, COR, recent);
+    addApplicantMail(h.cor, COR, 'sent', recent);
     addGriftIntake(h, GRIFT, recent);
     addNotice(h.grift, GRIFT, { state: 'sent', createdAt: recent, email: 'sent' });
     await runDaily(h);
     expect(h.slack).toHaveLength(1);
-    expect(h.slack[0]).toContain('cor-jp.com：受付 1件、Slack通知済み 0件、メール通知済み 1件');
+    expect(h.slack[0]).toContain('cor-jp.com：受付 1件、Slack通知済み 0件、メール通知済み 1件、自動返信済み 1件');
     expect(h.slack[0]).toContain(`・${COR}：Slackの控えなし`);
     expect(h.slack[0]).not.toContain(GRIFT);
     expect(h.emails).toMatchObject([{ text: h.slack[0], subject: '[資料請求] 朝の点検：通知に差があります' }]);
@@ -137,6 +138,37 @@ describe('毎朝の点検', () => {
     await runDaily(h);
     expect(h.slack[0]).toContain(`・${COR}：Slack未達（2回失敗、再送中）、通知メール未達`);
     expect(h.slack[0]).toContain(`・${GRIFT}：Slack未達（メールで代わりに通知済み）`);
+  });
+
+  it.each([
+    ['failed', '自動返信が届いていない（担当からリンクか資料を送る）'],
+    ['pending', '自動返信の送り直し待ち'],
+  ])('申込者への自動返信が %s なら、両サイトとも知らせる', async (state, why) => {
+    const h = harness();
+    addCorIntake(h, COR, recent);
+    addNotice(h.cor, COR, { state: 'sent', createdAt: recent });
+    addApplicantMail(h.cor, COR, state, recent);
+    addGriftIntake(h, GRIFT, recent);
+    addNotice(h.grift, GRIFT, { state: 'sent', createdAt: recent, email: 'sent' });
+    addApplicantMail(h.grift, GRIFT, state, recent);
+    await runDaily(h);
+    expect(h.slack[0]).toContain(`・${COR}：${why}`);
+    expect(h.slack[0]).toContain(`・${GRIFT}：${why}`);
+    expect(h.slack[0]).toContain('自動返信済み 0件');
+  });
+
+  it('自動返信が届いていれば知らせず、表が無くてもほかの点検は続ける', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const h = harness();
+    addCorIntake(h, COR, recent);
+    addNotice(h.cor, COR, { state: 'sent', createdAt: recent });
+    addApplicantMail(h.cor, COR, 'sent', recent);
+    await runDaily(h);
+    expect(h.slack).toEqual([]);
+    h.grift.exec('DROP TABLE document_applicant_mail');
+    addGriftIntake(h, GRIFT, recent);
+    await runDaily(h);
+    expect(h.slack[0]).toContain(`・${GRIFT}：Slackの控えなし`);
   });
 
   it('Slack が止まっていても、点検のメールは届く', async () => {
@@ -192,6 +224,8 @@ describe('griftai.org の受付の保存期間', () => {
   it('90 日を過ぎた受付と控えだけを消す', async () => {
     const h = harness();
     addGriftIntake(h, 'R-20261001-aaaa', TUESDAY_9AM - 91 * 86400);
+    addApplicantMail(h.grift, 'R-20261001-aaaa', 'sent', TUESDAY_9AM - 91 * 86400);
+    addApplicantMail(h.grift, 'R-20261020-bbbb', 'sent', TUESDAY_9AM - 89 * 86400);
     addNotice(h.grift, 'R-20261001-aaaa', { state: 'sent', createdAt: TUESDAY_9AM - 91 * 86400 });
     addGriftIntake(h, 'R-20261020-bbbb', TUESDAY_9AM - 89 * 86400);
     addNotice(h.grift, 'R-20261020-bbbb', { state: 'sent', createdAt: TUESDAY_9AM - 89 * 86400 });
@@ -199,5 +233,6 @@ describe('griftai.org の受付の保存期間', () => {
     const left = (table: string) => h.grift.prepare(`SELECT receipt_id FROM ${table}`).all().map((row) => row.receipt_id);
     expect(left('document_request_intake')).toEqual(['R-20261020-bbbb']);
     expect(left('document_notice')).toEqual(['R-20261020-bbbb']);
+    expect(left('document_applicant_mail')).toEqual(['R-20261020-bbbb']);
   });
 });

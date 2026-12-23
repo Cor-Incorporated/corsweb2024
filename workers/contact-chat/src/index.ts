@@ -34,6 +34,7 @@ import {
   clientIp,
   consumeRateLimit,
   isSameOrigin,
+  TURNSTILE_ACTION_DOCUMENT,
   TURNSTILE_ACTION_SUBMIT,
   verifyTurnstile,
 } from './security';
@@ -114,6 +115,7 @@ import {
   documentResultBody,
   htmlResponse,
   readDocumentRequestBody,
+  renderDocumentConfirm,
   renderDocumentDownloadError,
   renderDocumentHtml,
   renderHoneypotHtml,
@@ -125,6 +127,7 @@ import {
   DOCUMENT_DOWNLOAD_PATH,
   openDocumentDownload,
 } from './document-link';
+import { queueApplicantMail, purgeExpiredApplicantMails, retryDueApplicantMails } from './document-mail';
 import type { StoredSubmission } from './storage';
 import {
   attemptDocumentNoticeSyntheticSlack,
@@ -899,7 +902,17 @@ async function handleDocumentRequest(req: Request, env: Env, ctx?: ExecutionCont
     created.submissionId,
     created.duplicate && !!norm.value.formToken,
   );
+  // 自動返信は、ボットの確認を通った請求にだけ送る。他人のアドレスを入れて送らせる使い方を減らすため。
+  const human = norm.value.turnstileToken
+    ? await verifyTurnstile(env, norm.value.turnstileToken, clientIp(req), { action: TURNSTILE_ACTION_DOCUMENT })
+    : null;
+  const mail = human?.ok === true && !human.skipped && await queueApplicantMail(env, ctx, {
+    receiptId: created.receiptId,
+    email: norm.value.email,
+    locale: norm.value.locale,
+  });
   const body = documentResultBody({
+    mail,
     receiptId: created.receiptId,
     notification,
     duplicate: created.duplicate,
@@ -916,12 +929,17 @@ async function handleDocumentRequest(req: Request, env: Env, ctx?: ExecutionCont
 }
 
 /** 鍵のついた URL から PDF を渡す。渡せないときは、もう一度の入力へ案内する。 */
-async function handleDocumentDownload(url: URL, env: Env): Promise<Response> {
-  const download = await openDocumentDownload(env, url.searchParams.get('t') ?? '');
-  if (download.ok) return download.response;
+async function handleDocumentDownload(method: 'GET' | 'POST', url: URL, env: Env): Promise<Response> {
+  const download = await openDocumentDownload(env, url.searchParams.get('t') ?? '', method);
+  if (download.ok === true) return download.response;
+  if (download.ok === 'confirm') return privateDocumentPage(renderDocumentConfirm(download.locale), 200);
   if (download.reason === 'unavailable') logContactFailure('document_download_unavailable');
   const status = { invalid: 404, expired: 410, unavailable: 503 }[download.reason];
-  const response = htmlResponse(renderDocumentDownloadError(download.locale, download.reason), status);
+  return privateDocumentPage(renderDocumentDownloadError(download.locale, download.reason), status);
+}
+
+function privateDocumentPage(html: string, status: number): Response {
+  const response = htmlResponse(html, status);
   for (const [name, value] of Object.entries(DOCUMENT_DOWNLOAD_HEADERS)) response.headers.set(name, value);
   return response;
 }
@@ -1110,6 +1128,12 @@ export default {
     }
 
     try {
+      // 資料の受け渡しは、署名つきの鍵だけで決める。確認ページは Referrer-Policy: no-referrer なので、
+      // ボタンの POST は Origin が null になる。そのため、下の同一オリジンの検査より前に置く。
+      if ((req.method === 'GET' || req.method === 'POST') && path === DOCUMENT_DOWNLOAD_PATH) {
+        return await handleDocumentDownload(req.method, url, env);
+      }
+
       // 同一オリジン強制（CORSは開けない。cor-jp.com 上のウィジェットのみ）。
       // POST など状態を変えるメソッドは Origin が無いと拒否する（#362）。
       if (!isSameOrigin(req)) {
@@ -1141,10 +1165,6 @@ export default {
           return tooManyRequests(documentLimit.retryAfterSeconds);
         }
         return await handleDocumentRequest(req, env, ctx);
-      }
-
-      if (req.method === 'GET' && path === DOCUMENT_DOWNLOAD_PATH) {
-        return await handleDocumentDownload(url, env);
       }
 
       return json({ error: 'Not Found' }, 404);
@@ -1205,6 +1225,7 @@ export default {
     try {
       await purgeExpiredData(env);
       await purgeExpiredDocumentNotices(env, SUBMISSION_TTL_SECONDS);
+      await purgeExpiredApplicantMails(env, SUBMISSION_TTL_SECONDS);
     } catch {
       logContactFailure('retention_cleanup_failed');
     }
@@ -1212,6 +1233,11 @@ export default {
       await requeueStrandedDocumentNotices(env);
     } catch {
       logContactFailure('notification_enqueue_failed');
+    }
+    try {
+      await retryDueApplicantMails(env);
+    } catch {
+      logContactFailure('document_applicant_mail_storage_failed');
     }
     try {
       await sendInquiryDigest(env);

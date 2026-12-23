@@ -74,6 +74,9 @@ const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverif
 
 /** 画面のウィジェットに付ける action。別の入口で取ったトークンを流用させない。 */
 export const TURNSTILE_ACTION_SUBMIT = 'contact-submit';
+export const TURNSTILE_ACTION_DOCUMENT = 'document-request';
+/** 検証サービスが答えないときに、受付を待たせ続けない。 */
+const SITEVERIFY_TIMEOUT_MS = 5_000;
 
 export type TurnstileErrorCode = 'turnstile_required' | 'turnstile_failed' | 'turnstile_unavailable';
 export type TurnstileResult =
@@ -111,6 +114,7 @@ export async function verifyTurnstile(
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: form.toString(),
+      signal: AbortSignal.timeout(SITEVERIFY_TIMEOUT_MS),
     });
     data = (await res.json()) as typeof data;
   } catch {

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const source = readFileSync(resolve(__dirname, '../DocumentRequestForm.astro'), 'utf8');
-const match = source.match(/<script is:inline>([\s\S]*?)<\/script>/);
+const match = source.match(/<script is:inline data-astro-rerun>([\s\S]*?)<\/script>/);
 if (!match) throw new Error('資料請求の inline script が見つからない');
 const script = match[1];
 
@@ -58,10 +58,8 @@ function submit() {
     .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
 }
 
-async function flush() {
-  await Promise.resolve();
-  await Promise.resolve();
-}
+/** ボットの確認と受付の応答を待つ、つながった promise をすべて進める。 */
+const flush = () => new Promise((resolve) => setTimeout(resolve));
 
 describe('F取得契約（フロント）', () => {
   afterEach(() => {

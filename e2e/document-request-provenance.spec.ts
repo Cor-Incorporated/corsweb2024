@@ -63,3 +63,70 @@ for (const locale of ['ja', 'en'] as const) {
     });
   });
 }
+
+// 7 日間使えるリンクのメールは、ボットの確認（Turnstile）を通った請求にだけ送る。
+// 確認できないときも、資料は画面で渡す。Cloudflare の script は、ここで代わりのものを返す。
+test.describe('ボットの確認', () => {
+  const widget = (behaviour: string) => `window.turnstile = {
+    render(element, options) { window.__turnstile = { sitekey: options.sitekey, action: options.action, language: options.language };
+      window.__count = 0; this.options = options; ${behaviour}; return 'widget-1'; },
+    reset() { const { options } = this; ${behaviour}; },
+  };`;
+  const TOKEN = 'setTimeout(() => options.callback("token-" + (++window.__count)), 20)';
+
+  for (const { name, script, tokens } of [
+    { name: '通ったときは、送るたびに新しいトークンを付ける', script: widget(TOKEN), tokens: ['token-1', 'token-2'] },
+    { name: '押す確認が出たままでも、待たせずに送る', script: widget('options["before-interactive-callback"]()'), tokens: [undefined, undefined] },
+    { name: '読み込めないときも送る', script: null, tokens: [undefined, undefined] },
+  ]) {
+    test(name, async ({ page }) => {
+      const bodies: Array<Record<string, unknown>> = [];
+      let scripts = 0;
+      await page.route('https://challenges.cloudflare.com/**', (route) => {
+        scripts += 1;
+        return script === null ? route.abort() : route.fulfill({ contentType: 'text/javascript', body: script });
+      });
+      await page.route('**/api/contact/document-request', (route) => {
+        const body = route.request().postDataJSON() as Record<string, unknown>;
+        bodies.push(body);
+        return route.fulfill({ json: {
+          ok: true, status: 'stored', delivered: false, duplicate: false, receiptId: 'COR-TEST-0001',
+          downloadUrl: '/api/contact/document?t=v1.x', mail: Boolean(body.turnstileToken),
+        } });
+      });
+      await page.route('**/api/contact/document?t=*', (route) => route.fulfill({
+        body: '%PDF-1.4 test', contentType: 'application/pdf', headers: { 'content-disposition': 'attachment; filename="test.pdf"' },
+      }));
+      // 日本語のページから英語のページへ、ページ内遷移で移っても動くこと。
+      await page.goto('/contact/materials/');
+      await page.evaluate(() => {
+        const link = Object.assign(document.createElement('a'), { href: '/en/contact/materials/', id: 'to-en', textContent: 'en' });
+        document.querySelector('main')!.prepend(link);
+      });
+      await page.locator('#to-en').click();
+      await expect(page).toHaveURL('/en/contact/materials/');
+      const form = page.locator('form[data-document-request]');
+      await expect(form.locator('[name="locale"]')).toHaveValue('en');
+      await form.evaluate((node: HTMLFormElement) => { node.dataset.turnstileHost = window.location.hostname; });
+      expect(scripts).toBe(0);
+      await form.locator('[name="name"]').fill('Taro');
+      await form.locator('[name="email"]').fill('taro@example.com');
+      await form.locator('[name="company"]').fill('Example');
+      await form.locator('[name="consent"]').check();
+      for (let count = 1; count <= 2; count += 1) {
+        await Promise.all([page.waitForEvent('download'), form.locator('button[type="submit"]').click()]);
+        await expect(form.locator('button[type="submit"]')).toBeEnabled();
+      }
+      expect(bodies.map((body) => body.turnstileToken)).toEqual(tokens);
+      const notice = page.locator('#document-request-result');
+      if (tokens[0]) {
+        await expect(notice).toContainText('We will also email you a link that works for 7 days.');
+        expect(await page.evaluate(() => (window as unknown as { __turnstile: unknown }).__turnstile))
+          .toEqual({ sitekey: '0x4AAAAAAG9jFa779N5lZQw5', action: 'document-request', language: 'en' });
+      } else {
+        await expect(notice).not.toContainText('email you a link');
+      }
+      expect(scripts).toBe(1);
+    });
+  }
+});

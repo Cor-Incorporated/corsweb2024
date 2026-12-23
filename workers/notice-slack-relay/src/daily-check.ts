@@ -50,6 +50,24 @@ function emailProblem(row: CheckRow): string {
   return row.email === null ? '通知メールの控えなし' : '通知メール未達';
 }
 
+/** 申込者への自動返信の控え（両サイトで同じ表）。行があるのは、送ることにした請求だけ。 */
+async function readApplicantMails(db: D1Database, from: number, to: number): Promise<Map<string, string>> {
+  try {
+    const rows = await db.prepare('SELECT receipt_id, state FROM document_applicant_mail WHERE created_at >= ? AND created_at < ?')
+      .bind(from, to).all<{ receipt_id: string; state: string }>();
+    return new Map((rows.results ?? []).map((row) => [row.receipt_id, row.state]));
+  } catch {
+    // 表が無い間（migration の適用前）も、ほかの点検は続ける。
+    console.error('notice-slack-relay:applicant_mail_unreadable');
+    return new Map();
+  }
+}
+
+function applicantMailProblem(state: string | undefined): string {
+  if (state === undefined || state === 'sent') return '';
+  return state === 'failed' ? '自動返信が届いていない（担当からリンクか資料を送る）' : '自動返信の送り直し待ち';
+}
+
 export type SiteReport = { site: NoticeSite; lines: string[]; total: number; hasProblem: boolean; readable: boolean };
 
 /** wrangler.toml の crons と揃える（契約の試験が照合する）。日本時間の 9 時。 */
@@ -62,12 +80,14 @@ export async function checkSite(site: NoticeSite, db: D1Database, from: number, 
   } catch {
     return { site, total: 0, hasProblem: true, readable: false, lines: [`${site}：受付と控えを読めませんでした。`] };
   }
+  const mails = await readApplicantMails(db, from, to);
   const problems = rows
-    .map((row) => ({ id: row.receipt_id, why: [slackProblem(row), emailProblem(row)].filter(Boolean).join('、') }))
+    .map((row) => ({ id: row.receipt_id, why: [slackProblem(row), emailProblem(row), applicantMailProblem(mails.get(row.receipt_id))].filter(Boolean).join('、') }))
     .filter((row) => row.why !== '');
   const slackSent = rows.filter((row) => row.slack === 'sent').length;
   const emailSent = rows.filter((row) => row.email === 'sent').length;
-  const lines = [`${site}：受付 ${rows.length}件、Slack通知済み ${slackSent}件、メール通知済み ${emailSent}件`];
+  const replied = [...mails.values()].filter((state) => state === 'sent').length;
+  const lines = [`${site}：受付 ${rows.length}件、Slack通知済み ${slackSent}件、メール通知済み ${emailSent}件、自動返信済み ${replied}件`];
   for (const row of problems.slice(0, LISTED)) lines.push(`・${row.id}：${row.why}`);
   if (problems.length > LISTED) lines.push(`・ほか ${problems.length - LISTED}件`);
   return { site, total: rows.length, hasProblem: problems.length > 0, readable: true, lines };
@@ -139,6 +159,7 @@ export async function purgeExpiredGriftIntakes(env: RelayEnv, now: number): Prom
   try {
     await env.GRIFT_DB.prepare("DELETE FROM document_request_intake WHERE created_at < datetime(?, 'unixepoch')").bind(cutoff).run();
     await env.GRIFT_DB.prepare('DELETE FROM document_notice WHERE created_at < ?').bind(cutoff).run();
+    await env.GRIFT_DB.prepare('DELETE FROM document_applicant_mail WHERE created_at < ?').bind(cutoff).run();
   } catch {
     console.error('notice-slack-relay:retention_cleanup_failed');
   }

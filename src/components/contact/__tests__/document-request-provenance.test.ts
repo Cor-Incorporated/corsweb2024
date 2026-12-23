@@ -6,7 +6,7 @@ import { DOCUMENT_REQUEST_ENTRY_PATHS } from '../../../config/document-request';
 // 画面の inline script をそのまま動かす。実装（DocumentRequestForm.astro）と試験が
 // 別々の写しにならないよう、script の本文は 1 か所から読む。隠し欄の静的な形は同じ file の source で確かめる。
 const source = readFileSync(resolve(__dirname, '../DocumentRequestForm.astro'), 'utf8');
-const match = source.match(/<script is:inline>([\s\S]*?)<\/script>/);
+const match = source.match(/<script is:inline data-astro-rerun>([\s\S]*?)<\/script>/);
 if (!match) throw new Error('資料請求の inline script が見つからない');
 const script = match[1];
 
