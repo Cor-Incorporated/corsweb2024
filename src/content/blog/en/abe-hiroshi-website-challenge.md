@@ -12,7 +12,7 @@ image:
   alt: "Image of a high-performance website"
 lang: "en"
 featured: true
-translationSourceHash: "649e508785eff7c26ae56890bbd4f262e1393be5a83304d7992bcf65cdef550c"
+translationSourceHash: "70ce331f56120b08c1591029b842d4b5d88763f881b507884113550f05e96406"
 translatedAt: "2026-10-23T06:14:30.592Z"
 translationModel: "gemini-3.8-flash"
 ---
@@ -21,7 +21,7 @@ translationModel: "gemini-3.8-flash"
 
 As the "self-proclaimed man with the fastest downhill homepage," I kept taking on Hiroshi Abe's website. As a result, I ended up creating a high-performance website that goes beyond just competing on speed. By the way, Hiroshi Abe's site is still fast today. All due respect.
 
-![Developer Profile Image](/images/blog/k-terada.avif)
+![Developer Profile Image](/assets/k-terada-2026.avif)
 
 ## Technology Stack Selection
 

@@ -20,7 +20,7 @@ for (const post of POSTS) {
 
     // 64px 表示には 128px の縮小版を使い、氏名が隣にあるので代替テキストは空
     const photo = box.locator('img');
-    await expect(photo).toHaveAttribute('src', '/assets/k-terada-128.avif');
+    await expect(photo).toHaveAttribute('src', '/assets/k-terada-2026-128.avif');
     await expect(photo).toHaveAttribute('alt', '');
     await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(128);
 
@@ -30,7 +30,7 @@ for (const post of POSTS) {
     const person = graph.find((node) => node['@type'] === 'Person');
     const article = graph.find((node) => node['@type'] === 'TechArticle' || node['@type'] === 'BlogPosting');
     expect(person?.name).toBe(post.name);
-    expect(person?.image).toBe('https://cor-jp.com/assets/k-terada.avif');
+    expect(person?.image).toBe('https://cor-jp.com/assets/k-terada-2026.avif');
     expect(article?.author?.['@id']).toBe(person?.['@id']);
   });
 }
