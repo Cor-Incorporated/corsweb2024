@@ -8,8 +8,10 @@
  * - 英字名「Kousuke Terada」: i18n teamData.name（2 言語）。Git の作者名 "Terada Kousuke"、LinkedIn / Facebook の
  *   URL（kousuketerada / kousuke.terada）とも一致するため、en/es の "Kosuke" 表記はこちらに統一した
  * - 韓国語表記「데라다 코스케」: 構造化データの別名として残す（韓国語の page は廃止したが、過去の表記と同一人物であることを示す別名は変えない）
- * - 写真 /assets/k-terada.avif（Person.image）と紹介文: i18n teamData（紹介文は teamData の id で引く）。
- *   著者ボックスは 64px 表示のため、同じ写真を 128×128 に縮小した avatar（/assets/k-terada-128.avif）を使う
+ * - 写真 /assets/k-terada-2026.avif（Person.image）と紹介文: i18n teamData（紹介文は teamData の id で引く）。
+ *   著者ボックスは 64px の円で表示するため、同じ写真を顔の周りで切り抜いて 128×128 に縮小した avatar（/assets/k-terada-2026-128.avif）を使う。
+ *   画像は firebase.json で 1 年 immutable にキャッシュされる。写真を替えるときは同じ名前に上書きせず、新しいファイル名にする
+ *   （旧名 k-terada.avif / k-terada-128.avif は外部からの参照用に新しい写真で上書きして残す。サイト内からは参照しない）
  * - ハンドル「Terisuke」: 全記事の frontmatter author。X アカウント cor_terisuke
  * - sameAs: 代表個人のアカウント。x.com/cor_terisuke は個人アカウント（CEO 判断 2026-09-27）のため
  *   Organization.sameAs には入れず、ここにだけ置く（フッター表示用の定義 FOUNDER_SOCIAL_URLS から読む）。
@@ -53,8 +55,8 @@ export const KOUSUKE_TERADA: AuthorProfile = {
   },
   // 'Kosuke Terada' は統一前の旧表記。過去の言及と同一人物であることを示すため別名として残す
   alternateNames: ['寺田康佑', '寺田 康佑', 'テラダコウスケ', 'Kousuke Terada', 'Kosuke Terada', '데라다 코스케', 'terisuke'],
-  image: '/assets/k-terada.avif',
-  avatar: '/assets/k-terada-128.avif',
+  image: '/assets/k-terada-2026.avif',
+  avatar: '/assets/k-terada-2026-128.avif',
   profilePath: '/about/#founder-story',
   sameAs: [
     ...FOUNDER_SOCIAL_URLS,
