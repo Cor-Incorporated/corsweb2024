@@ -66,8 +66,10 @@ describe('buildPersonJsonLd', () => {
   it('declares the real photo size on the About image and uses the same photo in teamData', async () => {
     const meta = await sharp(path.resolve('public', `.${KOUSUKE_TERADA.image}`)).metadata();
     const founderNote = readFileSync(path.resolve('src/components/about/FounderNote.astro'), 'utf8');
-    const declared = founderNote.match(/src=\{KOUSUKE_TERADA\.image\}[\s\S]*?width="(\d+)"\s+height="(\d+)"/);
-    expect(declared?.slice(1, 3).map(Number), `FounderNote width/height vs ${KOUSUKE_TERADA.image}`).toEqual([
+    // 写真の <img> だけを取り出し、width と height を属性の順序によらず別々に読む
+    const tag = founderNote.match(/<img\b[^>]*\ssrc=\{KOUSUKE_TERADA\.image\}[^>]*>/)?.[0] ?? '';
+    const attr = (name: string) => Number(tag.match(new RegExp(`\\s${name}="(\\d+)"`))?.[1]);
+    expect([attr('width'), attr('height')], `FounderNote width/height vs ${KOUSUKE_TERADA.image}`).toEqual([
       meta.width,
       meta.height,
     ]);
@@ -81,9 +83,10 @@ describe('buildPersonJsonLd', () => {
   // 画像は 1 年 immutable でキャッシュされる。旧名に戻すと、再訪者には古い写真が出続ける。
   it('does not reference the legacy photo names that browsers cache for a year', () => {
     const legacy = /\/(?:assets|images\/blog)\/k-terada(?:-128)?\.avif/;
-    const files = execFileSync('git', ['ls-files', 'src', 'e2e'], { encoding: 'utf8' })
-      .split('\n')
-      .filter((file) => /\.(?:astro|ts|json|md|mdx)$/.test(file) && !file.endsWith('author.test.ts'));
+    // -z で区切ると、日本語のファイル名も引用符なしのパスで受け取れる
+    const files = execFileSync('git', ['ls-files', '-z', 'src', 'e2e'], { encoding: 'utf8' })
+      .split('\0')
+      .filter((file) => /\.(?:astro|[cm]?[jt]s|json|mdx?|css)$/.test(file) && !file.endsWith('author.test.ts'));
     const hits = files.filter((file) => legacy.test(readFileSync(file, 'utf8')));
     expect(hits).toEqual([]);
   });
