@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
@@ -60,6 +61,34 @@ describe('buildPersonJsonLd', () => {
     expect([meta.width, meta.height]).toEqual([128, 128]);
     expect(readFileSync(avatar).length).toBeLessThan(10_000);
     expect(buildPersonJsonLd(KOUSUKE_TERADA, 'ja').image).toBe(`https://cor-jp.com${KOUSUKE_TERADA.image}`);
+  });
+
+  it('declares the real photo size on the About image and uses the same photo in teamData', async () => {
+    const meta = await sharp(path.resolve('public', `.${KOUSUKE_TERADA.image}`)).metadata();
+    const founderNote = readFileSync(path.resolve('src/components/about/FounderNote.astro'), 'utf8');
+    // 写真の <img> だけを取り出し、width と height を属性の順序によらず別々に読む
+    const tag = founderNote.match(/<img\b[^>]*\ssrc=\{KOUSUKE_TERADA\.image\}[^>]*>/)?.[0] ?? '';
+    const attr = (name: string) => Number(tag.match(new RegExp(`\\s${name}="(\\d+)"`))?.[1]);
+    expect([attr('width'), attr('height')], `FounderNote width/height vs ${KOUSUKE_TERADA.image}`).toEqual([
+      meta.width,
+      meta.height,
+    ]);
+    for (const locale of LOCALES) {
+      const members = JSON.parse(readFileSync(path.resolve('src/i18n/locales', `${locale}.json`), 'utf8')).teamData;
+      const entry = members.find((member: { id?: string }) => member.id === KOUSUKE_TERADA.id);
+      expect(entry?.image, `${locale}.json teamData image`).toBe(KOUSUKE_TERADA.image);
+    }
+  });
+
+  // 画像は 1 年 immutable でキャッシュされる。旧名に戻すと、再訪者には古い写真が出続ける。
+  it('does not reference the legacy photo names that browsers cache for a year', () => {
+    const legacy = /\/(?:assets|images\/blog)\/k-terada(?:-128)?\.avif/;
+    // -z で区切ると、日本語のファイル名も引用符なしのパスで受け取れる
+    const files = execFileSync('git', ['ls-files', '-z', 'src', 'e2e'], { encoding: 'utf8' })
+      .split('\0')
+      .filter((file) => /\.(?:astro|[cm]?[jt]s|json|mdx?|css)$/.test(file) && !file.endsWith('author.test.ts'));
+    const hits = files.filter((file) => legacy.test(readFileSync(file, 'utf8')));
+    expect(hits).toEqual([]);
   });
 
   it('keeps the pre-unification romanization as an alternate name', () => {
