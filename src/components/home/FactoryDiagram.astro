@@ -1,0 +1,80 @@
+---
+// 工場で別々に保管していた手順書を、一つの画面から探す例。
+// 図の両端の説明は、縮小時も読めるよう SVG の外に置く。
+interface Props { before: string; after: string }
+const { before, after } = Astro.props;
+---
+<div class="process">
+  <svg viewBox="0 0 500 227" fill="none" stroke="#173c75" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <defs>
+      <pattern id="factory-floor" width="60" height="30" patternUnits="userSpaceOnUse">
+        <path d="M0 15 30 0 60 15 30 30Z" stroke="#91afd6" stroke-width=".8" />
+      </pattern>
+      <g id="factory-windows">
+        <path d="M0 0 32 16v17L0 17Z" fill="#4283d4" />
+        <path d="M16 8v17M0 8l32 16" stroke="#fff" stroke-width="1.5" />
+      </g>
+      <g id="procedure-sheet">
+        <path fill="#fff" d="M0 0h29l12 12v40H0Z" />
+        <path d="M29 0v12h12M8 16h11M8 24h24M8 31h24M8 38h16" stroke="#306bc1"/>
+      </g>
+    </defs>
+    <path d="M0 164 123 90H388L500 162 376 225H127Z" stroke="none" fill="url(#factory-floor)" opacity=".45" />
+    <path d="m12 158 93-47 130 64-95 48ZM283 175l86-43 119 53-89 41Z" fill="#7aa4dc" opacity=".42" stroke="none" />
+    <!-- のこぎり屋根の工場と検査室 -->
+    <path d="m19 95 38-18v36l39-19v38l41-19v88L19 142Z" fill="#fff"/>
+    <path d="m57 77 76-38v36l-76 38ZM96 94l76-38v38l-76 38ZM137 113l76-38v88l-76 38Z" fill="#a7cbf8"/>
+    <path d="m57 77 76-38v9l-76 38ZM96 94l76-38v9l-76 38ZM137 113l76-38v9l-76 38Z" fill="#3269b1"/>
+    <use href="#factory-windows" x="26" y="107"/>
+    <use href="#factory-windows" x="65" y="126"/>
+    <path d="m107 185v-38l21 10v39Z" fill="#3269b1"/>
+    <path d="m154 192v-56l43-21v56Z" fill="#dcecff"/>
+    <path d="m154 136 43-21v23l-43 21ZM148 135l54-27" fill="#4a84cd"/>
+    <path d="m161 139 29-14m-29 21 29-14" stroke="#dcecff"/>
+    <path d="m19 142 118 59 76-38" stroke-width="3"/>
+    <g transform="translate(36 18) rotate(-9)"><use href="#procedure-sheet"/></g>
+    <g transform="translate(113 7) rotate(6)"><use href="#procedure-sheet"/></g>
+    <g transform="translate(183 25) rotate(-5)"><use href="#procedure-sheet"/></g>
+    <!-- ばらばらの記録が同じ検索窓に集まる -->
+    <path d="M231 45h13a16 16 0 0 1 16 16v55m-34 0h61m-62 43h19a16 16 0 0 0 16-16v-27" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 6"/>
+    <circle cx="260" cy="116" r="4" fill="var(--ink)" />
+    <path d="m279 108 8 8-8 8" stroke="var(--ink)" stroke-width="3" />
+    <!-- 社内の検索画面と、見つかった手順書 -->
+    <path d="m365 160-6 22-22 8 55 26 33-16-31-16 4-34Z" fill="#aac8f0" />
+    <path d="m337 190 55 26 33-16-54-26Z" fill="#fff"/>
+    <path d="m361 158 25 12v28l-25-12Z" fill="#447cc3" />
+    <path d="m386 170 16-8v29l-16 7Z" fill="#a5c8f1" />
+    <path d="m303 30 10-5q4-2 10 1l142 64q6 3 6 11v99l-12 6Z" fill="#729edb"/>
+    <g transform="matrix(1 .45 0 1 300 28)">
+      <rect x="0" y="0" width="160" height="109" rx="6" fill="#1a4da0" />
+      <rect x="7" y="7" width="146" height="87" rx="2" fill="#fff"/>
+      <rect x="18" y="17" width="120" height="18" rx="9" fill="#e7f2ff" />
+      <circle cx="30" cy="25" r="4"/><path d="m33 28 4 4M44 26h59" />
+      <use href="#procedure-sheet" transform="translate(20 43) scale(.76)"/>
+      <path d="M63 51h63m-63 10h41M63 71h51" stroke-width="3" stroke="#7ca9de"/>
+      <circle cx="80" cy="101" r="2" fill="#fff" stroke="none"/>
+    </g>
+    <path d="m455 145 29 31" stroke="#234e94" stroke-width="15"/>
+    <path d="m455 145 29 31" stroke="#4f91dc" stroke-width="9"/>
+    <circle cx="432" cy="124" r="34" fill="#498be2" />
+    <circle cx="432" cy="124" r="27" fill="#fff"/>
+    <path d="m420 124 8 8 16-17" stroke="#205daf" stroke-width="5" />
+  </svg>
+  <div><span>{before}</span><span aria-hidden="true">→</span><span>{after}</span></div>
+</div>
+<style>
+  .process { width: 100%; max-width: 31rem; margin: auto; }
+  svg { width: 100%; display: block; }
+  .process > div {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    text-align: center;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    margin-top: .5rem;
+  }
+  .process span[aria-hidden] { font-size: 1.35em; }
+</style>

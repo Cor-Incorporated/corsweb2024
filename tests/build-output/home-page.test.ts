@@ -204,6 +204,28 @@ describe('トップからのリンク先 (#414)', () => {
     expect(expected.filter((link) => !hrefs.includes(link)), '本文に無いリンク').toEqual([]);
   });
 
+  it.each(LOCALE_KEYS)('%s: 工場の例の説明と4つの悩みを展開操作なしで読める', (locale) => {
+    const main = new JSDOM(readHome(locale)).window.document.querySelector('main')!;
+    const { homeHero, homeChallenges } = LOCALES[locale];
+    const example = main.querySelector('[data-hero-content] + figure')!;
+    for (const text of [homeHero.ask, homeHero.before, homeHero.after, homeHero.reply]) {
+      expect(example.textContent).toContain(text);
+    }
+    const choices = main.querySelectorAll('section:nth-of-type(2) li');
+    expect(choices).toHaveLength(homeChallenges.items.length);
+    homeChallenges.items.forEach(({ title, description }, i) => {
+      expect(choices[i].querySelector('h3')?.textContent).toBe(title);
+      expect(choices[i].querySelector('p')?.textContent).toBe(description);
+      expect(choices[i].querySelector('details')).toBeNull();
+    });
+    expect(main.querySelectorAll('a.line-action[href="/line/"]')).toHaveLength(locale === 'ja' ? 2 : 0);
+    const griftLinks = [...main.querySelectorAll('a[href*="intent=grift-team-beta"]')];
+    expect(griftLinks).toHaveLength(2);
+    for (const link of griftLinks) {
+      expect(new URL(link.getAttribute('href')!).pathname).toBe(locale === 'ja' ? '/' : '/en/');
+    }
+  });
+
   it.each(LOCALE_KEYS)('%s: 料金と契約条件、資料と相談が別々に開き、FAQは表示と構造化データが一致する', (locale) => {
     const doc = new JSDOM(readHome(locale)).window.document;
     const t = LOCALES[locale];
@@ -216,7 +238,9 @@ describe('トップからのリンク先 (#414)', () => {
     expect(main.querySelector('#fees')?.textContent).toContain(t.homeJourney.terms);
     expect(main.querySelector('#fees')?.textContent).toContain(t.homeJourney.conditions);
     const rates = main.querySelector('#fees dl')?.textContent;
-    for (const { price, term } of t.homeJourney.prices) {
+    expect(rates).toContain(t.homeJourney.delivery);
+    for (const { label, price, term } of t.homeJourney.prices) {
+      expect(rates).toContain(label);
       expect(rates).toContain(price);
       expect(rates).toContain(term);
     }
