@@ -178,7 +178,15 @@ const readLines = async (file) =>
  */
 function runBash(script, env) {
   return new Promise((resolve, reject) => {
-    const child = spawn('bash', ['-e', '-c', script], { env });
+    // シェルの起動時に利用者の bin が先頭に足されても、実際の GitHub には接続しない。
+    // 3 コマンドとも、このテストが用意した実行ファイルだと確認してから検証する。
+    const offline = `
+      export PATH="$WORK/bin:$PATH"
+      for cmd in gh date sleep; do
+        [[ "$(command -v "$cmd")" = "$WORK/bin/$cmd" ]] || exit 127
+      done
+    `;
+    const child = spawn('bash', ['-e', '-c', offline + script], { env });
     let out = '';
     child.stdout.on('data', (chunk) => (out += chunk));
     child.stderr.on('data', (chunk) => (out += chunk));
