@@ -9,18 +9,18 @@ summary: "Grift extracts verifiable facts (observed values) from Git history a c
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "6a33fbbb3465818743d6682b419ded79adb0dd2ba9e931b5c5e7c68b07b52124"
-translatedAt: "2027-01-01T07:20:30.858Z"
+translationSourceHash: "07778dd0efeed87521800c54a6ee716fe6d22e3d2addd20d4ca7ca753b6de784"
+translatedAt: "2027-01-01T11:08:37.959Z"
 translationModel: "openai-gpt-6"
 ---
 
 ## The challenge
 
-“Five years of Java” says little about the features someone changed or how they checked their work. Recruiters, engineering staffing firms and in-house hiring teams want to understand the work itself. They need concrete examples they can discuss with the candidate.
+“Five years of Java” says little about the features someone changed or how they checked their work. What can a recruiter or staffing firm tell a client about why this engineer might be a good fit? In-house hiring teams also need specific examples to discuss with the candidate.
 
 ## Our approach
 
-While building a tool for estimating development work, Cor. began exploring change histories. We made the measurement component available as Grift CLI so engineers could run it on their own computers. We followed three principles.
+While building a tool for estimating development work, we began exploring change histories. We made the measurement component available as Grift CLI so engineers could run it on their own computers. We followed three principles.
 
 - No scoring. Grift reports facts (observed values). People make the decisions. The tool produces no overall score, ranking or pass/fail verdict.
 - Repeatable results. Measurement uses no generative AI. The same version, history and settings produce the same values.
@@ -35,18 +35,22 @@ uv tool install grift-cli
 grift me
 ```
 
-In an interactive terminal, Grift first shows about 15 lines of highlights. Options 1, 2 and 4 reuse the history already scanned. Option 3 computes contribution statistics separately.
+Once the engineer agrees to proceed in an interactive terminal, Grift shows about 15 lines of highlights. Options 1, 2 and 4 reuse the history already scanned. Option 3 computes contribution statistics separately.
 
-- `[1]` Review the evidence behind changes and topics to discuss with the engineer.
-- `[2]` View and save a project comparison.
-- `[3]` Preview statistics and decide whether to contribute them.
-- `[4]` Read the 45-line fact sheet, also available with `grift me --full`.
+| Option | What you can do |
+|---|---|
+| `[1]` | Review the evidence behind changes and topics to discuss with the engineer. |
+| `[2]` | Choose how to view or save a project comparison. |
+| `[3]` | Preview statistics and decide whether to contribute them. |
+| `[4]` | Read the full report, typically around 45 lines, also available with `grift me --full`. |
 
-For example, Grift shows how often tests change alongside production code and the number of test-only changes. Some teams add tests in separate commits. Ask the engineer about work the history does not capture.
+Grift shows how often tests changed alongside production code and how many times tests changed separately. Some teams add tests in a later commit.
+
+If the engineer shares these records, you can ask, “What bug were you trying to prevent when you added this test?” Ask about work the history leaves out, too. Use what you learn in the conversation to explain your recommendation.
 
 Use `grift output --save` to save an 11-column comparison or `grift output --format csv --save` for a 24-column CSV file. Before sharing, you can mask names and select a disclosure level. With the original Git history, you can use `grift verify` to check the figures in a JSON report. Individual reports also require the identity file used to generate them.
 
-Contributing statistics is optional. Run `grift contribute --dry-run` to preview values grouped into ranges. The preview checks for source code, file paths, email addresses, repository names or URLs, and author names. It sends nothing.
+Contributing statistics is optional. Run `grift contribute --dry-run` to preview percentages and counts grouped into ranges. The total numbers of contributors and commits remain exact. The preview checks for source code, file paths, email addresses, repository names or URLs, and author names. It sends nothing.
 
 ## Results
 
