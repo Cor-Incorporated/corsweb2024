@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { getOfferingGroups } from '../../config/offerings';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
@@ -254,11 +255,20 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
 
   it('uses the href key (not link) for every works.items entry in every locale', () => {
     // `link` が残っていると WorksIndex のフォールバック頼みになり、ロケール毎に挙動がぶれる。
-    // 末尾の研修・技術顧問は href を持たない。href があるのは先の 6 件だけ。
     for (const locale of LOCALES) {
       const keys = keySet(locale);
       expect([...keys].filter((k) => /^works\.items\[\d+\]\.link$/.test(k))).toEqual([]);
-      expect([...keys].filter((k) => /^works\.items\[\d+\]\.href$/.test(k))).toHaveLength(6);
+      expect([...keys].filter((k) => /^works\.items\[\d+\]\.href$/.test(k))).toHaveLength(7);
+      const urls = getTranslations(locale).works.items.map((work) => work.href);
+      expect(urls).toEqual(getTranslations('ja').works.items.map((work) => work.href));
+      expect(new Set(urls).size).toEqual(7);
+      for (const url of urls) {
+        expect(url).toMatch(/^\/works\/[a-z0-9-]+$/);
+        const slug = url.split('/').pop();
+        const article = readFileSync(path.resolve('src/content/cases', locale, slug + '.md'), 'utf8');
+        expect(article).not.toMatch(/^isDraft:\s*true/m);
+        expect(article).toMatch(/^category: /m);
+      }
     }
   });
 });
@@ -355,51 +365,32 @@ describe('works / news / press keys required by every locale (#313)', () => {
   });
 });
 
-// ADR-0022: 事業の柱は5本。トップ（services2026）・会社概要・FAQ・meta で同じ並び・同じ言い回しにする。
-// 柱の名前の正本は companyPage.business[].name。文中では小文字になる言語があるため大小は区別しない。
-describe('business pillars keep one order and wording (ADR-0022)', () => {
-  const pillarNames = (locale: Locale) =>
-    getTranslations(locale).companyPage.business.map((pillar) => pillar.name);
-
-  // 文中に出てくる順に並べ直した柱の名前。抜け・言い換え・並びの違いは、正本との差として出る。
-  const pillarsInTextOrder = (text: string, names: string[]) => {
-    const lower = text.toLowerCase();
-    return names
-      .filter((name) => lower.includes(name))
-      .sort((a, b) => lower.indexOf(a) - lower.indexOf(b));
-  };
-
-  // 文に出る柱の名前を、出現順の添字にする。大小は区別しない（pillarsInTextOrder と同じ）。
-  // ある柱の名前が別の柱の名前の部分文字列なら、長い名前を先に消してから短い名前を探す。
-  const pillarIndexesInText = (text: string, names: string[]): number[] => {
-    const lowerNames = names.map((name) => name.toLowerCase());
-    const isSubstring = lowerNames.some((name, index) =>
-      lowerNames.some(
-        (other, otherIndex) => otherIndex !== index && name.length > 0 && other.includes(name),
-      ),
-    );
-    if (!isSubstring) {
-      return pillarsInTextOrder(text, lowerNames).map((name) => lowerNames.indexOf(name));
+describe('services, products and consulting process (ADR-0022)', () => {
+  it.each(LOCALES)('locale %s separates the offer from the stages of consulting', (locale) => {
+    const groups = getOfferingGroups(locale, 'test');
+    expect(groups.map((group) => [group.id, ...group.links.map((item) => item.id)])).toEqual([
+      ['services', 'consulting', 'development', 'internal-ai', 'training'],
+      ['products', 'grift', 'smart-glasses'],
+      ['process', 'assessment', 'deployment', 'handover'],
+    ]);
+    for (const group of groups) {
+      expect(group.title.trim()).not.toBe('');
+      for (const item of group.links) {
+        expect(item.name.trim()).not.toBe('');
+        expect(item.description.trim()).not.toBe('');
+        expect(item.href).not.toContain('/contact');
+        expect(item.isExternal).toBe(item.id === 'grift');
+      }
     }
-    const longestFirst = lowerNames
-      .map((name, index) => ({ name, index }))
-      .sort((a, b) => b.name.length - a.name.length || a.index - b.index);
-    const found = longestFirst.reduce<{ masked: string; hits: { index: number; at: number }[] }>(
-      (state, { name, index }) => {
-        if (name.length === 0) return state;
-        const at = state.masked.indexOf(name);
-        if (at < 0) return state;
-        return {
-          masked: state.masked.split(name).join('\u0000'.repeat(name.length)),
-          hits: [...state.hits, { index, at }],
-        };
-      },
-      { masked: text.toLowerCase(), hits: [] },
-    );
-    return [...found.hits].sort((a, b) => a.at - b.at).map((hit) => hit.index);
-  };
+    const t = getTranslations(locale);
+    expect(JSON.stringify(t)).not.toMatch(/5つの事業|five business (?:lines|areas|pillars)/i);
+    expect(t.servicePages.common.costNote).toMatch(locale === 'ja' ? /30万円.*1業務.*370万円〜.*別契約/ : /¥300k.*separate contract.*¥3.7M/);
+    expect(t.meta.works.description).toMatch(locale === 'ja'
+      ? /Grift.*音声案内.*画像.*アンケート.*学生.*間取り.*研修.*技術顧問/
+      : /Grift.*voice.*image.*survey.*student.*floor plan.*training.*advice/);
+  });
 
-  const pillarWording = (locale: Locale) => {
+  const profileWording = (locale: Locale) => {
     const t = getTranslations(locale);
     const businessLabels = {
       en: 'Business',
@@ -420,74 +411,31 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     };
   };
 
-  // 実績（src/content/cases/ja/*.md の category）と柱（companyPage.business の添字）の対応。
-  const CASE_CATEGORY_PILLAR: Record<string, number> = {
-    grift: 0,
-    'confidential-ai': 1,
-    'local-llm': 1,
-    'ai-contract': 3,
-  };
-  const CASES_DIR = path.resolve('src/content/cases/ja');
-  const caseCategories = () =>
-    readdirSync(CASES_DIR)
-      .filter((name) => name.endsWith('.md'))
-      .map((name) => {
-        const category = /^category:\s*['"]?([\w-]+)['"]?\s*$/m.exec(readFileSync(path.join(CASES_DIR, name), 'utf8'));
-        return category ? category[1] : `(no category in ${name})`;
-      });
-
-  it.each(LOCALES)('locale %s names the services2026 items after the pillars, in order', (locale) => {
-    const names = getTranslations(locale).services2026.items.map((item) => item.name.split(/\s*[｜|]\s*/)[0]);
-    expect(names).toEqual(pillarNames(locale));
-  });
-
   // The Japanese copy below is fixed word for word; a change must be a decision, not a side effect.
   const japaneseCopy: Record<string, string> = {
-    'faq.questions[0].answer': '毎日の仕事で困っていることをお聞かせください。原因を調べ、必要な仕組みを作り、社員の方が運用できるまで教えます。受託開発、Grift、工場向けスマートグラスのご相談も承ります。',
+    'faq.questions[0].answer': '毎日の仕事で困っていることをお聞かせください。原因を調べ、必要な仕組みを作り、社員の方が運用できるまで教えます。受託開発や社内でのAI利用、社員研修、Grift、工場向けスマートグラス用ソフトウェアのご相談も承ります。',
     'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、事業内容、情報セキュリティの状況を載せています。',
     'meta.home.description': '福岡のCor.株式会社は、全国の中小企業に内製化コンサルティングを提供しています。現場で仕事が止まる原因を調べ、必要な仕組みを開発し、導入後は社員の方が自分で運用できるまで教えます。',
     'meta.home.ogDescription': '日々の困りごとの原因を探り、必要な仕組みを作ります。社員の方が運用できるまで、実際の仕事を通して教えます。',
     'meta.about.description': '福岡から全国の中小企業の内製化を支援するCor.株式会社。会社の考え方、代表の歩み、チームを紹介します。',
-    'companyPage.profile.business.value': '内製化支援（業務の見直しと既存システムの見極め、社員の教育、セキュアな社内環境の構築）、ソフトウエアの受託開発および運用、自社プロダクト（Grift、工場向けスマートグラスのソフトウェア）の開発、企業研修・技術顧問',
+    'companyPage.profile.business.value': '内製化コンサルティング、業務システムの受託開発、社内AI環境の構築、企業研修と技術顧問。自社製品はGriftと工場向けスマートグラスのソフトウェアです。',
     'companyPage.lead': 'Cor.株式会社は、福岡で内製化コンサルティングを行っています。現場の方と仕事が滞る原因を調べ、今の仕組みで何ができるかを確かめます。必要な開発と情報を守る環境づくりを担い、社員の方が運用できるように教えます。自社製品として、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
   };
 
   it.each(LOCALES)('locale %s uses the expected wording in the FAQ, meta and company profile', (locale) => {
-    const texts = pillarWording(locale);
-    const jaTexts = pillarWording('ja');
+    const texts = profileWording(locale);
+    const jaTexts = profileWording('ja');
     for (const [key, text] of Object.entries(texts)) {
       if (locale === 'ja') {
         expect(text, `${locale} ${key}`).toEqual(japaneseCopy[key]);
       } else {
-        // 同じ key について、en の文に出る柱の添字の並びが ja の並びと一致する。
-        // 名前の出ない key（meta を含む）は、ja も en も空の並びで一致する。
-        expect(pillarIndexesInText(text, pillarNames(locale)), `${locale} ${key}`).toEqual(
-          pillarIndexesInText(jaTexts[key], pillarNames('ja')),
-        );
+        expect(text.trim(), key).not.toBe('');
+        expect(text, key).not.toEqual(jaTexts[key]);
       }
     }
-  });
-
-  // 実績の一覧（/works）の meta は、実績のある柱だけを同じ並びと言い回しで挙げる。
-  // 実績のない柱まで挙げると、ない実績があるように読めるため（ADR-0007）。
-  it.each(LOCALES)('locale %s names only the pillars with case studies, in order, in meta.works.description', (locale) => {
-    const categories = caseCategories();
-    for (const category of categories) {
-      expect(Object.keys(CASE_CATEGORY_PILLAR), `case category ${category}`).toContain(category);
-    }
-    const withCases = new Set(categories.map((category) => CASE_CATEGORY_PILLAR[category]));
-    const names = pillarNames(locale).map((name) => name.toLowerCase());
-    const description = getTranslations(locale).meta.works.description;
-    if (locale === 'ja') {
-      // 柱 4（内製化支援・受託開発）は、/works では実績の中身で書く（ADR-0022 の 2026-12-22 の改訂）。
-      expect(description, locale).toEqual('自社製品のGrift、社外に出さないセキュアな社内環境（ローカルAI等）、データ移行、業務システムの開発で、どの仕事をどう変えたかを紹介します。');
-      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'データ移行、業務システム';
-    } else if (locale === 'en') {
-      // Same as ja: pillar 4 is described by what the case studies cover.
-      names[CASE_CATEGORY_PILLAR['ai-contract']] = 'data migration and business systems';
-    }
-    const expected = names.filter((_, index) => withCases.has(index));
-    expect(pillarsInTextOrder(description, names), locale).toEqual(expected);
+    expect(texts['faq.questions[0].answer']).toMatch(locale === 'ja'
+      ? /受託開発.*AI.*社員研修.*Grift.*スマートグラス用ソフトウェア/
+      : /custom software.*AI.*training.*Grift.*software for factory smart glasses/i);
   });
 });
 
@@ -567,9 +515,9 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   const griftAudienceTexts = (locale: Locale) => {
     const t = getTranslations(locale);
     return {
-      'services2026.items[0].description': t.services2026.items[0].description,
+      'offerings.grift.description': t.offerings.grift.description,
       'works.items[0].description': t.works.items[0].description,
-      'companyPage.business[0].status': t.companyPage.business[0].status,
+      'offerings.grift.status': t.offerings.grift.status,
     };
   };
 
@@ -584,10 +532,10 @@ describe('Grift copy names both audiences (ADR-0022 revision 2026-10-26)', () =>
   it('says the hiring team reads only what the candidate shares (ja)', () => {
     const t = getJaTranslations();
     const hiringSentences = {
-      'services2026.items[0].description': t.services2026.items[0].description,
+      'offerings.grift.description': t.offerings.grift.description,
     };
     const missing = Object.entries(hiringSentences)
-      .filter(([, text]) => !text.includes('自社開発企業の採用担当が、候補者本人が共有した記録から'))
+      .filter(([, text]) => !/採用担当.*候補者本人が共有したGitの記録/.test(text))
       .map(([path]) => path);
     expect(missing, 'ja hiring sentence without the consent condition').toEqual([]);
   });

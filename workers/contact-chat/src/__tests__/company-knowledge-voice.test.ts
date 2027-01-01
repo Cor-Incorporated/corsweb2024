@@ -28,6 +28,23 @@ describe('会社の説明で、仕事の主語は Cor.', () => {
     expect(COMPANY_KNOWLEDGE).not.toContain('代表の寺田');
   });
 
+  it('受付が案内するサービス、自社製品、内製化支援の工程と契約条件を区別する', () => {
+    const lines = COMPANY_KNOWLEDGE.split('\n');
+    const services = lines.find((line) => line.includes('(サービス)'));
+    const products = lines.find((line) => line.includes('(自社製品)'));
+    const process = lines.find((line) => line.includes('(内製化支援の進め方)'));
+    expect(COMPANY_KNOWLEDGE).not.toMatch(/Five businesses|5つの事業/);
+    for (const name of ['内製化コンサルティング', '業務システムの受託開発', '社内AI環境の構築', '企業研修と技術顧問']) {
+      expect(services).toContain(name);
+    }
+    expect(products).toMatch(/Grift.*工場向けスマートグラス.*in development/);
+    expect(process).toMatch(/assessment.*deployment.*社員研修と引き継ぎ.*separate contracts/);
+    expect(COMPANY_KNOWLEDGE).toContain('JPY 300,000 (excluding tax), up to one month');
+    expect(COMPANY_KNOWLEDGE).toContain('from JPY 3,700,000 (excluding tax), up to three months');
+    expect(COMPANY_KNOWLEDGE).toContain('for assessment only, not for production use or delivery');
+    expect(COMPANY_KNOWLEDGE).toContain('never state any advisory fee');
+  });
+
   it('会社紹介資料はフォームの入力後に渡し、LINE は日本語の会話でだけ案内する', () => {
     expect(COMPANY_KNOWLEDGE).not.toContain('without registration');
     expect(COMPANY_KNOWLEDGE).toContain('https://cor-jp.com/en/contact/materials/');

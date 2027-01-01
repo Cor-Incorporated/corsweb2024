@@ -5,7 +5,7 @@ import { getContactCalendarUrl, getGeneralConsultationUrl } from '../../config/s
 import { CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
 import { getLineContactLink } from '../../config/line-contact';
 import { ORGANIZATION_NAMES, SOCIAL_LINKS } from '../../config/organization';
-import { SERVICE_PAGES, getServiceUrl } from '../../config/services';
+import { getOfferingGroups } from '../../config/offerings';
 import { CURRENT_SITE, commonLinksFor, siteChromeYear, siteLinks } from '../../config/site-chrome';
 
 const currentLocale = getCurrentLocale(Astro.url);
@@ -15,20 +15,15 @@ const chromeLinks = commonLinksFor(currentLocale);
 const chromeSites = siteLinks(currentLocale);
 const line = getLineContactLink(currentLocale);
 
-const bottomLinks = [
+type FooterLink = { id?: string; name: string; href: string; isExternal: boolean };
+type FooterGroup = { id?: string; header: string; links: readonly FooterLink[] };
+
+const bottomLinks: FooterGroup[] = [
+  ...getOfferingGroups(currentLocale, 'footer').map(({ id, title, links }) => ({ id, header: title, links })),
   {
     header: t.footer.social,
     // 正本は config/organization.ts。会社の公式アカウントだけが Organization JSON-LD の sameAs にも入る。
     links: SOCIAL_LINKS.map(({ name, href }) => ({ name, href, isExternal: true })),
-  },
-  // サービスのページ（ADR-0024）。正本は config/services.ts（ヘッダーの「サービス」と同じ並び）
-  {
-    header: t.nav.services,
-    links: SERVICE_PAGES.map((page) => ({
-      name: t.nav[page.key],
-      href: getServiceUrl(page, currentLocale),
-      isExternal: false,
-    })),
   },
   {
     header: t.footer.company,
@@ -109,8 +104,6 @@ const normalizePath = (path: string) => {
 };
 const currentPath = normalizePath(Astro.url.pathname);
 
-type FooterLink = { name: string; href: string; isExternal: boolean };
-
 const linkGroups = bottomLinks.map((group) => ({
   ...group,
   links: group.links.map((link: FooterLink) => ({
@@ -146,24 +139,24 @@ const linkGroups = bottomLinks.map((group) => ({
       </div>
 
       <!-- Bottom links -->
-      <!-- 列は 4 つ（Social / サービス / Company / Legal）。サービス名が長いので、横に 4 列並べるのは xl から -->
-      <div class="footer-links grid max-w-3xl flex-1 grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="footer-links grid max-w-3xl flex-1 grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3">
         {
           linkGroups.map((group) => (
-            <div class="flex flex-col gap-4">
-              <p class="text-base font-medium">{group.header}</p>
+            <div data-offering-group={group.id} class="flex flex-col gap-4">
+              <p data-offering-heading={group.id ? true : undefined} class="text-base font-semibold">{group.header}</p>
               <ul role="list" class="flex flex-col gap-3">
                 {group.links.map((link) => (
                   <li>
                     <a
                       href={link.href}
+                      data-offering-id={link.id}
                       class:list={[
                         'inline-flex items-center gap-1 rounded-md text-base hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-950 dark:focus-visible:outline-primary-200',
                         { 'font-semibold underline text-[color:var(--site-action)] dark:text-primary-100': link.isActive },
                       ]}
                       aria-current={link.isActive ? 'page' : undefined}
                       target={link.isExternal ? '_blank' : undefined}
-                      rel={link.isExternal ? 'noopener' : undefined}
+                      rel={link.isExternal ? 'noopener noreferrer' : undefined}
                     >
                       {link.name}
                       {link.isExternal && (
@@ -241,6 +234,7 @@ const linkGroups = bottomLinks.map((group) => ({
 
 <style>
   footer { container: site-footer / inline-size; overflow-wrap: anywhere; }
+  [data-offering-heading] { color: var(--site-action); }
   .footer-content :is(p, a) { max-width: 100%; overflow-wrap: anywhere; }
   @container site-footer (width < 64rem) {
     .footer-content { flex-direction: column; }

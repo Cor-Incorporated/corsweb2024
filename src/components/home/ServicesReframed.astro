@@ -1,19 +1,11 @@
 ---
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
-import { getCurrentLocale, getTranslations, getLocalizedUrl } from '../../utils/i18n';
-import { getGriftUrl } from '../../config/site';
-import { getServicePage, getServiceUrl } from '../../config/services';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+import OfferingList from '../services/OfferingList.astro';
 
 const locale = getCurrentLocale(Astro.url);
-const { homeJourney: flow, companyPage, services2026, griftBridge } = getTranslations(locale);
-const services = [
-  getGriftUrl(locale === 'en' ? '/en/' : '/', { intent: 'grift-team-beta', source: 'services-reframed' }),
-  getServiceUrl(getServicePage('serviceLocalLlm'), locale),
-  getLocalizedUrl('/industries/manufacturing/', locale),
-  getServiceUrl(getServicePage('serviceAiDev'), locale),
-  getLocalizedUrl('/company/', locale),
-];
+const { homeJourney: flow, companyPage, offerings } = getTranslations(locale);
 const fees = [
   flow.intro,
   ...flow.prices.map(({ label, price, term }, i) => ({
@@ -46,19 +38,13 @@ const fees = [
       </dl>
       <LbText class="home-note" text={flow.conditions} />
       <details class="mt-6">
-        <summary>{services2026.title}</summary>
-        {services2026.items.map(({ name, description }, i) => (
-          <div class="mb-5">
-            <a class="business-name" href={services[i]}>{name}</a>
-            <p>{i === 0 && griftBridge.title} {description}</p>
-          </div>
-        ))}
+        <summary>{offerings.overview}</summary>
+        <OfferingList placement="home" />
       </details>
     </div>
   </div>
 </section>
 <style>
-  .business-name { display: inline-block; max-width: 100%; text-wrap: balance; }
   dl { margin-bottom: 1.25rem; font-variant-numeric: tabular-nums; }
   dl > div { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: .9rem; border-top: 1px solid var(--rule); gap: .25rem; align-items: baseline; }
   dl > div:last-child { border-bottom: 1px solid var(--rule); }

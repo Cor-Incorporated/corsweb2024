@@ -1,12 +1,12 @@
 ---
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
-import { getServicePage, getServiceUrl } from '../../config/services';
+import { getOfferingGroups } from '../../config/offerings';
 import { getCurrentLocale, getTranslations } from '../../utils/i18n';
 
 const locale = getCurrentLocale(Astro.url);
 const { homeJourney } = getTranslations(locale);
-const pages = ['serviceAssessment', 'serviceLocalLlm', 'serviceAiDev'] as const;
+const [, , process] = getOfferingGroups(locale, 'home-handover');
 ---
 <section class="home-width home-pad">
   <LbHeading as="h2" text={homeJourney.stepsTitle} />
@@ -15,7 +15,7 @@ const pages = ['serviceAssessment', 'serviceLocalLlm', 'serviceAiDev'] as const;
       <li data-reveal>
         <LbHeading as="h3" text={title} />
         <LbText text={body} />
-        <a href={getServiceUrl(getServicePage(pages[i]), locale)}>{cta} →</a>
+        <a href={process.links[i].href}>{cta} →</a>
       </li>
     ))}
   </ol>

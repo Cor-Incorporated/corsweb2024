@@ -6,8 +6,12 @@ import ja from '../../i18n/locales/ja.json';
 
 const manufacturing = ja.industryManufacturing.proposal.sections;
 const education = ja.industryEducation.proposal.sections[0].founder;
-const legacyCase = readFileSync(resolve('src/content/cases/ja/legacy-core-system-cloud-migration.md'), 'utf8');
-const griftCase = readFileSync(resolve('src/content/cases/ja/grift.md'), 'utf8');
+function readCase(locale: 'ja' | 'en', slug: string) {
+  return readFileSync(resolve('src/content/cases', locale, slug + '.md'), 'utf8');
+}
+
+const legacyCase = readCase('ja', 'legacy-core-system-cloud-migration');
+const griftCase = readCase('ja', 'grift');
 
 describe('Japanese company and product copy', () => {
   it.each([
@@ -59,25 +63,27 @@ describe('Japanese company and product copy', () => {
     [
       '88',
       ja.companyPage.engineerCafeBody,
-      '福岡市エンジニア支援施設の多言語音声案内のOSS開発です（コード寄与率87.7%）。',
+      '来館者が自分の言葉で設備や催しを尋ねられる音声案内を開発しました。プログラムは「Engineer Cafe Navigator」として公開しています。',
     ],
     [
       '90',
       ja.works.items[6].description,
-      '大手製造業の研修やデータ分析企業向けの講座を担当しました。社内の機器でAIを動かす実習も開き、iPhoneで議事録を作る仕組みの開発には技術顧問として参加しました。',
+      '同じ受付メモで返事を比べる教材を作りました。企業研修を担当し、議事録作成の仕組みづくりにも技術顧問として参加しました。',
     ],
     [
       '95',
-      ja.companyPage.business[4].description,
-      'ローカルLLM推論クラスタ研究、ロボティクス向けエッジ検証（Jetson Thor）、専門学校講師（2027年4月〜）、国際プログラミング資格の教育パートナー、福岡での生成AI展示会企画。',
+      ja.companyPage.community.description,
+      '複数の機器で社内用のAIを動かす研究と、ロボット向け機器（Jetson Thor）の検証を進めています。国際プログラミング資格の教育パートナーとして、福岡で人材育成にも取り組んでいます。',
     ],
     [
-      '96',
-      ja.companyPage.businessLead,
-      'どちらも「事実を間に置く」理念から生まれ、セキュアな情報を自社で完結する形で提供する自社製品です。',
+      '95-status',
+      ja.companyPage.community.status,
+      '専門学校での授業は2027年4月からの予定です。福岡での生成AI展示会はエンジニアカフェと構想を練っています。',
     ],
-    ['97', ja.companyPage.businessLead, '自社製品は、Griftと工場向けスマートグラスの2つです。'],
-    ['101', ja.companyPage.business[2].tagline, '現場の事実を記録'],
+    ['96', ja.companyPage.businessLead, '現場の困りごとを伺い、必要な開発と社員の方への研修を引き受けます。'],
+    ['97', ja.companyPage.businessLead, '自社製品は、採用面談に使うGriftと、工場で手元の作業を記録するスマートグラス用ソフトウェアです。'],
+    ['101', ja.offerings.glasses.description, '作業者が両手を使っていても、手元の動きや作業の順番を記録できるソフトウェアを開発しています。'],
+    ['101-status', ja.offerings.glasses.status, '機器は提携工場が製造し、私たちは作業の記録を残すソフトウェアを担当します。'],
     [
       '103',
       manufacturing[11].p,
@@ -106,7 +112,7 @@ describe('Japanese company and product copy', () => {
     ],
     [
       'G6',
-      ja.companyPage.business[0].status,
+      ja.offerings.grift.status,
       '対象は、SES・人材紹介の営業やコーディネーター、自社開発企業の採用担当・開発責任者、内製化を進める企業の推進担当です。',
     ],
     ['G15', griftCase, '正式版の価格は決定次第ご案内（現時点では個別相談）'],
@@ -123,7 +129,7 @@ describe('Japanese company and product copy', () => {
     expect(legacyCase.replace(/^tags: .*$/m, '')).not.toMatch(/NDA|PostgreSQL|UTF-8|外部キー制約|Cor\.[はがの]/);
     for (const fact of [
       '私たちが実際に担当した仕事です', '学校名とシステム名は伏せています', '9か所', '30の表にある約586万行',
-      '移行時のエラーは0件', '73件のうち54件', '氏名で検索', '件数が合うかを自動で照合',
+      '学生の記録に重複が見つかりました。', '重複を取り除き', '成績を取り込む手順も修正', '記録を移し直しました。', '73件のうち54件', '氏名で検索', '件数が合うかを自動で照合',
       '記録を見られる人を業務に必要な範囲に限り', '誰が操作したか', '別のチームが開発し、2026年9月',
     ]) expect(legacyCase, fact).toContain(fact);
     const technical = ja.works.items[4].technicalDetails;
@@ -131,6 +137,53 @@ describe('Japanese company and product copy', () => {
     for (const term of ['Google Cloud', 'PostgreSQL', 'UTF-8', '外部キー制約']) {
       expect(technical?.technology).toContain(term);
     }
+  });
+
+  it('distinguishes the final migration from the first run in both languages', () => {
+    const englishCase = readCase('en', 'legacy-core-system-cloud-migration');
+    for (const fact of ['duplicate student records', 'ran the transfer again', '5.86 million rows across 30 tables']) {
+      expect(englishCase).toContain(fact);
+    }
+    for (const fact of ['開発会社から', '約586万行', '重複', '件数を照合']) {
+      expect(ja.companyPage.promise.note).toContain(fact);
+    }
+    for (const fact of ['subcontractor', '5.86 million rows', 'duplicates', 'compared record counts']) {
+      expect(en.companyPage.promise.note).toContain(fact);
+    }
+    for (const text of [
+      legacyCase, englishCase, ja.companyPage.promise.note, en.companyPage.promise.note,
+      ja.works.items[4].description, en.works.items[4].description,
+    ]) {
+      expect(text).not.toMatch(/エラー(?:は)?[0０]件|(?:zero|0|no) (?:migration )?errors|error-free/i);
+    }
+  });
+
+  it.each(['ja', 'en'] as const)('keeps verifiable case details in %s', (lang) => {
+    const locale = lang === 'ja' ? ja : en;
+    const cafe = readCase(lang, 'engineer-cafe-navigator');
+    expect(cafe).toContain('https://github.com/EngineerCafeJP/engineercafe-navigator');
+    expect(cafe).toContain('ISC');
+    expect(cafe).toContain(lang === 'ja' ? 'メインホール' : 'main hall');
+    expect(cafe).toContain(lang === 'ja' ? '予定表' : 'event schedule');
+    for (const text of [cafe, locale.companyPage.engineerCafeBody, locale.works.items[1].description]) {
+      expect(text).not.toMatch(/87\.7%|1,?506|LangGraph|Google Cloud/);
+    }
+
+    const survey = readCase(lang, 'survey-platform-renewal');
+    expect(survey).toContain('2,500');
+    expect(survey).toContain(lang === 'ja' ? '設問ごとに決められます' : 'limit on the number of follow-ups for each question');
+    expect(survey).toContain(lang === 'ja' ? '12案件で計484件' : '484 uses across 12 projects');
+    for (const text of [survey, locale.works.items[3].description]) {
+      expect(text).not.toMatch(/27本|27 (?:automated )?workflows/i);
+    }
+  });
+
+  it('distinguishes public teaching materials, training and advisory work', () => {
+    const training = readCase('ja', 'ai-training-and-advisory');
+    for (const fact of [
+      'この教材の開発とは別に', '大手製造業で研修', 'データ分析企業向けに文章を扱うAIの講座',
+      '社内の機器でAIを動かす実習', 'iPhone上でAIが議事録を作る仕組み', '技術顧問として参加',
+    ]) expect(training).toContain(fact);
   });
 
   it('introduces the representative with the named instrument maker and an unnamed staffing company', () => {
@@ -163,7 +216,11 @@ describe('Japanese company and product copy', () => {
       ['companyPage.promise.items[0]', ja.companyPage.promise.items[0].body],
       ['companyPage.promise.items[1]', ja.companyPage.promise.items[1].body],
       ['companyPage.engineerCafeBody', ja.companyPage.engineerCafeBody],
-      ['companyPage.business[2].description', ja.companyPage.business[2].description],
+      ['companyPage.community.description', ja.companyPage.community.description],
+      ['companyPage.community.status', ja.companyPage.community.status],
+      ['offerings.glasses.description', ja.offerings.glasses.description],
+      ['offerings.glasses.status', ja.offerings.glasses.status],
+      ['offerings.grift.status', ja.offerings.grift.status],
       ['industryEducation.proposal.sections[37]', ja.industryEducation.proposal.sections[37].p],
       ['companyPage.promise.items[2]', ja.companyPage.promise.items[2].body],
       ['companyPage.promise.items[3]', ja.companyPage.promise.items[3].body],

@@ -1,11 +1,10 @@
 ---
+import OfferingList from './OfferingList.astro';
 import { getCollection } from 'astro:content';
 import { getContactUrl } from '../../config/site';
 import {
-  SERVICE_PAGES,
   getServiceContactSource,
   getServicePage,
-  getServiceUrl,
   type ServiceKey,
 } from '../../config/services';
 import { localizeEntries, toCleanSlug } from '../../utils/content-i18n';
@@ -14,6 +13,7 @@ import { safeJsonLd } from '../../utils/json-ld';
 import { buildServiceJsonLd } from '../../utils/structured-data';
 import LbHeading from '../common/LbHeading.astro';
 import LbClauses from '../common/LbClauses.astro';
+import CostNote from '../common/CostNote.astro';
 import LbText from '../common/LbText.astro';
 
 // /services/<slug>（ja）と /[lang]/services/<slug>（非ja）で共有する、サービスのページの本体（ADR-0024）。
@@ -75,12 +75,6 @@ const industries = t.homeIndustries.rows.map((row) => ({
   href: getLocalizedUrl(row.link, currentLocale),
 }));
 
-const otherServices = SERVICE_PAGES.filter((p) => p.key !== serviceKey).map((p) => ({
-  name: t.nav[p.key],
-  catch: t.servicePages[p.key].catch,
-  href: getServiceUrl(p, currentLocale),
-}));
-
 const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   path: Astro.url.pathname,
   name,
@@ -95,7 +89,7 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   <div class="mx-auto grid w-full max-w-2xl gap-9 px-4 sm:px-6 lg:max-w-content lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-14 lg:px-8">
     <div class="flex flex-col items-start gap-4 text-left sm:gap-6">
       <p class="text-base font-medium text-primary-600 dark:text-primary-400 sm:text-lg" data-reveal>
-        {name}
+        {serviceKey === 'serviceAiDev' ? t.offerings.services : t.offerings.process}　/　{name}
       </p>
       <h1
         class="lb-heading text-balance text-3xl font-semibold leading-snug sm:text-4xl xl:text-5xl"
@@ -202,6 +196,16 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
 </section>
 
 <!-- 4. 進め方 -->
+{serviceKey === 'serviceAiDev' && (
+  <div class="mx-auto grid max-w-2xl gap-8 px-4 pb-14 sm:px-6 lg:max-w-content lg:grid-cols-2 lg:px-8">
+    {([['development', t.offerings.development], ['internal-ai', t.offerings.internalAi]] as const).map(([id, area]) => (
+      <section id={id} class="scroll-mt-28 border-t border-primary-500/30 pt-5">
+        <LbHeading as="h2" class="text-xl font-semibold" text={area.name} />
+        <LbText class="mt-3 text-base leading-relaxed sm:text-lg" text={area.description} />
+      </section>
+    ))}
+  </div>
+)}
 <section id="process" class="scroll-mt-28 border-y border-primary-200 bg-primary-50 py-12 dark:border-primary-700 dark:bg-primary-950 sm:py-20">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <div class="flex flex-col gap-10 sm:gap-12">
@@ -270,11 +274,17 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
 }
 
 <!-- 6. 費用と期間の目安 -->
+{serviceKey === 'serviceAiDev' && (
+  <section id="handover" class="mx-auto max-w-2xl scroll-mt-24 px-4 pt-12 sm:px-6 lg:max-w-content lg:px-8">
+    <LbHeading as="h2" class="text-2xl font-semibold sm:text-3xl" text={t.offerings.handover.name} />
+    <LbText class="mt-4 max-w-[40em] text-base leading-relaxed sm:text-lg" text={t.offerings.handoverLead} />
+  </section>
+)}
 <section id="cost" class="scroll-mt-28 py-14 sm:py-20">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <div class="flex max-w-3xl flex-col gap-4 lg:max-w-content" data-reveal>
       <LbHeading as="h2" class="text-2xl font-medium tracking-tight sm:text-3xl" text={common.costTitle} />
-      <LbText class="max-w-[40em] text-pretty text-lg leading-relaxed text-primary-950/70 dark:text-primary-200/70" text={common.costNote} />
+      <CostNote class="max-w-[40em] text-pretty text-lg leading-relaxed text-primary-950/70 dark:text-primary-200/70" text={common.costNote} />
     </div>
   </div>
 </section>
@@ -317,37 +327,10 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   </div>
 </section>
 
-<!-- 8. ほかのサービス -->
-<section class="pb-20 sm:pb-28">
-  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
-    <div class="flex flex-col gap-10">
-      <h2 class="lb-heading text-2xl font-medium tracking-tight sm:text-3xl" data-reveal><LbClauses text={common.otherServicesTitle} /></h2>
-      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {
-          otherServices.map((other, i) => (
-            <li
-              class="group relative flex h-full flex-col gap-3 rounded-3xl bg-primary-500/10 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:bg-primary-400/10"
-              data-reveal
-              style={`--reveal-delay:${(0.1 + i * 0.08).toFixed(2)}s`}
-            >
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="lb-heading text-balance text-lg font-medium tracking-tight">
-                  <a
-                    href={other.href}
-                    class="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-                  >
-                    <LbClauses text={other.name} />
-                  </a>
-                </h3>
-                <span aria-hidden="true" class="mt-0.5 shrink-0 text-primary-600 transition group-hover:translate-x-0.5 dark:text-primary-400">→</span>
-              </div>
-              <LbText class="text-pretty text-base text-primary-950/70 dark:text-primary-200/70" text={other.catch} />
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
+<!-- 8. ご相談の内容、製品、支援の工程を共通の分類で案内する。 -->
+<section class="mx-auto max-w-2xl px-4 pb-16 sm:px-6 sm:pb-20 lg:max-w-content lg:px-8">
+  <LbHeading as="h2" class="text-2xl font-semibold sm:text-3xl" text={t.offerings.overview} />
+  <OfferingList placement="service" />
 </section>
 
 <!-- 9. CTA（ページの最後に 1 か所だけ。intent 付きで Cloudia のチャットへ） -->
@@ -357,7 +340,7 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
       class="flex flex-col items-start gap-5 rounded-2xl border border-primary-200 bg-primary-50 px-5 py-8 dark:border-primary-700 dark:bg-primary-950 sm:px-10 sm:py-12"
       data-reveal
     >
-      <LbHeading as="h2" class="max-w-2xl text-balance text-3xl font-medium tracking-tight sm:text-4xl lg:max-w-content" text={common.ctaTitle} />
+      <LbHeading as="h2" class="max-w-2xl text-balance text-3xl font-medium tracking-tight sm:text-4xl lg:max-w-content" text={t.finalCta.title} />
       <LbText class="max-w-[40em] text-pretty text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80" text={common.ctaNote} />
       <a
         href={ctaHref}

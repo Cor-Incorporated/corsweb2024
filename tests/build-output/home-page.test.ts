@@ -251,7 +251,10 @@ describe('トップからのリンク先 (#414)', () => {
       expect(rates).toContain(price);
       expect(rates).toContain(term);
     }
-    expect(main.querySelectorAll('#fees details a')).toHaveLength(5);
+    const catalogue = main.querySelector('#fees details')!;
+    expect(catalogue.querySelector('summary')?.textContent).toBe(t.offerings.overview);
+    expect(catalogue.querySelectorAll('a')).toHaveLength(9);
+    expect(catalogue.querySelectorAll('[data-offering-group="process"] a')).toHaveLength(3);
     const materials = (locale === 'ja' ? '' : '/en') + '/contact/materials/';
     expect(main.querySelectorAll(`a[href="${materials}"]`)).toHaveLength(2);
     expect(main.querySelector('a[data-hero-primary-cta]')?.getAttribute('href')).toContain('source=home-hero');

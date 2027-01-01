@@ -88,7 +88,7 @@
       {
         "title": "Train your staff",
         "body": "We teach staff to run and adjust the system on real tasks. We check they can do it on their own and leave instructions and design notes.",
-        "cta": "Training and development"
+        "cta": "Staff training and handover"
       }
     ],
     "fit": "What we ask of you",
@@ -120,7 +120,7 @@
         "term": "Up to 3 months"
       }
     ],
-    "delivery": "In-house setup",
+    "delivery": "Includes training and handover",
     "tax": "excl. tax",
     "follow": [
       {
@@ -284,7 +284,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Indicative fees: pre-study and assessment: ¥300k (excl. tax, up to 1 month). Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months). Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Medical & Healthcare",
@@ -624,7 +624,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Indicative fees: pre-study and assessment: ¥300k (excl. tax, up to 1 month). Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months). Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Professional Services",
@@ -939,7 +939,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Indicative fees: pre-study and assessment: ¥300k (excl. tax, up to 1 month). Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months). Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Construction",
@@ -1264,7 +1264,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Indicative fees: pre-study and assessment: ¥300k (excl. tax, up to 1 month). Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months). Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Manufacturing",
@@ -1586,7 +1586,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Indicative fees: pre-study and assessment: ¥300k (excl. tax, up to 1 month). Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months). Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Education",
@@ -1871,31 +1871,6 @@
     "changeLabel": "What we changed",
     "detailLabel": "Read the story"
   },
-  "services2026": {
-    "title": "Five ways we support in-house work",
-    "items": [
-      {
-        "name": "Grift",
-        "description": "Agencies, recruiters and hiring teams at companies that build their own software can check evidence and prepare questions using records candidates share. Grift does not score or rank people."
-      },
-      {
-        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI)",
-        "description": "We set up in-house AI tools to suit your data."
-      },
-      {
-        "name": "Smart Glasses for Factories",
-        "description": "We are developing software that records work done by hand."
-      },
-      {
-        "name": "In-House Enablement and Contract Development",
-        "description": "Your staff work with us from design through operations."
-      },
-      {
-        "name": "Education and Local Community",
-        "description": "We offer staff training and study sessions in Fukuoka."
-      }
-    ]
-  },
   "nav": {
     "home": "Home",
     "about": "About Cor.Inc.",
@@ -1908,11 +1883,10 @@
     "works": "Works",
     "news": "News",
     "grift": "Grift",
-    "services": "Services",
-    "serviceAssessment": "Pre-study and assessment",
-    "serviceLocalLlm": "Self-running foundation build (pilot production rollout)",
-    "serviceAiDev": "In-house enablement & contract development",
-    "allBusinesses": "See all five businesses",
+    "services": "Services & products",
+    "serviceAssessment": "Assessment",
+    "serviceLocalLlm": "First deployment",
+    "serviceAiDev": "In-house systems consulting",
     "industries": "Industries",
     "consult": "Contact Us",
     "press": "Press releases"
@@ -1932,7 +1906,7 @@
         "consultationType": "Consultation Type",
         "consultationTypePlaceholder": "Please select consultation type",
         "consultationOptions": [
-          "Pre-study and assessment",
+          "Assessment",
           "Grift",
           "Secure in-house environment (local AI, etc.)",
           "In-house enablement & contract development",
@@ -2280,7 +2254,7 @@
     "questions": [
       {
         "question": "What can we consult Cor.Inc. about?",
-        "answer": "Tell us about a problem at work. We find the cause, build what you need and train your staff to run it. We also take inquiries about contract development, Grift and smart glasses for factories."
+        "answer": "Tell us where work gets stuck. We find the cause, build what you need and teach your staff to run it. You can also ask us about custom software, in-house AI, staff training, Grift and software for factory smart glasses."
       },
       {
         "question": "Can we start without an IT department?",
@@ -2394,15 +2368,15 @@
       "description": "Company profile of Cor.Inc. (Fukuoka City), covering location, establishment, capital, director, activities and information security."
     },
     "serviceAssessment": {
-      "title": "Pre-study and assessment | Cor.Inc.",
+      "title": "Assessment | Cor.Inc.",
       "description": "We follow a task with your staff to find delays and see whether your current tools can do the job or new software is needed."
     },
     "serviceLocalLlm": {
-      "title": "Self-running foundation build (pilot production rollout) | Cor.Inc.",
-      "description": "If the assessment shows a need, we work with your staff to put one task into production in up to three months and practice running it together."
+      "title": "First deployment | Cor.Inc.",
+      "description": "If both sides agree after the assessment that development is needed, we work with your staff to put one task into production in up to three months and practice running it together."
     },
     "serviceAiDev": {
-      "title": "In-house enablement & contract development | Cor.Inc.",
+      "title": "In-house systems consulting | Cor.Inc.",
       "description": "We find what slows work down, develop the software you need and train your staff to use and change it on the job."
     }
   },
@@ -2955,7 +2929,7 @@
       },
       {
         "label": "Business",
-        "value": "In-house enablement (review of operations and assessment of existing systems, staff training, and building a secure in-house environment), software development and operations under contract, development of our own products (Grift and software for smart glasses for factories), and corporate training and technical advisory."
+        "value": "In-house systems consulting, custom business software, in-house AI systems, staff training and technical advice. Our products are Grift and software for factory smart glasses."
       },
       {
         "label": "Corporate number",
@@ -2974,40 +2948,8 @@
         "value": "Please contact us through our inquiry page (Cloudia AI reception). We accept inquiries 24 hours a day. We read every inquiry within one business day and contact first those that match our support criteria. We may refrain from replying to sales solicitations or to inquiries that lack concrete plans."
       }
     ],
-    "businessTitle": "Five businesses",
-    "businessLead": "Our five areas of work help your staff run systems in-house. We describe the status of each below. Our two products, Grift and software for factory smart glasses, help teams review records of real work while keeping sensitive information in-house.",
-    "business": [
-      {
-        "name": "Grift",
-        "tagline": "",
-        "description": "Use the Git history a candidate chooses to share to see which parts of the code they changed and the tests they added. Hiring teams and engineers can use those examples to prepare interview questions together.",
-        "status": "The CLI is free under the MIT License. Contact us to discuss a company trial. The sales dashboard is still in development. We work with IT staffing and recruiting agencies, hiring and engineering leads at companies that build their own software, and teams bringing development in-house."
-      },
-      {
-        "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI)",
-        "tagline": "Use AI while keeping data inside the company.",
-        "description": "For information that is difficult to share outside the company, such as contracts and customer information, we help you create an AI environment that runs in-house. We also design the internal rules, permissions and logs.",
-        "status": "We provide pre-study and assessment and the Self-running foundation build (pilot production rollout). We continue evaluating local AI internally."
-      },
-      {
-        "name": "Smart Glasses for Factories",
-        "tagline": "Capturing facts on the shop floor",
-        "description": "Software for smart glasses that records workers’ hand movements and work on the factory floor as facts that can be checked.",
-        "status": "We propose them as a next step in in-house enablement to preserve factual records of workers’ hand movements and work."
-      },
-      {
-        "name": "In-House Enablement and Contract Development",
-        "tagline": "Build and keep going.",
-        "description": "We work alongside you from reviewing operations and assessing existing systems through design, implementation and operation, and leave the methods inside the company.",
-        "status": "We support reviewing operations, training staff and building secure in-house environments from planning through handover."
-      },
-      {
-        "name": "Education and Local Community",
-        "tagline": "Growing the number of people who build AI in Fukuoka.",
-        "description": "We research local LLM inference clusters and test edge computing for robotics on Jetson Thor. We serve as an education partner for an international programming certification. We plan to start teaching at a vocational school in April 2027 and are preparing a generative AI exhibition in Fukuoka. Through our education and community work, we help more people in Kyushu build with AI.",
-        "status": "The education partner agreement has been signed. Teaching is planned from April 2027, and the exhibition is being planned with Engineer Cafe."
-      }
-    ],
+    "businessTitle": "Services & products",
+    "businessLead": "We investigate what holds up work, build the tools your staff need and teach them to run those tools. Our products are Grift for hiring interviews and software for smart glasses that records tasks on the factory floor.",
     "securityTitle": "Information Security",
     "securityBody": "In November 2026, Cor.Inc. obtained ISO/IEC 27001:2022 (ISMS) certification for the scope “Contract development and operation of software.” The certification body is SGS Japan (SGS), and the registration number is JP26/00000364. The certification is valid from November 7, 2026 to November 7, 2029. It remains valid as long as continued registration is confirmed at the surveillance audits during the validity period.",
     "securityLink": "See our security policy",
@@ -3069,11 +3011,11 @@
           "description": "We check whether the project fits our criteria. We take the time to hear from the decision-maker about day-to-day problems, with no fixed time limit."
         },
         {
-          "title": "Pre-study and assessment: ¥300k (excl. tax, up to 1 month)",
+          "title": "Assessment: ¥300k (excl. tax, up to 1 month)",
           "description": "If your tools are enough, we recommend keeping them. We make a working prototype if we decide one is needed to test the approach.*1"
         },
         {
-          "title": "Building the foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)",
+          "title": "First deployment: From ¥3.7M (excl. tax, up to 3 months)",
           "description": "We build a system for one task with your staff. We set up a secure environment and teach your staff how to run the system as they use it at work.*2"
         },
         {
@@ -3090,20 +3032,24 @@
         "*1 We make a prototype only if we decide the assessment requires one. It is excluded from the deliverables and from production use.",
         "*2 The maximum duration is 3 months. Extensions or delays require a separate agreement."
       ]
+    },
+    "community": {
+      "name": "Research, education and community projects",
+      "tagline": "Growing the number of people who build AI in Fukuoka.",
+      "description": "We study how to run AI across several computers and test hardware for robotics (Jetson Thor). We also work in Fukuoka as an education partner for an international programming certification.",
+      "status": "We plan to start teaching at a vocational school in April 2027. We are exploring a generative AI exhibition in Fukuoka with Engineer Cafe."
     }
   },
   "servicePages": {
     "common": {
-      "termsTitle": "Terms used on this page",
+      "termsTitle": "Terms on this page",
       "stepsTitle": "How we proceed",
       "costTitle": "Cost",
-      "costNote": "For the initial assessment, budget ¥300k (excl. tax, up to 1 month). From ¥3.7M (excl. tax, up to 3 months) for the first workflow in production. We quote separately for wider rollouts. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements.",
+      "costNote": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements.",
       "relatedWorksTitle": "Related work and case studies",
       "allWorksLabel": "See all work and case studies",
       "industriesTitle": "Common themes by industry",
       "industriesLead": "Explore which records each workflow uses and where people make decisions.",
-      "otherServicesTitle": "Other services",
-      "ctaTitle": "What held up work recently?",
       "ctaNote": "The button takes you to our contact page, where our AI receptionist Cloudia will ask what you need.",
       "serviceLinkLabel": "Learn more about our {service}"
     },
@@ -3195,7 +3141,7 @@
           "description": "An AI environment that runs entirely within your company for information that is difficult to share externally. We set up internal rules, access permissions and logs."
         },
         {
-          "term": "Pilot production rollout",
+          "term": "First deployment",
           "description": "A rollout that starts by putting a single workflow into production."
         }
       ],
@@ -3259,7 +3205,7 @@
           "description": "AI that runs autonomously."
         },
         {
-          "term": "Pilot production rollout",
+          "term": "First deployment",
           "description": "A rollout that starts by putting a single workflow into production."
         }
       ],
@@ -3290,7 +3236,7 @@
           },
           {
             "title": "Implementation",
-            "description": "We build it as an AI system that works in daily operations, including billing, automated testing and release."
+            "description": "We build and test the features your staff need. If the system uses AI, we also agree on how staff will check its answers."
           },
           {
             "title": "Operation and handover",
@@ -3300,5 +3246,39 @@
       },
       "ctaLabel": "Contact us"
     }
+  },
+  "offerings": {
+    "services": "Services",
+    "products": "Products",
+    "process": "How we work with you",
+    "consulting": {
+      "description": "We look for the cause of delays and check whether your current tools can help. If we build a new system, we teach your staff to run it."
+    },
+    "development": {
+      "name": "Custom business software",
+      "description": "We design and build systems for tasks such as answering visitors’ questions and conducting customer surveys."
+    },
+    "internalAi": {
+      "name": "In-house AI systems",
+      "description": "We help you decide where to process contracts and customer records, set up AI tools inside your company, and define who can see each file and how to record access."
+    },
+    "training": {
+      "name": "Staff training and technical advice",
+      "description": "Your staff practice using AI and checking its answers. We also advise teams developing their own software."
+    },
+    "grift": {
+      "description": "Grift is for recruiters, IT staffing agencies and hiring teams at companies that build their own software. Candidates choose which Git records to share. You can use those records to explain a recommendation or prepare interview questions. Grift does not score or rank people.",
+      "status": "The CLI is free under the MIT License. Contact us to discuss a company trial. The sales dashboard is still in development. We work with IT staffing and recruiting agencies, hiring and engineering leads at companies that build their own software, and teams bringing development in-house."
+    },
+    "glasses": {
+      "name": "Software for factory smart glasses",
+      "description": "We are developing software that records hand movements and task sequences while workers keep both hands free.",
+      "status": "A partner factory makes the glasses. We develop the recording software."
+    },
+    "handover": {
+      "name": "Staff training and handover"
+    },
+    "handoverLead": "After launch, staff practice a real task. For a reception system, they might change the opening hours and check that visitors get the new times. We add any missing steps to the instructions and have a second colleague try them.",
+    "overview": "What we offer and how we work"
   }
 }
