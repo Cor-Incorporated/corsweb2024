@@ -1,41 +1,41 @@
 ---
-title: "Drafting copy and editing photos in one place"
-description: "We built a service that lets people draft copy and edit photos on the same screen. It selects the AI model for each task."
+title: "A subscription service where creators can plan and make videos in a chat"
+description: "We built a service on Google Cloud where creators can plan scenes with Gemini and make videos from images and recorded voices."
 category: "ai-contract"
-tags: ["Copywriting", "Image editing", "Generative AI"]
+tags: ["Video production", "Generative AI", "Subscription service"]
 publishedAt: 2027-01-01
-summary: "A creative team can draft text and edit images without switching tools. When someone adds a reference photo, the service keeps the images they already selected."
-securityNote: "We worked on this project. Our agreement with the client keeps the company and service names private."
+summary: "Creators can brainstorm a video with Gemini, make images for each scene and animate a character to match a recorded voice. We brought several AI models together in a chat-based service on Google Cloud."
+securityNote: "This is a project we worked on. We have agreed to keep the client and service names private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "ab84163d70d18d3fd228f47bcbf9d0c0c219d3de073cf558ae83826597ae8efc"
-translatedAt: "2027-01-01T12:36:51.519Z"
+translationSourceHash: "6ea08404b862f9215bdd5834f4a0d5528e6ddb813730e830c1db5e71282b5ed9"
+translatedAt: "2027-01-01T13:28:43.134Z"
 translationModel: "openai-gpt-6"
 ---
 
-## A change to the copy can mean another photo edit
+## Where did I leave off yesterday?
 
-Imagine a shop preparing a new product listing. The photo shows the color clearly enough to shorten the description. A different background could make that color stand out even more.
+Our client was planning a course on creative work with AI. They had a prototype for chatting with AI and generating images and videos. They wanted to offer a service that students could keep using for their own projects after the course.
 
-With separate writing and photo editing tools, each revision means switching back and forth.
+A creator might plan the story in one conversation and draw the characters in another. With each new project, finding the right chats to resume work got harder.
 
-## Choosing the task on one screen
+## Keeping chats together and choosing a model for each task
 
-A client hired us to build a service for creating text and images. Our work in early 2026 included the editing screen.
+We proposed a chat interface that groups conversations by project. Beginners can choose how the AI should speak to them without having to write lengthy instructions.
 
-To draft a description, the writer types in the points they want to cover. To edit a photo, they supply the original and describe what they want to change.
+Creators use Gemini to plan their story and make images. They can then use Veo to turn text or a still image into a video.
 
-We put both tasks on the same screen. The service selects an AI model based on the task.
+## Making a character speak in a recorded voice
 
-## Keeping the first photo when another is added
+On January 15, 2026, the client asked to use their own recordings in videos. To preserve the speaker’s voice and timing, we needed to use the recording itself.
 
-The shop might select the product photo first and then decide to add a sample of the background.
+We connected another video model that accepts both an image and an audio file. Two weeks later, on January 29, we added a screen where creators can select a picture and a recording to make a character’s lips move in sync with the voice.
 
-We made it possible to add photos one at a time without losing earlier selections. The image generator can use both the product and the background as references.
+## From a prototype to a subscription service
 
-## Reviewing past work and monitoring usage
+Starting with the November 2025 prototype, we built the subscription service on Google Cloud. Members can sign in and reopen earlier conversations. The operator can check each member’s subscription and usage.
 
-The creative team can reopen a saved conversation to review earlier instructions and drafts.
+On February 24, a user reported that a paid account appeared to be on the free plan. We changed the page to wait for subscription data before displaying the plan and verified the fix in production that day.
 
-For the company running the service, we built a way to check which features people used over a given period.
+In April, about six months after the prototype, we went through the documentation and outstanding issues with the next developer.

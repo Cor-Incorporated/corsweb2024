@@ -386,8 +386,8 @@ describe('services, products and consulting process (ADR-0022)', () => {
     expect(JSON.stringify(t)).not.toMatch(/5つの事業|five business (?:lines|areas|pillars)/i);
     expect(t.servicePages.common.costNote).toMatch(locale === 'ja' ? /30万円.*1業務.*370万円〜.*別契約/ : /¥300k.*separate contract.*¥3.7M/);
     expect(t.meta.works.description).toMatch(locale === 'ja'
-      ? /Grift.*音声案内.*画像.*アンケート.*学生.*間取り.*研修.*技術顧問/
-      : /Grift.*voice.*image.*survey.*student.*floor plan.*training.*advice/);
+      ? /Grift.*音声案内.*動画制作.*アンケート.*学生.*間取り.*研修.*技術顧問/
+      : /Grift.*voice.*video.*survey.*student.*floor plan.*training.*advice/);
   });
 
   const profileWording = (locale: Locale) => {

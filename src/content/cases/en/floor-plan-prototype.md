@@ -1,41 +1,41 @@
 ---
-title: "Drafting a home’s floor plan from a site drawing"
-description: "Our prototype uses AI to locate buildings and roads on a drawing, then suggests a layout. See how it places the dining area next to the kitchen."
+title: "Generating a preliminary floor plan from a site plan"
+description: "We labeled drawings for AI training and built a prototype that generates floor plans from a site plan so property teams can assess a potential purchase."
 category: "ai-contract"
-tags: ["Home design", "Floor plans", "Image recognition", "Prototype"]
+tags: ["Land acquisition", "Residential design", "Floor plan generation"]
 publishedAt: 2027-01-01
-summary: "Our client needed a way to draft an initial floor plan more quickly. We built a prototype that suggests a room layout for a designer to review."
-securityNote: "We have agreed to keep the client and product names private. The example uses illustrative sites."
+summary: "How much house could fit on this lot? To help property teams weigh a purchase, we went from labeling drawings for AI training to a working floor plan generator in about six months."
+securityNote: "This is a project we worked on. We have agreed to keep the client and service names private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "a11aac96323bacc28fd801a64ffc94c9187733c66c4ff1ea77ec68b689babcf1"
-translatedAt: "2027-01-01T12:36:51.522Z"
+translationSourceHash: "791b40ae7b0dc533dd43e4f7596f74a493c8f59ecea634fb96929f4f57e2ef68"
+translatedAt: "2027-01-01T13:28:43.141Z"
 translationModel: "openai-gpt-6"
 ---
 
-## A sketch to discuss with the homeowner
+## A competitor could buy the lot while the team waits for a drawing
 
-Where could the front entrance go? Would the dining area fit next to the kitchen? Both depend on the shape of the site and how much space each room needs.
+Before making an offer on a narrow lot, an acquisitions team needs an idea of how much house will fit. A rough drawing showing the building’s size and position helps the team weigh construction costs against local sale prices.
 
-We explored how much of that first sketch a designer could delegate to software.
+One property company our client interviewed reported waiting two to three days for a drawing from its in-house design team. Our client wanted buyers to be able to generate a preliminary floor plan from a site plan while considering the purchase.
 
-## What the drawing tells us and what the designer decides
+## Teaching AI to tell a room from a road
 
-A site drawing can show buildings and roads. It doesn’t tell us which rooms the designer wants next to each other.
+In 2024, interpreting residential computer-aided design (CAD) drawings with AI was new territory for us. A line on its own tells you little about whether it marks a wall or the edge of a road.
 
-We reviewed building requirements and design rules. We specified each room’s size and which rooms should sit side by side in the software.
+We started by outlining individual rooms. We marked each floor, the building footprint, roads and orientation to teach the AI what the drawings showed and where.
 
-## Finding space for each room
+## Comparing the same site with and without a building
 
-From March to July 2025, we developed two parts of the prototype. One uses AI to identify buildings and roads on the drawing. The other looks for places to put the rooms.
+We imported ten pairs of CAD drawings. Each pair showed the same lot before and after a designer added a house. Some drawings mixed meters and millimeters.
 
-The software divides the available area into a grid and places the entrance first. It puts the living room next to the entrance and the kitchen next to the living room. It then checks for enough room beside the kitchen to fit the dining area.
+We built a tool to identify the units in each part of a drawing and scale both plans consistently. Overlaying one in blue and the other in red showed where the designer placed the building.
 
-## What changes when the entrance moves?
+To generate a layout, the prototype reads the site plan image to locate roads and identify space for the building. It then places rooms within that space according to size requirements and which rooms should be next to each other.
 
-We ran the layout component on a rectangular site, then marked its lower left corner as unavailable. The entrance moved from the lower left to the lower right. The dining area stayed next to the kitchen in both drafts.
+## Giving designers a plan they can edit
 
-Adjacent rooms don’t necessarily make it easy to carry dinner to the table. The designer still needs to check the route on the plan.
+On June 10, 2025, we discussed how hard it was to move a wall when the drawing was just an image. The next day, we updated the interface. Designers could open a drawing, select a region and save the wall positions detected by AI in an editable CAD format, all on one screen.
 
-We defined how the client’s designer would review the draft as part of the prototype. The designer remains responsible for assessing code compliance.
+We began examining the drawings in February. In July, we moved the prototype and training data into the client’s cloud environment. We documented how to update the data so the next developer could add drawings and continue testing.

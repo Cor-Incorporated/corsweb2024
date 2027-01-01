@@ -170,12 +170,34 @@ describe('Japanese company and product copy', () => {
     }
 
     const survey = readCase(lang, 'survey-platform-renewal');
-    expect(survey).toContain('2,500');
-    expect(survey).toContain(lang === 'ja' ? '設問ごとに決められます' : 'limit on the number of follow-ups for each question');
-    expect(survey).toContain(lang === 'ja' ? '12案件で計484件' : '484 uses across 12 projects');
-    for (const text of [survey, locale.works.items[3].description]) {
-      expect(text).not.toMatch(/27本|27 (?:automated )?workflows/i);
+    const creative = readCase(lang, 'creative-workflow');
+    const housing = readCase(lang, 'floor-plan-prototype');
+    const items = locale.works.items;
+    const jp = lang === 'ja';
+
+    expect(survey).toContain(jp ? '一つの会話を1行' : 'one row');
+    expect(survey).toContain(jp ? '2月25日' : 'February 25');
+    expect(survey).toContain(jp ? '翌日' : 'next day');
+    expect(items[3].description).toContain(jp ? '試作版を引き継ぎ' : 'took over a chat prototype');
+    for (const text of [survey, items[3].description]) {
+      // 開発環境で作られた会話数は利用実績ではない。
+      expect(text).not.toMatch(/484|27本|27 (?:automated )?workflows|決まった順に質問するアンケート|questionnaire followed a fixed sequence/i);
     }
+
+    for (const text of [creative, items[2].description]) {
+      expect(text).toContain('Gemini');
+      expect(text).not.toMatch(/原稿と写真|draft copy and edit photos/i);
+    }
+    expect(creative).toContain('Google Cloud');
+    expect(creative).toContain(jp ? '2週間' : 'Two weeks');
+    expect(creative).toContain(jp ? '本番の画面' : 'in production');
+    for (const text of [housing, items[5].description]) {
+      expect(text).toContain(jp ? '敷地図' : 'site plan');
+      expect(text).not.toMatch(/キッチン|kitchen/i);
+    }
+    expect(housing).toContain(jp ? '6月10日' : 'June 10');
+    expect(housing).toContain(jp ? '翌日' : 'next day');
+    expect(housing).toContain(jp ? '試作' : 'prototype');
   });
 
   it('distinguishes public teaching materials, training and advisory work', () => {

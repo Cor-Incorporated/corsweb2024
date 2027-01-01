@@ -1823,20 +1823,30 @@
         "href": "/works/engineer-cafe-navigator"
       },
       {
-        "name": "Drafting copy and editing photos",
+        "name": "Making a video with AI",
         "tag": "Client project",
-        "description": "Preparing text and images meant switching between tools. We built a service that lets people draft copy and edit photos on the same screen. It selects the AI model for each task.",
+        "description": "Creators had to search through past chats to pick up a project. We built a subscription service that groups chats by project. Creators can plan a video with Gemini, make images and turn them into clips.",
         "href": "/works/creative-workflow",
         "nda": true,
-        "note": "We have agreed to keep names and technical details private."
+        "note": "We have agreed to keep the client and product names private.",
+        "technicalDetails": {
+          "label": "AI models and membership features",
+          "role": "We built sign-up, payments, saved conversations and a usage dashboard for the operator. The service runs on Cloud Run and stores account information and chats in Cloud SQL on Google Cloud.",
+          "technology": "We used Gemini 3 Flash for chat and Gemini 3 Pro Image for images. We connected Veo 3.1 for video and LTX-2 Pro to animate a face in sync with recorded speech."
+        }
       },
       {
-        "name": "Survey follow-up questions",
+        "name": "Designing interviews for different surveys",
         "tag": "Client project",
-        "description": "A questionnaire followed a fixed sequence. We added an AI feature that adapts the next question to the previous answer. It was used 484 times across 12 projects after launch.",
+        "description": "We took over a chat prototype and built a conversational survey system in about four months. Researchers can specify which questions everyone gets and when the AI should ask for a reason.",
         "href": "/works/survey-platform-renewal",
         "nda": true,
-        "note": "We have agreed to keep names and technical details private."
+        "note": "We have agreed to keep the client and product names private.",
+        "technicalDetails": {
+          "label": "How we rebuilt the prototype",
+          "role": "The original application on Azure called the OpenAI API directly. We separated tracking question order and progress from the AI’s job of asking follow-up questions.",
+          "technology": "We used LangGraph to define how to combine messages in the survey design conversation. We also changed the export to put each interview on one row."
+        }
       },
       {
         "name": "Handing over student records at a vocational school",
@@ -1852,12 +1862,17 @@
         }
       },
       {
-        "name": "Drafting a floor plan for a home",
+        "name": "Assessing a site before making an offer",
         "tag": "Prototype",
-        "description": "Drawing an initial floor plan took time. We built a prototype that uses AI to locate buildings and roads, then suggests a layout based on room sizes and which rooms should be next to each other. The designer reviews the draft.",
+        "description": "A competitor might buy the land while the acquisitions team waits for a drawing. We labeled architectural drawings for AI training and built a prototype that generates preliminary floor plans from a site plan.",
         "href": "/works/floor-plan-prototype",
         "nda": true,
-        "note": "We have agreed to keep names and technical details private."
+        "note": "We have agreed to keep the client and product names private.",
+        "technicalDetails": {
+          "label": "Preparing drawings and connecting to CAD software",
+          "role": "We marked rooms and roads on drawings to prepare training data, a process known as annotation. Our work extended from labeling the drawings to generating preliminary floor plans from a site plan.",
+          "technology": "We imported ten pairs of drawings in DXF, a CAD exchange format. Each pair showed a site with and without the building. We also made wall positions extracted from images editable in FreeCAD."
+        }
       },
       {
         "name": "Checking AI drafts at the help desk",
@@ -2357,7 +2372,7 @@
     },
     "works": {
       "title": "Works | Cor.Inc.",
-      "description": "Explore our work on Grift, multilingual voice guidance, image and text editing, surveys, student records, a floor plan prototype, staff training and technical advice."
+      "description": "Explore our work on Grift, multilingual voice guidance, AI video creation, conversational surveys, student records, automated floor plans, training and technical advice."
     },
     "press": {
       "title": "Press releases | Cor.Inc.",

@@ -62,21 +62,27 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
     }
   });
 
-  it('学校・アンケートの匿名実績を冒頭で明示し、学校の技術情報は詳細を開いて確認できる', () => {
-    for (const slug of ['legacy-core-system-cloud-migration', 'survey-platform-renewal']) {
+  it('匿名の開発実績は冒頭で明示し、案件に対応する技術を詳細欄に示す', () => {
+    const technologies = {
+      'legacy-core-system-cloud-migration': ['UTF-8', 'PostgreSQL'],
+      'survey-platform-renewal': ['Azure', 'OpenAI', 'LangGraph'],
+      'creative-workflow': ['Gemini', 'Veo', 'Cloud SQL', 'LTX-2 Pro'],
+      'floor-plan-prototype': ['DXF', 'FreeCAD'],
+    };
+    for (const [slug, terms] of Object.entries(technologies)) {
       const article = load(works + slug).querySelector('article');
       expect(article?.querySelector('header aside')?.textContent)
         .toContain(locale === 'ja' ? '私たちが実際に担当した仕事です' : 'This is a project we worked on');
       expect(article?.textContent).not.toContain('NDA');
       expect(article?.querySelector('.case-content')?.textContent).not.toMatch(/UTF-8|PostgreSQL|外部キー制約/);
+      const more = article?.querySelector('details');
+      expect(more?.querySelector('summary')?.textContent?.trim()).toBeTruthy();
+      expect(more?.hasAttribute('open')).toBe(false);
+      for (const term of terms) expect(more?.textContent, slug).toContain(term);
       if (slug === 'legacy-core-system-cloud-migration') {
         const diagram = article?.querySelector('[data-record-flow]');
         expect(diagram?.querySelectorAll('li')).toHaveLength(3);
         expect(diagram?.querySelector('strong')?.textContent).toContain(locale === 'ja' ? '出席と成績' : 'attendance and grades');
-        const more = article?.querySelector('details');
-        expect(more?.querySelector('summary')?.textContent?.trim()).toBeTruthy();
-        expect(more?.hasAttribute('open')).toBe(false);
-        expect(more?.textContent).toContain('UTF-8');
       }
     }
   });
