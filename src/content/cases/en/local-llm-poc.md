@@ -10,25 +10,25 @@ relatedSlugs: ["confidential-data-ai-assessment"]
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "c7731056d069fbbf13150836e805a55db276e5f6d4d35c9ebdd6be132d4d1b69"
-translatedAt: "2027-01-01T11:11:24.923Z"
+translationSourceHash: "ac625d716aaf77194f0f26b5422739bbc263a5262f3aaa1321abcf969abdb561"
+translatedAt: "2027-01-01T11:49:26.302Z"
 translationModel: "openai-gpt-6"
 ---
 
-## The challenge
+## Why a working prototype can sit unused
 
-A working prototype still leaves practical questions open. Who can enter which information? Who checks the response before it goes into use?
+Who can enter which information? Who checks the AI’s response? Until your team has answers, even a working prototype is hard to use in daily work.
 
-## Our approach
+## Building with the people who will run it
 
-We proceed only if we agree with your team after the initial assessment that the work is necessary. We select one priority workflow and ask one or two future operators from your team to join development.
+We proceed only if you and our team agree after the initial assessment that the work is necessary. We select one priority workflow and invite one or two people who will run it to join us during development.
 
-## Implementation
+## Deciding who can see and approve what
 
-We separate information that must stay in-house from data suitable for cloud processing. We build access controls, activity logging and human approvals into the production environment. Before launch we agree on how to measure the results.
+We separate information that must stay in-house from data suitable for cloud processing. We decide who can view which information, set up approvals and enable activity logging. Before launch we agree on how to measure the results.
 
-## What you receive
+## Your team takes over
 
-We put the first workflow into production and hand over the procedures your staff need to operate and maintain it.
+We launch the first workflow and hand over the procedures your staff need to run and update it. After launch, we show staff how to handle tasks such as adding users and changing approval steps.
 
 A production pilot starts at JPY 3.7 million before tax and runs for up to three months. Extensions and delays require a separate agreement. We quote separately for expansion to other departments or workflows.

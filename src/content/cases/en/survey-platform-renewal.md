@@ -10,26 +10,28 @@ securityNote: "This is a project we worked on. We agreed with our client to keep
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "7d82c5d358b08c8ab42e5f9a1547f077f9d67ff1afe168eed75b7487154c0b01"
-translatedAt: "2027-01-01T11:11:24.924Z"
+translationSourceHash: "9968a271db1f795a223ea050690304232cd7ccc4c822fda74a8d384b32363840"
+translatedAt: "2027-01-01T11:46:33.295Z"
 translationModel: "openai-gpt-6"
 ---
 
-## The challenge
+## Asking why while the survey is still open
 
-The plan was to let AI choose the next question based on the previous answer. The existing fixed questionnaire had few automated tests and no consistent release process.
+The team wanted AI to read each response and choose the next question for a survey that had always followed a fixed sequence.
 
-## Our approach
+## What stood in the way
+
+When we took over development, few automated tests checked whether existing features still worked. There was no agreed process for releasing changes to users.
+
+## Preparing to release changes
 
 We documented what to check whenever the team added a feature. We also reviewed who could access survey responses.
 
-## Implementation
+We put about 2,500 tests in place and organized checks and releases into 27 automated workflows. Managing server configuration as code made it easier to trace what happened when something went wrong.
 
-We added about 2,500 tests and organized checks and releases into 27 automated workflows. Managing server configuration as code made it easier to trace what happened when something went wrong.
+We then built the follow-up feature. The team can switch between several AI models depending on the task.
 
-We then built the follow-up feature so the team could switch between several AI models depending on the task.
-
-## Results
+## How the platform was used
 
 Between November 2025 and March 2026, we upgraded the platform and brought the conversational feature into production. It saw 484 uses across 12 projects.
 
