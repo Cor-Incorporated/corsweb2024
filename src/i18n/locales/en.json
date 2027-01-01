@@ -1806,7 +1806,7 @@
   },
   "works": {
     "title": "How the work changed",
-    "intro": "These are projects we worked on, from software development and prototypes to staff training. Each entry explains our role.",
+    "intro": "Each story explains who needed help, where work stalled and what we changed. Read about our products, client projects, prototypes and training.",
     "note": "We have agreed to keep some client, school and product names private.",
     "ndaNote": "We have agreed to keep names and technical details private.",
     "items": [
@@ -1823,10 +1823,10 @@
         "href": "/works/engineer-cafe-navigator"
       },
       {
-        "name": "Creating images and copy",
-        "tag": "Software development",
-        "description": "Staff created each image and piece of copy separately. We combined several AI models so they could create both in one place for the content they needed.",
-        "href": null,
+        "name": "Drafting copy and editing photos",
+        "tag": "Client project",
+        "description": "Preparing text and images meant switching between tools. We built a service that lets people draft copy and edit photos on the same screen. It selects the AI model for each task.",
+        "href": "/works/creative-workflow",
         "nda": true,
         "note": "We have agreed to keep names and technical details private."
       },
@@ -1852,22 +1852,24 @@
         }
       },
       {
-        "name": "Sketching a first floor plan",
+        "name": "Drafting a floor plan for a home",
         "tag": "Prototype",
-        "description": "Preparing a first draft took time. We organized building codes and design rules, then tested a process in which designers reviewed plans drafted by AI.",
-        "href": null,
+        "description": "Drawing an initial floor plan took time. We built a prototype that uses AI to locate buildings and roads, then suggests a layout based on room sizes and which rooms should be next to each other. The designer reviews the draft.",
+        "href": "/works/floor-plan-prototype",
         "nda": true,
         "note": "We have agreed to keep names and technical details private."
       },
       {
-        "name": "Teaching teams to use AI at work",
-        "tag": "Training and technical advice",
-        "description": "We ran training for a large manufacturer, courses for a data analytics company and hands-on workshops on running AI on local hardware. We also advised the team developing an iPhone app that produces meeting minutes on the device."
+        "name": "Checking AI drafts at the help desk",
+        "tag": "Training and technical advisory",
+        "description": "How can the next person on duty tell when information is missing? We built an exercise that lets learners revise the instructions and compare AI replies to the same report. We also delivered corporate training and advised on AI for meeting minutes.",
+        "href": "/works/ai-training-and-advisory"
       }
     ],
     "guidesTitle": "How our services work",
     "taskLabel": "Task",
-    "changeLabel": "What we changed"
+    "changeLabel": "What we changed",
+    "detailLabel": "Read the story"
   },
   "services2026": {
     "title": "Five ways we support in-house work",
@@ -2381,7 +2383,7 @@
     },
     "works": {
       "title": "Works | Cor.Inc.",
-      "description": "Learn about Grift and how we set up secure in-house environments that keep data inside the company (including local AI). See what we changed in projects involving data migration and business systems."
+      "description": "Explore our work on Grift, multilingual voice guidance, image and text editing, surveys, student records, a floor plan prototype, staff training and technical advice."
     },
     "press": {
       "title": "Press releases | Cor.Inc.",
@@ -3011,7 +3013,7 @@
     "securityLink": "See our security policy",
     "recognitionTitle": "Recognition & Community Ties",
     "fukuoka100Body": "We were selected for Made In Local's \"Fukuoka's 100 Representative Companies 2026-2027.\"",
-    "engineerCafeBody": "We developed an open-source multilingual voice guide for Fukuoka City’s Engineer Cafe, contributing 87.7% of the code. The AI reception system is available as Engineer Cafe Navigator.",
+    "engineerCafeBody": "We built a multilingual voice guide for Fukuoka City’s Engineer Cafe. Visitors can ask about facilities and events in their own language. The source code is available as Engineer Cafe Navigator.",
     "engineerCafeLink": "Read the case study",
     "linksTitle": "Related Pages",
     "links": {
@@ -3057,7 +3059,7 @@
           "body": "We document design decisions and operating procedures, then teach your staff how to use and update the system. We step back once they can run it. You don’t need an ongoing maintenance contract."
         }
       ],
-      "note": "Under the lead development contractor, we handled the data platform as a second-tier subcontractor for a vocational school's core-data migration and migrated approximately 5.86 million rows with zero errors."
+      "note": "For a vocational school upgrading its student records system, we worked as a subcontractor to the developer. We migrated about 5.86 million rows, corrected duplicates and compared record counts before and after the move."
     },
     "engagement": {
       "title": "Engagement process and pricing",

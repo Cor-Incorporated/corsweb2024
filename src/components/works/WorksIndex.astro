@@ -13,21 +13,10 @@ import LbText from '../common/LbText.astro';
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
 
-// works.items のリンクキーは全ロケールで `href` に統一済み（#313）。
-// 逆戻り（非ja だけ `link` に戻る等）は i18n.test.ts のキー検証で弾く。
-type WorkItem = {
-  tag: string;
-  name: string;
-  description: string;
-  href?: string | null;
-  nda?: boolean;
-  note?: string;
-};
-
-// 公開実績: href なしでも NDA 匿名事例は残す。「準備中」バッジは出さない（ADR-0007）。
-const workItems = (t.works.items as readonly WorkItem[]).map((item) => ({
+// 匿名の案件も担当範囲を示した記事へ。実績と記事は同じ言語で1対1に対応する。
+const workItems = t.works.items.map(item => ({
   ...item,
-  href: item.href ? getLocalizedUrl(item.href, currentLocale) : null,
+  href: getLocalizedUrl(item.href, currentLocale),
 }));
 
 // 進め方を説明する2本は、顧客に納品した実績とは別に案内する。
@@ -57,19 +46,15 @@ const guides = localizeEntries(
             <span class="font-medium text-primary-950/70 dark:text-primary-200/80 md:font-semibold md:text-[color:var(--site-action)]">{item.tag}</span>
           </p>
           <h2 class="type-heading lb-heading text-xl font-semibold tracking-tight sm:text-2xl">
-            {item.href ? (
-              <a href={item.href} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4 focus-visible:outline-2">
-                <LbClauses text={item.name} />
-              </a>
-            ) : <LbClauses text={item.name} />}
+            <a href={item.href} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4 focus-visible:outline-2">
+              <LbClauses text={item.name} />
+            </a>
           </h2>
         </div>
-        <div class="flex items-center justify-between gap-4">
-          <div>
-            <p class="mb-1 text-sm font-semibold text-[color:var(--site-action)] md:sr-only">{t.works.changeLabel}</p>
-            <LbText class="type-copy max-w-[40em] text-base text-primary-950/80 dark:text-primary-200/90 sm:text-lg" text={item.description} />
-          </div>
-          {item.href && <span class="shrink-0 text-2xl text-[color:var(--site-action)]" aria-hidden="true">→</span>}
+        <div class="min-w-0">
+          <p class="mb-1 text-sm font-semibold text-[color:var(--site-action)] md:sr-only">{t.works.changeLabel}</p>
+          <LbText class="type-copy max-w-[40em] text-base text-primary-950/80 dark:text-primary-200/90 sm:text-lg" text={item.description} />
+          <span class="mt-3 block text-sm font-semibold text-[color:var(--site-action)] underline underline-offset-4" aria-hidden="true">{t.works.detailLabel} →</span>
         </div>
       </li>
     ))}

@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
+import { getTranslations } from '../../src/utils/i18n';
 import { INDUSTRY_SLUGS } from '../../src/config/industry-context';
 import { SERVICE_PAGES } from '../../src/config/services';
 
@@ -42,7 +43,13 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
     const list = load(works);
     const rows = [...list.querySelectorAll('[data-work-list] > li')];
     expect(rows).toHaveLength(7);
-    for (const row of rows) {
+    const items = getTranslations(locale as 'ja' | 'en').works.items;
+    const articles = slugs.filter(slug => !['local-llm-poc', 'confidential-data-ai-assessment'].includes(slug));
+    expect(items.map(item => item.href).sort()).toEqual(articles.map(slug => '/works/' + slug).sort());
+    for (const [index, row] of rows.entries()) {
+      const links = row.querySelectorAll('a');
+      expect(links).toHaveLength(1);
+      expect(links[0].getAttribute('href')?.replace(/\/$/, '')).toBe(prefix + items[index].href);
       expect(row.textContent).toContain(locale === 'ja' ? '仕事のどこを' : 'Task');
       expect(row.textContent).toContain(locale === 'ja' ? 'どう変えたか' : 'What we changed');
       expect(row.querySelector('h2')?.textContent?.trim()).toBeTruthy();
@@ -102,6 +109,9 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
   it('各サービスのページから進め方・費用・実績へ移動できる', () => {
     for (const page of SERVICE_PAGES) {
       const document = load(prefix + '/services/' + page.slug);
+      const headings = Array.from(document.querySelectorAll('main h2'), h => h.textContent?.replace(/\s/g, ''));
+      const closing = getTranslations(locale as 'ja' | 'en').finalCta.title.replace(/\s/g, '');
+      expect(headings).toContain(closing);
       expect(document.querySelector('[data-service-questions]')).not.toBeNull();
       checkAnchors(document, 'main a[href="#process"], main a[href="#cost"], main a[href="#examples"]', 3);
     }

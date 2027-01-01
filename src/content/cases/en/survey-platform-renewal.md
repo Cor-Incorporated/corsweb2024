@@ -10,14 +10,14 @@ securityNote: "This is a project we worked on. We agreed with our client to keep
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "9968a271db1f795a223ea050690304232cd7ccc4c822fda74a8d384b32363840"
-translatedAt: "2027-01-01T11:46:33.295Z"
+translationSourceHash: "efd025842a53e22fd155280d7a4762b7785a853c1751f07f200438dee707ebad"
+translatedAt: "2027-01-01T12:36:51.524Z"
 translationModel: "openai-gpt-6"
 ---
 
 ## Asking why while the survey is still open
 
-The team wanted AI to read each response and choose the next question for a survey that had always followed a fixed sequence.
+Suppose someone says a service was difficult to use. Which step gave them trouble? A fixed list of questions leaves no room to follow up on the answer.
 
 ## What stood in the way
 
@@ -27,9 +27,9 @@ When we took over development, few automated tests checked whether existing feat
 
 We documented what to check whenever the team added a feature. We also reviewed who could access survey responses.
 
-We put about 2,500 tests in place and organized checks and releases into 27 automated workflows. Managing server configuration as code made it easier to trace what happened when something went wrong.
+We put about 2,500 tests in place and automated checks and releases. Managing server configuration as code made it easier to trace what happened when something went wrong.
 
-We then built the follow-up feature. The team can switch between several AI models depending on the task.
+We then built a feature that uses AI to read each response and ask a follow-up question. Survey authors can set a separate limit on the number of follow-ups for each question. The team can switch between several AI models depending on the task.
 
 ## How the platform was used
 

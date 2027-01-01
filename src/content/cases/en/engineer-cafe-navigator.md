@@ -9,27 +9,29 @@ summary: "First-time visitors can ask about opening hours and events in their ow
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "b3b8a63f9d5d6eabc66bae8281ce3475af9a348c9815a8531f765b2cc658dbd5"
-translatedAt: "2027-01-01T11:46:33.286Z"
+translationSourceHash: "3346b1a4881c64d150c202f242fbc5a73c42988a2c8e06b8562694c07d69c57a"
+translatedAt: "2027-01-01T12:36:51.521Z"
 translationModel: "openai-gpt-6"
 ---
 
 ## What first-time visitors want to know
 
-People visit Engineer Cafe in Fukuoka from Japan and abroad. While staff responded to questions about opening hours, equipment and events one at a time, newcomers sometimes had to wait for basic information.
+People come to Engineer Cafe in Fukuoka from Japan and abroad. First-time visitors may need directions while staff are busy helping someone else. We worked with staff to build a voice guide that visitors can use in their own language.
 
 ## Different questions need different sources
 
-A question about opening hours calls for different information than one about today’s events. We built a system that selects the relevant source material for each question.
+Where is the main hall? The building directory lists it on the first floor.
 
-## How visitors use the kiosk
+What’s on today? The answer changes from day to day, so the guide needs the schedule for that date.
 
-When a visitor speaks to the kiosk, an on-screen character answers aloud. The same sources work for questions in other languages.
+## Asking a question at the kiosk
 
-We used Google Cloud to recognize and read out speech, and LangGraph to route questions. We can trace each answer back to its sources to check its accuracy.
+When a visitor speaks to the kiosk, the guide chooses a source based on the question. It checks the building directory for directions and the event schedule or calendar for activities.
 
-## More languages at the front desk
+An on-screen character reads the answer aloud. The guide can use the same Japanese sources to answer questions in other languages.
 
-Visitors can now ask about facilities and events in several languages. We released the [Engineer Cafe Navigator source code](https://github.com/terisuke/engineer-cafe-navigator) under the ISC license.
+## Checking the answer
 
-As of June 2026, eight people had contributed, including facility staff. The development history in Git showed 1,506 recorded changes, or commits. Our team accounted for 87.7% of code contributions.
+Staff can trace an answer back to its sources. For instance, they can compare an answer about an event with that day’s schedule.
+
+The [Engineer Cafe Navigator source code](https://github.com/EngineerCafeJP/engineercafe-navigator) is available under the ISC license.

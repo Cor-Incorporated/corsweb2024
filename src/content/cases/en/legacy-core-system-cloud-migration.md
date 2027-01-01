@@ -10,8 +10,8 @@ securityNote: "This is a project we worked on. We agreed with our client to keep
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "63595489334f13c90258952be37815049f28c9d547921061f9bb722f06838795"
-translatedAt: "2027-01-01T11:46:33.293Z"
+translationSourceHash: "c8e44367b1f46b3816f5112ad63c3c541a9e91cf8f93180ae0bcf1cf6d74d2b3"
+translatedAt: "2027-01-01T12:36:51.523Z"
 translationModel: "openai-gpt-6"
 ---
 
@@ -37,7 +37,9 @@ We moved the records in stages. At each stage, the system automatically compared
 
 ## A history for each student
 
-Over about eight months, we moved roughly 5.86 million rows across 30 tables to the cloud, with zero migration errors. We restored 54 of the 73 rules linking records.
+After the first transfer, we found duplicate student records. We removed the duplicates, corrected the way we imported grades and ran the transfer again.
+
+The migration took about eight months. The final count was roughly 5.86 million rows across 30 tables in the cloud. We restored 54 of the 73 rules linking records.
 
 We brought together 25 years of data covering about 7,000 students, 4.5 million attendance records and 134,000 grade records.
 
