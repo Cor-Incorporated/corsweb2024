@@ -26,17 +26,17 @@
   "homeHero": {
     "kicker": "Based in Fukuoka, serving Japan",
     "title": "Run your own systems.<br />We’ll show your team how.",
-    "subtitle": "Only one person knows where to find inspection records? We review your tools and help your team manage those records in-house.",
+    "subtitle": "Do you call people on their day off to keep work moving? We check what your current tools can do. We help your team find and update instructions in-house.",
     "primaryCta": "Discuss an assessment",
     "secondaryCta": "See our work",
     "fukuoka100Alt": "Selected as one of Fukuoka's Top 100 Representative Companies (Made In Local)",
     "example": "Manufacturing example",
     "ask": "“Where can I find the inspection procedure for this part?”",
-    "reply": "Organize manuals and inspection records from separate computers so staff can search them without sending files off site.",
+    "reply": "The part ships today. Your inspector is off. A colleague can look up the instructions and last inspection by part number.",
     "manufacturing": "How it works in a factory",
     "conditions": "See fees and terms",
-    "before": "Separate records",
-    "after": "One internal search"
+    "before": "Separate PCs",
+    "after": "On-site search"
   },
   "homeChallenges": {
     "title": "What gets in the way?",

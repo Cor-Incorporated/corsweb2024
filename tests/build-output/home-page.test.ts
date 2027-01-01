@@ -208,7 +208,13 @@ describe('トップからのリンク先 (#414)', () => {
     const main = new JSDOM(readHome(locale)).window.document.querySelector('main')!;
     const { homeHero, homeChallenges } = LOCALES[locale];
     const example = main.querySelector('[data-hero-content] + figure')!;
-    for (const text of [homeHero.ask, homeHero.before, homeHero.after, homeHero.reply]) {
+    const lead = main.querySelector('[data-hero-content] .hero-lead')!;
+    expect(lead.textContent).toBe(homeHero.subtitle);
+    expect(lead.closest('details')).toBeNull();
+    expect(example.querySelector('figcaption')?.textContent).toContain(homeHero.example);
+    expect(example.querySelector('figcaption strong')?.textContent).toBe(homeHero.ask);
+    expect(example.querySelector('p')?.textContent).toBe(homeHero.reply);
+    for (const text of [homeHero.before, homeHero.after]) {
       expect(example.textContent).toContain(text);
     }
     const choices = main.querySelectorAll('section:nth-of-type(2) li');
