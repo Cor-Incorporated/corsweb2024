@@ -104,7 +104,11 @@ if (data.relatedSlugs && data.relatedSlugs.length > 0) {
     .slice(0, 3)
 }
 
-const categoryLabel = t.caseStudy.categories[data.category as CtaKey]
+// 実績一覧と同じ分類を使い、匿名案件にも担当した仕事の種類を示す。
+const isGuide = data.category === 'confidential-ai' || data.category === 'local-llm'
+const work = t.works.items.find(item => 'href' in item && item.href === `/works/${currentSlug}`)
+const technicalDetails = work && 'technicalDetails' in work ? work.technicalDetails : undefined
+const categoryLabel = isGuide ? t.caseStudy.guideLabel : work?.tag ?? t.caseStudy.categories[data.category as CtaKey]
 
 const formatDate = (d: Date) =>
   new Date(d).toLocaleDateString(DATE_LOCALES[currentLocale], {
@@ -187,6 +191,12 @@ const articleJsonLd = {
 
     <LbHeading as="h1" class="type-heading mb-4 text-3xl font-semibold leading-snug tracking-tight sm:text-4xl md:text-[2.55rem]" text={data.title} />
     <LbText class="type-copy text-base text-primary-950/85 dark:text-primary-200/90 sm:text-lg" text={data.summary} />
+    <!-- 実際の担当範囲と匿名の理由は、目次よりも前に示す。 -->
+    {data.securityNote && (
+      <aside class="mt-4 border-l-2 border-primary-500 pl-4 text-sm text-primary-950/75 dark:text-primary-200/80">
+        <LbText class="type-copy" text={data.securityNote} />
+      </aside>
+    )}
     {currentSlug === 'grift' && (
       <p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <a href={GRIFT_CLI_RELEASE.releaseNotesUrl} class="font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
@@ -200,7 +210,7 @@ const articleJsonLd = {
   </header>
 
   {sections.length > 0 && (
-    <nav aria-label={t.caseStudy.contents} class="mb-7 border-y border-primary-950/20 py-2 dark:border-primary-200/25" data-case-sections>
+    <nav aria-label={isGuide ? t.caseStudy.guideContents : t.caseStudy.contents} class="mb-7 border-y border-primary-950/20 py-2 dark:border-primary-200/25" data-case-sections>
       <ol class="flex flex-wrap gap-x-5">
         {sections.map(({ slug, text }, i) => (
           <li>
@@ -221,17 +231,18 @@ const articleJsonLd = {
     </div>
   )}
 
-  <!-- NDA / 機密案件の注記 -->
-  {data.securityNote && (
-    <aside class="mb-7 border-l-2 border-primary-500 pl-4 text-sm text-primary-950/75 dark:text-primary-200/80">
-      <LbText class="type-copy" text={data.securityNote} />
-    </aside>
-  )}
-
   <!-- 本文（## 課題 / アプローチ / 実装 / 成果） -->
   <div class="case-content prose prose-base sm:prose-lg prose-stone mx-auto max-w-none dark:prose-invert prose-headings:font-semibold prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-blue-400">
     <Content />
   </div>
+
+  {technicalDetails && (
+    <details class="mt-6 border-y border-primary-950/20 py-3 dark:border-primary-200/25">
+      <summary class="cursor-pointer py-2 font-medium text-[color:var(--site-action)]">{technicalDetails.label}</summary>
+      <LbText class="type-copy my-3 text-base sm:text-lg" text={technicalDetails.role} />
+      <LbText class="type-copy my-3 text-base sm:text-lg" text={technicalDetails.technology} />
+    </details>
+  )}
 
   {currentSlug === 'grift' && (
     <ul class="mt-8 flex flex-wrap gap-x-6 border-t border-primary-950/15 pt-4 dark:border-primary-200/20" data-grift-resources>
@@ -250,7 +261,7 @@ const articleJsonLd = {
     {/* 記事の列はすでに左右の余白を持つので、NextStep の余白を打ち消し、card の左端を本文に揃える */}
     <div class="-mx-4 sm:-mx-6 lg:-mx-8">
       <NextStep
-        heading={t.caseStudy.nextHeading}
+        heading={isGuide ? t.caseStudy.guideNext : t.caseStudy.nextHeading}
         lead={t.caseStudy.nextLead}
         ctas={ctas}
         width="reading"
@@ -272,7 +283,7 @@ const articleJsonLd = {
   <!-- 関連記事 -->
   {relatedCases.length > 0 && (
     <section class="mt-16 border-t border-primary-950/10 pt-12 dark:border-primary-200/10">
-      <h2 class="type-heading mb-8 text-2xl font-medium tracking-tight">{t.caseStudy.relatedHeading}</h2>
+      <h2 class="type-heading mb-8 text-2xl font-medium tracking-tight">{isGuide ? t.caseStudy.guideRelated : t.caseStudy.relatedHeading}</h2>
       <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {relatedCases.map((c) => (
           <li>

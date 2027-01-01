@@ -5,12 +5,12 @@ category: "ai-contract"
 tags: ["Voice AI", "Multi-agent systems", "RAG", "Open source", "Multilingual support"]
 publishedAt: 2026-07-02
 updatedAt: 2027-01-01
-summary: "First-time visitors need to know which facilities they can use and what’s on today. Cor. built a voice guide for the front desk at Engineer Cafe in Fukuoka, Japan."
+summary: "Visitors come to Engineer Cafe in Fukuoka from Japan and abroad. Working with the facility’s staff, we built a voice guide that answers questions in several languages using information written in Japanese."
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "1b0053db8b342208c70760694f1fb312c5bed9b4fcb90ecd26a1342c8b5263f2"
-translatedAt: "2027-01-01T07:20:30.841Z"
+translationSourceHash: "33591cd3cf9e89066a185bbcfaaf9728a5c5869e332028c257206dbe5ab54e88"
+translatedAt: "2027-01-01T11:11:24.922Z"
 translationModel: "openai-gpt-6"
 ---
 
@@ -20,7 +20,7 @@ Visitors from Japan and abroad ask about opening hours, equipment and events. Wh
 
 ## Our approach
 
-A question about opening hours draws on different information from one about an event. We assigned a specialist agent to each topic and built a router to direct questions.
+A question about opening hours calls for different information than one about today’s events. We built a system that selects the relevant source material for each question.
 
 ## Implementation
 
@@ -32,4 +32,4 @@ We used Google Cloud for speech recognition and synthesis, and LangGraph for rou
 
 Visitors can now ask about facilities and events in several languages. The [Engineer Cafe Navigator source code](https://github.com/terisuke/engineer-cafe-navigator) is available under the ISC license.
 
-As of June 2026, the Git history showed 1,506 commits from eight contributors, including facility staff. Cor. accounted for 87.7% of code contributions.
+As of June 2026, the Git history showed 1,506 commits from eight contributors, including facility staff. We accounted for 87.7% of code contributions.

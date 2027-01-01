@@ -10,8 +10,8 @@ relatedSlugs: ["confidential-data-ai-assessment"]
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "dff3470602766b16ff8332c46361cb08ddd34b54f1405967183a598f68662126"
-translatedAt: "2027-01-01T07:20:30.867Z"
+translationSourceHash: "c7731056d069fbbf13150836e805a55db276e5f6d4d35c9ebdd6be132d4d1b69"
+translatedAt: "2027-01-01T11:11:24.923Z"
 translationModel: "openai-gpt-6"
 ---
 
@@ -21,7 +21,7 @@ A working prototype still leaves practical questions open. Who can enter which i
 
 ## Our approach
 
-We proceed only if both your team and Cor. agree after the initial assessment that the work is necessary. We select one priority workflow and ask one or two future operators from your team to join development.
+We proceed only if we agree with your team after the initial assessment that the work is necessary. We select one priority workflow and ask one or two future operators from your team to join development.
 
 ## Implementation
 

@@ -10,8 +10,8 @@ relatedSlugs: ["local-llm-poc"]
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "b008ec7e5a2ffdb46f44de90ca3ae2deeb1e86e361ab789d4ce1c67b3eb86bbc"
-translatedAt: "2027-01-01T07:20:30.813Z"
+translationSourceHash: "5776b21a84efda5f9aa39812506825366524516c59e335c7bc6675e13b3644d8"
+translatedAt: "2027-01-01T11:11:24.917Z"
 translationModel: "openai-gpt-6"
 ---
 
@@ -27,7 +27,7 @@ We ask staff which documents they open, what they copy and who receives it. Toge
 
 We separate data suitable for cloud AI from data that needs to be processed on your premises. For each task we document permitted inputs, access rights, activity logs and the steps that require human approval.
 
-If Cor. determines that a working prototype is needed to make the decision, we build one for the assessment. It is for evaluation only and is excluded from the deliverables and production use.
+If we determine that a working prototype is needed to make the decision, we build one for the assessment. It is for evaluation only and is excluded from the deliverables and production use.
 
 ## What you receive
 

@@ -1,40 +1,42 @@
 ---
-title: "Keeping student records traceable when staff change at a vocational school"
-description: "With student records spread across nine locations, Cor. spent about eight months designing the data layer and migrating 5.86 million rows under the lead developer."
+title: "Linking attendance and grades to each student at a vocational school"
+description: "Student records were spread across nine locations. Working for the school’s lead developer, we linked attendance and grades to individual students and migrated about 5.86 million rows."
 category: "ai-contract"
 tags: ["Cloud migration", "Core systems", "PostgreSQL", "Data migration"]
 publishedAt: 2026-07-02
 updatedAt: 2027-01-01
-summary: "How can a new staff member follow one student’s records from recruitment through attendance and career planning? As a subcontractor to the lead development firm, Cor. designed, prepared and migrated the data layer for a vocational school’s new academic system."
-securityNote: "A confidentiality agreement limits the client and system details we can disclose."
+summary: "How could staff tell which attendance and grade records belonged to the same student? The old system and experienced staff held the rules for matching the records. We checked those rules and built them into the new system so incoming staff could follow each student’s history."
+securityNote: "This is a project we worked on. We agreed with our client to keep the names of the school and the system private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "cf01903e00f6bc8994c575578490ce3eaf6c78c05cc7fcc932715cc20ed5fdc5"
-translatedAt: "2027-01-01T07:20:30.865Z"
+translationSourceHash: "3027dc0357d757b4ec4b121835e0f6a5ffac95410a1c9fccf480e0bcafde36c0"
+translatedAt: "2027-01-01T11:11:24.923Z"
 translationModel: "openai-gpt-6"
 ---
 
-## The challenge
+## Where were the records?
 
-A vocational school was planning to replace its academic system and exploring future uses for AI. When staff changed, incoming colleagues needed to know where to find student information and how to interpret it.
+The firm hired to develop a vocational school’s academic records system asked us to migrate the student records. The school was also exploring future uses for AI.
 
-## Our approach
+We found records in nine locations, including three databases, spreadsheets and shared folders.
 
-We found records in nine locations, including three databases, Access, FileMaker, Excel macros and shared folders.
+## What did we check first?
 
-For example, the databases did not enforce how an attendance record linked to a student. The old application and staff procedures maintained that relationship. Simply copying the records would have lost the rule.
+An attendance record is useful only if staff can tell which student it belongs to. The documentation did not explain all the rules for matching records.
 
-## Implementation
+We asked staff which records they compared in their daily work. We then built the rules we could confirm into the new system.
 
-We separated what the documentation established from what staff still needed to confirm. After checking how each record was used, we encoded the verified relationships in PostgreSQL on Google Cloud.
+## How did we move the records?
 
-We standardized text encoding on UTF-8 to support names from different languages. At each stage, we checked record counts and had a second person review the work.
+We standardized how the system stores text so it could handle names written in different languages. We also built a name search.
 
-## Results
+We moved the records in stages. At each stage, the system automatically compared record counts before and after the move, and a second person checked the results. We limited access to what each person needed for work and recorded who performed each action.
 
-Working under the lead developer, Cor. migrated about 5.86 million rows across 30 tables in roughly eight months, with zero migration errors. We restored 54 of 73 foreign key constraints, the rules that preserve relationships between records.
+## What did we hand over?
 
-We consolidated 25 years of data covering about 7,000 students, 4.5 million attendance records and 134,000 grade records. Automated count checks, multilingual name search, least-privilege access and audit logs supported the new interface another team launched in September 2026.
+Over about eight months, we moved roughly 5.86 million rows across 30 tables to the cloud, with zero migration errors. We restored 54 of the 73 rules linking records.
 
-We also delivered the design decisions and handover documents so future staff could trace why each choice was made.
+We brought together 25 years of data covering about 7,000 students, 4.5 million attendance records and 134,000 grade records.
+
+We designed how the records would be stored, migrated the data and delivered handover notes explaining our decisions. A separate team built the interface that uses these records. It went live in September 2026.

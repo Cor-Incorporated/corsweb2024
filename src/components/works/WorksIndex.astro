@@ -44,11 +44,18 @@ const guides = localizeEntries(
     <LbText class="type-copy max-w-[40em] text-sm text-primary-950/70 dark:text-primary-200/75" text={t.works.note} />
   </header>
 
+  <div class="hidden gap-10 bg-primary-500/5 px-4 py-3 text-sm font-semibold md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" aria-hidden="true">
+    <span>{t.works.taskLabel}</span>
+    <span>{t.works.changeLabel}</span>
+  </div>
   <ul class="border-y border-primary-950/20 dark:border-primary-200/25" data-work-list>
     {workItems.map((item) => (
-      <li class="group relative grid gap-3 border-b border-primary-950/15 py-7 last:border-b-0 dark:border-primary-200/20 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:py-9">
+      <li class="group relative grid gap-3 border-b border-primary-950/15 py-7 last:border-b-0 dark:border-primary-200/20 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:px-4 md:py-9">
         <div>
-          <p class="mb-2 text-sm font-semibold text-[color:var(--site-action)]">{item.tag}</p>
+          <p class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 text-sm font-semibold text-[color:var(--site-action)]">
+            <span class="md:sr-only">{t.works.taskLabel}</span>
+            <span class="font-medium text-primary-950/70 dark:text-primary-200/80 md:font-semibold md:text-[color:var(--site-action)]">{item.tag}</span>
+          </p>
           <h2 class="type-heading lb-heading text-xl font-semibold tracking-tight sm:text-2xl">
             {item.href ? (
               <a href={item.href} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4 focus-visible:outline-2">
@@ -58,7 +65,10 @@ const guides = localizeEntries(
           </h2>
         </div>
         <div class="flex items-center justify-between gap-4">
-          <LbText class="type-copy max-w-[40em] text-base text-primary-950/80 dark:text-primary-200/90 sm:text-lg" text={item.description} />
+          <div>
+            <p class="mb-1 text-sm font-semibold text-[color:var(--site-action)] md:sr-only">{t.works.changeLabel}</p>
+            <LbText class="type-copy max-w-[40em] text-base text-primary-950/80 dark:text-primary-200/90 sm:text-lg" text={item.description} />
+          </div>
           {item.href && <span class="shrink-0 text-2xl text-[color:var(--site-action)]" aria-hidden="true">→</span>}
         </div>
       </li>
@@ -71,8 +81,9 @@ const guides = localizeEntries(
       {guides.map(({ data, id }) => (
         <li class="border-l-2 border-[color:var(--site-action)] pl-5">
           <h3 class="lb-heading type-heading text-xl font-medium">
-            <a href={getLocalizedUrl(`/works/${toCleanSlug(id)}`, currentLocale)} class="underline-offset-4 hover:underline">
-              <LbClauses text={data.title} /><span aria-hidden="true">&nbsp;→</span>
+            <a href={getLocalizedUrl(`/works/${toCleanSlug(id)}`, currentLocale)} class="flex items-center gap-3 underline-offset-4 hover:underline">
+              <span class="min-w-0"><LbClauses text={data.title} /></span>
+              <span class="shrink-0" aria-hidden="true">→</span>
             </a>
           </h3>
           <LbText class="type-copy mt-3 max-w-[40em] text-base text-primary-950/80 dark:text-primary-200/90" text={data.description} />

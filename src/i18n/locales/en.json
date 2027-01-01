@@ -26,17 +26,17 @@
   "homeHero": {
     "kicker": "Based in Fukuoka, serving Japan",
     "title": "Run your own systems.<br />We’ll show your team how.",
-    "subtitle": "Do you call people on their day off to keep work moving? We check what your current tools can do. We help your team find and update instructions in-house.",
+    "subtitle": "Do you call a colleague on their day off to find instructions? We review your tools and help staff find and update procedures in-house.",
     "primaryCta": "Discuss an assessment",
     "secondaryCta": "See our work",
     "fukuoka100Alt": "Selected as one of Fukuoka's Top 100 Representative Companies (Made In Local)",
-    "example": "Manufacturing example",
-    "ask": "“Where can I find the inspection procedure for this part?”",
-    "reply": "The part ships today. Your inspector is off. A colleague can look up the instructions and last inspection by part number.",
-    "manufacturing": "How it works in a factory",
+    "example": "A factory scenario",
+    "ask": "“Where are the inspection instructions for this part?”",
+    "reply": "The part ships today. Without the instructions, the inspection stalls. A colleague can look up the instructions and last inspection record by part number.",
+    "manufacturing": "See the inspection handover",
     "conditions": "See fees and terms",
     "before": "Separate PCs",
-    "after": "On-site search"
+    "after": "Part number search"
   },
   "homeChallenges": {
     "title": "What gets in the way?",
@@ -89,7 +89,7 @@
     "fit": "What we ask of you",
     "lead": "Please involve a decision-maker from our first meeting and appoint someone to take over day-to-day operations.",
     "limit": "We decline requests for research alone or for fully outsourced operations.",
-    "promise": "What Cor. commits to",
+    "promise": "What we commit to",
     "items": [
       "If you can use what you have, we explain why.",
       "We stay with you throughout work contracted directly to us, without subcontracting it.",
@@ -138,13 +138,13 @@
     "items": [
       {
         "id": "engineer-cafe",
-        "title": "Multilingual reception at Engineer Cafe",
-        "body": "Visitors in Fukuoka can ask about opening hours and facilities in their own language. We built the voice guide and published its source code."
+        "title": "Visitor reception at Engineer Cafe",
+        "body": "Visitors to Engineer Cafe in Fukuoka ask about facilities and events in several languages. We built a voice guide that answers in the visitor’s language using Japanese source material and published the code."
       },
       {
         "id": "legacy-migration",
         "title": "Student records at a vocational school",
-        "body": "Attendance records and grades were stored in different places. As a subcontractor, we organized the data, moved it to the cloud and handed over the documentation."
+        "body": "Student records were scattered across nine locations. Working for the lead developer, we linked attendance and grades to each student and documented our design decisions for the handover."
       },
       {
         "id": "isms",
@@ -218,7 +218,7 @@
     "hero": {
       "eyebrow": "Medical & Healthcare",
       "title": "Healthcare teams: do any of these \"stuck\" moments sound familiar?",
-      "subtitle": "Organizing clinical data, patient response, how information is handled — every site gets stuck for different reasons. Cor. helps you sort out requirements together and walks with you toward the next step."
+      "subtitle": "Organizing clinical data, patient response, how information is handled — every site gets stuck for different reasons. We help you sort out requirements and walk with you toward the next step."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -243,9 +243,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How Cor. Walks With You",
-      "title": "Here's how Cor. walks with you.",
-      "intro": "We move forward together, combining Cor.'s services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How We Walk With You",
+      "title": "Here's how we walk with you.",
+      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
       "items": [
         {
           "challenge": "Data organization and system renewal",
@@ -298,7 +298,7 @@
           "p": "Hospital directors and management are of course welcome to consult us, as are directors of nursing, nurse managers, directors of pharmacy, and staff in IT and administrative departments."
         },
         {
-          "p": "Cor. starts by reviewing your current data and workflows. Together we identify which tasks to reduce and which decisions people should make, then design and implement the system."
+          "p": "We start by reviewing your current data and workflows. Together we identify which tasks to reduce and which decisions people should make, then design and implement the system."
         }
       ],
       "sections": [
@@ -365,7 +365,7 @@
           ]
         },
         {
-          "p": "Cor. checks where the necessary records are and how they can be extracted from the electronic medical record. We also look into the export and integration methods the vendor provides, and the extent to which they can be used."
+          "p": "We check where the necessary records are and how they can be extracted from the electronic medical record. We also look into the export and integration methods the vendor provides, and the extent to which they can be used."
         },
         {
           "p": "Information is gathered and put into the format, and the doctor checks it against the original records, then corrects and finalizes it. We consider feasible ways to do this, including a system used through a browser on in-hospital terminals."
@@ -380,7 +380,7 @@
           "p": "Even if AI can produce a draft, you still need to decide which records to use, how to check it against the original records, and who reviews and finalizes it."
         },
         {
-          "p": "Cor. talks with directors of nursing, nurse managers and the people who actually write the records, to understand your current formats and workflow. We consider the time spent writing together with the effort needed to check and correct."
+          "p": "We talk with directors of nursing, nurse managers and the people who actually write the records, to understand your current formats and workflow. We consider the time spent writing together with the effort needed to check and correct."
         },
         {
           "p": "A collection of nursing DX case studies from the Ministry of Health, Labour and Welfare (MHLW) also presents a case in which the director of nursing, ward nurse managers and others worked out the workflow, and nurses checked AI drafts against the original records.",
@@ -398,7 +398,7 @@
           ]
         },
         {
-          "p": "Which records go into which form? Cor. looks into where we can support the work: gathering information, transcribing it, or drafting."
+          "p": "Which records go into which form? We look into where we can support the work: gathering information, transcribing it, or drafting."
         },
         {
           "p": "Researching drug information and preparing materials to share within the hospital can also be part of the investigation. We think about a form in which the source documents and update dates can be checked, while reviewing the content and making pharmaceutical judgments remain with pharmacists.",
@@ -413,7 +413,7 @@
           "h2": "Where patient information is handled, by whom, and how."
         },
         {
-          "p": "Before Cor. receives any real data, we sign a non-disclosure agreement (NDA) and agree on the information to be used and where the work will be done."
+          "p": "Before we receive any real data, we sign a non-disclosure agreement (NDA) and agree on the information to be used and where the work will be done."
         },
         {
           "p": "Who is given access? What work is it used for? Where is it stored, and when is it returned or deleted? We sort this out together with the hospital's own rules. The scope of AI processing, how records are handled, and the role of the people who check are also decided at the design stage.",
@@ -434,7 +434,7 @@
           "p": "Gathering your existing data into a new place so that you can use AI: that preparation could become the very reason adoption stalls."
         },
         {
-          "p": "Cor. also looks into options that make use of where the data is kept now. Will you use the existing shared drive, make use of an in-hospital server, or set up something new? We consider where data is stored separately from where AI processes it."
+          "p": "We also look into options that make use of where the data is kept now. Will you use the existing shared drive, make use of an in-hospital server, or set up something new? We consider where data is stored separately from where AI processes it."
         },
         {
           "p": "A setup that processes patient information without sending it outside the hospital can also be considered. The setup that can actually be built depends on how it connects to the electronic medical record, the functions needed and the hospital's operations."
@@ -443,13 +443,13 @@
           "h3": "Before buying equipment, we check what will be used and how much"
         },
         {
-          "p": "Cor. has the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-hospital servers or similar hardware."
+          "p": "We have the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-hospital servers or similar hardware."
         },
         {
           "p": "We check the amount of data, the number of people using it at the same time, and the response speed needed, and work out the setup. As part of that, we judge whether your current equipment can be used or whether more needs to be prepared."
         },
         {
-          "p": "We learn the terminology, formats and practices of clinical work by asking the people who actually do that work. Cor. takes charge of everything from infrastructure and data foundations to sorting out requirements and development, and gives the system shape together with the people who know the work."
+          "p": "We learn the terminology, formats and practices of clinical work by asking the people who actually do that work. We take charge of everything from infrastructure and data foundations to sorting out requirements and development, and give the system shape together with the people who know the work."
         },
         {
           "h2": "Turning even a single department's request into a build plan the hospital can evaluate."
@@ -497,7 +497,7 @@
           "p": "Deciding what to automate is also deciding where people put their energy."
         },
         {
-          "p": "Doctors, nurses, pharmacists. Letting each of them focus on professional judgment and on their interactions with patients. To that end, how can we support the work of finding records, organizing them and turning them into documents? That is where Cor. wants to start thinking with you."
+          "p": "Doctors, nurses, pharmacists. Letting each of them focus on professional judgment and on their interactions with patients. To that end, how can we support the work of finding records, organizing them and turning them into documents? That is where we want to start thinking with you."
         },
         {
           "p": "If we are going to build a system, we want it to be used on the ground for a long time. So please talk to us, even before your ideas have come together."
@@ -563,7 +563,7 @@
     "hero": {
       "eyebrow": "Professional Services",
       "title": "Professional-services work: are you spending too much time and nerve on it?",
-      "subtitle": "Reviewing contracts, one law change after another, double entry for government filings, and deadline management you can never afford to miss. Behind the expert work you're meant to focus on, the days are eaten up by endless manual tasks and mental pressure — and Cor. walks with you as you change that."
+      "subtitle": "Reviewing contracts, one law change after another, double entry for government filings, and deadline management you can never afford to miss. Behind the expert work you're meant to focus on, the days are eaten up by endless manual tasks and mental pressure — and we walk with you as you change that."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -588,9 +588,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How Cor. Walks With You",
-      "title": "Here's how Cor. walks with you.",
-      "intro": "We move forward together, combining Cor.'s services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How We Walk With You",
+      "title": "Here's how we walk with you.",
+      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
       "items": [
         {
           "title": "We help you run an initial screening of standard, boilerplate clauses",
@@ -632,7 +632,7 @@
           "p": "You found the past answer. But you can't tell what was checked to reach that conclusion. Even if you have AI draft an answer, you end up searching for the supporting documents all over again from scratch."
         },
         {
-          "p": "Cor. looks into where your documents are kept and how checks are done, and designs with you a way to produce draft answers whose grounds can be traced."
+          "p": "We look into where your documents are kept and how checks are done, and design with you a way to produce draft answers whose grounds can be traced."
         },
         {
           "p": "We break down your usual work and bring AI in little by little, starting with the tasks where it helps. While keeping the burden on day-to-day work low, we build a system that suits your firm."
@@ -693,7 +693,7 @@
           ]
         },
         {
-          "p": "In the investigation with Cor., we sort out the clients and fiscal years in scope, the documents to refer to, and who checks the content. Tax judgments are made by tax accountants; we support the work of gathering the information those judgments need."
+          "p": "During the assessment, we sort out the clients and fiscal years in scope, the documents to refer to, and who checks the content. Tax judgments are made by tax accountants; we support the work of gathering the information those judgments need."
         },
         {
           "h3": "Law firms: linking the organizing of case materials with checking the original text"
@@ -708,7 +708,7 @@
           ]
         },
         {
-          "p": "Cor. also checks which parts existing tools can handle, and considers how to connect them to your firm's materials and practice. Legal assessment and how matters are explained to the client remain with the lawyers."
+          "p": "We also check which parts existing tools can handle, and consider how to connect them to your firm's materials and practice. Legal assessment and how matters are explained to the client remain with the lawyers."
         },
         {
           "h3": "Labor and social security attorney firms: organizing in-house FAQs and client-specific information"
@@ -723,7 +723,7 @@
           ]
         },
         {
-          "p": "Cor. distinguishes knowledge used in common from client-specific materials, and designs a setup in which the necessary information can be checked. Labor judgments are made by labor and social security attorneys; together with you, we also sort out the flow in which staff gather information and ask for it to be checked."
+          "p": "We distinguish knowledge used in common from client-specific materials, and design a setup in which the necessary information can be checked. Labor judgments are made by labor and social security attorneys; together with you, we also sort out the flow in which staff gather information and ask for it to be checked."
         },
         {
           "h2": "So that preparing for adoption doesn't bring your everyday work to a halt."
@@ -768,7 +768,7 @@
           "p": "Use an existing service, or build something to fit your firm? Run it in your own environment, or use the cloud? We consider each of these."
         },
         {
-          "p": "Cor. has the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-office servers or similar hardware."
+          "p": "We have the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-office servers or similar hardware."
         },
         {
           "p": "The equipment you need depends on the volume of documents, the number of people using it at the same time, and the response speed you need. Before buying any equipment, let's check how much can be done with what you have now."
@@ -816,7 +816,7 @@
           "p": "If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
         },
         {
-          "p": "Cor. takes charge of everything from infrastructure and data foundations to sorting out requirements and development. We learn your firm's terminology and formats, and how professional judgments are made, by asking the people who actually do the work."
+          "p": "We take charge of everything from infrastructure and data foundations to sorting out requirements and development. We learn your firm's terminology and formats, and how professional judgments are made, by asking the people who actually do the work."
         },
         {
           "strong": "“A system you can really use” and “bringing AI naturally into everyday work.”"
@@ -870,7 +870,7 @@
     "hero": {
       "eyebrow": "Construction",
       "title": "On-site logistics in construction: still stuck on paper and fax?",
-      "subtitle": "Labor management, design changes, safety checks, passing on know-how — when on-site logistics are tied to paper and fax, the construction work itself grinds to a halt. Cor. walks with you toward the next step, matched to your on-the-ground challenges."
+      "subtitle": "Labor management, design changes, safety checks, passing on know-how — when on-site logistics are tied to paper and fax, the construction work itself grinds to a halt. We walk with you toward the next step, matched to your on-the-ground challenges."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -903,9 +903,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How Cor. Walks With You",
-      "title": "Here's how Cor. walks with you.",
-      "intro": "We move forward together, combining Cor.'s services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How We Walk With You",
+      "title": "Here's how we walk with you.",
+      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
       "items": [
         {
           "title": "Schedule simulation and visualization of operation logs",
@@ -950,7 +950,7 @@
           "p": "The data has been entered into the app. Even so, the paperwork isn't finished."
         },
         {
-          "p": "Cor. works with you to build a system that uses AI and conventional programs to reduce that re-keying and reformatting. It takes the information available from your existing apps and drafts documents in the format each recipient needs. We design the whole flow around the work on site, through to a person checking and approving the content."
+          "p": "We work with you to build a system that uses AI and conventional programs to reduce that re-keying and reformatting. It takes the information available from your existing apps and drafts documents in the format each recipient needs. We design the whole flow around the work on site, through to a person checking and approving the content."
         },
         {
           "p": "At construction companies and specialty contractors that work with several prime contractors, presidents, heads of construction departments, and the office and adoption staff who support the sites are welcome to consult us."
@@ -983,7 +983,7 @@
           ]
         },
         {
-          "p": "What Cor. looks at first is how people handle the information after it comes out of the app."
+          "p": "What we look at first is how people handle the information after it comes out of the app."
         },
         {
           "strong": "“Instead of changing the existing app, reduce the burden on the people who receive its output.”"
@@ -1074,7 +1074,7 @@
           "h3": "Support for transcription and drafting, with checking and approval left to people."
         },
         {
-          "p": "Cor. designs the system so that the steps of checking a document's content, finalizing it and submitting it keep a review and approval by the person your company designates."
+          "p": "We design the system so that the steps of checking a document's content, finalizing it and submitting it keep a review and approval by the person your company designates."
         },
         {
           "p": "Where the original information is missing or inconsistent, it is treated as an item that needs confirmation. We place importance on not turning what AI has guessed directly into a finalized record."
@@ -1098,7 +1098,7 @@
           "p": "Before adding new devices or apps, we check with you what is in use now and where people are passing information on again by hand."
         },
         {
-          "p": "The devices people operate and the place where AI runs are each chosen to fit the work. For example, a setup in which smartphones are used on site and AI processing happens on PCs or servers in your office. Cor. handles everything from infrastructure and data foundations to sorting out requirements and development, including building a local AI into systems on consumer PCs."
+          "p": "The devices people operate and the place where AI runs are each chosen to fit the work. For example, a setup in which smartphones are used on site and AI processing happens on PCs or servers in your office. We handle everything from infrastructure and data foundations to sorting out requirements and development, including building a local AI into systems on consumer PCs."
         },
         {
           "p": "The equipment and connection methods needed are decided based on the information handled, the number of users, the processing speed required, and network conditions at the site."
@@ -1203,7 +1203,7 @@
     "hero": {
       "eyebrow": "Manufacturing",
       "title": "Manufacturing know-how and logistics: are they riding on individuals?",
-      "subtitle": "Inspection standards, the craftsperson's touch, equipment maintenance, reading inventory — when on-site know-how concentrates in individuals, the reasons things stall only multiply. Cor. walks with you toward the next step, matched to your on-the-ground challenges."
+      "subtitle": "Inspection standards, the craftsperson's touch, equipment maintenance, reading inventory — when on-site know-how concentrates in individuals, the reasons things stall only multiply. We walk with you toward the next step, matched to your on-the-ground challenges."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -1228,9 +1228,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How Cor. Walks With You",
-      "title": "Here's how Cor. walks with you.",
-      "intro": "We move forward together, combining Cor.'s services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How We Walk With You",
+      "title": "Here's how we walk with you.",
+      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
       "items": [
         {
           "title": "Helping organize visual-inspection standards into a form usable on site",
@@ -1263,10 +1263,10 @@
     },
     "proposal": {
       "eyebrow": "Manufacturing",
-      "title": "Record how a technician spotted a fault.",
+      "title": "Pass on inspection steps and the clues that reveal a fault.",
       "lead": [
         {
-          "p": "Say a piece of equipment isn't running right."
+          "p": "In maintenance, it also helps the next technician to know how you spotted a fault."
         },
         {
           "p": "A veteran listens to the sound, looks closely at the work in front of them, and checks the spot that is different from usual. What remains in the record afterward is a single phrase: “Part replaced.”"
@@ -1275,7 +1275,7 @@
           "p": "What did they look at, and how did they decide? Are those clues being passed on to the next person in charge?"
         },
         {
-          "p": "Cor. combines images, video, audio and existing records to put shop-floor knowledge into a form AI can work with. From how to collect the information needed to a system the next person can refer to while working, we design and implement it with you."
+          "p": "We combine photos, video, audio and existing records so AI can work with the knowledge your team has built up. We ask how to gather that information and work with you to build a system the next person can search on the job."
         },
         {
           "p": "We welcome inquiries from manufacturing executives, plant managers, production engineering and maintenance staff, and others serious about passing on skills and developing internal owners."
@@ -1311,7 +1311,7 @@
           ]
         },
         {
-          "p": "The starting point, as Cor. sees it, is finding out what, if kept during everyday work, would help the next person."
+          "p": "The starting point, as we see it, is finding out what, if kept during everyday work, would help the next person."
         },
         {
           "p": "For example, record a single inspection or adjustment. Watch the footage with an experienced worker and briefly ask, “What were you checking here?” Compare it with existing daily reports and equipment records, and narrow down the clues worth keeping."
@@ -1326,7 +1326,7 @@
           "p": "In situations like these, we start by thinking about a way of capturing information that suits the site."
         },
         {
-          "p": "Cor. has worked with manufacturers of smart devices in Japan and abroad to develop software that captures information from the field. Besides PCs and smartphones, we treat smart glasses, smart cameras, smartwatches and similar devices as options depending on the use."
+          "p": "We have worked with manufacturers of smart devices in Japan and abroad to develop software that captures information from the field. Besides PCs and smartphones, we treat smart glasses, smart cameras, smartwatches and similar devices as options depending on the use."
         },
         {
           "h3": "We are developing software for factory smart glasses."
@@ -1356,7 +1356,7 @@
           "h2": "Interpreting the shop floor for AI."
         },
         {
-          "p": "What Cor. wants to be is the bridge between the shop floor, AI, and the people who take on the work next."
+          "p": "What we want to be is the bridge between the shop floor, AI, and the people who take on the work next."
         },
         {
           "p": "Linking the footage and sound collected to which equipment, under what conditions, and what is being done in that scene. Making the reasons an experienced worker gave for a judgment checkable from the corresponding scene."
@@ -1451,7 +1451,7 @@
           "p": "When filming or recording audio, we confirm with you the purpose and scope, how it is explained to those involved, who can view it, how long it is kept, and how any information sent outside is handled."
         },
         {
-          "p": "Cor. handles device integration, infrastructure and data foundations, sorting out requirements and development, including building a local AI into systems on consumer PCs. Whether to process in-house or use the cloud is also considered based on the information involved and the conditions on site."
+          "p": "We handle device integration, infrastructure and data foundations, sorting out requirements and development, including building a local AI into systems on consumer PCs. Whether to process in-house or use the cloud is also considered based on the information involved and the conditions on site."
         },
         {
           "p": "After the investigation, we propose feasible options, such as starting with a minimal setup or also covering related tasks. If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
@@ -1525,7 +1525,7 @@
     "hero": {
       "eyebrow": "Education",
       "title": "In education, is there enough \"teacher time\"?",
-      "subtitle": "Writing and grading tests, communicating with parents, surveys and reports, registering rosters in ICT tools — the time meant for actual teaching tends to get taken up by paperwork and data tasks. Cor. walks with you toward the next step, matched to your on-the-ground challenges."
+      "subtitle": "Writing and grading tests, communicating with parents, surveys and reports, registering rosters in ICT tools — the time meant for actual teaching tends to get taken up by paperwork and data tasks. We walk with you toward the next step, matched to your on-the-ground challenges."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -1550,9 +1550,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How Cor. Walks With You",
-      "title": "Here's how Cor. walks with you.",
-      "intro": "We move forward together, combining Cor.'s services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How We Walk With You",
+      "title": "Here's how we walk with you.",
+      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
       "items": [
         {
           "title": "Rethinking the exam-period workload with you, starting from organizing it",
@@ -1738,7 +1738,7 @@
           "h2": "We think about equipment after confirming the work you want to do."
         },
         {
-          "p": "Cor. has the technology to build a local AI (AI that runs on an in-house PC or similar hardware) into systems on consumer PCs. We can handle everything end to end, from infrastructure and data foundations to sorting out requirements and development."
+          "p": "We have the technology to build a local AI (AI that runs on an in-house PC or similar hardware) into systems on consumer PCs. We can handle everything end to end, from infrastructure and data foundations to sorting out requirements and development."
         },
         {
           "p": "We check the work involved, the amount of data and the number of people using it at the same time, and consider the setup you need. As part of that, we also consider whether your current equipment can be used or whether more needs to be prepared. Even when it runs on campus, we check permissions, external communication and storage locations against the school's rules."
@@ -1747,7 +1747,7 @@
           "p": "Terada also has experience in corporate sales at a staffing services company. Listening to wishes that have not yet taken shape and turning them into concrete actions: that experience also feeds into how we run consultations."
         },
         {
-          "p": "We learn the terminology and practices specific to your school by asking your teachers and staff. The people who know the work and Cor., in charge of technology and data foundations, aim for the same goal."
+          "p": "We learn the terminology and practices specific to your school by asking your teachers and staff. We handle the technology and data infrastructure, working toward the same goal as your teachers and staff."
         },
         {
           "h2": "From investigation to a build plan and implementation."
@@ -1759,7 +1759,7 @@
           "p": "If the first meeting leaves you satisfied with the direction, we move on to a non-disclosure agreement (NDA) and a contract for pre-study and assessment, ¥300k (excl. tax, up to 1 month). Actual data is shared only after the NDA is signed and we have agreed on what may be shared and used, and where it will be handled."
         },
         {
-          "p": "We decide where to work from among the school's Google Drive, OneDrive or local environment, or an environment on Cor.'s side that we have agreed on. We also discuss how to proceed from the second meeting onward, including site visits."
+          "p": "We decide where to work from among the school's Google Drive, OneDrive or local environment, or an agreed environment on our side. We also discuss how to proceed from the second meeting onward, including site visits."
         },
         {
           "h3": "We look into where the data is and how it is actually used"
@@ -1780,7 +1780,7 @@
           "p": "If the initial meeting shows that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
         },
         {
-          "p": "The role Cor. wants to play is something like a long-term planning partner and a development company for your AI project, rolled into one. If we are going to build a system, we want it to be used on the ground for a long time. So please let us think it through with you, even before anything has taken shape."
+          "p": "The role we want to play is something like a long-term planning partner and a development company for your AI project, rolled into one. If we are going to build a system, we want it to be used on the ground for a long time. So please let us think it through with you, even before anything has taken shape."
         }
       ],
       "cta": {
@@ -1801,64 +1801,71 @@
   },
   "works": {
     "title": "How the work changed",
-    "intro": "From handing over student records to answering a visitor in their own language, each example describes the problem and the part Cor. played.",
-    "note": "Some client names and technical details are withheld for confidentiality.",
-    "ndaNote": "* Under NDA: client names, product names, and some specifications are presented in abstracted form.",
+    "intro": "These are projects we worked on, from software development and prototypes to staff training. Each entry explains our role.",
+    "note": "We have agreed to keep some client, school and product names private.",
+    "ndaNote": "We have agreed to keep names and technical details private.",
     "items": [
       {
-        "name": "Using Grift to ask about the work behind a résumé",
+        "name": "Preparing referrals and interviews",
         "tag": "Our product · Grift",
-        "description": "Recruitment agencies, staffing firms and hiring teams at companies that build their own software can discuss code changes and tests using Git records the engineer chooses to share. Grift CLI is free.",
+        "description": "Years on a résumé tell you little about what an engineer fixed. We released Grift CLI for free so engineers can summarize their development history. Recruitment and staffing agencies and hiring teams at companies that build their own software can use the records each engineer chooses to share to ask about specific changes and tests.",
         "href": "/works/grift"
       },
       {
-        "name": "A multilingual voice guide at Engineer Cafe in Fukuoka",
-        "tag": "OSS / Public release",
-        "description": "Visitors can ask questions in their own language. The system uses facility information written in Japanese. We released Engineer Cafe Navigator as open source.",
+        "name": "Visitor reception at Engineer Cafe",
+        "tag": "Open source",
+        "description": "Visitors to Engineer Cafe in Fukuoka ask about equipment and events in several languages. We built a voice guide that answers in the visitor’s language using Japanese source material. We also published the source code.",
         "href": "/works/engineer-cafe-navigator"
       },
       {
-        "name": "Creating images and text in one workflow",
-        "tag": "SaaS development",
-        "description": "We combined several AI models and built an interface that lets users generate images and text together for the content they need.",
+        "name": "Creating images and copy",
+        "tag": "Software development",
+        "description": "Staff created each image and piece of copy separately. We combined several AI models so they could create both in one place for the content they needed.",
         "href": null,
         "nda": true,
-        "note": "* For confidentiality reasons, we withhold information that could identify the project."
+        "note": "We have agreed to keep names and technical details private."
       },
       {
-        "name": "Asking follow-up questions in a survey",
-        "tag": "Core system renewal",
-        "description": "We took over development and automated testing and releases. The conversational feature saw 484 uses across 12 projects after launch.",
+        "name": "Survey follow-up questions",
+        "tag": "Client project",
+        "description": "A questionnaire followed a fixed sequence. We added an AI feature that adapts the next question to the previous answer. It was used 484 times across 12 projects after launch.",
         "href": "/works/survey-platform-renewal",
         "nda": true,
-        "note": "* Under NDA, the client name, product name, and some specifications are presented in abstracted form."
+        "note": "We have agreed to keep names and technical details private."
       },
       {
-        "name": "Keeping student records traceable through staff changes",
-        "tag": "Core system renewal",
-        "description": "Records were scattered across nine locations. As a subcontractor to the lead developer, we spent about eight months designing the data layer and migrating three databases to cloud PostgreSQL. We standardized text encoding and moved 5.86 million rows in 30 tables with zero migration errors.",
+        "name": "Handing over student records at a vocational school",
+        "tag": "Client project",
+        "description": "Records were scattered across nine locations. Working for the school’s lead development firm, we spent about eight months designing how to store and move the records. We migrated about 5.86 million rows from three databases so staff could trace attendance and grades by student.",
         "href": "/works/legacy-core-system-cloud-migration",
         "nda": true,
-        "note": "* For confidentiality reasons, we withhold information that could identify the project."
+        "note": "We have agreed to keep names and technical details private.",
+        "technicalDetails": {
+          "label": "Contracting roles and technical details",
+          "role": "The school hired the lead development firm directly. That firm subcontracted the data migration to us.",
+          "technology": "We migrated the records to PostgreSQL on Google Cloud and used UTF-8 to store names and other text. In database terms, the rules we restored to keep records linked are called foreign key constraints."
+        }
       },
       {
-        "name": "Drafting floor plans for designers to review",
+        "name": "Sketching a first floor plan",
         "tag": "Prototype",
-        "description": "We organized building codes and design rules for an early-stage drafting prototype. Designers reviewed the plans generated by AI.",
+        "description": "Preparing a first draft took time. We organized building codes and design rules, then tested a process in which designers reviewed plans drafted by AI.",
         "href": null,
         "nda": true,
-        "note": "* Under NDA, the client name, product name, and some specifications are presented in abstracted form."
+        "note": "We have agreed to keep names and technical details private."
       },
       {
-        "name": "Helping in-house teams use AI",
-        "tag": "Training & technical advisory",
-        "description": "We ran training for a large manufacturer, workshops on local language models and courses for a data analytics company. We also advised on an iPhone app that generates meeting minutes on the device."
+        "name": "Teaching teams to use AI at work",
+        "tag": "Training and technical advice",
+        "description": "We ran training for a large manufacturer, courses for a data analytics company and hands-on workshops on running AI on local hardware. We also advised the team developing an iPhone app that produces meeting minutes on the device."
       }
     ],
-    "guidesTitle": "Before you start a project"
+    "guidesTitle": "How our services work",
+    "taskLabel": "Task",
+    "changeLabel": "What we changed"
   },
   "services2026": {
-    "title": "Five Cor. businesses built around in-house enablement",
+    "title": "Our five businesses built around in-house enablement",
     "items": [
       {
         "name": "Grift",
@@ -2369,7 +2376,7 @@
     },
     "works": {
       "title": "Works | Cor.Inc.",
-      "description": "Case studies from Cor.Inc.: business challenges we solved in Grift, secure in-house environments that keep data inside the company (including local AI), and data migration and business systems, presented through the problem, design, implementation, and operations. We work with you starting from information design, before AI is even used."
+      "description": "Learn about Grift and how we set up secure in-house environments that keep data inside the company (including local AI). See what we changed in projects involving data migration and business systems."
     },
     "press": {
       "title": "Press releases | Cor.Inc.",
@@ -2790,13 +2797,13 @@
   },
   "nextStep": {
     "about": {
-      "heading": "Now that you know a little about Cor., shall we talk about your project?",
+      "heading": "Now that you know a little about us, shall we talk about your project?",
       "ctaLabel": "Talk to us",
       "materialsLabel": "Get the company profile"
     },
     "contact": {
       "heading": "Before you reach out",
-      "lead": "Take a look at Cor.'s work as well.",
+      "lead": "Take a look at our work as well.",
       "ctaLabel": "Get in touch"
     },
     "security": {
@@ -2819,7 +2826,7 @@
     "contactLabel": "Press inquiries"
   },
   "industryJourney": {
-    "label": "Example workflow",
+    "label": "Example scenario",
     "medical": {
       "title": "Drafting a referral letter",
       "steps": [
@@ -2845,11 +2852,11 @@
       ]
     },
     "manufacturing": {
-      "title": "Passing on maintenance decisions",
+      "title": "Handing over a pre-shipment inspection",
       "steps": [
-        "Collect recordings and the maintenance log.",
-        "Link the warning signs to the action taken.",
-        "The next technician can look up similar cases."
+        "Group instructions and inspection records by part number.",
+        "The person covering looks up the part number to find the instructions and the previous record.",
+        "They follow the instructions and record the new inspection results."
       ]
     },
     "education": {
@@ -2864,10 +2871,10 @@
   "caseStudy": {
     "griftReleaseNotes": "Grift CLI {version} release notes",
     "breadcrumbWorks": "Works",
-    "ndaHeading": "* Parts of this case are abstracted due to NDA and confidentiality.",
+    "ndaHeading": "We have agreed to keep names and technical details private.",
     "updatedLabel": "Updated",
     "nextHeading": "Want to know more about this case?",
-    "nextLead": "Tell us about the task that’s giving you trouble and how you handle it today.",
+    "nextLead": "Tell us how you work today and where you run into trouble. You don’t need to share actual records, confidential documents or passwords for an initial conversation.",
     "relatedHeading": "Related work",
     "categories": {
       "grift": "Grift",
@@ -2887,7 +2894,11 @@
     "titleSuffix": " | Cor.Inc.",
     "contents": "In this case study",
     "griftProduct": "Get started with Grift",
-    "griftTep": "How measurement works (TEP)"
+    "griftTep": "How measurement works (TEP)",
+    "guideLabel": "Service guide",
+    "guideNext": "Discuss this service",
+    "guideRelated": "Related service guides",
+    "guideContents": "What to expect"
   },
   "regionalTrust": {
     "fukuoka100Title": "Fukuoka's 100 Representative Companies 2026-2027",
@@ -3009,9 +3020,9 @@
       ]
     },
     "promise": {
-      "title": "Cor.'s four commitments",
+      "title": "Our four commitments",
       "subtitle": "(Proof of capability and integrity)",
-      "lead": "As we ask clients to invest and make decisions, Cor. takes on four commitments.",
+      "lead": "As we ask clients to invest and make decisions, we take on four commitments.",
       "items": [
         {
           "title": "Put facts before short-term sales by proposing when to build nothing and showing an MVP",
@@ -3213,7 +3224,7 @@
           "To extend to other departments or workflows, proceed to Company-wide rollout and expansion. We provide an individual quotation based on requirements.",
           "We hand over a secure environment that runs entirely in-house, such as local AI, along with rules on who is responsible for what and how to check the AI in operation. We end our involvement after extending the system to other workflows if needed. If one workflow is enough, your team continues running it in-house."
         ],
-        "note": "Cor. continues to evaluate local AI and applies what it learns to production builds."
+        "note": "We continue to evaluate local AI and apply what we learn to production builds."
       },
       "ctaLabel": "Contact us"
     },

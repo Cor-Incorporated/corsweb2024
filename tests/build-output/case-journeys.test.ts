@@ -38,6 +38,39 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
     }
   });
 
+  it('実績は対象の作業と変更点を対にし、サービスの説明は実績の外で案内する', () => {
+    const list = load(works);
+    const rows = [...list.querySelectorAll('[data-work-list] > li')];
+    expect(rows).toHaveLength(7);
+    for (const row of rows) {
+      expect(row.textContent).toContain(locale === 'ja' ? '仕事のどこを' : 'Task');
+      expect(row.textContent).toContain(locale === 'ja' ? 'どう変えたか' : 'What we changed');
+      expect(row.querySelector('h2')?.textContent?.trim()).toBeTruthy();
+      expect(row.querySelector('.lb-text')?.textContent?.trim()).toBeTruthy();
+    }
+    for (const slug of ['local-llm-poc', 'confidential-data-ai-assessment']) {
+      const guide = load(works + slug).querySelector('article');
+      expect(guide?.querySelector('header')?.textContent).toContain(locale === 'ja' ? 'サービスの進め方' : 'Service guide');
+      expect(guide?.textContent).not.toContain(locale === 'ja' ? '関連する実績' : 'Related work');
+    }
+  });
+
+  it('学校・アンケートの匿名実績を冒頭で明示し、学校の技術情報は詳細を開いて確認できる', () => {
+    for (const slug of ['legacy-core-system-cloud-migration', 'survey-platform-renewal']) {
+      const article = load(works + slug).querySelector('article');
+      expect(article?.querySelector('header aside')?.textContent)
+        .toContain(locale === 'ja' ? '弊社が実際に担当した仕事です' : 'This is a project we worked on');
+      expect(article?.textContent).not.toContain('NDA');
+      expect(article?.querySelector('.case-content')?.textContent).not.toMatch(/UTF-8|PostgreSQL|外部キー制約/);
+      if (slug === 'legacy-core-system-cloud-migration') {
+        const more = article?.querySelector('details');
+        expect(more?.querySelector('summary')?.textContent?.trim()).toBeTruthy();
+        expect(more?.hasAttribute('open')).toBe(false);
+        expect(more?.textContent).toContain('UTF-8');
+      }
+    }
+  });
+
   it('Griftの使い方とTEPに同じ言語で進み、公開版の実行・共有手順を読める', () => {
     const document = load(works + 'grift/');
     const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-grift-resources] a')];

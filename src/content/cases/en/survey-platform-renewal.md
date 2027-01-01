@@ -1,17 +1,17 @@
 ---
-title: "Testing changes before adding follow-up questions to a survey"
+title: "Adding follow-up questions that adapt to each survey response"
 description: "After taking over a survey platform, we introduced automated tests and a release process, then launched AI-generated follow-up questions."
 category: "ai-contract"
 tags: ["Platform modernization", "CI/CD", "FastAPI", "AI agents"]
 publishedAt: 2026-07-02
 updatedAt: 2027-01-01
-summary: "The team wanted to ask respondents why they gave a particular answer. When Cor. took over development, even adding one question meant a long check for unintended effects elsewhere."
-securityNote: "A confidentiality agreement limits the client and product details we can disclose."
+summary: "A survey with a fixed sequence of questions couldn’t ask why someone gave a particular answer. We took over development and added a feature that uses AI to choose the next question based on the response."
+securityNote: "This is a project we worked on. We agreed with our client to keep the company and product names private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "4ffe0ea6c2533d0c439f4f9e035700aae50fa7b5dc385b4378e07e6f3abf0bf6"
-translatedAt: "2027-01-01T07:20:30.869Z"
+translationSourceHash: "7d82c5d358b08c8ab42e5f9a1547f077f9d67ff1afe168eed75b7487154c0b01"
+translatedAt: "2027-01-01T11:11:24.924Z"
 translationModel: "openai-gpt-6"
 ---
 

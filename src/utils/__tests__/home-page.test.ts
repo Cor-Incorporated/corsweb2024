@@ -67,6 +67,20 @@ describe('トップのセクションの並び (#414)', () => {
 });
 
 describe('最初の画面の言葉 (#414)', () => {
+  it.each(LOCALE_KEYS)('%s: 電話の理由を示し、製造業の想定例を遷移先でも追える', (locale) => {
+    const { homeHero, industryJourney } = LOCALES[locale];
+    const ja = locale === 'ja';
+    expect(homeHero.subtitle).toMatch(ja ? /手順書.*休み.*電話/ : /call.*day off.*instructions/i);
+    expect(homeHero.example).toMatch(ja ? /想定例/ : /scenario/i);
+    const searchKey = ja ? '品番' : 'part number';
+    expect(homeHero.reply).toContain(searchKey);
+    expect(homeHero.reply).toMatch(ja ? /検査記録/ : /inspection record/i);
+    const steps = industryJourney.manufacturing.steps.join(' ');
+    expect(steps).toContain(searchKey);
+    expect(steps).toMatch(ja ? /手順書/ : /instructions/i);
+    expect(steps).toMatch(ja ? /検査記録/ : /inspection records/i);
+  });
+
   it.each(LOCALE_KEYS)('%s: ヒーローに技術・製品の名前を出さない', (locale) => {
     const hero = LOCALES[locale].homeHero;
     const texts = {

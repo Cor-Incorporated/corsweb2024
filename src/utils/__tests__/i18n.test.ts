@@ -480,7 +480,7 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     const description = getTranslations(locale).meta.works.description;
     if (locale === 'ja') {
       // 柱 4（内製化支援・受託開発）は、/works では実績の中身で書く（ADR-0022 の 2026-12-22 の改訂）。
-      expect(description, locale).toEqual('Cor.株式会社の実績紹介。Grift、社外に出さないセキュアな社内環境（ローカルAI等）、データ移行、業務システムの分野で業務課題を解決した事例を、課題・設計・実装・運用の軸で掲載しています。AIを使う前の情報設計から伴走します。');
+      expect(description, locale).toEqual('弊社が開発したGriftと、社外に出さないセキュアな社内環境（ローカルAI等）を整える手順を紹介します。データ移行、業務システムの開発など、実際に担当した仕事と変更点も掲載しています。');
       names[CASE_CATEGORY_PILLAR['ai-contract']] = 'データ移行、業務システム';
     } else if (locale === 'en') {
       // Same as ja: pillar 4 is described by what the case studies cover.
@@ -491,7 +491,7 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
   });
 });
 
-// Epic #104: 業種別ページの「02」の欄の見出しは、どの業種でも「Cor.は、こう伴走します。」。
+// Epic #104: 業種別ページの「02」の欄の見出しは、どの業種でも「弊社は、こう伴走します。」。
 // 医療だけ「こうお手伝いします。」になっていたのを 2026-10-26 のレビューで直した（#421）。
 // 同じ日に、欄の導入文（support.intro）も医療の文にそろえた。ほかの 4 業種は Grift を
 // 組み合わせる例に挙げていたが、ADR-0022 で業種別ページから Grift の導線を外している。
@@ -507,7 +507,7 @@ describe('industry pages share one support heading and intro, and the 伴走 wor
   // 各言語で「伴走」を言う語。hero.subtitle の結びは、5 業種ともこれを含む。
   const BANSO_WORDING: Record<Locale, string> = {
     ja: '伴走します。',
-    en: 'walks with you',
+    en: 'walk with you',
   };
 
   it.each(LOCALES)('locale %s uses the same support.eyebrow, title and intro on every industry page', (locale) => {
@@ -532,9 +532,25 @@ describe('industry pages share one support heading and intro, and the 伴走 wor
     expect(missing, `${locale} hero.subtitle without "${BANSO_WORDING[locale]}"`).toEqual([]);
   });
 
+  it.each(INDUSTRIES)('%s describes our support in the first person', (key) => {
+    const ja = getJaTranslations()[key];
+    const en = getTranslations('en')[key];
+    expect(ja.hero.subtitle).toContain('弊社');
+    expect(ja.support.intro).toContain('弊社のサービス');
+    expect(en.hero.subtitle).toMatch(/\bwe\b/i);
+    expect(en.support.intro).toContain('our services');
+
+    // 公開中の提案本文を確認する。代表の署名がある段落や出典の名義は対象外。
+    for (const block of [...ja.proposal.lead, ...ja.proposal.sections]) {
+      if ('p' in block && typeof block.p === 'string') {
+        expect(block.p).not.toMatch(/Cor\.(?:は|が|では)|当社が/);
+      }
+    }
+  });
+
   it('uses the 伴走 wording in ja', () => {
     const ja = getJaTranslations();
-    expect(ja.industryMedical.support.title).toBe('Cor.は、こう伴走します。');
+    expect(ja.industryMedical.support.title).toBe('弊社は、こう伴走します。');
     const helping = INDUSTRIES.filter((key) => ja[key].hero.subtitle.includes('お手伝いします'));
     expect(helping, 'ja hero.subtitle still says お手伝いします').toEqual([]);
   });

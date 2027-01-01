@@ -117,6 +117,11 @@ const primaryHref = getContactUrl(locale, { intent: 'confidential-ai-assessment'
     h1 { margin-block: .45rem .65rem; }
     .rates { margin-block: .75rem; padding-block: .55rem; }
   }
+  /* 高さの低いPCでは、右の説明が長くても左の相談ボタンを画面内に残す。 */
+  @media (min-width: 60rem) and (max-height: 41rem) {
+    .hero-actions { margin-top: 0; }
+    figure { padding-top: 1rem; gap: .5rem; }
+  }
   @media (max-width: 40rem), (min-width: 60rem) and (max-width: 66rem) {
     .rates { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; }
     .rate + .rate { padding-left: .65rem; }

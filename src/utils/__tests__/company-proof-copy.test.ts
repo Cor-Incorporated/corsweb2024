@@ -44,17 +44,17 @@ describe('Japanese company and product copy', () => {
       education?.h2,
       'AI活用の相談は、データ整備から始まった',
     ],
-    ['80', ja.works.items[4].description, '期間：約8か月／役割：データ基盤の移行・設計・整備'],
+    ['80', ja.works.items[4].description, '開発会社から依頼を受け、約8か月かけて記録の移し方と保管方法を設計しました。'],
     ['81', education?.body[1].p, '教務システム刷新と将来のAI活用に向けた相談から開始しました。'],
     [
       '83',
       ja.works.items[4].description,
-      '3つのDBをクラウドPostgreSQLへ移行しました（30テーブル・約586万行・エラー0件、文字コード統一）。',
+      '3つのデータベースから約586万行を移し、学生ごとに出席や成績をたどれるようにしました。',
     ],
     [
       '85',
       legacyCase,
-      '25年分の学生約7,000名・出席約450万件・成績約13.4万件を統合し、自動件数照合・多国籍氏名検索・安全設計（最小権限・監査ログ）を構築しました。2026年9月に稼働した別チームの新画面を支えました。',
+      'まとめたのは25年分の記録です。学生は約7,000名、出席は約450万件、成績は約13.4万件です。',
     ],
     [
       '88',
@@ -64,7 +64,7 @@ describe('Japanese company and product copy', () => {
     [
       '90',
       ja.works.items[6].description,
-      '大手製造業での研修、ローカルLLMワークショップ、データ分析企業向けLLM講座、iPhoneローカルAI議事録の技術顧問。',
+      '大手製造業の研修やデータ分析企業向けの講座を担当しました。社内の機器でAIを動かす実習も開き、iPhoneで議事録を作る仕組みの開発には技術顧問として参加しました。',
     ],
     [
       '95',
@@ -115,8 +115,22 @@ describe('Japanese company and product copy', () => {
   });
 
   it('keeps the "3 databases" figure of the works list on the linked case page', () => {
-    expect(ja.works.items[4].description).toContain('3つのDB');
-    expect(legacyCase).toContain('データベース3つ');
+    expect(ja.works.items[4].description).toContain('3つのデータベース');
+    expect(legacyCase).toContain('3つのデータベース');
+  });
+
+  it('keeps the client role, migration scope and independent interface team clear', () => {
+    expect(legacyCase.replace(/^tags: .*$/m, '')).not.toMatch(/NDA|PostgreSQL|UTF-8|外部キー制約|Cor\.[はがの]/);
+    for (const fact of [
+      '弊社が実際に担当した仕事です', '学校名とシステム名は伏せています', '9か所', '30の表にある約586万行',
+      '移行時のエラーは0件', '73件のうち54件', '氏名で検索', '件数が合うかを自動で照合',
+      '記録を見られる人を業務に必要な範囲に限り', '誰が操作したか', '別のチームが開発し、2026年9月',
+    ]) expect(legacyCase, fact).toContain(fact);
+    const technical = ja.works.items[4].technicalDetails;
+    expect(technical?.role).toContain('2次請け');
+    for (const term of ['Google Cloud', 'PostgreSQL', 'UTF-8', '外部キー制約']) {
+      expect(technical?.technology).toContain(term);
+    }
   });
 
   it('introduces the representative with the named instrument maker and an unnamed staffing company', () => {
@@ -209,7 +223,7 @@ describe('Japanese company and product copy', () => {
   });
 
   it('makes Cor. the subject of the team title (ja and en)', () => {
-    expect(ja.aboutPage.teamTitle).toBe('計画から内製化まで、Cor.が一貫して伴走します。');
+    expect(ja.aboutPage.teamTitle).toBe('計画から内製化まで、弊社が一貫して伴走します。');
     expect(en.aboutPage.teamTitle).toBe('We work with you from planning to in-house operation.');
     expect(en.aboutPage.teamTitle).not.toContain('CEO');
   });
