@@ -16,7 +16,7 @@ import ProposalInline from './ProposalInline.astro';
 import ProposalSources from './ProposalSources.astro';
 import { PROPOSAL_LINKS, industryInquiryHref } from './proposal-links';
 import { isProposalLocale } from './proposal-locales';
-import { assertProposalLinks, proposalPageSchema } from './proposal-schema';
+import { assertProposalLinks, proposalPageSchema, type Block } from './proposal-schema';
 
 interface Props {
   industry: IndustrySlug;
@@ -39,6 +39,24 @@ const t = getTranslations(locale);
 const page = proposalPageSchema.parse(t[PAGE_KEYS[industry]].proposal);
 const example = t.industryJourney[industry];
 assertProposalLinks(page, PROPOSAL_LINKS[industry], `${locale}/${PAGE_KEYS[industry]}`);
+// 署名と注記も独立させ、各項目の中には対応する本文だけを置く。
+const topics: { title: string; blocks: Block[] }[] = [];
+for (const block of page.sections) {
+  if ('h2' in block) {
+    topics.push({ title: block.h2, blocks: [] });
+  } else if ('note' in block || ('founder' in block && block.founder.h2)) {
+    const title = 'founder' in block ? t.industryJourney.founder : block.note.title;
+    topics.push({ title, blocks: [block] });
+  } else {
+    const current = topics.at(-1);
+    if (!current) throw new Error('Missing topic heading: ' + industry);
+    current.blocks.push(block);
+  }
+}
+// 調べたい仕事から選べるように、認証と署名入りの補足は最後にまとめる。
+const isAside = ({ blocks }: (typeof topics)[number]) =>
+  blocks.length === 1 && ('note' in blocks[0] || 'founder' in blocks[0]);
+const orderedTopics = [...topics.filter((group) => !isAside(group)), ...topics.filter(isAside)];
 const inquiryHref = industryInquiryHref(locale, industry);
 const inquiryClass = 'site-action inline-flex min-h-[48px] w-full max-w-sm scroll-mb-28 items-center justify-center rounded-full px-4 py-3 text-center text-base font-semibold [overflow-wrap:anywhere] sm:w-auto';
 const ctaParagraphs = page.cta.body.flatMap((block) => 'p' in block ? [block.p] : []);
@@ -84,7 +102,18 @@ const ctaParagraphs = page.cta.body.flatMap((block) => 'p' in block ? [block.p] 
 
 <div class="pb-16 sm:pb-24" data-proposal-body>
   <div class="mx-auto max-w-reading px-4 sm:px-6 lg:px-8">
-    <ProposalBlocks blocks={page.sections} industry={industry} page={page} />
+    <div class="topics">
+      {orderedTopics.map(({ title, blocks }) => (
+        <details>
+          <summary>
+            <ProposalHeading as="h2" text={title} class="text-lg font-semibold leading-relaxed sm:text-xl" />
+          </summary>
+          <div class="pb-8">
+            <ProposalBlocks blocks={blocks} industry={industry} page={page} />
+          </div>
+        </details>
+      ))}
+    </div>
   </div>
 </div>
 
@@ -112,3 +141,28 @@ const ctaParagraphs = page.cta.body.flatMap((block) => 'p' in block ? [block.p] 
 </section>
 
 <ProposalSources industry={industry} page={page} />
+
+<style>
+  [data-industry-example] li, [data-industry-example] :global(p), .topics :global(summary h2) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .topics { overflow-wrap: anywhere; border-bottom: 1px solid var(--color-line); }
+  .topics details { border-top: 1px solid var(--color-line); }
+  .topics summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    color: var(--site-action);
+  }
+  .topics summary::-webkit-details-marker { display: none; }
+  .topics summary::after { content: '+'; font-size: 1.4em; }
+  .topics details[open] > summary::after { content: '−'; }
+  .topics summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .topics summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .topics :global([data-company-note]:first-child), .topics :global([data-founder-voice]:first-child) { margin-top: 0; }
+</style>

@@ -209,6 +209,24 @@ const articleJsonLd = {
     )}
   </header>
 
+  {currentSlug === 'legacy-core-system-cloud-migration' && (
+    <figure class="mb-7 rounded-xl bg-[var(--color-alt)] p-5 text-center" data-record-flow>
+      <figcaption class="font-semibold">{t.caseStudy.studentRecords.start}</figcaption>
+      <ul class="my-3 flex flex-wrap justify-center gap-2">
+        {t.caseStudy.studentRecords.records.map((record) => (
+          <li class="rounded border border-[var(--site-control)] px-3 py-1 text-sm">{record}</li>
+        ))}
+      </ul>
+      <div class="text-sm text-[var(--site-action)]">
+        <svg class="mx-auto mb-2" width="176" height="32" viewBox="0 0 176 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 0v5q0 6 6 6h160q6 0 6-6V0M88 0v30m-6-6 6 6 6-6" />
+        </svg>
+        {t.caseStudy.studentRecords.action}
+      </div>
+      <strong class="mt-2 block text-[var(--site-action)]">{t.caseStudy.studentRecords.result}</strong>
+    </figure>
+  )}
+
   {sections.length > 0 && (
     <nav aria-label={isGuide ? t.caseStudy.guideContents : t.caseStudy.contents} class="mb-7 border-y border-primary-950/20 py-2 dark:border-primary-200/25" data-case-sections>
       <ol class="flex flex-wrap gap-x-5">

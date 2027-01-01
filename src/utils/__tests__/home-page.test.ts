@@ -52,10 +52,10 @@ function sourceExists(link: string): boolean {
   return false;
 }
 
-// docs/story-spine.md の「ページの最後の問いかけは、全部のページで「…」にそろえます。」から締めの一文を取る
+// docs/story-spine.md の「トップとサービスの最後の問いかけは「…」にそろえます。」から締めの一文を取る
 function closingLineInSpine(): string {
   const spine = readFileSync(path.join(ROOT, 'docs/story-spine.md'), 'utf8');
-  const match = spine.match(/ページの最後の問いかけは、全部のページで「(.+?)」にそろえます。/);
+  const match = spine.match(/トップとサービスの最後の問いかけは「(.+?)」にそろえます。/);
   expect(match, 'docs/story-spine.md に締めの一文の決まりが見つからない').not.toBeNull();
   return match![1];
 }
@@ -70,7 +70,11 @@ describe('最初の画面の言葉 (#414)', () => {
   it.each(LOCALE_KEYS)('%s: 電話の理由を示し、製造業の想定例を遷移先でも追える', (locale) => {
     const { homeHero, industryJourney } = LOCALES[locale];
     const ja = locale === 'ja';
-    expect(homeHero.subtitle).toMatch(ja ? /手順書.*休み.*電話/ : /call.*day off.*instructions/i);
+    expect(homeHero.kicker).toMatch(ja ? /内製化コンサルティング/ : /in-house systems consulting/i);
+    expect(homeHero.subtitle).toMatch(ja ? /原因.*作り.*導入後.*社員.*運用.*教え/ : /cause.*build.*train.*run/i);
+    expect(homeHero.ask).toMatch(ja ? /手順書.*休み.*電話/ : /call.*day off.*instructions/i);
+    expect(homeHero.why).toMatch(ja ? /保存先.*最新版/ : /different places.*version/i);
+    expect(homeHero.result).toMatch(ja ? /練習.*検査/ : /practices.*inspection/i);
     expect(homeHero.example).toMatch(ja ? /想定例/ : /scenario/i);
     const searchKey = ja ? '品番' : 'part number';
     expect(homeHero.reply).toContain(searchKey);

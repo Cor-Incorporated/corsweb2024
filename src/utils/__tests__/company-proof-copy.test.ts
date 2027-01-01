@@ -14,30 +14,30 @@ describe('Japanese company and product copy', () => {
     [
       '70',
       manufacturing[31].p,
-      '重点対象は九州・西日本を中心とした社員30〜300名の製造業です（全国対応・医療/士業/建設/教育等も対応）。',
+      '主な対象は九州・西日本の社員30〜300名の製造業です。',
     ],
     [
       '71',
       manufacturing[31].p,
-      '社外に出せない知識資産があり、経営者が投資と担い手1〜2名の育成を決断できる会社と伴走します。',
+      '社外に出せない記録を扱い、経営者が投資と担当者1〜2名の育成を決断できる会社が対象です。',
     ],
-    ['72', manufacturing[33].p, '散在データの整備'],
+    ['72', manufacturing[33].p, '最初の1業務では、社員の方と、Excelや個人のパソコンに分かれた検査記録・図面・品質記録を整理します。'],
     [
       '73',
       manufacturing[33].p,
-      'Excelや個人PCに散った検査記録・図面・品質記録を整え、経営から現場まで誰もが同じ事実を見られる基盤へ統合します。',
+      '経営者も現場の方も、同じ記録を見て確かめられるようにします。',
     ],
-    ['74', manufacturing[32].h2, '社内問い合わせ窓口'],
+    ['74', manufacturing[32].h2, '社員が手順書を探せる、社内の窓口を作る'],
     [
       '75',
       manufacturing[33].p,
-      'パイロット本番導入の第1号システムとして、手順書・規程・品質記録に即答する窓口を、データを社外に出さない形で構築します。',
+      '手順書や規程、品質記録を社外に出さずに検索できる窓口を作り、実際の仕事で使います。',
     ],
-    ['76', manufacturing[6].h2, '現場エッジ連携'],
+    ['76', manufacturing[6].h2, '両手がふさがる作業を、どう記録するか'],
     [
       '77',
       manufacturing[34].p,
-      '領域拡張として、小型機器による計器読み取りや工場向けスマートグラスでの手元記録へ展開します。すべて自社で直せる形で引き渡します。',
+      '小型機器で計器を読み取る仕組みや、工場向けスマートグラスで手元を記録する仕組みも提案できます。社員の方が自分で直せる形で引き渡します。',
     ],
     [
       '79',
@@ -81,7 +81,7 @@ describe('Japanese company and product copy', () => {
     [
       '103',
       manufacturing[11].p,
-      '提携OEM工場からのハードウェア供給とCor.独自ソフトを組み合わせ、内製化支援の次の一手として提案します。',
+      '提携工場が製造する機器に、私たちが開発したソフトを組み合わせます。',
     ],
     ['104', ja.aboutPage.founderRole, 'ハンズオンAIエンジニア'],
     [
@@ -122,7 +122,7 @@ describe('Japanese company and product copy', () => {
   it('keeps the client role, migration scope and independent interface team clear', () => {
     expect(legacyCase.replace(/^tags: .*$/m, '')).not.toMatch(/NDA|PostgreSQL|UTF-8|外部キー制約|Cor\.[はがの]/);
     for (const fact of [
-      '弊社が実際に担当した仕事です', '学校名とシステム名は伏せています', '9か所', '30の表にある約586万行',
+      '私たちが実際に担当した仕事です', '学校名とシステム名は伏せています', '9か所', '30の表にある約586万行',
       '移行時のエラーは0件', '73件のうち54件', '氏名で検索', '件数が合うかを自動で照合',
       '記録を見られる人を業務に必要な範囲に限り', '誰が操作したか', '別のチームが開発し、2026年9月',
     ]) expect(legacyCase, fact).toContain(fact);
@@ -205,8 +205,12 @@ describe('Japanese company and product copy', () => {
       expect(text).not.toMatch(/代表の寺田(?:が|自ら)/);
     }
     expect(JSON.stringify(en)).not.toMatch(/dedicated engineer|our founder(?:, Kousuke Terada,)? (?:works|handles|stays|builds|does)/i);
-    for (const text of [ja.meta.home.description, ja.companyPage.lead, llms]) expect(text).toContain('一貫して伴走し');
-    expect(en.meta.home.description).toContain('We work with you throughout');
+    for (const text of [ja.meta.home.description, ja.companyPage.lead]) {
+      expect(text).toMatch(/内製化コンサルティング.*原因.*開発.*社員.*運用/);
+    }
+    expect(llms).toContain('ja.meta.home.description');
+    expect(JSON.stringify(ja)).not.toContain('弊社');
+    expect(en.meta.home.description).toContain('train staff to run their own systems');
   });
 
   it('has no staffing item in the company profile table, and does not list it in the page description or llms.txt (ja and en)', () => {
@@ -223,8 +227,8 @@ describe('Japanese company and product copy', () => {
   });
 
   it('makes Cor. the subject of the team title (ja and en)', () => {
-    expect(ja.aboutPage.teamTitle).toBe('計画から内製化まで、弊社が一貫して伴走します。');
-    expect(en.aboutPage.teamTitle).toBe('We work with you from planning to in-house operation.');
+    expect(ja.aboutPage.teamTitle).toBe('ご相談から社員研修まで、私たちが担当します。');
+    expect(en.aboutPage.teamTitle).toBe('We handle the work from the first conversation to staff training.');
     expect(en.aboutPage.teamTitle).not.toContain('CEO');
   });
 

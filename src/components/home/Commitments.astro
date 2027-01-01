@@ -13,13 +13,13 @@ const { homeJourney, finalCta } = getTranslations(locale);
       <LbText text={homeJourney.lead} />
       <LbText class="home-note" text={homeJourney.limit} />
     </div>
-    <div>
-      <LbHeading as="h3" text={homeJourney.promise} />
+    <details>
+      <summary>{homeJourney.promise}</summary>
       <ul class="my-4 space-y-3">
         {homeJourney.items.map((item) => <li>{item}</li>)}
       </ul>
       <a href={getLocalizedUrl('/company/#promise', locale)}>{finalCta.promiseCta} →</a>
-    </div>
+    </details>
   </div>
 </section>
 <style>

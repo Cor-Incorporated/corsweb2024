@@ -443,13 +443,13 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
 
   // The Japanese copy below is fixed word for word; a change must be a decision, not a side effect.
   const japaneseCopy: Record<string, string> = {
-    'faq.questions[0].answer': '内製化支援のご相談をお受けしています。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。受託開発や、自社プロダクトのGrift、工場向けスマートグラスについてもご相談いただけます。',
+    'faq.questions[0].answer': '毎日の仕事で困っていることをお聞かせください。原因を調べ、必要な仕組みを作り、社員の方が運用できるまで教えます。受託開発、Grift、工場向けスマートグラスのご相談も承ります。',
     'meta.company.description': 'Cor.株式会社（福岡市）の会社概要です。所在地、設立、資本金、代表者、事業内容、情報セキュリティの状況を載せています。',
-    'meta.home.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。製造業をはじめとする中小企業を、福岡から全国に支援しています。',
-    'meta.home.ogDescription': '業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。福岡発・全国対応の開発ファームです。',
-    'meta.about.description': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。ミッション・ビジョン・バリュー、代表の歩み、チームを載せています。',
+    'meta.home.description': '福岡のCor.株式会社は、全国の中小企業に内製化コンサルティングを提供しています。現場で仕事が止まる原因を調べ、必要な仕組みを開発し、導入後は社員の方が自分で運用できるまで教えます。',
+    'meta.home.ogDescription': '日々の困りごとの原因を探り、必要な仕組みを作ります。社員の方が運用できるまで、実際の仕事を通して教えます。',
+    'meta.about.description': '福岡から全国の中小企業の内製化を支援するCor.株式会社。会社の考え方、代表の歩み、チームを紹介します。',
     'companyPage.profile.business.value': '内製化支援（業務の見直しと既存システムの見極め、社員の教育、セキュアな社内環境の構築）、ソフトウエアの受託開発および運用、自社プロダクト（Grift、工場向けスマートグラスのソフトウェア）の開発、企業研修・技術顧問',
-    'companyPage.lead': 'Cor.株式会社は、内製化支援に特化した福岡の開発ファームです。業務の見直しと既存システムの見極めから、社員の育成、セキュアな社内環境づくりまで一貫して伴走し、御社が自分の手で回せるようになったら手を離します。自社プロダクトとして、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
+    'companyPage.lead': 'Cor.株式会社は、福岡で内製化コンサルティングを行っています。現場の方と仕事が滞る原因を調べ、今の仕組みで何ができるかを確かめます。必要な開発と情報を守る環境づくりを担い、社員の方が運用できるように教えます。自社製品として、Griftと工場向けスマートグラスのソフトウェアを開発しています。',
   };
 
   it.each(LOCALES)('locale %s uses the expected wording in the FAQ, meta and company profile', (locale) => {
@@ -480,7 +480,7 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
     const description = getTranslations(locale).meta.works.description;
     if (locale === 'ja') {
       // 柱 4（内製化支援・受託開発）は、/works では実績の中身で書く（ADR-0022 の 2026-12-22 の改訂）。
-      expect(description, locale).toEqual('弊社が開発したGriftと、社外に出さないセキュアな社内環境（ローカルAI等）を整える手順を紹介します。データ移行、業務システムの開発など、実際に担当した仕事と変更点も掲載しています。');
+      expect(description, locale).toEqual('自社製品のGrift、社外に出さないセキュアな社内環境（ローカルAI等）、データ移行、業務システムの開発で、どの仕事をどう変えたかを紹介します。');
       names[CASE_CATEGORY_PILLAR['ai-contract']] = 'データ移行、業務システム';
     } else if (locale === 'en') {
       // Same as ja: pillar 4 is described by what the case studies cover.
@@ -491,12 +491,12 @@ describe('business pillars keep one order and wording (ADR-0022)', () => {
   });
 });
 
-// Epic #104: 業種別ページの「02」の欄の見出しは、どの業種でも「弊社は、こう伴走します。」。
+// Epic #104: 業種別ページの「02」の欄の見出しは、どの業種でも「相談から、職場での練習まで」。
 // 医療だけ「こうお手伝いします。」になっていたのを 2026-10-26 のレビューで直した（#421）。
 // 同じ日に、欄の導入文（support.intro）も医療の文にそろえた。ほかの 4 業種は Grift を
 // 組み合わせる例に挙げていたが、ADR-0022 で業種別ページから Grift の導線を外している。
 // 5 つの業種で見出しと導入文がそろっていることを、言語ごとに確かめる。
-describe('industry pages share one support heading and intro, and the 伴走 wording (Epic #104)', () => {
+describe('industry pages share one support heading and intro, and the 練習 wording (Epic #104)', () => {
   const INDUSTRIES = [
     'industryMedical',
     'industryShigyo',
@@ -504,10 +504,10 @@ describe('industry pages share one support heading and intro, and the 伴走 wor
     'industryManufacturing',
     'industryEducation',
   ] as const;
-  // 各言語で「伴走」を言う語。hero.subtitle の結びは、5 業種ともこれを含む。
-  const BANSO_WORDING: Record<Locale, string> = {
-    ja: '伴走します。',
-    en: 'walk with you',
+  // 各言語で「練習」を言う語。hero.subtitle の結びは、5 業種ともこれを含む。
+  const TRAINING_WORDING: Record<Locale, string> = {
+    ja: '使い方を練習します。',
+    en: 'practice',
   };
 
   it.each(LOCALES)('locale %s uses the same support.eyebrow, title and intro on every industry page', (locale) => {
@@ -525,32 +525,32 @@ describe('industry pages share one support heading and intro, and the 伴走 wor
     expect(offending, `${locale} support.intro mentions Grift`).toEqual([]);
   });
 
-  // hero.subtitle の結びも、5 業種とも「伴走」で言う（士業だけ「お手伝いします」だった）。
-  it.each(LOCALES)('locale %s uses the 伴走 wording in every industry hero.subtitle', (locale) => {
+  // hero.subtitle の結びも、5 業種とも「練習」で言う（士業だけ「お手伝いします」だった）。
+  it.each(LOCALES)('locale %s uses the 練習 wording in every industry hero.subtitle', (locale) => {
     const t = getTranslations(locale);
-    const missing = INDUSTRIES.filter((key) => !t[key].hero.subtitle.includes(BANSO_WORDING[locale]));
-    expect(missing, `${locale} hero.subtitle without "${BANSO_WORDING[locale]}"`).toEqual([]);
+    const missing = INDUSTRIES.filter((key) => !t[key].hero.subtitle.includes(TRAINING_WORDING[locale]));
+    expect(missing, `${locale} hero.subtitle without "${TRAINING_WORDING[locale]}"`).toEqual([]);
   });
 
   it.each(INDUSTRIES)('%s describes our support in the first person', (key) => {
     const ja = getJaTranslations()[key];
     const en = getTranslations('en')[key];
-    expect(ja.hero.subtitle).toContain('弊社');
-    expect(ja.support.intro).toContain('弊社のサービス');
+    expect(ja.hero.subtitle).toContain('私たち');
+    expect(ja.support.intro).toContain('私たち');
     expect(en.hero.subtitle).toMatch(/\bwe\b/i);
-    expect(en.support.intro).toContain('our services');
+    expect(en.support.intro).toContain('We');
 
     // 公開中の提案本文を確認する。代表の署名がある段落や出典の名義は対象外。
     for (const block of [...ja.proposal.lead, ...ja.proposal.sections]) {
       if ('p' in block && typeof block.p === 'string') {
-        expect(block.p).not.toMatch(/Cor\.(?:は|が|では)|当社が/);
+        expect(block.p).not.toMatch(/Cor\.(?:は|が|では)|当社が|弊社/);
       }
     }
   });
 
-  it('uses the 伴走 wording in ja', () => {
+  it('uses the 練習 wording in ja', () => {
     const ja = getJaTranslations();
-    expect(ja.industryMedical.support.title).toBe('弊社は、こう伴走します。');
+    expect(ja.industryMedical.support.title).toBe('相談から、職場での練習まで');
     const helping = INDUSTRIES.filter((key) => ja[key].hero.subtitle.includes('お手伝いします'));
     expect(helping, 'ja hero.subtitle still says お手伝いします').toEqual([]);
   });

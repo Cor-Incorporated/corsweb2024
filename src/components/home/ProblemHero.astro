@@ -37,7 +37,14 @@ const primaryHref = getContactUrl(locale, { intent: 'confidential-ai-assessment'
       <strong>{hero.ask}</strong>
     </figcaption>
     <FactoryDiagram before={hero.before} after={hero.after} />
-    <LbText text={hero.reply} />
+    <dl class="handoff">
+      {[[hero.cause, hero.why], [hero.change, hero.reply], [hero.training, hero.result]].map(([label, text]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd><LbText text={text} /></dd>
+        </div>
+      ))}
+    </dl>
     <div class="example-links">
       <a href={getLocalizedUrl('/industries/manufacturing/', locale)}>{hero.manufacturing} →</a>
       <a href={getLocalizedUrl('/works/', locale)}>{hero.secondaryCta} →</a>
@@ -52,23 +59,26 @@ const primaryHref = getContactUrl(locale, { intent: 'confidential-ai-assessment'
     padding-block: clamp(2rem, 3.75vw, 3.5rem);
   }
   .origin {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
+    overflow-wrap: anywhere;
     color: var(--ink);
     font-weight: 600;
     font-size: var(--text-small);
   }
-  .origin::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
+  .origin::before { content: ''; display: inline-block; margin-right: .75rem; vertical-align: middle; width: 2rem; height: 2px; background: currentColor; }
   h1 {
-    font-size: clamp(1.42rem, 7.4vw, 3.125rem);
+    font-size: clamp(1.42rem, 7vw, 3.125rem);
     line-height: 1.3;
     font-weight: 750;
     margin-block: .8rem 1.25rem;
     text-wrap: wrap;
   }
-  h1 :global(span.nowrap) { white-space: normal; }
-  h1 :global(span + br + span) { font-size: .71em; color: var(--ink); }
+  .handoff { display: grid; gap: .55rem; }
+  .handoff div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: .6em; line-height: 1.55; }
+  .handoff dt { color: var(--ink); font-weight: 650; }
+  figure :global(.process) { max-width: 20rem; }
+  @media (max-width: 34rem) {
+    .handoff div { grid-template-columns: 1fr; gap: .1rem; }
+  }
   :global(html[lang=en]) h1 { font-size: clamp(1.45rem, 5.8vw, 3rem); line-height: 1.18; }
   .rates {
     display: grid;
@@ -95,21 +105,21 @@ const primaryHref = getContactUrl(locale, { intent: 'confidential-ai-assessment'
   figure {
     display: flex;
     flex-direction: column;
-    gap: .85rem;
+    gap: .65rem;
     background: var(--color-alt);
     border-radius: var(--radius-panel);
-    padding: clamp(1.15rem, 2.1vw, 2rem);
+    padding: clamp(1rem, 1.65vw, 1.5rem);
     padding-bottom: .5rem;
   }
   figcaption span { color: var(--ink); font-weight: 600; font-size: var(--text-small); }
   figcaption strong { display: block; margin-top: .3rem; font-size: clamp(1.15rem, 1.65vw, 1.5rem); line-height: 1.5; text-wrap: balance; }
-  .example-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border-top: 1px solid var(--rule); }
+  .example-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 1.25rem; border-top: 1px solid var(--rule); }
   .example-links a { font-size: var(--text-small); display: inline-flex; align-items: center; min-height: 44px; }
   @media (min-width: 60rem) {
     .intro { grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr); }
-    h1 { font-size: clamp(2.1rem, 3.85vw, 3.125rem); }
+    h1 { font-size: clamp(2.1rem, 3.6vw, 3.125rem); }
     :global(html[lang=en]) h1 { font-size: clamp(2rem, 3.25vw, 2.875rem); }
-    .hero-actions { margin-top: auto; }
+    .hero-actions { margin-bottom: auto; }
     [data-hero-content] { display: flex; flex-direction: column; }
   }
   @media (max-width: 40rem), (max-height: 47rem) {
@@ -119,7 +129,7 @@ const primaryHref = getContactUrl(locale, { intent: 'confidential-ai-assessment'
   }
   /* 高さの低いPCでは、右の説明が長くても左の相談ボタンを画面内に残す。 */
   @media (min-width: 60rem) and (max-height: 41rem) {
-    .hero-actions { margin-top: 0; }
+    figure :global(.process) { max-width: 16rem; }
     figure { padding-top: 1rem; gap: .5rem; }
   }
   @media (max-width: 40rem), (min-width: 60rem) and (max-width: 66rem) {

@@ -76,6 +76,21 @@ describe.each(PROPOSAL_CASES)('#525 の本文の業種のページ $name', ({ lo
   const page = LOCALES[locale][PAGE_KEYS[slug]].proposal;
   const links = PROPOSAL_LINKS[slug];
 
+  it('日々の仕事の例を先に示し、長い説明は項目ごとに開ける', () => {
+    const doc = load(locale, slug);
+    const example = doc.querySelector('[data-industry-example]');
+    expect(example?.closest('details')).toBeNull();
+    expect(example?.querySelectorAll('li')).toHaveLength(3);
+    const panels = [...doc.querySelectorAll('[data-proposal-body] details')];
+    const headings = page.sections.flatMap((block) => 'h2' in block ? [block.h2] : []);
+    const titles = panels.map((panel) => squash(panel.querySelector('summary')?.textContent));
+    for (const heading of headings) expect(titles).toContain(squash(heading));
+    for (const panel of panels) {
+      expect(panel.hasAttribute('open')).toBe(false);
+      expect(panel.querySelector('summary + div')?.textContent?.trim()).toBeTruthy();
+    }
+  });
+
   it('H1 は 1 つで、本文の題と同じ', () => {
     const h1s = [...load(locale, slug).querySelectorAll('h1')].map((h) => squash(h.textContent));
     expect(h1s).toEqual([page.title]);

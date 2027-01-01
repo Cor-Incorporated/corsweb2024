@@ -59,16 +59,35 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
     for (const slug of ['legacy-core-system-cloud-migration', 'survey-platform-renewal']) {
       const article = load(works + slug).querySelector('article');
       expect(article?.querySelector('header aside')?.textContent)
-        .toContain(locale === 'ja' ? '弊社が実際に担当した仕事です' : 'This is a project we worked on');
+        .toContain(locale === 'ja' ? '私たちが実際に担当した仕事です' : 'This is a project we worked on');
       expect(article?.textContent).not.toContain('NDA');
       expect(article?.querySelector('.case-content')?.textContent).not.toMatch(/UTF-8|PostgreSQL|外部キー制約/);
       if (slug === 'legacy-core-system-cloud-migration') {
+        const diagram = article?.querySelector('[data-record-flow]');
+        expect(diagram?.querySelectorAll('li')).toHaveLength(3);
+        expect(diagram?.querySelector('strong')?.textContent).toContain(locale === 'ja' ? '出席と成績' : 'attendance and grades');
         const more = article?.querySelector('details');
         expect(more?.querySelector('summary')?.textContent?.trim()).toBeTruthy();
         expect(more?.hasAttribute('open')).toBe(false);
         expect(more?.textContent).toContain('UTF-8');
       }
     }
+  });
+
+  it('学校の引き継ぎの悩みを原因より先に示し、社員研修はサービスの説明で案内する', () => {
+    const school = load(works + 'legacy-core-system-cloud-migration/');
+    const heading = [...school.querySelectorAll('.case-content h2')].map(el => el.textContent);
+    expect(heading).toEqual(locale === 'ja'
+      ? [expect.stringContaining('引き継ぎ'), expect.stringContaining('9か所'),
+        expect.stringContaining('確かめた'), expect.stringContaining('学生ごと')]
+      : [expect.stringContaining('Handing over'), expect.stringContaining('nine places'),
+        expect.stringContaining('asked staff'), expect.stringContaining('each student')]);
+    const article = school.querySelector('.case-content')?.textContent;
+    expect(article).toContain(locale === 'ja' ? '別のチームが開発' : 'A separate team built');
+    const training = locale === 'ja' ? /導入後の研修.*承認の手順/ : /After launch, we .*staff.*approval steps/;
+    expect(article).not.toMatch(training);
+    const guide = load(works + 'local-llm-poc/').querySelector('.case-content')?.textContent;
+    expect(guide).toMatch(training);
   });
 
   it('Griftの使い方とTEPに同じ言語で進み、公開版の実行・共有手順を読める', () => {

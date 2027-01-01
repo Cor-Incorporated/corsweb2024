@@ -24,44 +24,49 @@
     "titleSuffix": " | Cor.Inc. News"
   },
   "homeHero": {
-    "kicker": "Based in Fukuoka, serving Japan",
-    "title": "Run your own systems.<br />We’ll show your team how.",
-    "subtitle": "Do you call a colleague on their day off to find instructions? We review your tools and help staff find and update procedures in-house.",
-    "primaryCta": "Discuss an assessment",
+    "kicker": "In-house systems consulting · Fukuoka, Japan",
+    "title": "Does work stop when<br />one person is away?",
+    "subtitle": "Tell us where work gets stuck. We find the cause with your staff, build what they need and train them to run it themselves.",
+    "primaryCta": "Talk through a problem",
     "secondaryCta": "See our work",
     "fukuoka100Alt": "Selected as one of Fukuoka's Top 100 Representative Companies (Made In Local)",
     "example": "A factory scenario",
-    "ask": "“Where are the inspection instructions for this part?”",
-    "reply": "The part ships today. Without the instructions, the inspection stalls. A colleague can look up the instructions and last inspection record by part number.",
+    "ask": "A part ships today. Someone has to call the inspector on their day off to find the instructions.",
+    "reply": "We set up one place to find instructions and the last inspection record by part number.",
     "manufacturing": "See the inspection handover",
     "conditions": "See fees and terms",
-    "before": "Separate PCs",
-    "after": "Part number search"
+    "before": "Separate computers",
+    "after": "One search by part number",
+    "cause": "Cause",
+    "why": "Staff save copies in different places. No one else knows which version to use.",
+    "change": "Change",
+    "training": "Handover",
+    "result": "A colleague practices finding and updating records and can cover the inspection when needed."
   },
   "homeChallenges": {
-    "title": "What gets in the way?",
+    "title": "What gets in the way of work?",
     "items": [
       {
-        "title": "Where do we start?",
-        "description": "We look for tasks that take up time and check what your existing tools can do.",
+        "title": "Nobody uses the new software",
+        "description": "We watch staff use it and ask which steps slow them down.",
         "link": "/industries/manufacturing",
-        "cta": "How we work with manufacturers"
+        "cta": "See a factory example"
       },
       {
-        "title": "Which copy is current?",
-        "description": "We agree on which copy to use and who will keep it up to date.",
+        "title": "One person, conflicting records",
+        "description": "We help the next person in charge tell which records belong together.",
         "link": "/works/legacy-core-system-cloud-migration",
-        "cta": "A data migration project"
+        "cta": "See the school project"
       },
       {
-        "title": "Drawings must stay on site",
-        "description": "We agree on who can see drawings and inspection records, and where staff can use them.",
+        "title": "Drawings must stay in-house",
+        "description": "We work out where to store the drawings and who should have access.",
         "link": "/security",
-        "cta": "How we handle information"
+        "cta": "How we protect information"
       },
       {
-        "title": "Every change needs a vendor",
-        "description": "We build with your staff and document design decisions and how to make changes.",
+        "title": "Nobody can fix an AI-built tool",
+        "description": "We trace how it works with its creator and document how to change it and check the result.",
         "link": "/services/ai-development",
         "cta": "Development and training"
       }
@@ -71,25 +76,25 @@
     "stepsTitle": "How your team takes over",
     "steps": [
       {
-        "title": "Review your setup",
-        "body": "If existing software can do the job, we show you how to use it.",
-        "cta": "Assessment details"
+        "title": "Find the cause",
+        "body": "Show us a task that stalled recently. We walk through it with the people doing the work to see what could change.",
+        "cta": "What we assess"
       },
       {
-        "title": "Start with one task",
-        "body": "If you need new software, we agree on what should change on the shop floor and build it with your team.",
-        "cta": "First deployment"
+        "title": "Build what you need",
+        "body": "If your current tools can do the job, we show you how. If you need new software, we build it with your staff and put it to work on one task.",
+        "cta": "How we roll it out"
       },
       {
-        "title": "Take over day-to-day work",
-        "body": "We share the design, decisions and operating instructions. We step back once your team can run the system.",
+        "title": "Train your staff",
+        "body": "We teach staff to run and adjust the system on real tasks. We check they can do it on their own and leave instructions and design notes.",
         "cta": "Training and development"
       }
     ],
     "fit": "What we ask of you",
     "lead": "Please involve a decision-maker from our first meeting and appoint someone to take over day-to-day operations.",
     "limit": "We decline requests for research alone or for fully outsourced operations.",
-    "promise": "What we commit to",
+    "promise": "What we take responsibility for",
     "items": [
       "If you can use what you have, we explain why.",
       "We stay with you throughout work contracted directly to us, without subcontracting it.",
@@ -134,17 +139,17 @@
     "title": "Support your career history with verifiable facts."
   },
   "proof": {
-    "title": "Our work",
+    "title": "Projects we’ve delivered",
     "items": [
       {
         "id": "engineer-cafe",
         "title": "Visitor reception at Engineer Cafe",
-        "body": "Visitors to Engineer Cafe in Fukuoka ask about facilities and events in several languages. We built a voice guide that answers in the visitor’s language using Japanese source material and published the code."
+        "body": "How can staff explain facilities and events to visitors from overseas? We built and published a voice guide that uses Japanese materials to answer in the visitor’s language."
       },
       {
         "id": "legacy-migration",
         "title": "Student records at a vocational school",
-        "body": "Student records were scattered across nine locations. Working for the lead developer, we linked attendance and grades to each student and documented our design decisions for the handover."
+        "body": "New staff needed to follow each student’s progress, but records were spread across nine locations. Working for the lead developer, we linked attendance and grades by student and supplied handover notes."
       },
       {
         "id": "isms",
@@ -160,8 +165,8 @@
     "cta": "See all our work"
   },
   "finalCta": {
-    "title": "Start by checking the information you handle.",
-    "description": "Tell our AI assistant about one task you want to improve. Leave out drawings and customer data.",
+    "title": "What held up work recently?",
+    "description": "You don’t need a project plan. Tell us about one situation, leaving out drawings and customer data.",
     "items": [
       {
         "intent": "confidential-ai-assessment",
@@ -180,12 +185,12 @@
       }
     ],
     "founderCta": "Read the founder's story",
-    "promiseCta": "Read our four commitments"
+    "promiseCta": "Our four commitments"
   },
   "homeIndustries": {
     "eyebrow": "By industry",
     "title": "Focused on manufacturing, with consultations for healthcare, professional services, construction, and education",
-    "description": "Across industries, our core is in-house enablement that helps clients reach a state where they can operate independently. Data handling, workflows and decision criteria differ at each workplace. Before development begins, we sort out how to proceed together.",
+    "description": "See what staff can take over in manufacturing, healthcare, professional services, construction and education.",
     "rows": [
       {
         "industry": "Manufacturing",
@@ -218,7 +223,7 @@
     "hero": {
       "eyebrow": "Medical & Healthcare",
       "title": "Healthcare teams: do any of these \"stuck\" moments sound familiar?",
-      "subtitle": "Organizing clinical data, patient response, how information is handled — every site gets stuck for different reasons. We help you sort out requirements and walk with you toward the next step."
+      "subtitle": "Which chart entries belong in a referral letter? We review the steps with you and build what you need. Your team gets hands-on practice using it."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -243,9 +248,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How We Walk With You",
-      "title": "Here's how we walk with you.",
-      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How we work",
+      "title": "From the first conversation to hands-on training",
+      "intro": "We look at where work stalls and why. We check what your current tools can do, build what’s missing and teach your team how to run it.",
       "items": [
         {
           "challenge": "Data organization and system renewal",
@@ -265,7 +270,7 @@
         {
           "challenge": "AI strategy and bringing it in-house",
           "service": "AI advisory & training",
-          "description": "For in-hospital teams, we walk alongside you on AI strategy, tool selection, rolling it into operations, and building in-house capability."
+          "description": "We help staff decide where to use AI, choose tools and learn how to run them in the clinic."
         },
         {
           "challenge": "Organizing estimates and internal buy-in",
@@ -286,19 +291,19 @@
       "title": "Draft referral letters from clinical records for physicians to review.",
       "lead": [
         {
-          "p": "Say you want to try using AI to draft referral letters."
+          "p": "Suppose you’d like to use AI to draft a referral letter."
         },
         {
-          "p": "The information you need is in the electronic medical record. You have the format you always use. But where will patient information be handled, and how will it get into that format? Once you think it through to the point where a doctor checks the content, it is not something you can decide to adopt right away."
+          "p": "It takes time to find the right entries in the chart and copy them into the clinic’s form."
         },
         {
-          "p": "Nursing summaries at discharge or transfer, handled by the nursing department. Medication management summaries, prepared by the pharmacy department to hand over to other hospitals and pharmacies. For documents like these too, we work out with you a flow in which records are gathered, put into the format, and checked by the professional in charge."
+          "p": "We follow the process with your staff to see where time goes. Before we build anything, we agree on where patient information can be handled and what people must check."
         },
         {
-          "p": "Hospital directors and management are of course welcome to consult us, as are directors of nursing, nurse managers, directors of pharmacy, and staff in IT and administrative departments."
+          "p": "We can also review how nurses and pharmacists prepare handover notes for discharge or transfer. Clinical decisions stay with the professionals responsible."
         },
         {
-          "p": "We start by reviewing your current data and workflows. Together we identify which tasks to reduce and which decisions people should make, then design and implement the system."
+          "p": "Hospital leaders, nursing and pharmacy managers, IT staff and administrators can all get in touch."
         }
       ],
       "sections": [
@@ -365,7 +370,7 @@
           ]
         },
         {
-          "p": "We check where the necessary records are and how they can be extracted from the electronic medical record. We also look into the export and integration methods the vendor provides, and the extent to which they can be used."
+          "p": "We locate the relevant chart entries and check how to retrieve them, including which exports and connections the vendor permits."
         },
         {
           "p": "Information is gathered and put into the format, and the doctor checks it against the original records, then corrects and finalizes it. We consider feasible ways to do this, including a system used through a browser on in-hospital terminals."
@@ -380,7 +385,7 @@
           "p": "Even if AI can produce a draft, you still need to decide which records to use, how to check it against the original records, and who reviews and finalizes it."
         },
         {
-          "p": "We talk with directors of nursing, nurse managers and the people who actually write the records, to understand your current formats and workflow. We consider the time spent writing together with the effort needed to check and correct."
+          "p": "We ask nursing managers and the people writing the notes to walk us through their forms. We look at time spent checking and correcting them as well as writing them."
         },
         {
           "p": "A collection of nursing DX case studies from the Ministry of Health, Labour and Welfare (MHLW) also presents a case in which the director of nursing, ward nurse managers and others worked out the workflow, and nurses checked AI drafts against the original records.",
@@ -398,7 +403,7 @@
           ]
         },
         {
-          "p": "Which records go into which form? We look into where we can support the work: gathering information, transcribing it, or drafting."
+          "p": "We trace each field back to its source to see where staff could save time gathering records, copying information or drafting the document."
         },
         {
           "p": "Researching drug information and preparing materials to share within the hospital can also be part of the investigation. We think about a form in which the source documents and update dates can be checked, while reviewing the content and making pharmaceutical judgments remain with pharmacists.",
@@ -413,7 +418,7 @@
           "h2": "Where patient information is handled, by whom, and how."
         },
         {
-          "p": "Before we receive any real data, we sign a non-disclosure agreement (NDA) and agree on the information to be used and where the work will be done."
+          "p": "Before we receive real data, we sign a confidentiality agreement and agree on what information we may use and where we can work."
         },
         {
           "p": "Who is given access? What work is it used for? Where is it stored, and when is it returned or deleted? We sort this out together with the hospital's own rules. The scope of AI processing, how records are handled, and the role of the people who check are also decided at the design stage.",
@@ -428,13 +433,13 @@
           ]
         },
         {
-          "h3": "We first check whether your data really needs a “big move”"
+          "h3": "Can the records stay where they are?"
         },
         {
           "p": "Gathering your existing data into a new place so that you can use AI: that preparation could become the very reason adoption stalls."
         },
         {
-          "p": "We also look into options that make use of where the data is kept now. Will you use the existing shared drive, make use of an in-hospital server, or set up something new? We consider where data is stored separately from where AI processes it."
+          "p": "We check whether your shared drive or hospital server will work or you need a new setup. We consider record storage and AI processing separately."
         },
         {
           "p": "A setup that processes patient information without sending it outside the hospital can also be considered. The setup that can actually be built depends on how it connects to the electronic medical record, the functions needed and the hospital's operations."
@@ -443,13 +448,13 @@
           "h3": "Before buying equipment, we check what will be used and how much"
         },
         {
-          "p": "We have the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-hospital servers or similar hardware."
+          "p": "We can set up AI on a standard PC or hospital server so the data can be processed on site."
         },
         {
           "p": "We check the amount of data, the number of people using it at the same time, and the response speed needed, and work out the setup. As part of that, we judge whether your current equipment can be used or whether more needs to be prepared."
         },
         {
-          "p": "We learn the terminology, formats and practices of clinical work by asking the people who actually do that work. We take charge of everything from infrastructure and data foundations to sorting out requirements and development, and give the system shape together with the people who know the work."
+          "p": "Staff show us the terms, forms and procedures they use. We agree on the functions they need, prepare the equipment and data, and build the system."
         },
         {
           "h2": "Turning even a single department's request into a build plan the hospital can evaluate."
@@ -482,7 +487,7 @@
           "p": "When there are several options, we present them in a form that is easy to compare within the hospital, from a bare-minimum setup to one that covers the whole. If something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
+          "p": "If we can test an idea quickly, we may build a prototype during the assessment. It is for evaluation only. We do not deliver it or put it into production."
         },
         {
           "p": "Uses involving diagnosis or treatment need to be checked, depending on their intended purpose and risk, for matters such as whether they count as a medical device under the Pharmaceuticals and Medical Devices Act (PMD Act). Our policy of having professionals review and decide is one thing; the system's legal status is another, and we confirm each separately.",
@@ -491,23 +496,23 @@
           ]
         },
         {
-          "h2": "In an age when AI is a given, what is the role of people?"
+          "h2": "Who checks what after launch?"
         },
         {
-          "p": "Deciding what to automate is also deciding where people put their energy."
+          "p": "When a system drafts a document, everyone needs to know who checks each part."
         },
         {
-          "p": "Doctors, nurses, pharmacists. Letting each of them focus on professional judgment and on their interactions with patients. To that end, how can we support the work of finding records, organizing them and turning them into documents? That is where we want to start thinking with you."
+          "p": "We review the work of gathering records and preparing documents so clinicians can spend more time with patients and on clinical decisions."
         },
         {
-          "p": "If we are going to build a system, we want it to be used on the ground for a long time. So please talk to us, even before your ideas have come together."
+          "p": "The aim is for staff to check and correct drafts themselves. You can talk to us before deciding what to build."
         }
       ],
       "cta": {
-        "title": "To start, send us what you have in mind.",
+        "title": "Tell us where work slows down",
         "body": [
           {
-            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
+            "p": "Tell Cloudia, our AI receptionist, what’s getting in the way and what you’ve tried. We review inquiries within one business day and give priority to those that fit our services."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real patient data, medical charts or login credentials."
@@ -563,7 +568,7 @@
     "hero": {
       "eyebrow": "Professional Services",
       "title": "Professional-services work: are you spending too much time and nerve on it?",
-      "subtitle": "Reviewing contracts, one law change after another, double entry for government filings, and deadline management you can never afford to miss. Behind the expert work you're meant to focus on, the days are eaten up by endless manual tasks and mental pressure — and we walk with you as you change that."
+      "subtitle": "Have you found an old reply but lost track of its sources? We review the steps with you and build what you need. Your team gets hands-on practice using it."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -588,9 +593,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How We Walk With You",
-      "title": "Here's how we walk with you.",
-      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How we work",
+      "title": "From the first conversation to hands-on training",
+      "intro": "We look at where work stalls and why. We check what your current tools can do, build what’s missing and teach your team how to run it.",
       "items": [
         {
           "title": "We help you run an initial screening of standard, boilerplate clauses",
@@ -626,19 +631,19 @@
       "title": "Review client responses alongside the source documents.",
       "lead": [
         {
-          "p": "Say a client sends you a question similar to one you have handled before."
+          "p": "A client asks a familiar question."
         },
         {
-          "p": "You found the past answer. But you can't tell what was checked to reach that conclusion. Even if you have AI draft an answer, you end up searching for the supporting documents all over again from scratch."
+          "p": "You find the old answer but no record of the reasoning. Even with an AI draft, you still have to hunt for the source."
         },
         {
-          "p": "We look into where your documents are kept and how checks are done, and design with you a way to produce draft answers whose grounds can be traced."
+          "p": "We ask where you keep replies and sources and who checks them. We then see how far your current tools can link the two."
         },
         {
-          "p": "We break down your usual work and bring AI in little by little, starting with the tasks where it helps. While keeping the burden on day-to-day work low, we build a system that suits your firm."
+          "p": "We build the missing pieces gradually, while staff carry on with their usual work."
         },
         {
-          "p": "Heads and partners of licensed professional firms (certified public tax accountants, lawyers, labor and social security attorneys and others), as well as the staff in charge of adoption at those firms, are welcome to consult us."
+          "p": "We welcome inquiries from partners, practice owners and project leads in tax, legal and labor advisory firms."
         }
       ],
       "sections": [
@@ -693,7 +698,7 @@
           ]
         },
         {
-          "p": "During the assessment, we sort out the clients and fiscal years in scope, the documents to refer to, and who checks the content. Tax judgments are made by tax accountants; we support the work of gathering the information those judgments need."
+          "p": "We identify the client, the year, the source documents and the reviewer. We help gather the evidence. The tax professional makes the decision."
         },
         {
           "h3": "Law firms: linking the organizing of case materials with checking the original text"
@@ -708,7 +713,7 @@
           ]
         },
         {
-          "p": "We also check which parts existing tools can handle, and consider how to connect them to your firm's materials and practice. Legal assessment and how matters are explained to the client remain with the lawyers."
+          "p": "We check how your tools can work with the firm’s documents. The lawyer makes the legal assessment and decides how to explain it to the client."
         },
         {
           "h3": "Labor and social security attorney firms: organizing in-house FAQs and client-specific information"
@@ -723,7 +728,7 @@
           ]
         },
         {
-          "p": "We distinguish knowledge used in common from client-specific materials, and design a setup in which the necessary information can be checked. Labor judgments are made by labor and social security attorneys; together with you, we also sort out the flow in which staff gather information and ask for it to be checked."
+          "p": "We separate shared guidance from client files. We work out how staff can gather records and request a review so the labor specialist can make the decision."
         },
         {
           "h2": "So that preparing for adoption doesn't bring your everyday work to a halt."
@@ -768,7 +773,7 @@
           "p": "Use an existing service, or build something to fit your firm? Run it in your own environment, or use the cloud? We consider each of these."
         },
         {
-          "p": "We have the technology to build a local AI into systems on consumer PCs. A local AI runs without sending data outside the company, for example on your own PCs, in-office servers or similar hardware."
+          "p": "We can set up AI on a standard PC or office server so the data can be processed on site."
         },
         {
           "p": "The equipment you need depends on the volume of documents, the number of people using it at the same time, and the response speed you need. Before buying any equipment, let's check how much can be done with what you have now."
@@ -813,23 +818,23 @@
           "p": "After the investigation, we propose the preparation needed and a build plan. If there are several options, we lay them out so they can be compared, from a minimal setup to one that covers the whole. If something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
+          "p": "If we can test an idea quickly, we may build a prototype during the assessment. It is for evaluation only. We do not deliver it or put it into production."
         },
         {
-          "p": "We take charge of everything from infrastructure and data foundations to sorting out requirements and development. We learn your firm's terminology and formats, and how professional judgments are made, by asking the people who actually do the work."
+          "p": "Staff show us the terminology, forms and decision process. We agree on what to build, prepare the equipment and documents, and develop the system."
         },
         {
-          "strong": "“A system you can really use” and “bringing AI naturally into everyday work.”"
+          "strong": "A colleague taking over needs to be able to follow the reasoning."
         },
         {
-          "p": "Keeping those two in balance, we want to work alongside you toward a shared goal."
+          "p": "After launch, we want staff to practice adding sources and opening them from a draft."
         }
       ],
       "cta": {
-        "title": "To start, send us what you have in mind.",
+        "title": "Tell us where work slows down",
         "body": [
           {
-            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
+            "p": "Tell Cloudia, our AI receptionist, what’s getting in the way and what you’ve tried. We review inquiries within one business day and give priority to those that fit our services."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real client data or login credentials."
@@ -870,7 +875,7 @@
     "hero": {
       "eyebrow": "Construction",
       "title": "On-site logistics in construction: still stuck on paper and fax?",
-      "subtitle": "Labor management, design changes, safety checks, passing on know-how — when on-site logistics are tied to paper and fax, the construction work itself grinds to a halt. We walk with you toward the next step, matched to your on-the-ground challenges."
+      "subtitle": "Does the office retype reports already entered on site? We review the steps with you and build what you need. Your team gets hands-on practice using it."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -903,9 +908,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How We Walk With You",
-      "title": "Here's how we walk with you.",
-      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How we work",
+      "title": "From the first conversation to hands-on training",
+      "intro": "We look at where work stalls and why. We check what your current tools can do, build what’s missing and teach your team how to run it.",
       "items": [
         {
           "title": "Schedule simulation and visualization of operation logs",
@@ -918,9 +923,9 @@
           "description": "We compare updated drawing and spec data and have AI summarize and extract the key changes in an easy-to-grasp way. We help build an environment to reliably relay and share them with stakeholders, drawing on our experience implementing drawing processing."
         },
         {
-          "title": "Context-aware hazard prediction and high-accuracy multilingual translation",
+          "title": "Site briefings and safety instructions in multiple languages",
           "service": "In-house enablement & contract development",
-          "description": "We walk with you toward safe team-building on site — with AI suggesting concrete hazard-prediction hints for the day's trade and weather, and high-accuracy multilingual translation that captures the nuance of safety manuals."
+          "description": "We explore ways to suggest points for a safety briefing based on the day’s work and weather. Site staff check the wording of translated safety instructions."
         },
         {
           "title": "Structuring on-site know-how and building a skill-assist environment",
@@ -941,19 +946,19 @@
       "title": "Reuse one site report across contractor templates.",
       "lead": [
         {
-          "p": "Say a daily report entered on a smartphone at the site has reached the office."
+          "p": "A worker files a site report by phone and sends it to the office."
         },
         {
-          "p": "The same content has to be written out again in the Excel file for the prime contractor. For another prime contractor's project, it has to fit yet another format."
+          "p": "Each contractor uses different field names or a different order, so office staff retype the same details in Excel."
         },
         {
-          "p": "The data has been entered into the app. Even so, the paperwork isn't finished."
+          "p": "We check what the site app can export and which entries call for someone’s judgment."
         },
         {
-          "p": "We work with you to build a system that uses AI and conventional programs to reduce that re-keying and reformatting. It takes the information available from your existing apps and drafts documents in the format each recipient needs. We design the whole flow around the work on site, through to a person checking and approving the content."
+          "p": "Where useful, we build software that can draft reports, with AI if appropriate. Your team checks and approves them."
         },
         {
-          "p": "At construction companies and specialty contractors that work with several prime contractors, presidents, heads of construction departments, and the office and adoption staff who support the sites are welcome to consult us."
+          "p": "Owners, project managers and office staff at firms working with several general contractors can contact us."
         }
       ],
       "sections": [
@@ -974,7 +979,7 @@
           }
         },
         {
-          "h2": "Reducing the burden on the people who receive your existing apps' output."
+          "h2": "What happens to the site report at the office?"
         },
         {
           "p": "Each prime contractor uses a different system, so entering the same information more than once becomes a burden. This problem is also described in guidelines from the Ministry of Land, Infrastructure, Transport and Tourism (MLIT).",
@@ -983,10 +988,10 @@
           ]
         },
         {
-          "p": "What we look at first is how people handle the information after it comes out of the app."
+          "p": "We trace who changes each field after the export."
         },
         {
-          "strong": "“Instead of changing the existing app, reduce the burden on the people who receive its output.”"
+          "strong": "We look for ways to cut retyping while keeping the current app."
         },
         {
           "p": "Starting over by modifying the app itself every time the prime contractor or project changes: with that approach, the adjustments keep going, and the road to actually using it can become a long detour. We want to avoid ending up with something that is tested over and over but not used on site."
@@ -1074,7 +1079,7 @@
           "h3": "Support for transcription and drafting, with checking and approval left to people."
         },
         {
-          "p": "We design the system so that the steps of checking a document's content, finalizing it and submitting it keep a review and approval by the person your company designates."
+          "p": "Before a document is finalized and submitted, your designated reviewer checks and approves it."
         },
         {
           "p": "Where the original information is missing or inconsistent, it is treated as an item that needs confirmation. We place importance on not turning what AI has guessed directly into a finalized record."
@@ -1098,7 +1103,7 @@
           "p": "Before adding new devices or apps, we check with you what is in use now and where people are passing information on again by hand."
         },
         {
-          "p": "The devices people operate and the place where AI runs are each chosen to fit the work. For example, a setup in which smartphones are used on site and AI processing happens on PCs or servers in your office. We handle everything from infrastructure and data foundations to sorting out requirements and development, including building a local AI into systems on consumer PCs."
+          "p": "For example, a worker might use a phone on site while AI runs on an office PC or server. We can set up AI on standard computers. We identify what you need, prepare the equipment and data, and build the software."
         },
         {
           "p": "The equipment and connection methods needed are decided based on the information handled, the number of users, the processing speed required, and network conditions at the site."
@@ -1122,10 +1127,10 @@
           "p": "After the investigation, we propose the preparation needed and a build plan. Start with a minimal setup, or also cover related tasks? If there are options, we lay them out for comparison, and if something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
+          "p": "If we can test an idea quickly, we may build a prototype during the assessment. It is for evaluation only. We do not deliver it or put it into production."
         },
         {
-          "p": "We don't stop once it is built. Together we check whether the re-keying effort has gone down, whether things are easy to check, and whether the input and preparation burden on site has grown."
+          "p": "After launch, we check whether staff retype less and find reviews easier. We also check whether the change has added work for the site crew."
         },
         {
           "founder": {
@@ -1163,10 +1168,10 @@
         }
       ],
       "cta": {
-        "title": "To start, send us what you have in mind.",
+        "title": "Tell us where work slows down",
         "body": [
           {
-            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
+            "p": "Tell Cloudia, our AI receptionist, what’s getting in the way and what you’ve tried. We review inquiries within one business day and give priority to those that fit our services."
           },
           {
             "p": "An outline of your work is enough to start. There is no need to attach real site data or confidential documents."
@@ -1203,7 +1208,7 @@
     "hero": {
       "eyebrow": "Manufacturing",
       "title": "Manufacturing know-how and logistics: are they riding on individuals?",
-      "subtitle": "Inspection standards, the craftsperson's touch, equipment maintenance, reading inventory — when on-site know-how concentrates in individuals, the reasons things stall only multiply. We walk with you toward the next step, matched to your on-the-ground challenges."
+      "subtitle": "Does shipping stall when the person who knows the inspection procedure is away? We review the steps with you and build what you need. Your team gets hands-on practice using it."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -1228,9 +1233,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How We Walk With You",
-      "title": "Here's how we walk with you.",
-      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How we work",
+      "title": "From the first conversation to hands-on training",
+      "intro": "We look at where work stalls and why. We check what your current tools can do, build what’s missing and teach your team how to run it.",
       "items": [
         {
           "title": "Helping organize visual-inspection standards into a form usable on site",
@@ -1248,9 +1253,9 @@
           "description": "We work with you to build a setup that catches early signs of anomalies from data you can capture on site, such as abnormal noise, vibration, and operation logs. We support a gradual shift from reactive to preventive maintenance."
         },
         {
-          "title": "Pulling inventory and demand reading out of individual dependence",
+          "title": "Sharing the information behind stock decisions",
           "service": "AI advisory & training",
-          "description": "We walk with you to organize information from sales, management, and the site into a state where the basis for optimal-inventory judgments can be shared. From organizing the assumptions behind demand forecasting to how to select and roll out tools, we think it through together."
+          "description": "We bring together records from sales, management and production. Together we check the assumptions behind demand forecasts and decide which tools to use and how to introduce them."
         }
       ]
     },
@@ -1266,19 +1271,19 @@
       "title": "Pass on inspection steps and the clues that reveal a fault.",
       "lead": [
         {
-          "p": "In maintenance, it also helps the next technician to know how you spotted a fault."
+          "p": "In maintenance, the reason someone noticed a change can help the next technician decide what to do."
         },
         {
-          "p": "A veteran listens to the sound, looks closely at the work in front of them, and checks the spot that is different from usual. What remains in the record afterward is a single phrase: “Part replaced.”"
+          "p": "For example, a technician hears an unusual noise, but the log just says “part replaced.”"
         },
         {
-          "p": "What did they look at, and how did they decide? Are those clues being passed on to the next person in charge?"
+          "p": "What did it sound like? What did the technician check before replacing the part? Would the next technician know?"
         },
         {
-          "p": "We combine photos, video, audio and existing records so AI can work with the knowledge your team has built up. We ask how to gather that information and work with you to build a system the next person can search on the job."
+          "p": "We work with your team to link photos, video and audio to the log so the next technician can use AI to find them."
         },
         {
-          "p": "We welcome inquiries from manufacturing executives, plant managers, production engineering and maintenance staff, and others serious about passing on skills and developing internal owners."
+          "p": "We work with owners, plant managers, production engineers and maintenance teams on passing skills to colleagues."
         }
       ],
       "sections": [
@@ -1311,13 +1316,13 @@
           ]
         },
         {
-          "p": "The starting point, as we see it, is finding out what, if kept during everyday work, would help the next person."
+          "p": "First we watch the work with your team and identify details that would help the next person decide what to do."
         },
         {
           "p": "For example, record a single inspection or adjustment. Watch the footage with an experienced worker and briefly ask, “What were you checking here?” Compare it with existing daily reports and equipment records, and narrow down the clues worth keeping."
         },
         {
-          "h2": "Collecting shop-floor data with edge devices alongside PC and smartphone input"
+          "h2": "How to record a task that takes both hands"
         },
         {
           "p": "Work that takes both hands. Moments when you can't easily step away from the equipment. Tasks where subtle changes are hard to describe once you write them up afterward."
@@ -1326,13 +1331,13 @@
           "p": "In situations like these, we start by thinking about a way of capturing information that suits the site."
         },
         {
-          "p": "We have worked with manufacturers of smart devices in Japan and abroad to develop software that captures information from the field. Besides PCs and smartphones, we treat smart glasses, smart cameras, smartwatches and similar devices as options depending on the use."
+          "p": "We have worked with device makers in Japan and abroad to develop software that captures work on site. Depending on the task, we consider PCs, phones, smart glasses, cameras and watches."
         },
         {
           "h3": "We are developing software for factory smart glasses."
         },
         {
-          "p": "To help manufacturers build more in-house capability, we propose combining hardware from partner OEM factories with software developed by Cor. The software captures workers’ hand movements and activities as records that can be checked later."
+          "p": "We pair devices from our manufacturing partner with our own software. This gives workers a way to record their hand movements and review the work later."
         },
         {
           "p": "What we deal with in this development, too, is the chain from receiving information from the field, to processing it with AI, to returning it to the user. We will apply that experience to designing systems that gather and make use of the information needed on the factory floor."
@@ -1353,16 +1358,16 @@
           ]
         },
         {
-          "h2": "Interpreting the shop floor for AI."
+          "h2": "Keeping the reasoning with the recording"
         },
         {
-          "p": "What we want to be is the bridge between the shop floor, AI, and the people who take on the work next."
+          "p": "The same sound can mean different things depending on the machine and how it was running."
         },
         {
-          "p": "Linking the footage and sound collected to which equipment, under what conditions, and what is being done in that scene. Making the reasons an experienced worker gave for a judgment checkable from the corresponding scene."
+          "p": "We tag recordings with the machine and working conditions, then add the technician’s account of what they decided."
         },
         {
-          "strong": "Collect the data AI needs, and pass it on in a form AI can understand."
+          "strong": "An AI search should lead back to the recording and the technician’s own explanation."
         },
         {
           "p": "NEDO, too, identifies poorly organized meaning and relationships within in-company data as a challenge for using AI, and is researching how to prepare such data for use and evaluate it.",
@@ -1421,22 +1426,22 @@
           "h2": "For small and medium-sized manufacturers with 30 to 300 employees"
         },
         {
-          "p": "Our focus is manufacturers with 30 to 300 employees, particularly in Kyushu and western Japan. We work nationwide and also support healthcare, professional services, construction, education and other sectors. In manufacturing, we focus on small and medium-sized businesses in areas such as metalworking, precision machinery, parts manufacturing and assembly. We work alongside companies that need to keep knowledge assets in-house and whose leaders can commit to investing and training one or two staff members. Those assets can include inspection records, instrument readings, drawings and processing conditions. We can also work with companies that do not yet have in-house IT staff."
+          "p": "We focus on manufacturers with 30 to 300 employees in Kyushu and western Japan, including metalworking, precision machinery, parts and assembly firms. The service suits companies that handle confidential records and can invest in training one or two people to run the system, even without an IT department. We also work nationwide in healthcare, professional services, construction and education."
         },
         {
-          "h2": "Internal help desk"
+          "h2": "A place to find instructions in-house"
         },
         {
-          "p": "For the first workflow in the pilot, we work with your staff to organize scattered data. We bring inspection records, drawings and quality records from Excel and individual computers into a shared system so managers and shop-floor staff can see the same facts. The first system we put into production during the pilot is an internal help desk that provides immediate answers about manuals, internal rules and quality records while keeping your data in-house."
+          "p": "For the first task, staff help us organize inspection reports, drawings and quality records stored in spreadsheets and on individual computers. Managers and operators can refer to the same records. The first system we put to work on the shop floor lets staff search procedures, rules and quality records in-house."
         },
         {
-          "p": "We can expand the system to read instruments with compact devices and capture work at hand with factory smart glasses. We hand everything over in a form your team can maintain and modify. We can also propose ways to read instruments and records automatically in-house and let workers review records on their smart glasses."
+          "p": "Later we can explore reading gauges with small devices or recording work with smart glasses. We hand over the system in a form your staff can modify."
         },
         {
           "h2": "Developing internal owners and handing over"
         },
         {
-          "p": "We start by reviewing workflows and organizing data, and use an MVP to check the facts when needed. As the first workflow goes into production, we develop one or two internal owners. We hand over operating rules, including how responsibilities are divided and who checks the AI, and step away once your company can operate independently."
+          "p": "We review the work, organize the records and test a prototype if needed. As the first task goes live, we train one or two staff members to run the system. We document who does what and how to check the AI. We step back when staff can manage it themselves."
         },
         {
           "h2": "Start with one task you want to preserve."
@@ -1451,10 +1456,10 @@
           "p": "When filming or recording audio, we confirm with you the purpose and scope, how it is explained to those involved, who can view it, how long it is kept, and how any information sent outside is handled."
         },
         {
-          "p": "We handle device integration, infrastructure and data foundations, sorting out requirements and development, including building a local AI into systems on consumer PCs. Whether to process in-house or use the cloud is also considered based on the information involved and the conditions on site."
+          "p": "We agree on the functions, connect the devices, organize records and build the software. We can run AI on ordinary PCs. We consider your data and working conditions when choosing between on-site and cloud processing."
         },
         {
-          "p": "After the investigation, we propose feasible options, such as starting with a minimal setup or also covering related tasks. If we judge that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
+          "p": "After the assessment, we present feasible options, from a small first step to changes covering related tasks. If we can test an idea quickly, we may build a prototype during the assessment. It is for evaluation only. We do not deliver it or put it into production."
         },
         {
           "founder": {
@@ -1489,10 +1494,10 @@
         }
       ],
       "cta": {
-        "title": "To start, send us what you have in mind.",
+        "title": "Tell us where work slows down",
         "body": [
           {
-            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
+            "p": "Tell Cloudia, our AI receptionist, what’s getting in the way and what you’ve tried. We review inquiries within one business day and give priority to those that fit our services."
           },
           {
             "p": "An outline of your work is enough to start. There is no need to attach real site data or confidential documents."
@@ -1525,7 +1530,7 @@
     "hero": {
       "eyebrow": "Education",
       "title": "In education, is there enough \"teacher time\"?",
-      "subtitle": "Writing and grading tests, communicating with parents, surveys and reports, registering rosters in ICT tools — the time meant for actual teaching tends to get taken up by paperwork and data tasks. We walk with you toward the next step, matched to your on-the-ground challenges."
+      "subtitle": "How many files do you open to check one student’s attendance and grades? We review the steps with you and build what you need. Your team gets hands-on practice using it."
     },
     "challenges": {
       "eyebrow": "01 / Common Challenges",
@@ -1550,9 +1555,9 @@
       ]
     },
     "support": {
-      "eyebrow": "02 / How We Walk With You",
-      "title": "Here's how we walk with you.",
-      "intro": "We move forward together, combining our services to fit each challenge. We don't deal in certainties — we value walking alongside you in a way that fits the realities on the ground.",
+      "eyebrow": "02 / How we work",
+      "title": "From the first conversation to hands-on training",
+      "intro": "We look at where work stalls and why. We check what your current tools can do, build what’s missing and teach your team how to run it.",
       "items": [
         {
           "title": "Rethinking the exam-period workload with you, starting from organizing it",
@@ -1588,7 +1593,7 @@
       "title": "Keep student records traceable when staff change.",
       "lead": [
         {
-          "p": "A vocational school’s records were spread across nine locations. What did we need to preserve so incoming staff could follow the same student’s history after migration?"
+          "p": "We worked on a records migration for a vocational school that kept student information in nine places. What would a new staff member need to know to find the right entry?"
         }
       ],
       "sections": [
@@ -1663,22 +1668,22 @@
           "h2": "What we think through together before deciding what to build."
         },
         {
-          "h3": "“Wait, what was it we wanted to do in the first place?”"
+          "h3": "Which task would you like to change?"
         },
         {
-          "p": "Which work do you want AI to change, and how? We separate what is essential from what you would like to have if possible. We check whether the initial idea can be realized against your actual data and the way things are run."
+          "p": "We separate what the school needs from what would be nice to have, then check what the records and current procedures allow."
         },
         {
-          "h3": "“Honestly, do we even need that?”"
+          "h3": "Can your current tools do the job?"
         },
         {
-          "p": "What can be built is not always what the work on the ground calls for. We add features and take them away. We separate what to leave to AI from what to handle with fixed rules or existing functions."
+          "p": "We check what existing features or simple rules can handle before deciding where AI could help."
         },
         {
-          "h3": "“Then what should we start with, and what do we need to prepare?”"
+          "h3": "What do you need to get started?"
         },
         {
-          "p": "We confirm the goal and the data available, and decide the scope of the investigation and what to implement. In the first meeting, we present a rough plan of what to look into next."
+          "p": "We agree on the goal and available records, then define what to investigate and build. At the first meeting we suggest what to check next."
         },
         {
           "h2": "AI adoption may sound the same, but what needs checking differs."
@@ -1738,7 +1743,7 @@
           "h2": "We think about equipment after confirming the work you want to do."
         },
         {
-          "p": "We have the technology to build a local AI (AI that runs on an in-house PC or similar hardware) into systems on consumer PCs. We can handle everything end to end, from infrastructure and data foundations to sorting out requirements and development."
+          "p": "We can run AI on ordinary school computers. We agree on the functions, prepare the equipment and records, and build the software."
         },
         {
           "p": "We check the work involved, the amount of data and the number of people using it at the same time, and consider the setup you need. As part of that, we also consider whether your current equipment can be used or whether more needs to be prepared. Even when it runs on campus, we check permissions, external communication and storage locations against the school's rules."
@@ -1747,7 +1752,7 @@
           "p": "Terada also has experience in corporate sales at a staffing services company. Listening to wishes that have not yet taken shape and turning them into concrete actions: that experience also feeds into how we run consultations."
         },
         {
-          "p": "We learn the terminology and practices specific to your school by asking your teachers and staff. We handle the technology and data infrastructure, working toward the same goal as your teachers and staff."
+          "p": "Staff walk us through the school’s terms and procedures. We build the system around those procedures and the way staff handle records."
         },
         {
           "h2": "From investigation to a build plan and implementation."
@@ -1759,7 +1764,7 @@
           "p": "If the first meeting leaves you satisfied with the direction, we move on to a non-disclosure agreement (NDA) and a contract for pre-study and assessment, ¥300k (excl. tax, up to 1 month). Actual data is shared only after the NDA is signed and we have agreed on what may be shared and used, and where it will be handled."
         },
         {
-          "p": "We decide where to work from among the school's Google Drive, OneDrive or local environment, or an agreed environment on our side. We also discuss how to proceed from the second meeting onward, including site visits."
+          "p": "We choose where to work together. Options include the school’s Google Drive, OneDrive or on-site equipment, or our environment if both parties agree. We also discuss whether to visit the school from the second meeting onward."
         },
         {
           "h3": "We look into where the data is and how it is actually used"
@@ -1777,17 +1782,17 @@
           "p": "When there are several options, we present them in tiers (for example, best / better / good), from a full setup to a minimal one. We use whatever format is easiest for the school, such as Google Docs or Word documents. If the options are limited, or something is hard to achieve, we tell you frankly."
         },
         {
-          "p": "If the initial meeting shows that the assessment can be done in a short period, in the pre-study and assessment we may build a working MVP (a prototype for assessment) to check the facts. The MVP is for assessment, outside production use and delivery."
+          "p": "If the first meeting suggests we can test the idea quickly, we may build a prototype during the assessment. It is for evaluation only. We do not deliver it or put it into production."
         },
         {
-          "p": "The role we want to play is something like a long-term planning partner and a development company for your AI project, rolled into one. If we are going to build a system, we want it to be used on the ground for a long time. So please let us think it through with you, even before anything has taken shape."
+          "p": "You can bring us a problem before you have a solution in mind. Once we build and introduce the system, we teach staff how to find and update the records themselves."
         }
       ],
       "cta": {
-        "title": "To start, send us what you have in mind.",
+        "title": "Tell us where work slows down",
         "body": [
           {
-            "p": "Tell Cloudia, our AI receptionist, what you want to do, how far you have come and where you need help. We review inquiries within one business day and give priority to those that match our support criteria."
+            "p": "Tell Cloudia, our AI receptionist, what’s getting in the way and what you’ve tried. We review inquiries within one business day and give priority to those that fit our services."
           },
           {
             "p": "An outline of your work is enough to start. Please do not include real data on students, confidential documents or login credentials."
@@ -1865,7 +1870,7 @@
     "changeLabel": "What we changed"
   },
   "services2026": {
-    "title": "Our five businesses built around in-house enablement",
+    "title": "Five ways we support in-house work",
     "items": [
       {
         "name": "Grift",
@@ -1946,7 +1951,7 @@
     "entryLabel": "Get the company profile",
     "entryNote": "Enter your company, name and email to download the PDF right away.",
     "title": "Company profile",
-    "lead": "What will your team need to bring development in-house? The PDF covers how we work, project costs, implementation examples and company details.",
+    "lead": "What does your staff need to run a system in-house? The PDF covers the steps from the first conversation to handover, fees, examples of our work and our company profile.",
     "consultHeading": "Discuss your project",
     "consultNote": "Tell us about your work and where you need help. You can leave out real data and confidential documents.",
     "pdfDownload": "Download the company profile (PDF)",
@@ -2049,18 +2054,18 @@
     },
     "commonLinksLabel": "Common links",
     "sitesLabel": "Sites",
-    "description": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We help small and medium-sized businesses, including manufacturers, operate their systems and data independently, then step away. We also develop our own products."
+    "description": "Based in Fukuoka, we help small and midsize businesses run their own systems. We investigate problems at work, build what staff need and train them after rollout."
   },
   "header": {
     "skipToContent": "Skip to main content",
-    "mobileMenuDescription": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We help small and medium-sized businesses, including manufacturers, operate their systems and data independently, then step away. We also develop our own products."
+    "mobileMenuDescription": "Based in Fukuoka, we help small and midsize businesses run their own systems. We investigate problems at work, build what staff need and train them after rollout."
   },
   "aboutPage": {
     "kicker": "About Cor.Inc.",
-    "title": "Start with the problem your team needs to solve.",
-    "lead": "At Cor.Inc., we work alongside your team to build software you can run in-house. We review how you work, assess your existing systems and help you set up a secure environment. We train your staff and step back once they can run the system on their own.",
-    "kyousouTitle": "What \"Kyousou\" means.",
-    "kyousouLead": "AI and systems create value only when they are used on the ground. That is why we are not simply order-takers who build whatever we are told. We face the challenge alongside our customers as equals, and when systematization is not the best path, we honestly suggest that it may be better not to build yet. We value the spirit of \"Kyousou\" — co-creating essential problem-solving together.",
+    "title": "Why does work stop when one person is away?",
+    "lead": "You have a manual, but only one person knows which version to use. We talk to the people who update it and the people who rely on it. Together we find out why the work stalls. We build what’s missing and teach your staff to make updates as part of their day-to-day work.",
+    "kyousouTitle": "What can you change with the tools you have?",
+    "kyousouLead": "When a procedure changes, who saves the new version and where? If agreeing on a process solves the problem, we recommend keeping your tools. We call this way of working “kyousou.” People in different roles challenge each other’s assumptions and decide what to change together.",
     "kyousou": [
       {
         "word": "Co-creation",
@@ -2084,66 +2089,66 @@
       }
     ],
     "kyousouAxis": "\"Kyousou\" is the implementation mindset that turns differences into outcomes.",
-    "whyFocusTitle": "Where does the work get stuck?",
-    "whyFocusBody": "Two questions come up in day-to-day work. How can a team use AI when its data must stay in-house? How can a hiring manager learn what a candidate actually built? We help companies set up AI on their own systems. Our tool Grift helps hiring teams discuss specific changes in the Git history a candidate chooses to share.",
+    "whyFocusTitle": "The records you keep and the people you hire",
+    "whyFocusBody": "If inspection records must stay on site, we look at running AI on your own equipment. When you hire a developer, a résumé may say little about how they work. With our product Grift, you can prepare interview questions using the development records a candidate chooses to share.",
     "structuralChallenges": {
-      "title": "Beyond an interest in AI, are you facing any of these structural challenges in management and day-to-day operations?",
+      "title": "Where everyday work gets stuck",
       "items": [
         {
-          "title": "No clear picture of the future",
-          "description": "You want to transform your business but can't decide which workflows to review first or whether your existing systems are enough."
+          "title": "Where to start",
+          "description": "It’s hard to tell which task to tackle first or whether your current system can handle it."
         },
         {
-          "title": "Data is scattered",
-          "description": "Records are scattered across Excel files and individual computers, so people in different roles and departments work from different figures and facts."
+          "title": "Conflicting figures",
+          "description": "Records sit in separate spreadsheets and on individual computers. Departments see different numbers."
         },
         {
-          "title": "Confidential data has to stay in-house",
-          "description": "Important assets such as inspection records must stay inside the company, and concerns about data leaks make it hard to use them with cloud AI."
+          "title": "Confidential records",
+          "description": "You can’t send inspection records to an external AI service because of the risk of exposing sensitive information."
         },
         {
-          "title": "PoC fatigue and reliance on outsourcing",
-          "description": "Work keeps cycling through outsourcing and proofs of concept without taking hold in day-to-day operations. Every change continues to take time and money."
+          "title": "Slow changes",
+          "description": "Prototypes never make it into daily use. Every change means waiting and paying for outside help."
         }
       ]
     },
     "approachComparison": {
       "columns": [
         {
-          "title": "Traditional outsourced development",
-          "subtitle": "A build-and-deliver model",
-          "description": "PoCs with unclear goals tend to repeat, and maintenance contracts can lock you in.",
-          "conclusion": "You remain dependent on outside vendors. Your staff can't make fixes themselves, and every change continues to take time and money."
+          "title": "Outsource development",
+          "subtitle": "A supplier maintains the system",
+          "description": "You hire specialists to build and maintain the system.",
+          "conclusion": "Check who handles changes, how much they cost and how long they take."
         },
         {
-          "title": "Existing SaaS and cloud AI",
-          "subtitle": "A model that gives you access to tools",
-          "description": "These tools are convenient and ready to use. Make full use of them wherever they meet your needs.",
-          "conclusion": "Some gaps remain. These tools can only go so far in handling confidential data or adapting to workflows unique to your company."
+          "title": "Use an existing service",
+          "subtitle": "Use features already available",
+          "description": "If a service meets your needs, you can skip a new build.",
+          "conclusion": "Check that it fits your procedures and how you handle confidential records."
         },
         {
-          "title": "Cor. (in-house enablement)",
-          "subtitle": "Working alongside you from the build-or-use decision",
-          "description": "We assess impartially where existing SaaS is sufficient and what should be built in-house.",
-          "conclusion": "What we sell is the ability to operate independently. Starting with a pilot in production, we help your team build the skills to choose, build, and run systems in-house."
+          "title": "Work with us",
+          "subtitle": "Train your own staff",
+          "description": "We trace the problem with your staff and build only what your tools can’t do.",
+          "conclusion": "Your staff practise checking and updating the system as they use it at work."
         }
       ]
     },
     "supportStages": {
-      "title": "Three stages of support for building in-house capability",
-      "lead": "We guide you to independent operation in three stages, without starting with a company-wide system. We assess what you need, put the first workflow into production, and then hand it over.",
+      "title": "Three steps from a first conversation to handover",
+      "lead": "We start with one task and work with the people who do it to find out what gets in their way.",
       "steps": [
         {
-          "title": "Review and assess",
-          "description": "We inventory your workflows and assess your data. We determine where existing systems are sufficient and what needs to be built, using an MVP to check when needed. We develop a one- to three-year plan and train internal owners only when genuinely necessary."
+          "title": "Check what already works",
+          "description": "We review your procedures and records to see what your tools can do. We make a prototype if needed. Only longer projects call for a one- to three-year plan that includes staff training."
         },
         {
-          "title": "Build together",
-          "description": "The first production pilot focuses on one high-priority workflow. We agree with you on how to measure its impact, work with your staff to build a system that runs in production, and leave them with the know-how to build it."
+          "title": "Build for one task",
+          "description": "We agree on how to measure the results for the first task. We build what’s missing with your staff and put the system into use."
         },
         {
-          "title": "Move to independent operation",
-          "description": "We set up and hand over a secure environment that runs entirely in-house, such as local AI, with operating rules that define responsibilities and how to check AI behavior. We expand to other workflows if needed, then step away entirely."
+          "title": "Hand over to your staff",
+          "description": "We set up a secure environment in-house and agree who checks what. If you use AI, we teach your staff how to verify its output. We extend the work to other tasks as needed and step back when your staff can run it."
         }
       ]
     },
@@ -2253,8 +2258,8 @@
       "Wasn't there a more natural way for feelings to get through? I had been asking that since I was a child."
     ],
     "founderStoryCta": "Read the rest of the story",
-    "teamTitle": "We work with you from planning to in-house operation.",
-    "teamBody": "For direct engagements, we work alongside you from planning through development and in-house operation without subcontracting. We take responsibility for quality, so we limit the number of concurrent clients. We work with our legal counsel on contracts and legal matters. For projects under a lead contractor, we state which part we handled.",
+    "teamTitle": "We handle the work from the first conversation to staff training.",
+    "teamBody": "We do not subcontract projects you commission directly. We limit the number of clients we work with at once so we can take responsibility for planning, development and handover. Our legal counsel advises on contracts and legal matters. When another development company commissions our work, we specify which parts we handled.",
     "founderYoutubeTitle": "From the Founder",
     "founderYoutubeDescription": "Delivering video content on technology and business strategy. Sharing AI use cases and behind-the-scenes product development insights.",
     "founderYoutubeMessages": {
@@ -2273,7 +2278,7 @@
     "questions": [
       {
         "question": "What can we consult Cor.Inc. about?",
-        "answer": "You can consult us about in-house enablement. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. You can also consult us about contract development, Grift, our own product, and smart glasses for factories."
+        "answer": "Tell us about a problem at work. We find the cause, build what you need and train your staff to run it. We also take inquiries about contract development, Grift and smart glasses for factories."
       },
       {
         "question": "Can we start without an IT department?",
@@ -2342,21 +2347,21 @@
     },
     "industryManufacturing": {
       "title": "In-house enablement for manufacturers | Keep inspection records, drawings and skills in-house | Cor.Inc.",
-      "description": "In-house enablement for small and medium-sized manufacturers, primarily in Kyushu and western Japan. We make confidential knowledge such as inspection records, drawings and processing conditions usable in an environment that runs in-house. We develop internal owners and step away when the company can operate independently."
+      "description": "For small and midsize manufacturers in Kyushu and western Japan, we build ways to find inspection records and drawings in-house and train staff to run them."
     },
     "industryEducation": {
       "title": "Connect school attendance and grade data | Cor.Inc.",
-      "description": "For schools with scattered student data. We start with a review, drawing on our work on the data platform for a vocational school migration."
+      "description": "Can new staff trace a student’s attendance and grades? Drawing on our work migrating records for a vocational school, we help organize records and train staff to manage them."
     },
     "home": {
-      "title": "Cor., the development firm for in-house enablement | For manufacturers and other SMEs across Japan from Fukuoka | Cor.Inc.",
-      "description": "Cor.Inc. is a Fukuoka-based development firm specializing in in-house enablement. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. From Fukuoka, we support small and medium-sized businesses across Japan, including manufacturers.",
-      "ogTitle": "We answer your resolve and guide you to run on your own. Cor., the development firm for in-house enablement. | Cor.Inc.",
-      "ogDescription": "We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. We are a Fukuoka-based development firm serving all of Japan."
+      "title": "In-house systems consulting for small businesses in Japan | Cor.Inc.",
+      "description": "Based in Fukuoka, we help small and midsize businesses across Japan find what slows work down, build what they need and train staff to run their own systems.",
+      "ogTitle": "Does work stop when one person is away? | Cor.Inc.",
+      "ogDescription": "We work with your staff to find the cause, build what they need and teach them to run the system on the job."
     },
     "about": {
       "title": "About | Cor.Inc.",
-      "description": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. Read our mission, vision and values, and the CEO's story."
+      "description": "Meet the team behind Cor.Inc. in Fukuoka and learn how we help businesses across Japan run their own systems."
     },
     "contact": {
       "title": "Contact | Cor.Inc.",
@@ -2388,15 +2393,15 @@
     },
     "serviceAssessment": {
       "title": "Pre-study and assessment | Cor.Inc.",
-      "description": "If you are unsure whether you can share contracts or customer information with external AI, our pre-study and assessment starts with reviewing operations, classifying data and assessing risks. We give you the information you need to decide whether to build a new system."
+      "description": "We follow a task with your staff to find delays and see whether your current tools can do the job or new software is needed."
     },
     "serviceLocalLlm": {
       "title": "Self-running foundation build (pilot production rollout) | Cor.Inc.",
-      "description": "When the pre-study and assessment confirms a clear need, we run the first workflow in production through a pilot rollout. In up to three months, we work with your internal owners to set up a secure in-house environment that keeps data inside the company (local AI, etc.) and establish operating rules."
+      "description": "If the assessment shows a need, we work with your staff to put one task into production in up to three months and practice running it together."
     },
     "serviceAiDev": {
       "title": "In-house enablement & contract development | Cor.Inc.",
-      "description": "Contract development from defining the problem through design, implementation and operation, leaving the methods in-house. We use generative AI, AI that answers from internal material (RAG), AI agents, and image and audio processing."
+      "description": "We find what slows work down, develop the software you need and train your staff to use and change it on the job."
     }
   },
   "privacy": {
@@ -2697,7 +2702,7 @@
   "security": {
     "title": "Security",
     "tagline": "Build freely. Protect responsibly.",
-    "lead": "As a development firm that helps build secure in-house environments that keep data inside the company (local AI, etc.), Cor.Inc. takes practical concerns seriously. By clarifying the problem and choosing appropriate tools, we define responsibilities for operation. We address both technical and organizational aspects to reduce uncertainty when clients operate systems in their work.",
+    "lead": "Which records need to stay in-house? Who should have access? Before work begins, we agree with you on how to handle the information and who is responsible for it.",
     "basicPolicy": {
       "title": "Information Security Basic Policy",
       "note": "The Japanese version is the authoritative text. This English translation is provided for convenience.",
@@ -2828,45 +2833,46 @@
   "industryJourney": {
     "label": "Example scenario",
     "medical": {
-      "title": "Drafting a referral letter",
+      "title": "Finding the right chart entries for a referral",
       "steps": [
-        "Select the necessary chart entries.",
-        "Draft the letter in the clinic’s format.",
-        "The physician checks the content."
+        "We trace the information back to the chart with clinicians and staff.",
+        "We set up a draft that uses selected entries and the clinic’s template.",
+        "Staff practice checking the draft against the chart. The physician signs off."
       ]
     },
     "shigyo": {
-      "title": "Replying to a client",
+      "title": "Tracing the reasons behind an earlier reply",
       "steps": [
-        "Find a similar case and its source documents.",
-        "Show the draft beside the sources it uses.",
-        "A professional checks the evidence against this case."
+        "We find where past replies and their sources are kept.",
+        "We show the source alongside the draft.",
+        "Staff practice tracing the source. A qualified professional checks whether it applies to this case."
       ]
     },
     "construction": {
-      "title": "Preparing a daily site report",
+      "title": "Entering the same details in different report forms",
       "steps": [
-        "Reuse the details entered on site.",
-        "Map each field to the contractor’s template.",
-        "The person responsible reviews and approves the report."
+        "We compare the site app with each contractor’s form.",
+        "We match fields so the same information only needs to be entered once.",
+        "Office staff practice adjusting fields when a template changes and checking the finished report."
       ]
     },
     "manufacturing": {
       "title": "Handing over a pre-shipment inspection",
       "steps": [
-        "Group instructions and inspection records by part number.",
-        "The person covering looks up the part number to find the instructions and the previous record.",
-        "They follow the instructions and record the new inspection results."
+        "We find out who saves the instructions and inspection records, and where.",
+        "We set up a search by part number for both the instructions and the previous results.",
+        "A colleague covering the shift practices finding the procedure and recording new results."
       ]
     },
     "education": {
-      "title": "Handing over student records",
+      "title": "Finding student records after a handover",
       "steps": [
-        "Locate attendance and grade records.",
-        "Check how each entry links to the student.",
-        "Pass on the records and how to interpret them."
+        "We map where staff keep attendance and grades.",
+        "We check how staff tell which entries belong to the same student.",
+        "The incoming staff member practices finding and checking the records independently."
       ]
-    }
+    },
+    "founder": "A note from our founder"
   },
   "caseStudy": {
     "griftReleaseNotes": "Grift CLI {version} release notes",
@@ -2898,7 +2904,17 @@
     "guideLabel": "Service guide",
     "guideNext": "Discuss this service",
     "guideRelated": "Related service guides",
-    "guideContents": "What to expect"
+    "guideContents": "What to expect",
+    "studentRecords": {
+      "start": "Records in nine places",
+      "records": [
+        "Student lists",
+        "Attendance",
+        "Grades"
+      ],
+      "action": "Link records for the same student",
+      "result": "Check attendance and grades together for each student"
+    }
   },
   "regionalTrust": {
     "fukuoka100Title": "Fukuoka's 100 Representative Companies 2026-2027",
@@ -2907,7 +2923,7 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Company Profile",
-    "lead": "Cor.Inc. is a software company based in Fukuoka, Japan. We help teams bring development in-house by reviewing existing systems, training staff and setting up secure environments. We also develop Grift and software for smart glasses for factories.",
+    "lead": "Based in Fukuoka, Japan, we help companies bring day-to-day operations in-house. We find out where work stalls and check what your existing tools can do. We build what’s missing, set up a secure environment and train staff to run it. We also develop Grift and software for smart glasses for factories.",
     "asOf": "As of December 6, 2026",
     "profileTitle": "Basic Information",
     "profile": [
@@ -2957,7 +2973,7 @@
       }
     ],
     "businessTitle": "Five businesses",
-    "businessLead": "We help companies run their own systems and train the people who maintain them. Our two products, Grift and software for factory smart glasses, help teams review records of real work while keeping sensitive information in-house.",
+    "businessLead": "Our five areas of work help your staff run systems in-house. We describe the status of each below. Our two products, Grift and software for factory smart glasses, help teams review records of real work while keeping sensitive information in-house.",
     "business": [
       {
         "name": "Grift",
@@ -3008,37 +3024,37 @@
     "nextHeading": "Our work",
     "cta": "Discuss your project",
     "fit": {
-      "title": "Who we work with",
-      "lead": "We work with executives and decision-makers who, on their own responsibility and judgment, are serious about investing in the future they envision and in developing the people who will carry the work inside their company.",
-      "declineLead": "We work only with decision-makers who are serious about transformation. We make clear when we decline an engagement and what responsibilities we take on as professionals.",
-      "declineTitle": "When we decline an engagement",
+      "title": "What we ask of you",
+      "lead": "We ask the person who can approve the investment to join the first conversation. Please choose the people who will take over the work and support their training.",
+      "declineLead": "Before we take on a project, we discuss the budget, the process and what your staff will handle.",
+      "declineTitle": "When we decline a project",
       "declineItems": [
-        "The goal is only to gather information based on a vague desire for change, or to get free ideas.",
-        "The client overlooks the risks of investing and asks for unreasonable discounts or compromises that cut corners on quality or process.",
-        "The client expects us to handle everything in exchange for payment without assigning anyone in-house to own the work.",
-        "Someone with decision-making authority cannot take part in the conversation from the start."
+        "The only aim is to gather information or get free ideas.",
+        "You ask us to cut costs in a way that would compromise quality or require skipping essential steps.",
+        "You want to outsource all the work without assigning anyone to take it over.",
+        "A decision-maker cannot join from the first conversation."
       ]
     },
     "promise": {
       "title": "Our four commitments",
-      "subtitle": "(Proof of capability and integrity)",
-      "lead": "As we ask clients to invest and make decisions, we take on four commitments.",
+      "subtitle": "Assessment, development, operation and handover",
+      "lead": "We start with what your tools can do and stay involved until your staff can take over daily operations.",
       "items": [
         {
-          "title": "Put facts before short-term sales by proposing when to build nothing and showing an MVP",
-          "body": "If existing tools can solve the problem, we say plainly that there is no need for a new system. When needed, we demonstrate the facts with a working prototype. The pre-study helps avoid unnecessary investment by checking what existing systems or SaaS can cover. We decide whether a prototype is needed for technical assessment or to reach agreement."
+          "title": "Check whether a new build is necessary",
+          "body": "If your tools can solve the problem, we show you how. We make a working prototype when we judge it necessary to test a technical choice or agree on the approach."
         },
         {
-          "title": "We handle implementation from start to finish",
-          "body": "On projects you commission directly from us, we take responsibility for the work through to completion without handing it off to a subcontractor. We help management, operations and technical staff understand one another."
+          "title": "Handle development ourselves",
+          "body": "We do not subcontract projects you commission directly. We speak with managers and staff, plan the work and take responsibility for putting the system into use."
         },
         {
-          "title": "No half-finished proofs of concept (PoCs). We start in production with a pilot rollout and audit-level quality.",
-          "body": "We skip disposable proof-of-concept (PoC) projects. Once both sides determine the build is needed, we begin the pilot rollout in production with the first workflow. With our record of integrating about 5.86 million rows with zero errors and an ISMS (ISO/IEC 27001) certified management system, we agree on impact measures before starting and demonstrate the results in real operation. The ISMS scope is “Contract development and operation of software.”"
+          "title": "Measure results in daily use",
+          "body": "If we both agree a new build is necessary, we start with one task and measure results using criteria we agree on beforehand. We hold ISMS certification under ISO/IEC 27001. The ISMS scope is “Contract development and operation of software.”"
         },
         {
-          "title": "Build no black boxes and hand over the entire way of working",
-          "body": "We do not lock clients in through maintenance contracts. We share the full design rationale, decision records and operating rules. We document decisions in architectural decision records (ADRs) and step away once your internal owners can run the system themselves."
+          "title": "Teach your staff how to make changes",
+          "body": "We document design decisions and operating procedures, then teach your staff how to use and update the system. We step back once they can run it. You don’t need an ongoing maintenance contract."
         }
       ],
       "note": "Under the lead development contractor, we handled the data platform as a second-tier subcontractor for a vocational school's core-data migration and migrated approximately 5.86 million rows with zero errors."
@@ -3048,28 +3064,28 @@
       "steps": [
         {
           "title": "Initial conversation (subject to review)",
-          "description": "We review your inquiry to see if it meets our criteria for working together. With decision-makers who are serious about transformation, we take the time for a thorough conversation without setting a time limit."
+          "description": "We check whether the project fits our criteria. We take the time to hear from the decision-maker about day-to-day problems, with no fixed time limit."
         },
         {
           "title": "Pre-study and assessment: ¥300k (excl. tax, up to 1 month)",
-          "description": "When existing systems are enough, we recommend keeping them without introducing anything new. If we decide further validation is needed, we use a working MVP (a prototype for validation*1) to verify the facts."
+          "description": "If your tools are enough, we recommend keeping them. We make a working prototype if we decide one is needed to test the approach.*1"
         },
         {
           "title": "Building the foundation for independent operation: From ¥3.7M (excl. tax, up to 3 months)",
-          "description": "We focus on one priority workflow. We work with your in-house team to get your first system into production, set up a secure environment, and put what your team needs to operate independently in place within a short timeframe.*2"
+          "description": "We build a system for one task with your staff. We set up a secure environment and teach your staff how to run the system as they use it at work.*2"
         },
         {
           "title": "Company-wide rollout and expansion: quoted individually",
-          "description": "We build on that foundation to roll out the system to more departments or workflows, or to add edge integrations. We step away after setting the operating rules and finishing the handover."
+          "description": "We extend the system to other teams or tasks, or connect it to equipment on site. We step back after agreeing on procedures and handing over to staff."
         },
         {
-          "title": "After handover: Advisory agreement",
-          "description": "About once a year, we measure results, discuss any concerns, and recommend what to do next, much like a regular checkup. We never lock you into a maintenance contract."
+          "title": "Advisory support after handover",
+          "description": "About once a year we review the results, discuss your concerns and suggest changes. You don’t need a maintenance contract."
         }
       ],
       "taxNote": "Amounts shown exclude tax.",
       "notes": [
-        "*1 The pre-study MVP is a prototype we make only when we consider it necessary for the assessment. It is excluded from production use and from the deliverables.",
+        "*1 We make a prototype only if we decide the assessment requires one. It is excluded from the deliverables and from production use.",
         "*2 The maximum duration is 3 months. Extensions or delays require a separate agreement."
       ]
     }
@@ -3079,19 +3095,19 @@
       "termsTitle": "Terms used on this page",
       "stepsTitle": "How we proceed",
       "costTitle": "Cost",
-      "costNote": "Indicative fees: pre-study and assessment: ¥300k (excl. tax, up to 1 month). Self-running foundation build (pilot production rollout): From ¥3.7M (excl. tax, up to 3 months). Company-wide rollout and expansion is quoted individually. We state the assumptions, risks and scope in the quotation, and confirm the final price and deadline after reviewing the requirements.",
+      "costNote": "For the initial assessment, budget ¥300k (excl. tax, up to 1 month). From ¥3.7M (excl. tax, up to 3 months) for the first workflow in production. We quote separately for wider rollouts. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements.",
       "relatedWorksTitle": "Related work and case studies",
       "allWorksLabel": "See all work and case studies",
       "industriesTitle": "Common themes by industry",
       "industriesLead": "Explore which records each workflow uses and where people make decisions.",
       "otherServicesTitle": "Other services",
-      "ctaTitle": "Start by checking the information you handle.",
+      "ctaTitle": "What held up work recently?",
       "ctaNote": "The button takes you to our contact page, where our AI receptionist Cloudia will ask what you need.",
       "serviceLinkLabel": "Learn more about our {service}"
     },
     "serviceAssessment": {
-      "catch": "We find the work AI can take on, starting from the information you handle.",
-      "lead": "When summarizing a meeting, can you send customer names and prices to an external AI service? We trace each task, identify information that must stay in-house and document what you need to decide whether to build.",
+      "catch": "Find out what’s holding up the work",
+      "lead": "Each time you need to check a decision, do you have to ask the person who wrote the minutes? We look at how people save and find records, then check what your existing tools can do. If AI could help, we check whether you may share client names or prices with an outside service.",
       "terms": [
         {
           "term": "Cloud AI",
@@ -3103,7 +3119,7 @@
         },
         {
           "term": "MVP",
-          "description": "¹ We build an MVP during the pre-study only if we judge that a working prototype is needed for assessment. It is not used in production or included in the deliverables."
+          "description": "A working prototype that we make if we decide the assessment calls for one. It is excluded from the deliverables and from production use."
         }
       ],
       "situations": {
@@ -3115,58 +3131,58 @@
         ]
       },
       "steps": {
-        "lead": "We don't start by building. Instead of opening with technology, we first put into words what to handle and how.",
+        "lead": "We ask who gets stuck and when, then trace the steps with the people doing the work.",
         "items": [
           {
-            "title": "On-site interviews",
-            "description": "We hear how your work flows and what is getting in the way."
+            "title": "Find out what takes time",
+            "description": "We ask your staff which part of their day takes longer than it should."
           },
           {
-            "title": "Taking stock of tasks",
-            "description": "We look at your current work and list the tasks AI could take on."
+            "title": "Trace the steps",
+            "description": "We look for the cause of delays and check where AI might help."
           },
           {
-            "title": "Classifying data",
-            "description": "We sort the data you handle by how confidential it is."
+            "title": "Classify the records",
+            "description": "We separate the information you can share from the records that must stay in-house."
           },
           {
-            "title": "Separating cloud AI and local AI use",
-            "description": "We separate what may go to an external cloud AI from what should stay with a local AI."
+            "title": "Choose where to run AI",
+            "description": "We check which records can go to a cloud service and which need to stay on your equipment."
           },
           {
-            "title": "Sorting out risks",
-            "description": "We review four points: where to draw the line on information given to AI (input boundaries), access rights, operation logs, and human approval."
+            "title": "Set the rules",
+            "description": "We agree what AI may read, who can see the records, what to log and when a person must approve the result."
           },
           {
-            "title": "Setting a direction",
-            "description": "We plan whether to proceed to the Self-running foundation build (pilot production rollout). When needed, we build a working MVP (a prototype for assessment) to check the facts."
+            "title": "Decide whether to build",
+            "description": "We check what your current tools can handle and make a prototype if needed. If you choose to build, we agree which task to start with."
           }
         ]
       },
       "results": {
         "title": "What you have after the assessment",
-        "lead": "When the assessment ends, you have documents you can use for the next decision.",
+        "lead": "We give you the findings and the information you need to decide what to do next.",
         "items": [
-          "An inventory of tasks that are candidates for AI",
+          "A list of tasks where AI could help",
           "Your data classified, with how to handle each kind",
           "Risks and how to address them",
-          "A draft plan for proceeding to the Self-running foundation build (pilot production rollout)"
+          "A plan for putting the first workflow into use if you decide to proceed"
         ]
       },
       "next": {
         "title": "Choosing what comes next",
         "items": [
-          "Proceed to the Self-running foundation build (pilot production rollout)",
-          "Keep using existing systems or SaaS without developing a new system",
-          "Decide not to build anything yet"
+          "Build a system for one task",
+          "Use your current system or an existing service",
+          "Defer development for now"
         ],
-        "note": "The assessment may conclude that it is better not to build yet. We tell you that conclusion plainly too. Whichever you choose, the assessment is designed to give you the material to decide your next step."
+        "note": "If your tools are enough, we show you how to use them. Once you have the findings, you decide whether to proceed."
       },
       "ctaLabel": "Contact us"
     },
     "serviceLocalLlm": {
-      "catch": "Start by putting one workflow into production.",
-      "lead": "After the assessment, we select one workflow both teams agree needs development. One or two people who will run it join us to build the production environment and document operating procedures. This phase takes up to three months. Extensions and delays require a separate agreement.",
+      "catch": "Build and run one workflow together",
+      "lead": "We choose one task that both sides agree needs development. One or two staff members who will take over join us from the start, learning to use and update the system as we build it. This takes up to three months. Extensions or delays require a separate agreement.",
       "terms": [
         {
           "term": "Local AI",
@@ -3190,47 +3206,47 @@
         ]
       },
       "steps": {
-        "lead": "We proceed as follows over up to three months. We design for the use of cloud AI or local AI according to information sensitivity.",
+        "lead": "During the project, we decide where to run AI based on the information each task uses. Some records can go to a cloud service. Others must stay on your equipment.",
         "items": [
           {
-            "title": "Defining the target work",
-            "description": "We decide which workflow will go into production first. We define its scope using the findings of the pre-study and assessment."
+            "title": "Pick a task",
+            "description": "We use the assessment to select one task and agree on the change you want to make."
           },
           {
-            "title": "Designing how data is handled",
-            "description": "We design where to draw the line on information given to AI (input boundaries), access rights, operation logs, and human approval."
+            "title": "Set rules for access",
+            "description": "We decide what AI may read, who can see the records, what to log and when a person must approve the result."
           },
           {
-            "title": "Build the production environment",
-            "description": "We work with the internal owners to build the production environment for the first workflow."
+            "title": "Build with your staff",
+            "description": "We work with the people who will run the system and put it to use in their daily work."
           },
           {
-            "title": "Agree how to measure impact and measure it",
-            "description": "We agree up front on what counts as impact and measure it in practice."
+            "title": "Check the results",
+            "description": "We measure what changed using the criteria we agreed on before development."
           },
           {
-            "title": "Operating rules and handover",
-            "description": "We define who is responsible for what and how to check the AI in operation, and hand that over to internal owners."
+            "title": "Use the system together",
+            "description": "We agree who is responsible for each step. We show your staff how to verify AI answers, then have them try the process themselves."
           }
         ]
       },
       "results": {
-        "title": "What you have after the foundation build",
-        "lead": "We put one high-priority workflow into production as a pilot. We agree on how to measure the impact, then build the production system with your staff and share how it was built so that your team can continue running and improving it."
+        "title": "What your staff take over",
+        "lead": "Your staff take over the working system and the instructions for building and running it. The aim is for them to keep checking and changing it themselves."
       },
       "next": {
         "title": "How to proceed afterward",
         "items": [
           "To extend to other departments or workflows, proceed to Company-wide rollout and expansion. We provide an individual quotation based on requirements.",
-          "We hand over a secure environment that runs entirely in-house, such as local AI, along with rules on who is responsible for what and how to check the AI in operation. We end our involvement after extending the system to other workflows if needed. If one workflow is enough, your team continues running it in-house."
+          "We hand over the in-house system, the division of responsibilities and the checks for AI output. If one workflow is enough, we step back and your staff keep it running."
         ],
-        "note": "We continue to evaluate local AI and apply what we learn to production builds."
+        "note": "We continue to test how AI runs on local hardware and use the findings in our projects."
       },
       "ctaLabel": "Contact us"
     },
     "serviceAiDev": {
-      "catch": "We integrate AI into real workflows and support its use beyond the build.",
-      "lead": "For a multilingual voice guide, which sources should it use and who will keep them current? We work through questions like these with staff, then design, build and hand over a system they can operate.",
+      "catch": "Help your staff make changes after launch",
+      "lead": "If opening hours change, who updates the multilingual voice guide at your front desk? We choose sources with your staff, build the guide and teach staff how to update the information and check the answers.",
       "terms": [
         {
           "term": "RAG",
@@ -3256,7 +3272,7 @@
         ]
       },
       "steps": {
-        "lead": "Building is not the goal. When it makes sense, we also suggest not building anything yet.",
+        "lead": "If your tools can solve the problem, we may recommend holding off on development.",
         "items": [
           {
             "title": "Framing the problem",
@@ -3268,7 +3284,7 @@
           },
           {
             "title": "Design",
-            "description": "We design the user experience and how systems connect. The information you handle is designed down to input boundaries, permissions, logs and human approval."
+            "description": "We plan how people will use the system and how it will connect to other tools. We agree on who can see the data, what to log and when someone must approve an action."
           },
           {
             "title": "Implementation",
@@ -3276,7 +3292,7 @@
           },
           {
             "title": "Operation and handover",
-            "description": "We prepare post-launch operations, including monitoring. We define responsibilities and how to check the AI in operation, and hand over to your staff."
+            "description": "We agree who monitors the system after launch and who handles problems. Your staff practise checking the AI’s answers before taking over."
           }
         ]
       },

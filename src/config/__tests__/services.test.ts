@@ -149,9 +149,9 @@ describe('5 言語の文言', () => {
 });
 
 describe('締めの一文（docs/story-spine.md）', () => {
-  it('ja の CTA の見出しは、物語の背骨が全ページの最後にそろえると決めた問いかけと同じ', () => {
+  it('ja の CTA の見出しは、物語の背骨がトップとサービスの最後にそろえると決めた問いかけと同じ', () => {
     const spine = readFileSync(path.resolve('docs/story-spine.md'), 'utf8');
-    const closing = spine.match(/全部のページで「([^」]+)」にそろえます/)?.[1];
+    const closing = spine.match(/トップとサービスの最後の問いかけは「([^」]+)」にそろえます/)?.[1];
     expect(closing, 'docs/story-spine.md から締めの一文を読めない').toBeTruthy();
     expect(getTranslations('ja').servicePages.common.ctaTitle).toBe(closing);
   });

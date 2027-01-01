@@ -213,7 +213,8 @@ describe('トップからのリンク先 (#414)', () => {
     expect(lead.closest('details')).toBeNull();
     expect(example.querySelector('figcaption')?.textContent).toContain(homeHero.example);
     expect(example.querySelector('figcaption strong')?.textContent).toBe(homeHero.ask);
-    expect(example.querySelector('p')?.textContent).toBe(homeHero.reply);
+    expect([...example.querySelectorAll('dt')].map((el) => el.textContent)).toEqual([homeHero.cause, homeHero.change, homeHero.training]);
+    expect([...example.querySelectorAll('dd')].map((el) => el.textContent)).toEqual([homeHero.why, homeHero.reply, homeHero.result]);
     for (const text of [homeHero.before, homeHero.after]) {
       expect(example.textContent).toContain(text);
     }
