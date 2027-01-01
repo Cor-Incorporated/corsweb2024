@@ -120,8 +120,12 @@ describe('サービスのページへの入口', () => {
           const link = group.links[j];
           const label = item.matches('a') ? item : item.querySelector('a, strong')!;
           expect(label.textContent?.replace(/[→↗]/g, '').trim()).toBe(link.name);
+          if (link.id === 'smart-glasses') {
+            expect(label.tagName).toBe('A');
+            expect(link.href).toMatch(/\/works\/smart-glasses\/?$/);
+          }
           if (label.matches('strong')) {
-            expect(label.getAttribute('aria-current') === 'page' || item.id === 'smart-glasses').toBe(true);
+            expect(label.getAttribute('aria-current')).toBe('page');
           } else {
             expect(target(label.getAttribute('href')!)).toBe(target(link.href));
           }
@@ -215,7 +219,7 @@ describe('サイトの案内', () => {
     expect(urls.filter((url) => !sitemap.includes(`<loc>${url}</loc>`))).toEqual([]);
   });
 
-  it('llms.txt はサービス・製品・支援の工程を分け、3ページと7件の実績に案内する', () => {
+  it('llms.txt はサービス・製品・支援の工程を分け、3ページと8件の実績に案内する', () => {
     const llms = read('llms.txt');
     const section = (heading: string) => llms.split(`## ${heading}\n`)[1]?.split('\n## ')[0] ?? '';
     const services = section('サービス');
@@ -236,7 +240,9 @@ describe('サイトの案内', () => {
     expect(process).toContain('370万円〜（税別）、最長3か月');
     const cases = section('実績・事例');
     const links = [...cases.matchAll(/\]\(https:\/\/cor-jp\.com(\/works\/[\w-]+\/)\)/g)].map((m) => m[1]);
-    expect(new Set(links).size).toBe(7);
+    expect(new Set(links).size).toBe(8);
+    expect(products).toContain('(https://cor-jp.com/works/smart-glasses/)');
+    expect(links).toContain('/works/smart-glasses/');
     for (const link of links) expect(read(pageFile(link))).toContain('<h1');
   });
 });

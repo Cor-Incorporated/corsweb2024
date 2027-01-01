@@ -12,7 +12,9 @@ const urls: Record<string, string> = {
   isms: getLocalizedUrl('/security/', locale),
   fukuoka100: FUKUOKA100_PAGE_URL,
 };
-const cases = proof.items.filter(({ id }) => id === 'legacy-migration' || id === 'engineer-cafe');
+const cases = ['legacy-migration', 'engineer-cafe']
+  .map((id) => proof.items.find((item) => item.id === id))
+  .filter((item) => item !== undefined);
 const credentials = proof.items.filter(({ id }) => id === 'isms' || id === 'fukuoka100');
 ---
 <section class="home-width home-pad examples" data-reveal>

@@ -247,7 +247,7 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
 
   it('gives works.items the same length in every locale', () => {
     const jaLength = arrayLengths('ja').get('works.items');
-    expect(jaLength).toBe(7);
+    expect(jaLength).toBe(8);
     for (const locale of LOCALES) {
       expect(arrayLengths(locale).get('works.items')).toBe(jaLength);
     }
@@ -258,10 +258,10 @@ describe('locale JSON key-structure consistency (regression guard M-2)', () => {
     for (const locale of LOCALES) {
       const keys = keySet(locale);
       expect([...keys].filter((k) => /^works\.items\[\d+\]\.link$/.test(k))).toEqual([]);
-      expect([...keys].filter((k) => /^works\.items\[\d+\]\.href$/.test(k))).toHaveLength(7);
+      expect([...keys].filter((k) => /^works\.items\[\d+\]\.href$/.test(k))).toHaveLength(8);
       const urls = getTranslations(locale).works.items.map((work) => work.href);
       expect(urls).toEqual(getTranslations('ja').works.items.map((work) => work.href));
-      expect(new Set(urls).size).toEqual(7);
+      expect(new Set(urls).size).toEqual(8);
       for (const url of urls) {
         expect(url).toMatch(/^\/works\/[a-z0-9-]+$/);
         const slug = url.split('/').pop();
