@@ -10,6 +10,7 @@ const [, , process] = getOfferingGroups(locale, 'home-handover');
 ---
 <section class="home-width home-pad">
   <LbHeading as="h2" text={homeJourney.stepsTitle} />
+  <LbText class="journey-brand" text={homeJourney.brand} />
   <ol>
     {homeJourney.steps.map(({ title, body, cta }, i) => (
       <li data-reveal>
@@ -21,6 +22,7 @@ const [, , process] = getOfferingGroups(locale, 'home-handover');
   </ol>
 </section>
 <style>
+  section :global(.journey-brand) { margin-top: .7rem; color: var(--ink); font-weight: 600; }
   ol { display: grid; gap: 1.5rem; counter-reset: step; margin-top: 2rem; }
   li {
     min-width: 0;

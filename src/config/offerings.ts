@@ -25,7 +25,7 @@ export function getOfferingGroups(locale: Locale, source: string) {
       id: 'products', title: o.products,
       links: [
         link('grift', nav.grift, o.grift.description, getGriftUrl(locale === 'en' ? '/en/' : '/', { intent: 'grift-team-beta', source }), true),
-        link('smart-glasses', o.glasses.name, o.glasses.description, url('/company/#smart-glasses')),
+        link('smart-glasses', o.glasses.name, o.glasses.description, url('/works/smart-glasses/')),
       ],
     },
     {

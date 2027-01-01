@@ -82,12 +82,12 @@
       },
       {
         "title": "Build what you need",
-        "body": "If your current tools can do the job, we show you how. If you need new software, we build it with your staff and put it to work on one task.",
+        "body": "If your tools can do the job, we show you how. If you need new software, we agree on one task and how to measure improvement, then build and put it to work.",
         "cta": "How we roll it out"
       },
       {
         "title": "Train your staff",
-        "body": "We teach staff to run and adjust the system on real tasks. We check they can do it on their own and leave instructions and design notes.",
+        "body": "We teach one or two staff members to run and adjust the system on real tasks. We check they can do it on their own and leave instructions and design notes.",
         "cta": "Staff training and handover"
       }
     ],
@@ -133,7 +133,8 @@
       }
     ],
     "other": "Other inquiries",
-    "trust": "Security and community work"
+    "trust": "Security and community work",
+    "brand": "You’re ready to make a change. At Cor., we build software with your team and teach them to run it on their own."
   },
   "griftBridge": {
     "title": "Support your career history with verifiable facts."
@@ -149,7 +150,7 @@
       {
         "id": "legacy-migration",
         "title": "Student records at a vocational school",
-        "body": "New staff needed to follow each student’s progress, but records were spread across nine locations. Working for the lead developer, we linked attendance and grades by student and supplied handover notes."
+        "body": "New staff needed to find attendance and grades for each student. Over about eight months, we linked records from nine sources for a software company and documented how to maintain them."
       },
       {
         "id": "isms",
@@ -284,7 +285,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production and train your staff to run and adjust it.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Medical & Healthcare",
@@ -624,7 +625,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production and train your staff to run and adjust it.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Professional Services",
@@ -939,7 +940,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production and train your staff to run and adjust it.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Construction",
@@ -1264,7 +1265,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production and train your staff to run and adjust it.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Manufacturing",
@@ -1337,7 +1338,7 @@
           "h3": "We are developing software for factory smart glasses."
         },
         {
-          "p": "We pair devices from our manufacturing partner with our own software. This gives workers a way to record their hand movements and review the work later."
+          "p": "We pair devices from our manufacturing partner with our own software. In our own tests, we copied text from a photo of a handwritten note into a document. Next we want to test whether a photo and a spoken comment can serve as the basis for a factory inspection report."
         },
         {
           "p": "What we deal with in this development, too, is the chain from receiving information from the field, to processing it with AI, to returning it to the user. We will apply that experience to designing systems that gather and make use of the information needed on the factory floor."
@@ -1586,7 +1587,7 @@
       "description": "We help you decide where to begin under industry constraints. You can also consult us about validation with a local AI that keeps your data in-house.",
       "primary": "Contact us",
       "secondary": "Ask about local AI",
-      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
+      "note": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production and train your staff to run and adjust it.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements."
     },
     "proposal": {
       "eyebrow": "Education",
@@ -1806,7 +1807,7 @@
   },
   "works": {
     "title": "How the work changed",
-    "intro": "Each story explains who needed help, where work stalled and what we changed. Read about our products, client projects, prototypes and training.",
+    "intro": "Each story explains who needed help, what got in the way and what we changed. See what we built for clients, how we trained staff and what we’re testing in our own products.",
     "note": "We have agreed to keep some client, school and product names private.",
     "ndaNote": "We have agreed to keep names and technical details private.",
     "items": [
@@ -1862,9 +1863,9 @@
         }
       },
       {
-        "name": "Assessing a site before making an offer",
-        "tag": "Prototype",
-        "description": "A competitor could buy a lot while the acquisitions team waited for a drawing. We taught AI to read drawings, expanding from 5 types of labels to 27. In about six months we built a prototype that generates preliminary floor plans from a site plan.",
+        "name": "A system that automatically generates floor plans from site plans",
+        "tag": "Client project",
+        "description": "The goal was for home sales teams to describe what a buyer wanted in a house and show them a floor plan during the meeting. We went from 5 types of labels to 27 to teach AI to read drawings. In about six months we built a system that automatically generates floor plans from a site plan.",
         "href": "/works/floor-plan-prototype",
         "nda": true,
         "note": "We have agreed to keep the client and product names private.",
@@ -1879,6 +1880,12 @@
         "tag": "Training and technical advisory",
         "description": "How can the next person on duty tell when information is missing? We built an exercise that lets learners revise the instructions and compare AI replies to the same report. We also delivered corporate training and advised on AI for meeting minutes.",
         "href": "/works/ai-training-and-advisory"
+      },
+      {
+        "name": "Recording work with smart glasses",
+        "tag": "Our product in development",
+        "description": "Taking off gloves for every inspection photo slows work down. Back at the desk, someone still has to type up the report. We’re developing software for smart glasses to cut down on both steps. In our own tests, we’ve captured a handwritten note with the glasses and transferred the text into a document.",
+        "href": "/works/smart-glasses"
       }
     ],
     "guidesTitle": "How our services work",
@@ -2372,7 +2379,7 @@
     },
     "works": {
       "title": "Works | Cor.Inc.",
-      "description": "Explore our work on Grift, multilingual voice guidance, AI video creation, conversational surveys, student records, automated floor plans, training and technical advice."
+      "description": "Explore Grift, smart glasses, multilingual voice guidance, AI video creation, conversational surveys, student records, automated floor plans for home buyers, staff training and technical advice."
     },
     "press": {
       "title": "Press releases | Cor.Inc.",
@@ -2905,6 +2912,15 @@
       ],
       "action": "Link records for the same student",
       "result": "Check attendance and grades together for each student"
+    },
+    "glassesFlow": {
+      "title": "How we tested copying a handwritten note into a document",
+      "steps": [
+        "Press the button on the glasses twice to take a photo",
+        "Select the page or a single line on the phone",
+        "Read the text using a computer",
+        "Append the text to a document and check it against the original"
+      ]
     }
   },
   "regionalTrust": {
@@ -3023,7 +3039,7 @@
       "steps": [
         {
           "title": "Initial conversation (subject to review)",
-          "description": "We check whether the project fits our criteria. We take the time to hear from the decision-maker about day-to-day problems, with no fixed time limit."
+          "description": "We check whether our approach fits your needs. At our first meeting, we ask the decision-maker what gets in the way of daily work and who will take over day-to-day operations."
         },
         {
           "title": "Assessment: ¥300k (excl. tax, up to 1 month)",
@@ -3060,7 +3076,7 @@
       "termsTitle": "Terms on this page",
       "stepsTitle": "How we proceed",
       "costTitle": "Cost",
-      "costNote": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements.",
+      "costNote": "Assessment costs ¥300k (excl. tax, up to 1 month). If both sides agree development is needed, we sign a separate contract for the first workflow. From ¥3.7M (excl. tax, up to 3 months), we put that workflow into production and train your staff to run and adjust it.\n\nWe quote separately for other departments or tasks. Our quote sets out assumptions, risks and scope. We confirm the final price and deadline after reviewing your requirements.",
       "relatedWorksTitle": "Related work and case studies",
       "allWorksLabel": "See all work and case studies",
       "industriesTitle": "Common themes by industry",
@@ -3139,7 +3155,7 @@
           "Use your current system or an existing service",
           "Defer development for now"
         ],
-        "note": "If your tools are enough, we show you how to use them. Once you have the findings, you decide whether to proceed."
+        "note": "If your tools are enough, we show you how to use them. Any prototype we build during the assessment is for testing only. It is outside the scope of delivery and production use."
       },
       "ctaLabel": "Contact us"
     },
@@ -3287,7 +3303,7 @@
     },
     "glasses": {
       "name": "Software for factory smart glasses",
-      "description": "We are developing software that records hand movements and task sequences while workers keep both hands free.",
+      "description": "We’re developing software so workers can take inspection photos with their gloves on. In our own tests, we transferred handwritten notes from photos taken with the glasses into a document.",
       "status": "A partner factory makes the glasses. We develop the recording software."
     },
     "handover": {

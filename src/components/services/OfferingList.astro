@@ -21,7 +21,7 @@ const current = (url: string) => url.replace(/\/$/, '') === Astro.url.pathname.r
       <ul>
         {group.links.map((item) => (
           <li id={expanded && item.id === 'smart-glasses' ? item.id : undefined} data-offering-id={item.id}>
-            {current(item.href) || (expanded && item.id === 'smart-glasses') ? (
+            {current(item.href) ? (
               <strong aria-current={current(item.href) ? 'page' : undefined}>{item.name}</strong>
             ) : (
               <a href={item.href} target={item.isExternal ? '_blank' : undefined} rel={item.isExternal ? 'noopener noreferrer' : undefined}>

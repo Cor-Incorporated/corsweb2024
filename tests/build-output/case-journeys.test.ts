@@ -42,7 +42,7 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
   it('実績は対象の作業と変更点を対にし、サービスの説明は実績の外で案内する', () => {
     const list = load(works);
     const rows = [...list.querySelectorAll('[data-work-list] > li')];
-    expect(rows).toHaveLength(7);
+    expect(rows).toHaveLength(8);
     const items = getTranslations(locale as 'ja' | 'en').works.items;
     const articles = slugs.filter(slug => !['local-llm-poc', 'confidential-data-ai-assessment'].includes(slug));
     expect(items.map(item => item.href).sort()).toEqual(articles.map(slug => '/works/' + slug).sort());
@@ -60,6 +60,15 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
       expect(guide?.querySelector('header')?.textContent).toContain(locale === 'ja' ? 'サービスの進め方' : 'Service guide');
       expect(guide?.textContent).not.toContain(locale === 'ja' ? '関連する実績' : 'Related work');
     }
+  });
+
+  it('スマートグラスの実機検証を4段階で示し、工場での利用計画と区別する', () => {
+    const article = load(works + 'smart-glasses').querySelector('article')!;
+    const flow = article.querySelector('[data-glasses-flow]')!;
+    expect(flow.querySelectorAll('ol li')).toHaveLength(4);
+    expect(flow.textContent).toContain(locale === 'ja' ? '原本' : 'original');
+    expect(article.textContent).toContain('iPhone');
+    expect(article.textContent).toContain(locale === 'ja' ? '工場で試したい' : 'factory');
   });
 
   it('匿名の開発実績は冒頭で明示し、案件に対応する技術を詳細欄に示す', () => {

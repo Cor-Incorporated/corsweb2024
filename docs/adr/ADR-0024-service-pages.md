@@ -13,7 +13,7 @@ ADR-0011 の「サービス導線」（ヘッダーのサービスから intent 
 | 分類 | 日本語の案内先 |
 |---|---|
 | サービス | 内製化コンサルティングは `/services/ai-development/`。受託開発と社内AI環境の構築は同ページの `#development`、`#internal-ai`。企業研修と技術顧問は `/works/ai-training-and-advisory/`。 |
-| 自社製品 | Grift は `griftai.org`。工場向けスマートグラス用ソフトウェアは `/company/#smart-glasses`。 |
+| 自社製品 | Grift は `griftai.org`。工場向けスマートグラス用ソフトウェアは実機で試した内容を説明する `/works/smart-glasses/`（2027-01-02 改訂）。既存の `/company/#smart-glasses` からも記事へ進める。 |
 | 内製化支援の進め方 | 事前調査・見極めは `/services/confidential-ai-assessment/`、最初の業務への本番導入は `/services/local-llm-poc/`、社員研修と引き継ぎは `/services/ai-development/#handover`。 |
 
 英語のサイト内リンクには `/en/` を付ける。分類と行き先の対応は `src/config/offerings.ts` で管理する。従来の 3 ページの URL と相談時の intent は `src/config/services.ts` に残す。ページの数とサービスの数を結び付けない。

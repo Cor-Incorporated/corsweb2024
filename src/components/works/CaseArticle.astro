@@ -227,6 +227,28 @@ const articleJsonLd = {
     </figure>
   )}
 
+  {currentSlug === 'smart-glasses' && (
+    <figure class="mb-7 rounded-xl bg-[var(--color-alt)] p-5" data-glasses-flow>
+      <figcaption class="font-semibold">{t.caseStudy.glassesFlow.title}</figcaption>
+      <ol class="mt-4 grid gap-4 sm:grid-cols-4">
+        {t.caseStudy.glassesFlow.steps.map((step, i) => (
+          <li class="flex items-center gap-3 sm:flex-col sm:items-start">
+            <span class="flex shrink-0 items-center gap-2 text-[var(--site-action)]" aria-hidden="true">
+              <span class="font-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                {i === 0 && <path d="M2 16l4-8h4M34 16l-4-8h-4M2 16h13v5a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6Zm19 0h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm-6 2q3-3 6 0M5 12h2" />}
+                {i === 1 && <><rect x="8" y="2" width="20" height="32" rx="4" /><path d="M13 10h10m-10 5h10m-10 5h7m-4 9h4" /><rect x="11" y="12.5" width="14" height="5" rx="1" /></>}
+                {i === 2 && <><rect x="5" y="6" width="26" height="19" rx="2" /><path d="M5 25l-3 5h32l-3-5M12 12h12m-12 4h9m-9 4h11" /></>}
+                {i === 3 && <path d="M27 15v-5l-7-7H6v30h18M20 3v7h7m-16 4h10m-10 5h6m2 5 4 4 9-10" />}
+              </svg>
+            </span>
+            <span class="text-sm leading-relaxed">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  )}
+
   {sections.length > 0 && (
     <nav aria-label={isGuide ? t.caseStudy.guideContents : t.caseStudy.contents} class="mb-7 border-y border-primary-950/20 py-2 dark:border-primary-200/25" data-case-sections>
       <ol class="flex flex-wrap gap-x-5">

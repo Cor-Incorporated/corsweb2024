@@ -82,7 +82,7 @@ describe('Japanese company and product copy', () => {
     ],
     ['96', ja.companyPage.businessLead, '現場の困りごとを伺い、必要な開発と社員の方への研修を引き受けます。'],
     ['97', ja.companyPage.businessLead, '自社製品は、採用面談に使うGriftと、工場で手元の作業を記録するスマートグラス用ソフトウェアです。'],
-    ['101', ja.offerings.glasses.description, '作業者が両手を使っていても、手元の動きや作業の順番を記録できるソフトウェアを開発しています。'],
+    ['101', ja.offerings.glasses.description, '社内では、メガネで撮った手書きのメモを文書に写すところまで確かめました。'],
     ['101-status', ja.offerings.glasses.status, '機器は提携工場が製造し、私たちは作業の記録を残すソフトウェアを担当します。'],
     [
       '103',
@@ -201,12 +201,16 @@ describe('Japanese company and product copy', () => {
     for (const text of [housing, items[5].description]) {
       expect(text).toContain(jp ? '敷地図' : 'site plan');
       expect(text).toContain(jp ? '5種類から27種類' : '5 types of labels to 27');
-      expect(text).toContain(jp ? '仕入れ' : 'lot');
+      expect(text).toContain(jp ? '営業担当者' : 'buyer');
+      expect(text).toContain(jp ? 'お客様の希望を言うだけで' : 'automatically generates floor plans');
+      expect(text).not.toMatch(/仕入れ|採算|試作|land acquisition|buying a lot|\bprototype\b/i);
     }
     expect(housing).toContain(jp ? '台所の位置まで戻って' : 'tries a different spot for the kitchen');
     expect(housing).toContain(jp ? '6月10日' : 'June 10');
     expect(housing).toContain(jp ? '翌日' : 'next day');
-    expect(housing).toContain(jp ? '試作' : 'prototype');
+    expect(items[5].tag).toBe(jp ? '開発実績' : 'Client project');
+    expect(items[5].name).toContain(jp ? '敷地図から間取り図を自動生成' : 'automatically generates floor plans from site plans');
+    expect(items[7].tag).toContain(jp ? '開発中' : 'in development');
   });
 
   it('distinguishes public teaching materials, training and advisory work', () => {
