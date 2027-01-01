@@ -486,9 +486,9 @@ const pageTitle = `${title}${brandSep}${ORGANIZATION_NAMES[currentLocale]}`;
     <main id="main-content" tabindex="-1" class="scroll-mt-16">
       <slot />
     </main>
-    <Footer />
     <!-- 記事ページにも他のページと同じ Cloudia のランチャーを置く（ADR-0020 の 1） -->
     {CLOUDIA_LAUNCHER_ENABLED && <CloudiaLauncher />}
+    <Footer />
     
     <!-- Alpine.js（npm 同梱。ストア登録 → start を 1 モジュールで順序保証） -->
     <AlpineInit />

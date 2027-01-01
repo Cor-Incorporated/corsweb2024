@@ -77,7 +77,7 @@ const primaryHref = getContactUrl(locale, { intent: 'confidential-ai-assessment'
   .handoff dt { color: var(--ink); font-weight: 650; }
   figure :global(.process) { max-width: 20rem; }
   @media (max-width: 34rem) {
-    .handoff div { grid-template-columns: 1fr; gap: .1rem; }
+    .handoff div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   }
   :global(html[lang=en]) h1 { font-size: clamp(1.45rem, 5.8vw, 3rem); line-height: 1.18; }
   .rates {
