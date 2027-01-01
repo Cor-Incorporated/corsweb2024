@@ -25,7 +25,7 @@ interface Props {
 }
 
 const { post, variant = 'card' } = Astro.props;
-const { title, description, pubDate, author, category, tags, image } = post.data;
+const { title, description, pubDate, category, tags, image } = post.data;
 const currentLocale = getCurrentLocale(Astro.url);
 
 // 題の行の決まり（layout-rules.md の R1）は読点の後で塊に分ける事。card の題は
@@ -60,7 +60,7 @@ const postUrl = currentLocale === 'ja' ? `/blog/${cleanSlug}` : `/${currentLocal
 const currentLabels = labels[currentLocale] ?? labels.en;
 
 const articleClass = variant === 'feed'
-  ? 'group relative overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition-shadow duration-150 hover:shadow-md dark:border-stone-800 dark:bg-stone-900'
+  ? 'group relative border-b border-[color:var(--color-line)] py-6'
   : variant === 'compact'
     ? 'group relative flex h-full flex-col overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition-shadow duration-150 hover:shadow-md dark:border-stone-800 dark:bg-stone-900'
     : 'group relative flex h-full min-h-80 flex-col overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition-shadow duration-150 hover:shadow-md dark:border-stone-800 dark:bg-stone-900';
@@ -72,51 +72,20 @@ const articleClass = variant === 'feed'
   </a>
 
   {variant === 'feed' ? (
-    <div class="grid gap-4 p-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-5">
-      {image ? (
-        <div class="aspect-[16/10] overflow-hidden rounded-md bg-stone-100 dark:bg-stone-800 sm:aspect-square">
-          <img
-            src={image.url}
-            alt={image.alt}
-            loading="lazy"
-            decoding="async"
-            class="h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.02]"
-          />
-        </div>
-      ) : (
-        <div class="hidden aspect-square rounded-md border border-stone-200 bg-stone-50 dark:border-stone-800 dark:bg-stone-950 sm:block" aria-hidden="true"></div>
-      )}
-
+    <div class="grid gap-3 sm:grid-cols-[minmax(8rem,1fr)_minmax(0,4fr)] sm:gap-6">
+      <div class="flex flex-wrap items-center gap-3 sm:flex-col sm:items-start">
+        <CategoryBadge category={category} />
+        <time datetime={pubDate.toISOString()} class="text-sm tabular-nums text-[color:var(--site-muted)]">
+          {formattedDate}
+        </time>
+      </div>
       <div class="flex min-w-0 flex-col gap-3">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-          <CategoryBadge category={category} />
-          <time datetime={new Date(pubDate).toISOString()} class="shrink-0 tabular-nums text-stone-500 dark:text-stone-400">
-            {formattedDate}
-          </time>
-          <span class="min-w-0 truncate text-stone-500 dark:text-stone-400">
-            {currentLabels.by} {author}
-          </span>
-        </div>
-
-        <h2 class:list={['line-clamp-2 text-balance text-xl font-semibold leading-snug text-stone-950 transition-colors duration-150 group-hover:text-blue-700 dark:text-stone-50 dark:group-hover:text-blue-300', titleIsMarked && 'lb-heading']}>
+        <h2 class:list={['text-balance text-xl font-semibold leading-snug [overflow-wrap:anywhere] group-hover:text-[color:var(--site-action)] group-hover:underline underline-offset-4 sm:text-2xl', titleIsMarked && 'lb-heading']}>
           {titleIsMarked ? <LbClauses text={title} /> : title}
         </h2>
-
-        <LbText class="line-clamp-2 text-pretty text-sm leading-6 text-stone-600 dark:text-stone-300 sm:text-base sm:leading-7" text={description} />
-
-        {tags.length > 0 && (
-          <div class="relative z-20 mt-auto flex flex-wrap items-center gap-2">
-            {tags.slice(0, 3).map(tag => (
-              <span class="max-w-full truncate rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">
-                #{tag}
-              </span>
-            ))}
-            {tags.length > 3 && (
-              <span class="text-xs tabular-nums text-stone-500 dark:text-stone-400">
-                +{tags.length - 3}
-              </span>
-            )}
-          </div>
+        <LbText class="max-w-[40em] text-pretty text-base leading-7 text-[color:var(--site-muted)]" text={description} />
+        {image && (
+          <img src={image.url} alt={image.alt} loading="lazy" decoding="async" class="max-h-52 w-full rounded-lg object-contain object-left" />
         )}
       </div>
     </div>

@@ -74,7 +74,7 @@ function headerBlock(html: string): string {
 }
 
 const desktopNav = (html: string) =>
-  html.match(/<nav\b[^>]*aria-label=(?:"主要ページ"|'主要ページ'|主要ページ(?=[\s>]))[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+  html.match(/<nav\b[^>]*aria-label=(?:"主要ページ"|'主要ページ'|"Main navigation"|'Main navigation'|主要ページ(?=[\s>]))[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
 
 describe('下の帯（5 言語のトップ）', () => {
   for (const locale of LOCALES) {
@@ -99,7 +99,8 @@ describe('下の帯（5 言語のトップ）', () => {
       expect(hasAttr(currentTag, 'aria-current', 'page'), '今のサイトに aria-current="page"').toBe(true);
       expect(tagHasRelNoopener(currentTag), '今のサイトの link に rel="noopener"').toBe(true);
       for (const site of SITE_CHROME.sites.filter((site) => site.id !== CURRENT_SITE)) {
-        const tag = anchorTag(footer, site.href);
+        const href = locale === 'en' && site.id === 'grift' ? 'https://griftai.org/en/' : site.href;
+        const tag = anchorTag(footer, href);
         expect(tag, `${locale}: 帯に ${site.href} が無い`).not.toBe('');
         expect(tag.includes('aria-current'), `${locale}: ${site.href} に aria-current が付いている`).toBe(false);
         expect(tagHasRelNoopener(tag), `${site.href} に rel="noopener" が無い`).toBe(true);
@@ -133,6 +134,21 @@ describe('built CSS の生成（この repo の Tailwind 3.3.3）', () => {
 
 describe('header の形（5 言語のトップ）', () => {
   for (const locale of LOCALES) {
+    it(locale + ' の主要ナビと Grift の飛び先が同じ言語になる', () => {
+      const header = headerBlock(read(homeFile(locale)));
+      const nav = desktopNav(header);
+      expect(hasAttr(nav, 'aria-label', locale === 'en' ? 'Main navigation' : '主要ページ')).toBe(true);
+      const links = [...header.matchAll(/<a\b[^>]*>/g)]
+        .map(match => attrOf(match[0], 'href')?.replace(/&amp;|&#38;/g, '&'))
+        .filter((url): url is string => Boolean(url?.includes('intent=grift-team-beta')));
+      expect(links.length).toBeGreaterThanOrEqual(2); // PC・スマホ
+      for (const href of links) {
+        const url = new URL(href);
+        expect(url.pathname).toBe(locale === 'en' ? '/en/' : '/');
+        expect(url.searchParams.get('source')).toBe('header');
+      }
+    });
+
     it(`${locale}: sticky・1 段（h-14/lg:h-16）・brand に社名`, () => {
       const html = read(homeFile(locale));
       const header = headerBlock(html);
@@ -149,7 +165,7 @@ describe('header の形（5 言語のトップ）', () => {
       const html = read(homeFile(locale));
       const header = headerBlock(html);
       const nav = desktopNav(header);
-      expect(nav, 'aria-label="主要ページ" の nav').not.toBe('');
+      expect(nav, '主要ナビゲーション').not.toBe('');
       // href の組み立ては env で変わるので、dist に焼かれた source で探す（& は実体参照化されている）
       expect(nav, 'nav の中に CTA は置かない').not.toContain('source=header-quick');
       const cta = header.match(/<a\b(?=[^>]*source=header-quick)[^>]*>/)?.[0] ?? '';

@@ -6,17 +6,31 @@ import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/
 const locale = getCurrentLocale(Astro.url);
 const { homeJourney, finalCta } = getTranslations(locale);
 ---
-<section class="home-width home-row" data-reveal>
-  <div>
-    <LbHeading as="h2" text={homeJourney.fit} />
-    <LbText text={homeJourney.lead} />
-    <LbText class="home-note" text={homeJourney.limit} />
-  </div>
-  <div>
-    <LbHeading as="h3" text={homeJourney.promise} />
-    <ul class="my-4 list-disc space-y-2 pl-5">
-      {homeJourney.items.map((item) => <li>{item}</li>)}
-    </ul>
-    <a href={getLocalizedUrl('/company/#promise', locale)}>{finalCta.promiseCta} →</a>
+<section class="home-alt" data-reveal>
+  <div class="home-width home-row">
+    <div>
+      <LbHeading as="h2" text={homeJourney.fit} />
+      <LbText text={homeJourney.lead} />
+      <LbText class="home-note" text={homeJourney.limit} />
+    </div>
+    <details>
+      <summary>{homeJourney.promise}</summary>
+      <ul class="my-4 space-y-3">
+        {homeJourney.items.map((item) => <li>{item}</li>)}
+      </ul>
+      <a href={getLocalizedUrl('/company/#promise', locale)}>{finalCta.promiseCta} →</a>
+    </details>
   </div>
 </section>
+<style>
+  li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: .75rem; }
+  li::before {
+    content: '';
+    width: 1rem;
+    height: .55rem;
+    border: solid var(--ink);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg);
+    margin-top: .45rem;
+  }
+</style>

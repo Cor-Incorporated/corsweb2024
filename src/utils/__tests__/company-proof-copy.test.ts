@@ -6,82 +6,88 @@ import ja from '../../i18n/locales/ja.json';
 
 const manufacturing = ja.industryManufacturing.proposal.sections;
 const education = ja.industryEducation.proposal.sections[0].founder;
-const legacyCase = readFileSync(resolve('src/content/cases/ja/legacy-core-system-cloud-migration.md'), 'utf8');
-const griftCase = readFileSync(resolve('src/content/cases/ja/grift.md'), 'utf8');
+function readCase(locale: 'ja' | 'en', slug: string) {
+  return readFileSync(resolve('src/content/cases', locale, slug + '.md'), 'utf8');
+}
+
+const legacyCase = readCase('ja', 'legacy-core-system-cloud-migration');
+const griftCase = readCase('ja', 'grift');
 
 describe('Japanese company and product copy', () => {
   it.each([
     [
       '70',
       manufacturing[31].p,
-      '重点対象は九州・西日本を中心とした社員30〜300名の製造業です（全国対応・医療/士業/建設/教育等も対応）。',
+      '主な対象は九州・西日本の社員30〜300名の製造業です。',
     ],
     [
       '71',
       manufacturing[31].p,
-      '社外に出せない知識資産があり、経営者が投資と担い手1〜2名の育成を決断できる会社と伴走します。',
+      '社外に出せない記録を扱い、経営者が投資と担当者1〜2名の育成を決断できる会社が対象です。',
     ],
-    ['72', manufacturing[33].p, '散在データの整備'],
+    ['72', manufacturing[33].p, '最初の1業務では、社員の方と、Excelや個人のパソコンに分かれた検査記録・図面・品質記録を整理します。'],
     [
       '73',
       manufacturing[33].p,
-      'Excelや個人PCに散った検査記録・図面・品質記録を整え、経営から現場まで誰もが同じ事実を見られる基盤へ統合します。',
+      '経営者も現場の方も、同じ記録を見て確かめられるようにします。',
     ],
-    ['74', manufacturing[32].h2, '社内問い合わせ窓口'],
+    ['74', manufacturing[32].h2, '社員が手順書を探せる、社内の窓口を作る'],
     [
       '75',
       manufacturing[33].p,
-      'パイロット本番導入の第1号システムとして、手順書・規程・品質記録に即答する窓口を、データを社外に出さない形で構築します。',
+      '手順書や規程、品質記録を社外に出さずに検索できる窓口を作り、実際の仕事で使います。',
     ],
-    ['76', manufacturing[6].h2, '現場エッジ連携'],
+    ['76', manufacturing[6].h2, '両手がふさがる作業を、どう記録するか'],
     [
       '77',
       manufacturing[34].p,
-      '領域拡張として、小型機器による計器読み取りや工場向けスマートグラスでの手元記録へ展開します。すべて自社で直せる形で引き渡します。',
+      '小型機器で計器を読み取る仕組みや、工場向けスマートグラスで手元を記録する仕組みも提案できます。社員の方が自分で直せる形で引き渡します。',
     ],
     [
       '79',
       education?.h2,
       'AI活用の相談は、データ整備から始まった',
     ],
-    ['80', ja.works.items[4].description, '期間：約8か月／役割：データ基盤の移行・設計・整備'],
+    ['80', ja.works.items[4].description, '開発会社から依頼を受け、約8か月かけて記録の移し方と保管方法を設計しました。'],
     ['81', education?.body[1].p, '教務システム刷新と将来のAI活用に向けた相談から開始しました。'],
     [
       '83',
       ja.works.items[4].description,
-      '3つのDBをクラウドPostgreSQLへ移行しました（30テーブル・約586万行・エラー0件、文字コード統一）。',
+      '3つのデータベースから約586万行を移し、学生ごとに出席や成績をたどれるようにしました。',
     ],
     [
       '85',
       legacyCase,
-      '25年分の学生約7,000名・出席約450万件・成績約13.4万件を統合し、自動件数照合・多国籍氏名検索・安全設計（最小権限・監査ログ）を構築しました。2026年9月に稼働した別チームの新画面を支えました。',
+      'まとめたのは25年分の記録です。学生は約7,000名、出席は約450万件、成績は約13.4万件です。',
     ],
     [
       '88',
       ja.companyPage.engineerCafeBody,
-      '福岡市エンジニア支援施設の多言語音声案内のOSS開発です（コード寄与率87.7%）。',
+      '来館者が自分の言葉で設備や催しを尋ねられる音声案内を開発しました。プログラムは「Engineer Cafe Navigator」として公開しています。',
     ],
     [
       '90',
       ja.works.items[6].description,
-      '大手製造業での研修、ローカルLLMワークショップ、データ分析企業向けLLM講座、iPhoneローカルAI議事録の技術顧問。',
+      '同じ受付メモで返事を比べる教材を作りました。企業研修を担当し、議事録作成の仕組みづくりにも技術顧問として参加しました。',
     ],
     [
       '95',
-      ja.companyPage.business[4].description,
-      'ローカルLLM推論クラスタ研究、ロボティクス向けエッジ検証（Jetson Thor）、専門学校講師（2027年4月〜）、国際プログラミング資格の教育パートナー、福岡での生成AI展示会企画。',
+      ja.companyPage.community.description,
+      '複数の機器で社内用のAIを動かす研究と、ロボット向け機器（Jetson Thor）の検証を進めています。国際プログラミング資格の教育パートナーとして、福岡で人材育成にも取り組んでいます。',
     ],
     [
-      '96',
-      ja.companyPage.businessLead,
-      'どちらも「事実を間に置く」理念から生まれ、セキュアな情報を自社で完結する形で提供する自社製品です。',
+      '95-status',
+      ja.companyPage.community.status,
+      '専門学校での授業は2027年4月からの予定です。福岡での生成AI展示会はエンジニアカフェと構想を練っています。',
     ],
-    ['97', ja.companyPage.businessLead, '自社製品は、Griftと工場向けスマートグラスの2つです。'],
-    ['101', ja.companyPage.business[2].tagline, '現場の事実を記録'],
+    ['96', ja.companyPage.businessLead, '現場の困りごとを伺い、必要な開発と社員の方への研修を引き受けます。'],
+    ['97', ja.companyPage.businessLead, '自社製品は、採用面談に使うGriftと、工場で手元の作業を記録するスマートグラス用ソフトウェアです。'],
+    ['101', ja.offerings.glasses.description, '作業者が両手を使っていても、手元の動きや作業の順番を記録できるソフトウェアを開発しています。'],
+    ['101-status', ja.offerings.glasses.status, '機器は提携工場が製造し、私たちは作業の記録を残すソフトウェアを担当します。'],
     [
       '103',
       manufacturing[11].p,
-      '提携OEM工場からのハードウェア供給とCor.独自ソフトを組み合わせ、内製化支援の次の一手として提案します。',
+      '提携工場が製造する機器に、私たちが開発したソフトを組み合わせます。',
     ],
     ['104', ja.aboutPage.founderRole, 'ハンズオンAIエンジニア'],
     [
@@ -106,7 +112,7 @@ describe('Japanese company and product copy', () => {
     ],
     [
       'G6',
-      ja.companyPage.business[0].status,
+      ja.offerings.grift.status,
       '対象は、SES・人材紹介の営業やコーディネーター、自社開発企業の採用担当・開発責任者、内製化を進める企業の推進担当です。',
     ],
     ['G15', griftCase, '正式版の価格は決定次第ご案内（現時点では個別相談）'],
@@ -115,8 +121,100 @@ describe('Japanese company and product copy', () => {
   });
 
   it('keeps the "3 databases" figure of the works list on the linked case page', () => {
-    expect(ja.works.items[4].description).toContain('3つのDB');
-    expect(legacyCase).toContain('データベース3つ');
+    expect(ja.works.items[4].description).toContain('3つのデータベース');
+    expect(legacyCase).toContain('3つのデータベース');
+  });
+
+  it('keeps the client role, migration scope and independent interface team clear', () => {
+    expect(legacyCase.replace(/^tags: .*$/m, '')).not.toMatch(/NDA|PostgreSQL|UTF-8|外部キー制約|Cor\.[はがの]/);
+    for (const fact of [
+      '私たちが実際に担当した仕事です', '学校名とシステム名は伏せています', '9か所', '30の表にある約586万行',
+      '学生の記録に重複が見つかりました。', '重複を取り除き', '成績を取り込む手順も修正', '記録を移し直しました。', '73件のうち54件', '氏名で検索', '件数が合うかを自動で照合',
+      '記録を見られる人を業務に必要な範囲に限り', '誰が操作したか', '別のチームが開発し、2026年9月',
+    ]) expect(legacyCase, fact).toContain(fact);
+    const technical = ja.works.items[4].technicalDetails;
+    expect(technical?.role).toContain('2次請け');
+    for (const term of ['Google Cloud', 'PostgreSQL', 'UTF-8', '外部キー制約']) {
+      expect(technical?.technology).toContain(term);
+    }
+  });
+
+  it('distinguishes the final migration from the first run in both languages', () => {
+    const englishCase = readCase('en', 'legacy-core-system-cloud-migration');
+    for (const fact of ['duplicate student records', 'ran the transfer again', '5.86 million rows across 30 tables']) {
+      expect(englishCase).toContain(fact);
+    }
+    for (const fact of ['開発会社から', '約586万行', '重複', '件数を照合']) {
+      expect(ja.companyPage.promise.note).toContain(fact);
+    }
+    for (const fact of ['subcontractor', '5.86 million rows', 'duplicates', 'compared record counts']) {
+      expect(en.companyPage.promise.note).toContain(fact);
+    }
+    for (const text of [
+      legacyCase, englishCase, ja.companyPage.promise.note, en.companyPage.promise.note,
+      ja.works.items[4].description, en.works.items[4].description,
+    ]) {
+      expect(text).not.toMatch(/エラー(?:は)?[0０]件|(?:zero|0|no) (?:migration )?errors|error-free/i);
+    }
+  });
+
+  it.each(['ja', 'en'] as const)('keeps verifiable case details in %s', (lang) => {
+    const locale = lang === 'ja' ? ja : en;
+    const cafe = readCase(lang, 'engineer-cafe-navigator');
+    expect(cafe).toContain('https://github.com/EngineerCafeJP/engineercafe-navigator');
+    expect(cafe).toContain('ISC');
+    expect(cafe).toContain(lang === 'ja' ? 'メインホール' : 'main hall');
+    expect(cafe).toContain(lang === 'ja' ? '予定表' : 'event schedule');
+    for (const text of [cafe, locale.companyPage.engineerCafeBody, locale.works.items[1].description]) {
+      expect(text).not.toMatch(/87\.7%|1,?506|LangGraph|Google Cloud/);
+    }
+
+    const survey = readCase(lang, 'survey-platform-renewal');
+    const creative = readCase(lang, 'creative-workflow');
+    const housing = readCase(lang, 'floor-plan-prototype');
+    const items = locale.works.items;
+    const jp = lang === 'ja';
+
+    expect(survey).toContain(jp ? '一つの会話を1行' : 'one row');
+    expect(survey).toContain(jp ? '最大15組' : 'up to 15 question-and-answer pairs');
+    expect(housing).toContain(jp ? '2025年2月' : 'February 2025');
+    // 当時の開発記録にある全体の項目数。実行回数や通過件数とは区別する。
+    expect(survey).toContain('2,544');
+    expect(survey).toContain(jp ? '3月14日の開発記録' : 'March 14 development report');
+    expect(survey).toContain(jp ? '2月25日' : 'February 25');
+    expect(survey).toContain(jp ? '翌日' : 'next day');
+    expect(items[3].description).toContain(jp ? '試作版を引き継ぎ' : 'took over a chat prototype');
+    for (const text of [survey, items[3].description]) {
+      expect(text).toContain(jp ? 'テスト用の会話例' : 'sample conversations');
+      // 開発環境で作られた会話数は利用実績ではない。
+      expect(text).not.toMatch(/484|27本|27 (?:automated )?workflows|決まった順に質問するアンケート|questionnaire followed a fixed sequence/i);
+    }
+
+    for (const text of [creative, items[2].description]) {
+      expect(text).toContain('Gemini');
+      expect(text).not.toMatch(/原稿と写真|draft copy and edit photos/i);
+    }
+    expect(creative).toContain(jp ? '試験提供中' : 'still in preview');
+    expect(creative).toContain(jp ? 'この時点では会員の残り回数は減りません' : 'same number of attempts left');
+    expect(creative).toContain(jp ? '2週間' : 'Two weeks');
+    expect(creative).toContain(jp ? '本番の画面' : 'in production');
+    for (const text of [housing, items[5].description]) {
+      expect(text).toContain(jp ? '敷地図' : 'site plan');
+      expect(text).toContain(jp ? '5種類から27種類' : '5 types of labels to 27');
+      expect(text).toContain(jp ? '仕入れ' : 'lot');
+    }
+    expect(housing).toContain(jp ? '台所の位置まで戻って' : 'tries a different spot for the kitchen');
+    expect(housing).toContain(jp ? '6月10日' : 'June 10');
+    expect(housing).toContain(jp ? '翌日' : 'next day');
+    expect(housing).toContain(jp ? '試作' : 'prototype');
+  });
+
+  it('distinguishes public teaching materials, training and advisory work', () => {
+    const training = readCase('ja', 'ai-training-and-advisory');
+    for (const fact of [
+      'この教材の開発とは別に', '大手製造業で研修', 'データ分析企業向けに文章を扱うAIの講座',
+      '社内の機器でAIを動かす実習', 'iPhone上でAIが議事録を作る仕組み', '技術顧問として参加',
+    ]) expect(training).toContain(fact);
   });
 
   it('introduces the representative with the named instrument maker and an unnamed staffing company', () => {
@@ -149,7 +247,11 @@ describe('Japanese company and product copy', () => {
       ['companyPage.promise.items[0]', ja.companyPage.promise.items[0].body],
       ['companyPage.promise.items[1]', ja.companyPage.promise.items[1].body],
       ['companyPage.engineerCafeBody', ja.companyPage.engineerCafeBody],
-      ['companyPage.business[2].description', ja.companyPage.business[2].description],
+      ['companyPage.community.description', ja.companyPage.community.description],
+      ['companyPage.community.status', ja.companyPage.community.status],
+      ['offerings.glasses.description', ja.offerings.glasses.description],
+      ['offerings.glasses.status', ja.offerings.glasses.status],
+      ['offerings.grift.status', ja.offerings.grift.status],
       ['industryEducation.proposal.sections[37]', ja.industryEducation.proposal.sections[37].p],
       ['companyPage.promise.items[2]', ja.companyPage.promise.items[2].body],
       ['companyPage.promise.items[3]', ja.companyPage.promise.items[3].body],
@@ -191,8 +293,12 @@ describe('Japanese company and product copy', () => {
       expect(text).not.toMatch(/代表の寺田(?:が|自ら)/);
     }
     expect(JSON.stringify(en)).not.toMatch(/dedicated engineer|our founder(?:, Kousuke Terada,)? (?:works|handles|stays|builds|does)/i);
-    for (const text of [ja.meta.home.description, ja.companyPage.lead, llms]) expect(text).toContain('一貫して伴走し');
-    expect(en.meta.home.description).toContain('We work with you throughout');
+    for (const text of [ja.meta.home.description, ja.companyPage.lead]) {
+      expect(text).toMatch(/内製化コンサルティング.*原因.*開発.*社員.*運用/);
+    }
+    expect(llms).toContain('ja.meta.home.description');
+    expect(JSON.stringify(ja)).not.toContain('弊社');
+    expect(en.meta.home.description).toContain('train staff to run their own systems');
   });
 
   it('has no staffing item in the company profile table, and does not list it in the page description or llms.txt (ja and en)', () => {
@@ -209,8 +315,8 @@ describe('Japanese company and product copy', () => {
   });
 
   it('makes Cor. the subject of the team title (ja and en)', () => {
-    expect(ja.aboutPage.teamTitle).toBe('計画から内製化まで、Cor.が一貫して伴走します。');
-    expect(en.aboutPage.teamTitle).toBe('We work with you from planning to in-house operation.');
+    expect(ja.aboutPage.teamTitle).toBe('ご相談から社員研修まで、私たちが担当します。');
+    expect(en.aboutPage.teamTitle).toBe('We handle the work from the first conversation to staff training.');
     expect(en.aboutPage.teamTitle).not.toContain('CEO');
   });
 

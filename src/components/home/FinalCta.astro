@@ -2,29 +2,29 @@
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
 import { getFounderStoryLink } from '../../utils/founder-story';
-import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
-import { getLineContactLink } from '../../config/line-contact';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+import ContactOptions from './ContactOptions.astro';
 import { getContactUrl, getGriftUrl, isContactIntent } from '../../config/site';
 import Faq from '../products/Faq.astro';
 
 const locale = getCurrentLocale(Astro.url);
-const { finalCta, homeJourney, documentRequest } = getTranslations(locale);
+const { finalCta, homeJourney } = getTranslations(locale);
 const [assessment, ...others] = finalCta.items.map(({ label, intent, audience }) => {
   if (!isContactIntent(intent)) throw new Error('Unknown final CTA intent ' + intent);
   const options = { intent, source: 'final-cta' };
-  const href = intent.startsWith('grift') ? getGriftUrl('/', options) : getContactUrl(locale, options);
+  const href = intent.startsWith('grift') ? getGriftUrl(locale === 'en' ? '/en/' : '/', options) : getContactUrl(locale, options);
   return { label, audience, href };
 });
-const line = getLineContactLink(locale);
 const founder = await getFounderStoryLink(locale);
 ---
 <section class="home-width home-row">
   <div>
     <LbHeading as="h2" text={finalCta.title} />
     <LbText text={finalCta.description} />
-    <a href={assessment.href} class="home-button my-5">{assessment.label}</a>
-    {line && <p><a href={line.href}>{line.label} →</a></p>}
-    <p><a href={getLocalizedUrl('/contact/materials/', locale)}>{documentRequest.entryLabel} →</a></p>
+    <div class="home-actions my-5">
+      <a href={assessment.href} class="home-button">{assessment.label}</a>
+      <ContactOptions />
+    </div>
     <p data-reveal><a href={founder.href} hreflang={founder.locale} data-testid="founder-story-link">{finalCta.founderCta} →</a></p>
   </div>
   <div>

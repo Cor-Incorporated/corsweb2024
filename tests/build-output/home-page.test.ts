@@ -204,6 +204,35 @@ describe('トップからのリンク先 (#414)', () => {
     expect(expected.filter((link) => !hrefs.includes(link)), '本文に無いリンク').toEqual([]);
   });
 
+  it.each(LOCALE_KEYS)('%s: 工場の例の説明と4つの悩みを展開操作なしで読める', (locale) => {
+    const main = new JSDOM(readHome(locale)).window.document.querySelector('main')!;
+    const { homeHero, homeChallenges } = LOCALES[locale];
+    const example = main.querySelector('[data-hero-content] + figure')!;
+    const lead = main.querySelector('[data-hero-content] .hero-lead')!;
+    expect(lead.textContent).toBe(homeHero.subtitle);
+    expect(lead.closest('details')).toBeNull();
+    expect(example.querySelector('figcaption')?.textContent).toContain(homeHero.example);
+    expect(example.querySelector('figcaption strong')?.textContent).toBe(homeHero.ask);
+    expect([...example.querySelectorAll('dt')].map((el) => el.textContent)).toEqual([homeHero.cause, homeHero.change, homeHero.training]);
+    expect([...example.querySelectorAll('dd')].map((el) => el.textContent)).toEqual([homeHero.why, homeHero.reply, homeHero.result]);
+    for (const text of [homeHero.before, homeHero.after]) {
+      expect(example.textContent).toContain(text);
+    }
+    const choices = main.querySelectorAll('section:nth-of-type(2) li');
+    expect(choices).toHaveLength(homeChallenges.items.length);
+    homeChallenges.items.forEach(({ title, description }, i) => {
+      expect(choices[i].querySelector('h3')?.textContent).toBe(title);
+      expect(choices[i].querySelector('p')?.textContent).toBe(description);
+      expect(choices[i].querySelector('details')).toBeNull();
+    });
+    expect(main.querySelectorAll('a.line-action[href="/line/"]')).toHaveLength(locale === 'ja' ? 2 : 0);
+    const griftLinks = [...main.querySelectorAll('a[href*="intent=grift-team-beta"]')];
+    expect(griftLinks).toHaveLength(2);
+    for (const link of griftLinks) {
+      expect(new URL(link.getAttribute('href')!).pathname).toBe(locale === 'ja' ? '/' : '/en/');
+    }
+  });
+
   it.each(LOCALE_KEYS)('%s: 料金と契約条件、資料と相談が別々に開き、FAQは表示と構造化データが一致する', (locale) => {
     const doc = new JSDOM(readHome(locale)).window.document;
     const t = LOCALES[locale];
@@ -216,11 +245,16 @@ describe('トップからのリンク先 (#414)', () => {
     expect(main.querySelector('#fees')?.textContent).toContain(t.homeJourney.terms);
     expect(main.querySelector('#fees')?.textContent).toContain(t.homeJourney.conditions);
     const rates = main.querySelector('#fees dl')?.textContent;
-    for (const { price, term } of t.homeJourney.prices) {
+    expect(rates).toContain(t.homeJourney.delivery);
+    for (const { label, price, term } of t.homeJourney.prices) {
+      expect(rates).toContain(label);
       expect(rates).toContain(price);
       expect(rates).toContain(term);
     }
-    expect(main.querySelectorAll('#fees details a')).toHaveLength(5);
+    const catalogue = main.querySelector('#fees details')!;
+    expect(catalogue.querySelector('summary')?.textContent).toBe(t.offerings.overview);
+    expect(catalogue.querySelectorAll('a')).toHaveLength(9);
+    expect(catalogue.querySelectorAll('[data-offering-group="process"] a')).toHaveLength(3);
     const materials = (locale === 'ja' ? '' : '/en') + '/contact/materials/';
     expect(main.querySelectorAll(`a[href="${materials}"]`)).toHaveLength(2);
     expect(main.querySelector('a[data-hero-primary-cta]')?.getAttribute('href')).toContain('source=home-hero');

@@ -1,6 +1,7 @@
 ---
 import { getCurrentLocale, getTranslations } from '../../utils/i18n';
 import { getContactUrl } from '../../config/site';
+import CostNote from '../common/CostNote.astro';
 import IndustryPaths from './IndustryPaths.astro';
 
 const currentLocale = getCurrentLocale(Astro.url);
@@ -215,9 +216,7 @@ const secondaryHref = getContactUrl(currentLocale, {
             {page.cta.secondary}
           </a>
         </div>
-        <p class="max-w-xl text-pretty text-sm leading-relaxed text-white/70">
-          {page.cta.note}
-        </p>
+        <CostNote class="max-w-xl text-pretty text-sm leading-relaxed text-white/70" text={page.cta.note} />
       </div>
     </div>
   </section>

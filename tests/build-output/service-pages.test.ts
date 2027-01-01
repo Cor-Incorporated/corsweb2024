@@ -1,6 +1,6 @@
-// ビルド済み dist のサービスのページの検査（設定: vitest.dist.config.ts。`npm run build` の後に `npm run test:dist`）。ADR-0024。
-// 2026-10-26: ヘッダーの「サービス」は Grift 以外の 3 つがすべて intent 付きの /contact（Cloudia）へ直行していた（代表の指摘）。
-// 3 つの説明のページを 5 言語で作り、ヘッダー（パソコン・スマホ）・フッター・トップからそこへつなぐ。相談はページの最後の CTA から。
+// サービス・自社製品・内製化支援の進め方を、各ページの表示とリンク先で照合する（ADR-0022、0024）。
+import { JSDOM } from 'jsdom';
+import { getOfferingGroups } from '../../src/config/offerings';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -47,14 +47,10 @@ function element(html: string, pattern: RegExp, label: string): string {
   return fragment ?? '';
 }
 
-const desktopServiceMenu = (html: string) =>
-  element(html, /<ul\b[^>]*data-menu=["']?services["'\s>][^>]*>([\s\S]*?)<\/ul>/, 'パソコンのヘッダーのサービスのメニュー（data-menu="services"）');
-const mobileServiceMenu = (html: string) =>
-  element(html, /<ul\b[^>]*data-menu=["']?services-mobile["'\s>][^>]*>([\s\S]*?)<\/ul>/, 'スマホのメニューのサービス（data-menu="services-mobile"）');
 const footer = (html: string) => element(html, /<footer\b[^>]*>([\s\S]*?)<\/footer>/, 'フッター');
 const main = (html: string) => html.replace(/<header\b[\s\S]*?<\/header>/, '').replace(/<footer\b[\s\S]*?<\/footer>/, '');
 
-describe('サービスのページ（5 言語 × 3）', () => {
+describe('サービスのページ（2 言語 × 3）', () => {
   for (const locale of LOCALES) {
     for (const service of SERVICE_PAGES) {
       const url = getServiceUrl(service, locale);
@@ -73,7 +69,7 @@ describe('サービスのページ（5 言語 × 3）', () => {
         }).toEqual({ path: '/contact/chat', intent: service.intent, source: getServiceContactSource(service), locale });
       });
 
-      it(`${url}: canonical・5 言語の hreflang・Service の構造化データ・専用の OG 画像がある`, () => {
+      it(`${url}: canonical・2 言語の hreflang・Service の構造化データ・専用の OG 画像がある`, () => {
         const html = read(pageFile(url));
         // 圧縮後の HTML は属性の順番と引用符が変わるので、canonical の link 要素を取り出してから href を見る
         const canonical = html.match(/<link\b[^>]*\brel=["']?canonical\b[^>]*>/)?.[0] ?? '';
@@ -94,17 +90,53 @@ describe('サービスのページへの入口', () => {
   for (const locale of LOCALES) {
     const expected = SERVICE_PAGES.map((service) => getServiceUrl(service, locale));
 
-    it(`${locale}: パソコンのヘッダーのサービスは説明のページへ行き、/contact へ直行しない`, () => {
-      const links = hrefs(desktopServiceMenu(read(homeFile(locale))));
-      expect(links.filter((href) => href.includes('/contact'))).toEqual([]);
-      expect(links.slice(0, expected.length)).toEqual(expected);
+    const groups = getOfferingGroups(locale, 'test');
+    const home = homeFile(locale);
+    const company = pageFile((locale === 'ja' ? '' : '/en') + '/company');
+    const sections = [
+      [home, '[data-menu="services"]'],
+      [home, '[data-menu="services-mobile"]'],
+      [home, 'footer'],
+      [home, '[data-offerings="home"]'],
+      [company, '[data-offerings="company"]'],
+      ...expected.map(url => [pageFile(url), '[data-offerings="service"]']),
+    ];
+    it.each(sections)(`${locale}: %s の %s で分類、名前、行き先が一致する`, (file, selector) => {
+      const section = new JSDOM(read(file)).window.document.querySelector(selector);
+      const target = (href: string) => {
+        const url = new URL(href, 'https://example.test');
+        url.searchParams.delete('source');
+        return url.href;
+      };
+      expect(section).not.toBeNull();
+      const parts = [...section!.querySelectorAll('[data-offering-group]')];
+      expect(parts.map(part => part.getAttribute('data-offering-group'))).toEqual(groups.map(g => g.id));
+      for (const [i, part] of parts.entries()) {
+        const group = groups[i];
+        expect(part.querySelector('[data-offering-heading]')?.textContent?.trim()).toBe(group.title);
+        const items = [...part.querySelectorAll('[data-offering-id]')];
+        expect(items.map(item => item.getAttribute('data-offering-id'))).toEqual(group.links.map(link => link.id));
+        for (const [j, item] of items.entries()) {
+          const link = group.links[j];
+          const label = item.matches('a') ? item : item.querySelector('a, strong')!;
+          expect(label.textContent?.replace(/[→↗]/g, '').trim()).toBe(link.name);
+          if (label.matches('strong')) {
+            expect(label.getAttribute('aria-current') === 'page' || item.id === 'smart-glasses').toBe(true);
+          } else {
+            expect(target(label.getAttribute('href')!)).toBe(target(link.href));
+          }
+        }
+      }
     });
 
-    it(`${locale}: スマホのメニューのサービスも説明のページへ行き、/contact へ直行しない`, () => {
-      const links = hrefs(mobileServiceMenu(read(homeFile(locale))));
-      expect(links.filter((href) => href.includes('/contact'))).toEqual([]);
-      expect(links.slice(0, expected.length)).toEqual(expected);
-    });
+    for (const group of groups) for (const link of group.links) {
+      if (link.isExternal) continue;
+      it(`${locale}: ${link.name} のリンク先（${link.href}）が実在する`, () => {
+        const [route, hash] = link.href.split('#');
+        const html = read(pageFile(route));
+        if (hash) expect(new JSDOM(html).window.document.getElementById(hash)).not.toBeNull();
+      });
+    }
 
     it(`${locale}: トップの本文とフッターから 3 つのページへ行ける`, () => {
       const html = read(homeFile(locale));
@@ -183,11 +215,28 @@ describe('サイトの案内', () => {
     expect(urls.filter((url) => !sitemap.includes(`<loc>${url}</loc>`))).toEqual([]);
   });
 
-  it('llms.txt の「サービス」に 3 つのページ（ja）が載っている', () => {
+  it('llms.txt はサービス・製品・支援の工程を分け、3ページと7件の実績に案内する', () => {
     const llms = read('llms.txt');
-    const section = llms.match(/## サービス\n([\s\S]*?)\n## /)?.[1] ?? '';
+    const section = (heading: string) => llms.split(`## ${heading}\n`)[1]?.split('\n## ')[0] ?? '';
+    const services = section('サービス');
+    const process = section('内製化支援の進め方');
+    const products = section('自社製品');
+    expect(llms).not.toContain('5つの事業');
     for (const service of SERVICE_PAGES) {
-      expect(section).toContain(`https://cor-jp.com${getServiceUrl(service, 'ja')}/`);
+      const link = `(https://cor-jp.com${getServiceUrl(service, 'ja')}/)`;
+      const isConsulting = service.key === 'serviceAiDev';
+      expect(isConsulting ? services : process).toContain(link);
+      expect(isConsulting ? process : services).not.toContain(link);
     }
+    expect(services.match(/^- \[/gm)).toHaveLength(4);
+    expect(products.match(/^\d+\. /gm)).toHaveLength(2);
+    expect(process.match(/^- \[/gm)).toHaveLength(3);
+    expect(process).toContain('事前調査と本番導入は別契約');
+    expect(process).toContain('30万円（税別）、最長1か月');
+    expect(process).toContain('370万円〜（税別）、最長3か月');
+    const cases = section('実績・事例');
+    const links = [...cases.matchAll(/\]\(https:\/\/cor-jp\.com(\/works\/[\w-]+\/)\)/g)].map((m) => m[1]);
+    expect(new Set(links).size).toBe(7);
+    for (const link of links) expect(read(pageFile(link))).toContain('<h1');
   });
 });

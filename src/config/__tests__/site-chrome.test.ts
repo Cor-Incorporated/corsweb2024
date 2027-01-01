@@ -11,6 +11,7 @@ import {
   commonLinksFor,
   organizationNameFor,
   siteChromeYear,
+  siteLinks,
 } from '../site-chrome';
 import { ORGANIZATION_NAMES } from '../organization';
 import type { Locale } from '../../utils/i18n';
@@ -41,6 +42,15 @@ describe('site-chrome.json（下の帯の中身）', () => {
       expect(site.label, site.id).not.toBe('');
       expect(site.href, site.id).toMatch(/^https:\/\/.+\/$/);
     }
+  });
+
+  it('英語の Grift を開いても日本語のリンクや共通の URL は変わらない', () => {
+    const grift = (locale: Locale) => siteLinks(locale).find(site => site.id === 'grift');
+    expect(grift('en')?.href).toBe('https://griftai.org/en/');
+    expect(grift('ja')?.href).toBe('https://griftai.org/');
+    expect(siteLinks('en').filter(site => site.id !== 'grift')).toEqual(
+      SITE_CHROME.sites.filter(site => site.id !== 'grift')
+    );
   });
 
   for (const locale of LOCALES) {

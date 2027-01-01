@@ -1,42 +1,46 @@
 ---
-title: "Vocational School Core Data Migration: Managing and Handing Over the Data Infrastructure"
-description: "A case study of managing the data infrastructure for approximately eight months under the primary development contractor during a vocational school's core data migration."
+title: "Linking attendance and grades to each student at a vocational school"
+description: "Student records were spread across nine locations. Working for the school’s lead developer, we linked attendance and grades to individual students and migrated about 5.86 million rows."
 category: "ai-contract"
-tags: ["Cloud Migration", "Core System", "PostgreSQL", "Data Migration"]
+tags: ["Cloud migration", "Core systems", "PostgreSQL", "Data migration"]
 publishedAt: 2026-07-02
-updatedAt: 2026-12-09
-summary: "As a secondary contractor, we managed the data infrastructure (DB migration, design, and organization) for approximately eight months during a vocational school's core data migration. Starting with an investigation that separated facts from hypotheses, we migrated the data to the cloud."
-securityNote: "Due to an NDA, identifying details such as client names and system names have been abstracted in this case study."
+updatedAt: 2027-01-01
+summary: "When staff changed roles, their successors needed to follow each student’s attendance and grades. Knowing which records to compare depended on the experience of the person handing over the work."
+securityNote: "This is a project we worked on. We agreed with our client to keep the names of the school and the system private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "1d7c8043cf19011f2b888bbd69173cfe45d4f579bca4c449f865dc112d6c222a"
-translatedAt: "2026-12-09T02:34:45.522Z"
-translationModel: "gemini-3.8-flash"
+translationSourceHash: "c8e44367b1f46b3816f5112ad63c3c541a9e91cf8f93180ae0bcf1cf6d74d2b3"
+translatedAt: "2027-01-01T12:36:51.523Z"
+translationModel: "openai-gpt-6"
 ---
 
-## Challenges
+## Handing over student records
 
-At a vocational school, in a project that began with consultations regarding renewing their academic affairs system and utilizing AI, data accumulated over many years was scattered across nine locations, including three databases, Access, FileMaker, Excel macros, and shared folders. Foreign key constraints were not defined, and data integrity was maintained purely through application-level operations. Cor. considered that simply transferring such data carried the risk of losing years of tacit knowledge and causing confusion on site.
+At the school, different people tracked prospective students, daily attendance and graduates’ next steps. The school wanted a single system so staff taking over could follow each student’s progress. It was also exploring future uses for AI.
 
-## Approach
+The company developing the school’s new system asked us to move the student records into it.
 
-Rather than moving data immediately, we began by investigating the existing databases. During the investigation, we placed great importance on distinguishing and organizing "confirmed facts" and "hypotheses requiring verification." We articulated table relationships and data definitions not only against documentation but also in light of actual on-site operations, ensuring that mere hypotheses were not carried over into the design. We selected Google Cloud (Cloud SQL / PostgreSQL + Cloud Run) as the migration destination, choosing a redesign tailored to current operations rather than a simple replication.
+## Records in nine places
 
-## Implementation
+We found records in three databases, spreadsheets on teachers’ computers and shared folders.
 
-Based on the structure uncovered during the investigation, we redesigned the schema to accommodate multinational names. The migration was carried out in stages rather than all at once, establishing a system of third-party double-checks at each stage. For areas lacking foreign key constraints, we identified data relationships and made integrity visible before reflecting them in the migration work.
+Which student and course did an attendance entry belong to? Staff relied on the old system and their own judgment to make those connections. The documentation covered only some of the rules.
 
-- Source: 3 databases + FileMaker
-- Destination: Google Cloud (Cloud SQL / PostgreSQL + Cloud Run)
-- Key initiatives: Distinguishing facts from hypotheses, schema redesign supporting multinational names, third-party double-checks
+## What we asked staff
 
-## Results
+We asked staff which records they compared in their day-to-day work. We built the matching rules we could confirm into the new system.
 
-Cor. was in charge of the data infrastructure (DB migration, design, and cleanup). By sorting out facts and hypotheses before entering the design phase, the integrity that had previously relied on tacit knowledge was made visible. Upon completing approximately eight months of assigned work, we delivered Architectural Decision Records (ADR) and a complete set of handover materials.
+We standardized how the system stores text to support names written in different languages. We also built a name search.
 
-As the secondary contractor responsible for the data infrastructure, Cor. migrated 30 tables and approximately 5.86 million rows with zero errors. The character encoding was converted to UTF-8, and 54 out of 73 foreign key constraints were restored.
+We moved the records in stages. At each stage, the system automatically compared record counts before and after the move, and a second person checked the results. We restricted access to those who needed the records for work and logged who performed each action.
 
-Integrating 25 years of records—encompassing approximately 7,000 students, about 4.5 million attendance records, and around 134,000 grade records—we built automated record count reconciliation, multinational name searches, and a security-focused architecture (least privilege and audit logging). This supported the new interface deployed in September 2026 by another team.
+## A history for each student
 
-For name searches, we provided a read-only reference application. The application developed by the other team was released with a minimal configuration running on the database designed by Cor.
+After the first transfer, we found duplicate student records. We removed the duplicates, corrected the way we imported grades and ran the transfer again.
+
+The migration took about eight months. The final count was roughly 5.86 million rows across 30 tables in the cloud. We restored 54 of the 73 rules linking records.
+
+We brought together 25 years of data covering about 7,000 students, 4.5 million attendance records and 134,000 grade records.
+
+Our role was to design how the records would be stored and move the data. We supplied handover materials and documented the reasons behind our design. A separate team built the interface that uses these records. It went live in September 2026.

@@ -21,11 +21,50 @@ function sourceFiles(): { name: string; text: string }[] {
 }
 
 describe('会社の説明で、仕事の主語は Cor.', () => {
+  it.each(['ja', 'en'] as const)('本番導入の相談を同じ工程名で案内する（%s）', (locale) => {
+    const prompt = buildSystemPrompt({ mode: 'intake', locale, intent: 'local-llm-poc' });
+    expect(prompt).toContain('First production deployment for one task (最初の業務への本番導入) consultation');
+    expect(prompt).not.toMatch(/Self-running foundation build|Five businesses/);
+  });
+
+  it('公開済みのCLIと準備中の営業・採用向け画面を区別する', () => {
+    expect(COMPANY_KNOWLEDGE).toContain('Grift CLI is free, open-source (MIT) on PyPI');
+    expect(COMPANY_KNOWLEDGE).toContain('The interface for sales and hiring teams is in preparation');
+    expect(COMPANY_KNOWLEDGE).toContain('Pricing for that interface has not been decided');
+  });
+
   it('会社の知識に、Cor. が一貫して伴走し、手を離す文がある。代表個人を担い手にしない', () => {
     expect(COMPANY_KNOWLEDGE).toContain(
       'Cor. works alongside the client from start to finish and steps away',
     );
     expect(COMPANY_KNOWLEDGE).not.toContain('代表の寺田');
+  });
+
+  it('受付が案内するサービス、自社製品、内製化支援の工程と契約条件を区別する', () => {
+    const lines = COMPANY_KNOWLEDGE.split('\n');
+    const services = lines.find((line) => line.includes('(サービス)'));
+    const products = lines.find((line) => line.includes('(自社製品)'));
+    const process = lines.find((line) => line.includes('(内製化支援の進め方)'));
+    expect(COMPANY_KNOWLEDGE).not.toMatch(/Five businesses|5つの事業/);
+    for (const name of ['内製化コンサルティング', '業務システムの受託開発', '社内AI環境の構築', '企業研修と技術顧問']) {
+      expect(services).toContain(name);
+    }
+    expect(products).toMatch(/Grift.*工場向けスマートグラス.*in development/);
+    expect(process).toMatch(/assessment.*deployment.*社員研修と引き継ぎ.*separate contracts/);
+    expect(COMPANY_KNOWLEDGE).toContain('JPY 300,000 (excluding tax), up to one month');
+    expect(COMPANY_KNOWLEDGE).toContain('from JPY 3,700,000 (excluding tax), up to three months');
+    expect(COMPANY_KNOWLEDGE).toContain('for assessment only, not for production use or delivery');
+    expect(COMPANY_KNOWLEDGE).toContain('never state any advisory fee');
+  });
+
+  it.each(['ja', 'en'] as const)('%s の受付は3件の受託開発の目的と担当範囲を区別する', (locale) => {
+    const prompt = buildSystemPrompt({ mode: 'intake', locale });
+    expect(prompt).toMatch(/took over development of an AI survey.*follow-up questions.*each conversation as a single row/);
+    expect(prompt).toMatch(/prototype ran on Azure.*OpenAI API directly/);
+    expect(prompt).toMatch(/LangGraph.*conversation history during survey setup/);
+    expect(prompt).toMatch(/membership service for creators on Google Cloud.*chat with Gemini.*AI models to generate videos/);
+    expect(prompt).toMatch(/label features in CAD drawings.*generate draft floor plans from site plans/);
+    expect(prompt).toContain('Only name エンジニアカフェ among clients');
   });
 
   it('会社紹介資料はフォームの入力後に渡し、LINE は日本語の会話でだけ案内する', () => {

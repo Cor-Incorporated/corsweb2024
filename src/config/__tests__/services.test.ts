@@ -136,7 +136,18 @@ describe('5 言語の文言', () => {
       }
     });
 
-    it(`${locale}: 事前調査と自走基盤構築の価格を掲載する`, () => {
+    it(`${locale}: サービスと5業種で料金と見積もりの条件を同じ2段落で示す`, () => {
+      const { costNote } = t.servicePages.common;
+      const paragraphs = costNote.split('\n\n');
+      expect(paragraphs).toHaveLength(2);
+      expect(paragraphs[0]).toContain(locale === 'ja' ? '別契約' : 'separate contract');
+      expect(paragraphs[1]).toContain(locale === 'ja' ? '金額と納期' : 'price and deadline');
+      for (const key of ['industryManufacturing', 'industryMedical', 'industryShigyo', 'industryConstruction', 'industryEducation'] as const) {
+        expect(t[key].cta.note, key).toBe(costNote);
+      }
+    });
+
+    it(`${locale}: 事前調査と最初の業務への本番導入の価格を掲載する`, () => {
       const amounts: Record<string, [string, string]> = {
         ja: ['30万円（税別）', '370万円〜（税別）'],
         en: ['¥300k (excl. tax, up to 1 month)', 'From ¥3.7M (excl. tax, up to 3 months)'],
@@ -149,10 +160,10 @@ describe('5 言語の文言', () => {
 });
 
 describe('締めの一文（docs/story-spine.md）', () => {
-  it('ja の CTA の見出しは、物語の背骨が全ページの最後にそろえると決めた問いかけと同じ', () => {
+  it('ja の CTA の見出しは、物語の背骨がトップとサービスの最後にそろえると決めた問いかけと同じ', () => {
     const spine = readFileSync(path.resolve('docs/story-spine.md'), 'utf8');
-    const closing = spine.match(/全部のページで「([^」]+)」にそろえます/)?.[1];
+    const closing = spine.match(/トップとサービスの最後の問いかけは「([^」]+)」にそろえます/)?.[1];
     expect(closing, 'docs/story-spine.md から締めの一文を読めない').toBeTruthy();
-    expect(getTranslations('ja').servicePages.common.ctaTitle).toBe(closing);
+    expect(getTranslations('ja').finalCta.title).toBe(closing);
   });
 });

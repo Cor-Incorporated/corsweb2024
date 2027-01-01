@@ -11,24 +11,27 @@ const rows = industryRowsInOrder(t.homeIndustries.rows, `${currentLocale}.homeIn
 ---
 
 <nav id={HOME_INDUSTRY_ENTRY_ID} tabindex="-1" data-home-industry-entry aria-label={t.homeIndustries.eyebrow}>
-  <p class="sr-only">{t.homeIndustries.eyebrow}</p>
+  <p class="hidden sm:block">{t.homeIndustries.eyebrow}</p>
   {rows.map((row) => (
     <a href={getLocalizedUrl(row.link, currentLocale)} data-industry-entry={row.slug}>{row.industry}</a>
   ))}
 </nav>
 <style>
   nav { display: flex; flex-wrap: wrap; gap: .25rem; scroll-margin-top: 6rem; }
+  nav p { align-self: center; margin-right: .65em; color: var(--site-muted); font-size: .875rem; font-weight: 600; }
   nav a {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    border-radius: .4rem;
+    border-radius: var(--radius-control);
     border: 1px solid var(--site-control);
     font-size: .875rem;
     padding-inline: .85em;
     text-decoration: none;
   }
-  nav a:hover { border-color: currentColor; text-decoration: underline; }
+  nav a:hover { background-color: var(--color-tint); border-color: currentColor; text-decoration: underline; }
+  :global(html[lang=en]) nav p { margin-right: .25em; }
+  :global(html[lang=en]) nav a { padding-inline: .4em; }
   @media (max-width: 40rem) {
     nav a { padding-inline: .65em; }
     :global(html[lang=en]) nav a { padding-inline: .45em; font-size: .8125rem; }

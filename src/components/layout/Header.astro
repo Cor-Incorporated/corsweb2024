@@ -1,7 +1,7 @@
 ---
 import { getCurrentLocale, getTranslations, getLocalizedUrl, type Locale } from '../../utils/i18n';
-import { getGeneralConsultationUrl, getGriftUrl } from '../../config/site';
-import { SERVICE_PAGES, getServiceUrl } from '../../config/services';
+import { getGeneralConsultationUrl } from '../../config/site';
+import { getOfferingGroups } from '../../config/offerings';
 import { industryRowsInOrder } from '../../config/industry-context';
 import { ORGANIZATION_NAMES } from '../../config/organization';
 
@@ -16,28 +16,16 @@ const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
 // nav 拡張キー（未翻訳言語向けフォールバック）
 const nav = t.nav as typeof t.nav & {
-  services?: string;
   industries?: string;
   consult?: string;
   press?: string;
 };
 
-// サービス導線（ADR-0024。ADR-0011 の「intent 付き /contact へ直行」を置き換え）: 3 つのサービスは説明のページへ、
-// Grift は griftai.org へ。相談（intent 付きの /contact = Cloudia）は各ページを読んだあとの最後の CTA から。
-const serviceLinks = [
-  ...SERVICE_PAGES.map((page) => ({
-    name: t.nav[page.key],
-    href: getServiceUrl(page, currentLocale),
-    isExternal: false,
-  })),
-  {
-    name: nav.grift,
-    href: getGriftUrl('/', { intent: 'grift-team-beta', source: 'header' }),
-    isExternal: true,
-  },
-  // メニューは頼めるサービスと Grift だけなので、事業の数（5つ）と食い違って見える。全体の一覧へつなぐ。
-  { name: t.nav.allBusinesses, href: `${getLocalizedUrl('/company/', currentLocale)}#business`, isExternal: false },
-];
+const offeringGroups = getOfferingGroups(currentLocale, 'header');
+type NavLink = { name: string; href: string; isExternal: boolean; id?: string };
+type MenuGroup = { title?: string; id?: string; links: readonly NavLink[] };
+// 業種別と会社案内は、従来どおり見出しを挟まない一覧にする。
+const plainMenu = (items: NavLink[]): MenuGroup[] => items.map((link) => ({ links: [link] }));
 
 // 会社のことが分かるページ。パソコンでは「Cor.について」のプルダウンにまとめる（ADR-0011 の改訂、2026-10-24）。
 // /works・/news・/news/press は [lang] ルートで全言語に存在する（#313）。/industries も同様。
@@ -91,7 +79,7 @@ const isCurrentSection = (href: string) => {
   return currentPath === normalizedHref || (normalizedHref !== '/' && currentPath.startsWith(`${normalizedHref}/`));
 };
 
-const servicesLabel = nav.services || 'サービス';
+const servicesLabel = t.nav.services;
 
 // パソコンのヘッダーの並び: サービス ▾ / 業種別 ▾ / 実績 / ブログ / Cor.について ▾。
 // 業種別は 2026-11-08 の本人指示で足した。中身は既存の5業種ページ。
@@ -101,14 +89,14 @@ type DesktopEntry =
   // サービスは以前は相談の種類つきのお問い合わせへ直行していたので光らせなかった（お問い合わせのページで二重に光るため）。
   // 説明のページができたので光らせる（ADR-0024）。外部の Grift は判定の対象外。
   // menu: プルダウンの目印（data-menu）。ビルド結果の検査（tests/build-output/service-pages.test.ts）がサービスのメニューを見分けるのに使う
-  | { kind: 'menu'; menu: 'services' | 'about' | 'industries'; label: string; items: typeof serviceLinks; highlight: boolean; isActive: boolean }
+  | { kind: 'menu'; menu: 'services' | 'about' | 'industries'; label: string; groups: readonly MenuGroup[]; highlight: boolean; isActive: boolean }
   | { kind: 'link'; name: string; href: string; isActive: boolean };
 const desktopEntries: DesktopEntry[] = [
-  { kind: 'menu', menu: 'services', label: servicesLabel, items: serviceLinks, highlight: true, isActive: false },
-  { kind: 'menu', menu: 'industries', label: t.nav.industries, items: industryLinks, highlight: true, isActive: false },
+  { kind: 'menu', menu: 'services', label: servicesLabel, groups: offeringGroups, highlight: true, isActive: false },
+  { kind: 'menu', menu: 'industries', label: t.nav.industries, groups: plainMenu(industryLinks), highlight: true, isActive: false },
   { kind: 'link', name: t.nav.works, href: getLocalizedUrl('/works', currentLocale), isActive: false },
   { kind: 'link', name: t.nav.blog, href: getLocalizedUrl('/blog', currentLocale), isActive: false },
-  { kind: 'menu', menu: 'about', label: t.nav.aboutMenu, items: aboutLinks, highlight: true, isActive: false },
+  { kind: 'menu', menu: 'about', label: t.nav.aboutMenu, groups: plainMenu(aboutLinks), highlight: true, isActive: false },
 ];
 // 右の組の相談 CTA は、その言語の業種一覧を開く。
 const contactCta = {
@@ -117,7 +105,7 @@ const contactCta = {
 };
 const desktopNav = desktopEntries.map((entry): DesktopEntry =>
   entry.kind === 'menu'
-    ? { ...entry, isActive: entry.highlight && entry.items.some((item) => !item.isExternal && isCurrentSection(item.href)) }
+    ? { ...entry, isActive: entry.highlight && entry.groups.some((group) => group.links.some((item) => !item.isExternal && isCurrentSection(item.href))) }
     : { ...entry, isActive: isCurrentSection(entry.href) },
 );
 
@@ -165,7 +153,7 @@ const langOptions = localeOrder.map((loc) => ({
 >
   <!-- 高さは 1024px 未満 56px・以上 64px（下の border 1px を含む）。左右の余白は .site-frame でそろえる。 -->
   <div
-    class="site-bar site-frame flex h-[calc(3.5rem-1px)] items-center justify-between gap-2 sm:gap-3 lg:h-[calc(4rem-1px)] lg:gap-6"
+    class="site-bar site-frame relative flex h-[calc(3.5rem-1px)] items-center justify-between gap-2 sm:gap-3 lg:h-[calc(4rem-1px)] lg:gap-6"
   >
     <!-- Brand: 印（logo.png）+ 社名の文字。社名は 1024px 以上だけ見せる（読み上げは sr-only が担う） -->
     <a
@@ -181,11 +169,11 @@ const langOptions = localeOrder.map((loc) => ({
       </span>
     </a>
 
-    <nav class="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex" aria-label="主要ページ">
+    <nav class="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex" aria-label={currentLocale === 'ja' ? '主要ページ' : 'Main navigation'}>
       {
         desktopNav.map((entry) =>
           entry.kind === 'menu' ? (
-            <div class="relative" x-data="{ menuOpen: false }" @keydown.escape="menuOpen && $refs.trigger.focus(); menuOpen = false" @click.outside="menuOpen = false">
+            <div class:list={{ relative: entry.menu !== 'services' }} x-data="{ menuOpen: false }" @keydown.escape="menuOpen && $refs.trigger.focus(); menuOpen = false" @click.outside="menuOpen = false">
               <button
                 type="button"
                 x-ref="trigger"
@@ -222,19 +210,28 @@ const langOptions = localeOrder.map((loc) => ({
                 x-transition:leave="transition ease-in duration-100"
                 x-transition:leave-start="opacity-100 translate-y-0"
                 x-transition:leave-end="opacity-0 -translate-y-1"
-                class="absolute left-1/2 z-50 mt-2 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-primary-900/10 bg-white py-1 shadow-lg dark:border-primary-300/10 dark:bg-primary-950"
+                class:list={[
+                  'absolute z-50 mt-2 rounded-2xl border border-primary-900/10 bg-white shadow-lg dark:border-primary-300/10 dark:bg-primary-950',
+                  entry.menu === 'services'
+                    ? 'offering-menu grid grid-cols-3 gap-4 overflow-y-auto overscroll-contain p-4'
+                    : 'left-1/2 w-72 -translate-x-1/2 overflow-hidden py-1',
+                ]}
               >
-                {entry.items.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      target={link.isExternal ? '_blank' : undefined}
-                      rel={link.isExternal ? 'noopener noreferrer' : undefined}
-                      aria-current={entry.highlight && !link.isExternal && isCurrentSection(link.href) ? 'page' : undefined}
-                      class="flex min-h-[48px] items-center px-4 py-3 text-sm font-medium text-primary-950 transition hover:bg-primary-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-950 dark:text-primary-200 dark:hover:bg-primary-400/10 dark:focus-visible:outline-primary-200"
-                    >
-                      {link.name}
-                    </a>
+                {entry.groups.map((group) => (
+                  <li data-offering-group={group.id}>
+                    {group.title && <p data-offering-heading>{group.title}</p>}
+                    {group.links.map((link) => (
+                      <a
+                        href={link.href}
+                        data-offering-id={link.id}
+                        target={link.isExternal ? '_blank' : undefined}
+                        rel={link.isExternal ? 'noopener noreferrer' : undefined}
+                        aria-current={entry.highlight && !link.isExternal && isCurrentSection(link.href) ? 'page' : undefined}
+                        class="flex min-h-[48px] items-center px-4 py-3 text-sm font-medium text-primary-950 transition hover:bg-primary-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-950 dark:text-primary-200 dark:hover:bg-primary-400/10 dark:focus-visible:outline-primary-200"
+                      >
+                        {link.name}
+                      </a>
+                    ))}
                   </li>
                 ))}
               </ul>
@@ -270,7 +267,7 @@ const langOptions = localeOrder.map((loc) => ({
         @click="$store.theme?.toggle()"
         class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-primary-900/10 hover:bg-primary-500/10 text-primary-950 transition focus:outline-none focus-visible:ring-2 dark:focus-visible:ring-primary-200 ring-primary-950 dark:border-primary-300/10 dark:bg-primary-400/10 dark:text-primary-200"
       >
-        <span class="sr-only">ライト / ダークモード切り替え</span>
+        <span class="sr-only">{currentLocale === 'ja' ? 'ライト / ダークモード切り替え' : 'Toggle light or dark mode'}</span>
         <!-- Moon (dark時)。Alpine 起動前も dark: バリアントで正しい方を出す -->
         <svg
           class="hidden h-[18px] w-[18px] dark:block"
@@ -315,7 +312,7 @@ const langOptions = localeOrder.map((loc) => ({
           aria-haspopup="true"
           class="inline-flex h-11 min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-primary-900/10 px-3.5 py-2 text-sm font-medium text-primary-950 ring-primary-950 transition hover:bg-primary-500/10 focus:outline-none focus-visible:ring-2 dark:focus-visible:ring-primary-200 dark:border-primary-300/10 dark:text-primary-200 dark:hover:bg-primary-400/10"
         >
-          <span class="sr-only">言語を切り替え / Language（{langShort[currentLocale]}）</span>
+          <span class="sr-only">{currentLocale === 'ja' ? '言語を切り替え' : 'Change language'} ({langShort[currentLocale]})</span>
           <span class="text-base leading-none" aria-hidden="true">{langFlags[currentLocale]}</span>
           <span aria-hidden="true">{langShort[currentLocale]}</span>
           <svg
@@ -387,11 +384,12 @@ const langOptions = localeOrder.map((loc) => ({
         class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-900/10 text-primary-950 ring-primary-950 transition hover:bg-primary-500/10 focus:outline-none focus-visible:ring-2 dark:focus-visible:ring-primary-200 dark:border-primary-300/10 dark:text-primary-200 dark:hover:bg-primary-400/10 lg:hidden"
         @click="open = !open"
         @mousedown="if (open) $event.preventDefault()"
+        x-ref="mobileToggle"
         aria-controls="website-menu"
         aria-expanded="false"
         :aria-expanded="open.toString()"
       >
-        <span class="sr-only">Toggle menu</span>
+        <span class="sr-only">{currentLocale === 'ja' ? 'メニューを開閉' : 'Toggle menu'}</span>
         <svg
           class="block h-6 w-6"
           :class="{ 'hidden': open, 'block': !(open) }"
@@ -422,6 +420,7 @@ const langOptions = localeOrder.map((loc) => ({
   <div
     class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8 max-lg:fixed max-lg:inset-x-0 max-lg:top-[calc(3.5rem-1px)] max-lg:bottom-0 max-lg:z-50 max-lg:overflow-y-auto max-lg:overscroll-y-contain max-lg:bg-white max-lg:dark:bg-primary-950 lg:relative lg:overflow-hidden transition-all"
     id="website-menu"
+    @keydown.escape="open = false; $refs.mobileToggle.focus()"
     x-cloak
     x-show="open"
     x-transition:enter="transition ease-out duration-500"
@@ -444,6 +443,28 @@ const langOptions = localeOrder.map((loc) => ({
 
       <!-- Navigation -->
       <nav class="flex flex-col gap-1 divide-y divide-primary-900/10 dark:divide-primary-300/10">
+        <div class="py-4">
+          <p class="mb-4 text-lg font-semibold">{servicesLabel}</p>
+          <ul data-menu="services-mobile" class="grid gap-5">
+            {offeringGroups.map((group) => (
+              <li data-offering-group={group.id}>
+                <p data-offering-heading>{group.title}</p>
+                {group.links.map((link) => (
+                  <a
+                    href={link.href}
+                    data-offering-id={link.id}
+                    target={link.isExternal ? '_blank' : undefined}
+                    rel={link.isExternal ? 'noopener noreferrer' : undefined}
+                    aria-current={!link.isExternal && isCurrentSection(link.href) ? 'page' : undefined}
+                    class="flex min-h-[48px] items-center text-lg font-medium tracking-tight underline-offset-4 transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-950 dark:focus-visible:outline-primary-200"
+                  >
+                    {link.name}
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div class="py-4">
           <p class="mb-2 text-xs font-medium uppercase tracking-widest text-primary-600 dark:text-primary-400">
             {t.nav.industries}
@@ -500,34 +521,6 @@ const langOptions = localeOrder.map((loc) => ({
             </a>
           ))
         }
-        {/* サービス（モバイル: フラット展開） */}
-        <div class="py-6 sm:py-8">
-          <p class="mb-4 text-xs font-medium uppercase tracking-widest text-primary-600 dark:text-primary-400">
-            {servicesLabel}
-          </p>
-          <ul data-menu="services-mobile" class="flex flex-col gap-3">
-            {
-              serviceLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    target={link.isExternal ? '_blank' : undefined}
-                    rel={link.isExternal ? 'noopener noreferrer' : undefined}
-                    aria-current={!link.isExternal && isCurrentSection(link.href) ? 'page' : undefined}
-                    class:list={[
-                      'inline-flex min-h-[44px] items-center text-xl tracking-tight underline-offset-4 transition hover:underline sm:text-2xl',
-                      !link.isExternal && isCurrentSection(link.href)
-                        ? 'font-semibold text-[color:var(--site-action)] dark:text-primary-100'
-                        : 'font-medium text-primary-950 dark:text-primary-200',
-                    ]}
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
       </nav>
     </div>
   </div>
@@ -535,8 +528,27 @@ const langOptions = localeOrder.map((loc) => ({
 
 <style>
   header { container: site-header / inline-size; }
-  header:has([aria-controls="website-menu"][aria-expanded="true"]) { z-index: 50; }
+  header:has([aria-expanded="true"]) { z-index: 50; }
   .site-actions button { border-color: var(--site-control); }
+  /* 開いた一覧の上端をヘッダーに合わせ、低い画面では最後の項目までスクロールできるようにする。 */
+  .site-bar .offering-menu {
+    inset-inline: var(--site-gutter);
+    top: 100%;
+    max-height: calc(100dvh - 100% - 1.5rem);
+    overflow-wrap: anywhere;
+  }
+  [data-offering-heading] {
+    border-bottom: 1px solid var(--site-control);
+    color: var(--site-action);
+    font-weight: 650;
+    padding-bottom: .5rem;
+    margin-bottom: .25rem;
+  }
+  [data-offering-group] a { overflow-wrap: anywhere; }
+  .offering-menu [data-offering-heading] { margin-inline: 1rem; }
+  [data-offering-id][aria-current] { font-weight: 650; color: var(--site-action); }
+  [data-offering-id][target="_blank"]::after { content: '↗' / ''; margin-left: .5rem; }
+
   .site-bar nav ul a:focus-visible { outline-offset: -3px; }
   #website-menu :is(li, a) { max-width: 100%; overflow-wrap: anywhere; }
   /* 幅を文字の大きさと比べ、拡大時も操作する場所は 44px 以上に保つ。 */
@@ -552,12 +564,16 @@ const langOptions = localeOrder.map((loc) => ({
     #website-menu .group { font-size: 1rem; line-height: 1.5; }
     #website-menu .group .gap-6 { gap: 8px; }
   }
+  /* 日本語のラベルを1行で読めるように、小型PCではメニュー間の余白を絞る。 */
+  @container site-header (64rem <= width < 72rem) {
+    .site-bar { gap: .75rem; }
+    .site-bar > nav > a, .site-bar > nav button { padding-inline: .375rem; }
+  }
   /* デスクトップで文字を拡大したときは、主要ページを次の行に送る。 */
   @container site-header (width >= 1024px) and (width < 64rem) {
     .site-bar { height: auto; flex-wrap: wrap; gap: 0; padding-block: 8px; }
     .site-bar > nav { order: 1; flex-basis: 100%; flex-wrap: wrap; }
     .site-bar > nav :is(button, a) { padding-inline: .5rem; }
-    .site-bar > nav > div:first-child ul { left: 0; transform: none; }
     .site-bar > nav > div:last-child ul { left: auto; right: 0; transform: none; }
   }
   @media (scripting: none) {

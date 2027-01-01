@@ -1,40 +1,34 @@
 ---
-title: "Self-running foundation build (pilot production rollout) — Running Your First Operation in Production"
-description: "An introduction to our self-running foundation build (pilot production rollout), in which the first operation, once the pre-study and assessment confirm it is truly needed, goes live in production within three months at most."
+title: "Putting one workflow into production with your team"
+description: "We help your team launch AI for one workflow involving confidential information. See what the engagement covers, how handover works and what it costs."
 category: "local-llm"
-tags: ["Local AI", "Pilot production rollout", "Secure in-house environment", "In-house capability building"]
+tags: ["Local AI", "Production pilot", "Secure in-house environment", "In-house operations"]
 publishedAt: 2026-07-02
-updatedAt: 2026-10-23
-summary: "You have confidential data and cannot send everything to cloud AI, yet you still need a way to use AI inside your company. When the pre-study and assessment confirm it is needed, we start by running your first operation in production: a self-running foundation build of up to three months."
+updatedAt: 2027-01-01
+summary: "Who will add users or change approvals after launch? The people who will operate your AI system work with us from the start of development."
 relatedSlugs: ["confidential-data-ai-assessment"]
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "676eb29fde9394f481a113d24275a46ce0a9cc9d4f7df07e7eee7b980bbc1687"
-translatedAt: "2026-10-23T06:27:30.021Z"
-translationModel: "gemini-3.8-flash"
+translationSourceHash: "ac625d716aaf77194f0f26b5422739bbc263a5262f3aaa1321abcf969abdb561"
+translatedAt: "2027-01-01T11:49:26.302Z"
+translationModel: "openai-gpt-6"
 ---
 
-## Challenges
+## Why a working prototype can sit unused
 
-Many businesses handle confidential data and cannot send everything to cloud-based AI. At the same time, companies often cannot determine on their own whether a local AI—run on-premise without letting data leave the company—can truly be used for their actual operations. We receive an increasing number of consultations like this. Proof of Concept (PoC) projects also tend to end once built; it is common to hear of cases where a working prototype was created, but the project ultimately never moved forward to production.
+Who can enter which information? Who checks the AI’s response? Until your team has answers, even a working prototype is hard to use in daily work.
 
-## Our Approach
+## Building with the people who will run it
 
-Cor. does not run throwaway Proof of Concept (PoC) projects. Only when both sides judge, through the pre-study and assessment, that it is truly needed, we narrow down to the highest-priority first operation and build something that runs in production. We design on the premise of using cloud AI and local AI according to the confidentiality of the information handled, rather than committing to either one.
+We proceed only if you and our team agree after the initial assessment that the work is necessary. We select one priority workflow and invite one or two people who will run it to join us during development.
 
-## Implementation
+## Deciding who can see and approve what
 
-Over a period of up to three months, we proceed through the following phases:
+We separate information that must stay in-house from data suitable for cloud processing. We decide who can view which information, set up approvals and enable activity logging. Before launch we agree on how to measure the results.
 
-- Organizing the target operation (the first operation)
-- Designing data handling (input boundaries, access permissions, operation logs, human approval)
-- Building the production environment
-- Agreeing on how to measure the effect, and measuring it
-- Setting operating rules and handing over to your in-house owners
+## Your team takes over
 
-Based on what was organized in the pre-study and assessment, we decide which operation to run in production first and its scope.
+We launch the first workflow and hand over the procedures your staff need to run and update it. After launch, we show staff how to handle tasks such as adding users and changing approval steps.
 
-## Deliverables
-
-At the end of the period of up to three months, your first operation runs in production and your in-house owners can keep operating and improving it. To extend to other departments or operations, we move on to company-wide rollout and expansion (quoted individually based on requirements). Cor. keeps validating local AI and applies that accumulated experience to production builds as well. Fee: From ¥3.7M (excl. tax, up to 3 months).
+A production pilot starts at JPY 3.7 million before tax and runs for up to three months. Extensions and delays require a separate agreement. We quote separately for expansion to other departments or workflows.

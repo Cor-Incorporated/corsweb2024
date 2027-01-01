@@ -53,6 +53,10 @@ export function organizationNameFor(locale: Locale): string {
 }
 
 /** サイト切替の一覧。並びは JSON のまま。 */
-export function siteLinks(): ReadonlyArray<SiteLink> {
-  return SITE_CHROME.sites;
+export function siteLinks(locale: Locale = 'ja'): ReadonlyArray<SiteLink> {
+  return SITE_CHROME.sites.map(site =>
+    site.id === 'grift' && locale === 'en'
+      ? { ...site, href: new URL('en/', site.href).href }
+      : site
+  );
 }

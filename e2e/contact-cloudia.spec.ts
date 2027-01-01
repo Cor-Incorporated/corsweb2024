@@ -760,25 +760,31 @@ test.describe('/contact/chat/ の代わりのページの言語', () => {
   }
 });
 
-test('スマホのトップは事前調査が画面から出ると固定の相談ボタンに切り替える', async ({ page }) => {
+test('スマホでは本文の後で相談でき、相談の種類を引き継ぐ場合は本文の前に入口が出る', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.route('**/contact/chat/**', (route) => route.fulfill({ body: '<title>受付</title>' }));
   const trigger = page.locator('#cloudia-launcher-open');
   for (const home of ['/', '/en/']) {
     await page.goto(home);
     await expect(page.locator('[data-hero-primary-cta]')).toBeInViewport();
-    await expect(trigger).toBeHidden();
+    await expect(trigger).not.toBeInViewport();
     await page.locator('#fees').scrollIntoViewIfNeeded();
-    await expect(trigger).toBeVisible();
+    await expect(trigger).not.toBeInViewport();
     await trigger.click();
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await expect(page.locator('#cloudia-launcher-panel')).toBeVisible();
-    await expect(trigger).toBeVisible();
+    await expect(page.locator('#cloudia-launcher-panel')).toBeInViewport({ ratio: 1 });
     await page.keyboard.press('Escape');
     await expect(trigger).toBeFocused();
-    await page.locator('[data-hero-primary-cta]').focus();
-    await expect(trigger).toBeHidden();
+    await expect(trigger).toBeInViewport();
+
+    await page.goto(home + query);
+    await expect(trigger).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#cloudia-launcher-frame')).toHaveAttribute('src', /intent=grift-team-beta/);
+    await expect(page.locator('#cloudia-launcher-frame')).toHaveAttribute('src', /source=grift-lp-hero/);
+    await trigger.click();
+    await expect(page.locator('#cloudia-launcher-panel')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#cloudia-launcher + main')).toHaveCount(1);
+
+    await page.goto(home + '?intent=unknown');
+    await expect(trigger).not.toBeInViewport();
   }
-  await page.goto('/?intent=grift-team-beta&source=grift-lp-hero');
-  await expect(trigger).toBeVisible();
 });

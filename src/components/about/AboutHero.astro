@@ -1,13 +1,14 @@
 ---
-import { getCurrentLocale, getTranslations, emphasizeKyousou } from '../../utils/i18n';
+import { getCurrentLocale, getLocalizedUrl, getTranslations, emphasizeKyousou } from '../../utils/i18n';
 import Fukuoka100Emblem from '../common/Fukuoka100Emblem.astro';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
 
-const t = getTranslations(getCurrentLocale(Astro.url));
+const locale = getCurrentLocale(Astro.url);
+const t = getTranslations(locale);
 ---
 
-<section class="py-16 sm:py-20">
+<section class="bg-[color:var(--color-alt)] py-10 sm:py-14">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     {/* 会社を語るページなので、福岡100選のエンブレムはここに縦型で置く（#304）。提供素材の縦型は
         横型より情報量が多く、余白のあるこのレイアウトに合う。lg 未満は縦積み（見出しが先）、
@@ -22,7 +23,18 @@ const t = getTranslations(getCurrentLocale(Astro.url));
         ) : (
           <LbHeading as="h1" class="type-heading text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl" text={t.aboutPage.title} />
         )}
-        <LbText class="type-copy max-w-[40em] text-lg text-primary-950/70 dark:text-primary-200/70" text={t.aboutPage.lead} />
+        <LbText class="type-copy max-w-[40em] text-lg text-[color:var(--site-muted)]" text={t.aboutPage.lead} />
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a class="site-action inline-flex min-h-[48px] items-center rounded-lg px-5 py-3 font-semibold" href={getLocalizedUrl('/works/', locale)}>
+            {t.companyPage.links.works}
+          </a>
+          <a class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[color:var(--site-action)] underline underline-offset-4" href={getLocalizedUrl('/company/', locale)}>
+            {t.nav.company}<span aria-hidden="true">→</span>
+          </a>
+          <a class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[color:var(--site-action)] underline underline-offset-4" href="#founder-story">
+            {t.aboutPage.founderTitle}<span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
       <Fukuoka100Emblem variant="portrait" imgClass="h-40 w-auto sm:h-48" class="shrink-0 self-start lg:self-center" />
     </div>

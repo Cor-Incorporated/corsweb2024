@@ -7,6 +7,7 @@ import ApproachComparison from '../../components/about/ApproachComparison.astro'
 import SupportStages from '../../components/about/SupportStages.astro';
 import MvvSection from '../../components/about/MvvSection.astro';
 import FounderNote from '../../components/about/FounderNote.astro';
+import TeamIntro from '../../components/about/TeamIntro.astro';
 import NextStep from '../../components/common/NextStep.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
@@ -28,6 +29,7 @@ const t = getTranslations(currentLocale);
   <MvvSection />
   <FounderNote />
   <KyousouDefinition />
+  <TeamIntro />
 
   <NextStep
     heading={t.nextStep.about.heading}

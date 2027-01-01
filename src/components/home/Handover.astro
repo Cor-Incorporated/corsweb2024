@@ -1,12 +1,12 @@
 ---
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
-import { getServicePage, getServiceUrl } from '../../config/services';
+import { getOfferingGroups } from '../../config/offerings';
 import { getCurrentLocale, getTranslations } from '../../utils/i18n';
 
 const locale = getCurrentLocale(Astro.url);
 const { homeJourney } = getTranslations(locale);
-const pages = ['serviceAssessment', 'serviceLocalLlm', 'serviceAiDev'] as const;
+const [, , process] = getOfferingGroups(locale, 'home-handover');
 ---
 <section class="home-width home-pad">
   <LbHeading as="h2" text={homeJourney.stepsTitle} />
@@ -15,15 +15,48 @@ const pages = ['serviceAssessment', 'serviceLocalLlm', 'serviceAiDev'] as const;
       <li data-reveal>
         <LbHeading as="h3" text={title} />
         <LbText text={body} />
-        <a href={getServiceUrl(getServicePage(pages[i]), locale)}>{cta} →</a>
+        <a href={process.links[i].href}>{cta} →</a>
       </li>
     ))}
   </ol>
 </section>
 <style>
-  ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; counter-reset: step; margin-top: 2rem; }
-  li { min-width: 0; border-top: 1px solid var(--ink); display: flex; flex-direction: column; gap: .6rem; padding-top: 1rem; }
-  li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-size: .95rem; color: var(--ink); }
-  a { margin-top: auto; padding-block: .5rem; align-self: flex-start; }
-  @media(min-width: 48rem) { ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  ol { display: grid; gap: 1.5rem; counter-reset: step; margin-top: 2rem; }
+  li {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: .5rem 1rem;
+  }
+  li::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  li :global(.lb-text), li a { grid-column: 2; }
+  a { align-content: center; min-height: 44px; font-size: var(--text-small); }
+  section { container-type: inline-size; }
+  @container (min-width: 42rem) {
+    ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+    li { display: flex; flex-direction: column; gap: 1rem; }
+    li::before { font-size: 2rem; }
+    li:not(:last-child) { position: relative; }
+    li:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 1.15rem;
+      left: 4rem;
+      right: 0;
+      height: .75rem;
+      background-color: var(--ink);
+      clip-path: polygon(0 43%, calc(100% - .38rem) 43%, calc(100% - .64rem) 0, calc(100% - .44rem) 0, 100% 50%, calc(100% - .44rem) 100%, calc(100% - .64rem) 100%, calc(100% - .38rem) 57%, 0 57%);
+      transform: translateY(-50%);
+    }
+    a { margin-top: auto; }
+  }
 </style>

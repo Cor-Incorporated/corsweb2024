@@ -21,12 +21,12 @@ const summary = Astro.props.summary?.trim();
 {
   summary && (
     <aside
-      class="mb-8 rounded-lg border-l-4 border-blue-600 bg-stone-50 px-5 py-4 dark:border-blue-400 dark:bg-stone-900"
+      class="mb-6 border-l-4 border-[color:var(--site-action)] bg-[color:var(--color-alt)] p-4 sm:px-6 sm:py-5"
       aria-labelledby="article-summary-heading"
       data-testid="article-summary"
     >
-      <LbHeading as="h2" id="article-summary-heading" class="text-sm font-semibold text-stone-900 dark:text-stone-100" text={LABELS[locale]} />
-      <LbText class="mt-2 text-base leading-8 text-stone-700 dark:text-stone-300" text={summary} />
+      <LbHeading as="h2" id="article-summary-heading" class="text-base font-semibold text-[color:var(--site-action)]" text={LABELS[locale]} />
+      <LbText class="mt-2 max-w-[40em] text-base leading-8 sm:text-lg sm:leading-8" text={summary} />
     </aside>
   )
 }

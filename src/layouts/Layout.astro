@@ -287,8 +287,8 @@ const robotsContent = getRobotsContent({ noindex: isNoindexPath(Astro.url.pathna
     <main id="main-content" tabindex="-1" class="scroll-mt-16">
       <slot />
     </main>
-    {siteNavigation && <Footer />}
     {CLOUDIA_LAUNCHER_ENABLED && cloudiaLauncher && <CloudiaLauncher desktopOnly={cloudiaLauncher === 'desktop'} />}
+    {siteNavigation && <Footer />}
     <!-- Alpine.js（npm 同梱。ストア登録 → start を 1 モジュールで順序保証） -->
     <AlpineInit />
     <!-- no-JS fallback -->

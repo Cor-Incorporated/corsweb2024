@@ -1,143 +1,145 @@
 ---
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
-import { getLineContactLink } from '../../config/line-contact';
 import { getContactUrl } from '../../config/site';
 import IndustryEntry from './IndustryEntry.astro';
+import ContactOptions from './ContactOptions.astro';
+import FactoryDiagram from './FactoryDiagram.astro';
+import LbText from '../common/LbText.astro';
 
-const currentLocale = getCurrentLocale(Astro.url);
-const t = getTranslations(currentLocale);
-const hero = t.homeHero;
-const line = getLineContactLink(currentLocale);
-const primaryHref = getContactUrl(currentLocale, { intent: 'confidential-ai-assessment', source: 'home-hero' });
+const locale = getCurrentLocale(Astro.url);
+const { homeHero: hero, homeJourney } = getTranslations(locale);
+const primaryHref = getContactUrl(locale, { intent: 'confidential-ai-assessment', source: 'home-hero' });
 ---
-
-<section class="opening">
-  <div class="home-width intro">
-    <div data-hero-content>
-      <p class="origin">{hero.kicker}</p>
-      <h1 set:html={hero.title} />
-      <p class="lead">{hero.subtitle}</p>
-      <a class="rates" href="#fees" title={hero.conditions}>
-        {t.homeJourney.prices.map(({ label, price, term }) => (
-          <span>
-            {label}
-            <strong>{price}</strong>
-            {term} · <span class="tax">{t.homeJourney.tax}</span>
-          </span>
-        ))}
-        <span class="terms">{hero.conditions} ↓</span>
-      </a>
-      <IndustryEntry />
-      <div class="hero-actions" data-reveal>
-        <a href={primaryHref} class="home-button" data-hero-primary-cta>{hero.primaryCta}</a>
-        {line && <a href={line.href}>{line.label}</a>}
-        <a href={getLocalizedUrl('/contact/materials/', currentLocale)}>{t.documentRequest.entryLabel}</a>
-      </div>
+<section class="home-width intro">
+  <div data-hero-content>
+    <p class="origin">{hero.kicker}</p>
+    <h1 set:html={hero.title} />
+    <LbText class="hero-lead" text={hero.subtitle} />
+    <IndustryEntry />
+    <a class="rates" href="#fees">
+      {homeJourney.prices.map(({ label, price, term }) => (
+        <span class="rate">
+          <span>{label}</span>
+          <strong>{price}</strong>
+          <span>{term} <span class="tax">{homeJourney.tax}</span></span>
+        </span>
+      ))}
+      <span class="terms">{hero.conditions} ↓</span>
+    </a>
+    <div class="home-actions hero-actions" data-reveal>
+      <a href={primaryHref} class="home-button" data-hero-primary-cta>{hero.primaryCta}</a>
+      <ContactOptions />
     </div>
-    <figure>
-      <figcaption>{hero.example}</figcaption>
-      <svg viewBox="0 0 390 192" aria-hidden="true">
-<defs><pattern width="16" height="16" id="factory-grid" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="currentColor" opacity=".16" fill="none"/></pattern></defs>
-<path fill="url(#factory-grid)" d="M0 0H390V192H0Z"/>
-<g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M10 155H380M20 155V92L64 67V92L108 67V92H166V155M130 92V39H148L152 92M36 155V119H69V155M36 127H69M36 135H69M36 143H69M89 117H115V132H89ZM126 117H152V132H126Z"/>
-<path stroke-dasharray="5 5" d="M176 115H238M212 115V68H247"/><path d="M239 61L247 68L239 75M230 108L238 115L230 122"/>
-<rect x="255" y="44" width="112" height="87" rx="5"/><path d="M299 131L295 155M321 131L325 155M282 154H339M255 114H367M269 61H322M269 75H307M269 89H304"/><circle cx="330" cy="85" r="13"/><path d="M339 95L351 107"/></g></svg>
-      <p class="question">{hero.ask}</p>
-      <p>{hero.reply}</p>
-      <div class="example-links">
-        <a href={getLocalizedUrl('/industries/manufacturing/', currentLocale)}>{hero.manufacturing} →</a>
-        <a href={getLocalizedUrl('/works/', currentLocale)}>{hero.secondaryCta} →</a>
-      </div>
-    </figure>
   </div>
+  <figure>
+    <figcaption>
+      <span>{hero.example}</span>
+      <strong>{hero.ask}</strong>
+    </figcaption>
+    <FactoryDiagram before={hero.before} after={hero.after} />
+    <dl class="handoff">
+      {[[hero.cause, hero.why], [hero.change, hero.reply], [hero.training, hero.result]].map(([label, text]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd><LbText text={text} /></dd>
+        </div>
+      ))}
+    </dl>
+    <div class="example-links">
+      <a href={getLocalizedUrl('/industries/manufacturing/', locale)}>{hero.manufacturing} →</a>
+      <a href={getLocalizedUrl('/works/', locale)}>{hero.secondaryCta} →</a>
+    </div>
+  </figure>
 </section>
-
 <style>
   .intro {
     display: grid;
-    gap: clamp(1.75rem, 5vw, 5rem);
-    padding-block: clamp(1.5rem, 4vw, 4rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 3.5vw, 3.5rem);
+    padding-block: clamp(2rem, 3.75vw, 3.5rem);
   }
   .origin {
-    display: flex;
-    align-items: center;
-    gap: .7em;
+    overflow-wrap: anywhere;
     color: var(--ink);
     font-weight: 600;
-    font-size: .875rem;
+    font-size: var(--text-small);
   }
-  .origin::before { content: ''; width: 2.25rem; height: 2px; background: currentColor; }
+  .origin::before { content: ''; display: inline-block; margin-right: .75rem; vertical-align: middle; width: 2rem; height: 2px; background: currentColor; }
   h1 {
-    font-size: clamp(1.5rem, 7.1vw, 3.25rem);
-    line-height: 1.32;
-    letter-spacing: -.045em;
-    font-weight: 650;
-    margin: .9rem 0;
-    text-wrap: balance;
+    font-size: clamp(1.42rem, 7vw, 3.125rem);
+    line-height: 1.3;
+    font-weight: 750;
+    margin-block: .8rem 1.25rem;
+    text-wrap: wrap;
   }
-  h1 :global(span.nowrap) { white-space: normal; }
-  h1 :global(span + br + span) { font-size: .78em; color: var(--ink); }
-  .lead { max-width: 36em; line-height: 1.78; }
+  .handoff { display: grid; gap: .55rem; }
+  .handoff div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: .6em; line-height: 1.55; }
+  .handoff dt { color: var(--ink); font-weight: 650; }
+  figure :global(.process) { max-width: 20rem; }
+  @media (max-width: 34rem) {
+    .handoff div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  }
+  :global(html[lang=en]) h1 { font-size: clamp(1.45rem, 5.8vw, 3rem); line-height: 1.18; }
   .rates {
     display: grid;
-    grid-template-columns: auto 1fr;
-    color: var(--ink);
+    grid-template-columns: auto auto 1fr;
+    color: var(--color-ink);
     font-size: .875rem;
     line-height: 1.5;
-    margin-block: 1.4rem 1rem;
+    margin-block: 1rem 1.4rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--rule);
     text-decoration: none;
-    align-items: start;
-    width: fit-content;
-    max-width: 100%;
+    align-items: center;
+    gap: .3rem clamp(1rem, 2vw, 2rem);
+    font-variant-numeric: tabular-nums;
   }
-  .rates > span:not(.terms) { border-left: 2px solid var(--ink); padding-inline: 1em 2.5em; }
-  .rates .terms { grid-column: 1 / -1; padding-block: .35rem 0; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; }
-  .rates strong { display: block; font-size: 1.85em; font-variant-numeric: tabular-nums; }
-  .rates .tax { display: inline-block; }
+  .rate { display: grid; gap: .15rem; }
+  .rate + .rate { border-left: 1px solid var(--rule); padding-left: clamp(1rem, 2vw, 2rem); }
+  .tax { display: inline-block; }
+  .tax::before { content: "· "; }
+  .rate span:last-child { color: var(--site-muted); font-weight: 500; }
+  .rates .terms { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; justify-self: end; }
+  .rates strong { line-height: 1.25; color: var(--ink); font-weight: 700; font-size: 2rem; }
   .rates:hover strong { text-decoration: underline; }
-  .hero-actions, .example-links { display: flex; flex-wrap: wrap; align-items: stretch; gap: .25rem 1.5rem; }
-  .hero-actions { margin-top: 1rem; }
-  .hero-actions a, .example-links a { display: inline-flex; align-items: center; min-height: 44px; }
   figure {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-self: stretch;
-    background: var(--color-band);
-    color: var(--color-on-band);
-    border-radius: 1rem;
-    padding: clamp(1.3rem, 2.7vw, 2.6rem);
-    font-size: .95rem;
-    line-height: 1.75;
+    gap: .65rem;
+    background: var(--color-alt);
+    border-radius: var(--radius-panel);
+    padding: clamp(1rem, 1.65vw, 1.5rem);
+    padding-bottom: .5rem;
   }
-  figcaption { color: var(--color-on-band-link); font-size: .875rem; }
-  svg { color: var(--color-on-band-link); width: 100%; max-height: 13rem; margin-block: auto; }
-  .question { font-size: clamp(1.22rem, 1.8vw, 1.7rem); line-height: 1.52; font-weight: 600; margin-bottom: .65rem; }
-  .example-links { margin-top: 1rem; border-top: 1px solid #587487; padding-top: .4rem; }
-  .example-links a { color: white; font-size: .875rem; }
+  figcaption span { color: var(--ink); font-weight: 600; font-size: var(--text-small); }
+  figcaption strong { display: block; margin-top: .3rem; font-size: clamp(1.15rem, 1.65vw, 1.5rem); line-height: 1.5; text-wrap: balance; }
+  .example-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 1.25rem; border-top: 1px solid var(--rule); }
+  .example-links a { font-size: var(--text-small); display: inline-flex; align-items: center; min-height: 44px; }
   @media (min-width: 60rem) {
-    .intro { grid-template-columns: minmax(0, 1.29fr) minmax(0, 1fr); }
-    figure { padding-bottom: .5rem; }
-    .example-links { margin-top: auto; }
-    figure > p:last-of-type { padding-bottom: 1rem; }
-    h1 { font-size: clamp(2.1rem, 3.5vw, 3.125rem); }
-    :global(html[lang=en]) h1 { font-size: clamp(2rem, 3vw, 2.55rem); line-height: 1.13; }
+    .intro { grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr); }
+    h1 { font-size: clamp(2.1rem, 3.6vw, 3.125rem); }
+    :global(html[lang=en]) h1 { font-size: clamp(2rem, 3.25vw, 2.875rem); }
+    .hero-actions { margin-bottom: auto; }
+    [data-hero-content] { display: flex; flex-direction: column; }
   }
   @media (max-width: 40rem), (max-height: 47rem) {
-    .intro { padding-block: 1rem 2rem; }
-    h1 { margin-block: .5rem .7rem; }
-    .lead { font-size: 1rem; line-height: 1.6; }
-    .rates { margin-block: .95rem .7rem; font-size: .8125rem; }
-    .rates > span:not(.terms) { padding-inline: .8em 1.3em; }
-    .hero-actions { font-size: .875rem; margin-top: .55rem; gap: .25rem .9rem; }
-    .hero-actions .home-button { padding: .55rem .9rem; }
+    .intro { padding-block: 1.1rem 1.75rem; }
+    h1 { margin-block: .45rem .65rem; }
+    .rates { margin-block: .75rem; padding-block: .55rem; }
   }
-  @media (max-width: 40rem) {
-    :global(html[lang=en]) h1 { font-size: 1.5rem; line-height: 1.15; }
-    .rates { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
-    :global(html[lang=en]) .rates strong { font-size: 1.55em; }
-    :global(html[lang=en]) .rates { margin-block: .6rem .4rem; }
-    :global(html[lang=en]) .hero-actions { font-size: .8125rem; margin-top: .25rem; gap: 0 .5rem; }
-    .rates > span:nth-child(2) { padding-right: 0; }
+  /* 高さの低いPCでは、右の説明が長くても左の相談ボタンを画面内に残す。 */
+  @media (min-width: 60rem) and (max-height: 41rem) {
+    figure :global(.process) { max-width: 16rem; }
+    figure { padding-top: 1rem; gap: .5rem; }
+  }
+  @media (max-width: 40rem), (min-width: 60rem) and (max-width: 66rem) {
+    .rates { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; }
+    .rate + .rate { padding-left: .65rem; }
+    :global(html[lang=en]) .rates { align-items: start; }
+    :global(html[lang=en]) .tax { display: block; }
+    :global(html[lang=en]) .tax::before { content: none; }
+    .rates strong { font-size: 1.55rem; }
+    .rates .terms { grid-column: 1 / -1; justify-self: start; }
+    :global(html[lang=en]) .rates strong { font-size: 1.35rem; }
   }
 </style>
