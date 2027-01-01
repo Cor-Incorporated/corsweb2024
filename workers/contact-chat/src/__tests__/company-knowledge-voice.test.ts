@@ -21,6 +21,18 @@ function sourceFiles(): { name: string; text: string }[] {
 }
 
 describe('会社の説明で、仕事の主語は Cor.', () => {
+  it.each(['ja', 'en'] as const)('本番導入の相談を同じ工程名で案内する（%s）', (locale) => {
+    const prompt = buildSystemPrompt({ mode: 'intake', locale, intent: 'local-llm-poc' });
+    expect(prompt).toContain('First production deployment for one task (最初の業務への本番導入) consultation');
+    expect(prompt).not.toMatch(/Self-running foundation build|Five businesses/);
+  });
+
+  it('公開済みのCLIと準備中の営業・採用向け画面を区別する', () => {
+    expect(COMPANY_KNOWLEDGE).toContain('Grift CLI is free, open-source (MIT) on PyPI');
+    expect(COMPANY_KNOWLEDGE).toContain('The interface for sales and hiring teams is in preparation');
+    expect(COMPANY_KNOWLEDGE).toContain('Pricing for that interface has not been decided');
+  });
+
   it('会社の知識に、Cor. が一貫して伴走し、手を離す文がある。代表個人を担い手にしない', () => {
     expect(COMPANY_KNOWLEDGE).toContain(
       'Cor. works alongside the client from start to finish and steps away',
