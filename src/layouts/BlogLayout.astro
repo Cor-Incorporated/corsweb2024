@@ -194,6 +194,8 @@ const pageTitle = `${title}${brandSep}${ORGANIZATION_NAMES[currentLocale]}`;
       [x-cloak] { display: none !important; }
       
       /* Blog specific styles */
+      main .prose :where(h2, h3, h4, h5, h6) { scroll-margin-top: 6rem; }
+
       main .prose {
         max-width: var(--reading-width);
       }

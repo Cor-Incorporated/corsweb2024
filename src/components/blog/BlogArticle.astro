@@ -1,0 +1,125 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { DATE_LOCALES, toCleanSlug } from '../../utils/content-i18n';
+import CategoryBadge from './CategoryBadge.astro';
+import ShareButtons from './ShareButtons.astro';
+import TableOfContents from './TableOfContents.astro';
+import TagList from './TagList.astro';
+import AuthorBox from './AuthorBox.astro';
+import ArticleSummary from './ArticleSummary.astro';
+import BlogCta from './BlogCta.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import ArticleTitle from './ArticleTitle.astro';
+import LbText from '../common/LbText.astro';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+
+type Post = CollectionEntry<'blog'>;
+interface Props { post: Post }
+
+const { post } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const { articleTitleAnchor, citations = [], hasMath } = remarkPluginFrontmatter;
+const locale = getCurrentLocale(Astro.url);
+const { nav } = getTranslations(locale);
+const labels = locale === 'ja'
+  ? { updated: '更新日', minutes: '分で読了', previous: '前の記事', next: '次の記事', related: '関連記事', breadcrumb: 'パンくず' }
+  : { updated: 'Updated', minutes: 'min read', previous: 'Previous', next: 'Next', related: 'Related articles', breadcrumb: 'Breadcrumb' };
+const date = new Intl.DateTimeFormat(DATE_LOCALES[locale], { dateStyle: 'long', timeZone: 'UTC' });
+const readingTime = Math.max(1, Math.round((post.body?.length ?? 0) / 1000));
+const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const articleUrl = (entry: Post) => getLocalizedUrl('/blog/' + toCleanSlug(entry.id) + '/', locale);
+const blogUrl = getLocalizedUrl('/blog/', locale);
+const posts = (await getCollection('blog', ({ data }) => data.lang === locale && !data.isDraft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const index = posts.findIndex(entry => entry.id === post.id);
+const previous = posts[index + 1];
+const next = posts[index - 1];
+// 前後の記事へは別のリンクがあるので、関連記事に同じ題を繰り返さない。
+const related = posts.filter(entry =>
+  entry.data.category === post.data.category && ![previous, post, next].some(item => item?.id === entry.id)
+).slice(0, 3);
+const summary = post.data.summary?.trim();
+---
+
+<BlogLayout post={post} hasMath={hasMath === true} citations={citations}>
+  <article class="mx-auto max-w-reading px-4 pt-6 sm:px-6 sm:pt-10 lg:px-8" data-blog-article>
+    <nav aria-label={labels.breadcrumb} class="mb-5 flex flex-wrap items-center gap-3 text-sm">
+      <a href={getLocalizedUrl('/', locale)} class="py-2 text-[color:var(--site-action)] underline underline-offset-4">{nav.home}</a>
+      <span aria-hidden="true">/</span>
+      <a href={blogUrl} class="py-2 text-[color:var(--site-action)] underline underline-offset-4">{nav.blog}</a>
+      <span aria-hidden="true">/</span>
+      <a href={blogUrl + 'category/' + post.data.category + '/'} class="py-2 hover:underline"><CategoryBadge category={post.data.category} /></a>
+    </nav>
+
+    <header class="mb-6">
+      <ArticleTitle title={post.data.title} anchor={articleTitleAnchor} />
+      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm leading-6 text-[color:var(--site-muted)]">
+        <span class="font-semibold">{post.data.author}</span>
+        <time datetime={post.data.pubDate.toISOString()}>{date.format(post.data.pubDate)}</time>
+        {post.data.updatedDate && (
+          <time datetime={post.data.updatedDate.toISOString()}>{labels.updated} {date.format(post.data.updatedDate)}</time>
+        )}
+        <span>{readingTime} {labels.minutes}</span>
+      </div>
+    </header>
+
+    {summary ? <ArticleSummary summary={summary} /> : (
+      <LbText class="mb-6 max-w-[40em] text-pretty text-base leading-8 text-[color:var(--site-muted)] sm:text-lg" text={post.data.description} />
+    )}
+    {post.data.image && (
+      <img src={post.data.image.url} alt={post.data.image.alt} class="mb-6 h-auto w-full rounded-lg" loading="eager" decoding="async" />
+    )}
+    {headings.length > 3 && <TableOfContents headings={headings} />}
+
+    <div class="prose sm:prose-lg prose-stone mx-auto dark:prose-invert prose-headings:font-bold prose-h1:text-3xl prose-h1:font-bold prose-h1:mt-8 prose-h1:mb-6 prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-6 prose-h3:mb-3 prose-h4:text-lg prose-h4:font-semibold prose-h4:mt-4 prose-h4:mb-2 prose-p:mb-4 prose-a:text-blue-600 prose-a:no-underline prose-a:hover:underline dark:prose-a:text-blue-400 prose-code:rounded prose-code:bg-stone-200 prose-code:px-1 prose-code:py-0.5 prose-code:text-stone-800 prose-code:before:content-[''] prose-code:after:content-[''] dark:prose-code:bg-stone-700 dark:prose-code:text-stone-200 prose-pre:bg-stone-900 prose-pre:text-stone-100 prose-pre:border prose-pre:border-stone-300 dark:prose-pre:bg-stone-800 dark:prose-pre:text-stone-200 dark:prose-pre:border-stone-600">
+      <Content />
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[color:var(--color-line)] pt-6">
+      {post.data.tags.length > 0 && <TagList tags={post.data.tags} />}
+      <ShareButtons title={post.data.title} url={fullUrl} />
+    </div>
+    <div class="mt-10">
+      <BlogCta category={post.data.category} ctaIntent={post.data.ctaIntent} slug={toCleanSlug(post.id)} />
+    </div>
+    <div class="mt-8">
+      <AuthorBox author={post.data.author} />
+    </div>
+
+    <nav class="mt-12" aria-label={labels.related}>
+      <h2 class="mb-4 text-xl font-semibold">{labels.related}</h2>
+      <ul class="divide-y divide-[color:var(--color-line)] border-y border-[color:var(--color-line)]">
+        {related.map(entry => (
+          <li>
+            <a href={articleUrl(entry)} class="article-link">
+              <time datetime={entry.data.pubDate.toISOString()}>{date.format(entry.data.pubDate)}</time>
+              <span>{entry.data.title}</span>
+            </a>
+          </li>
+        ))}
+        {previous && <li><a href={articleUrl(previous)} class="article-link"><span>← {labels.previous}</span><span>{previous.data.title}</span></a></li>}
+        {next && <li><a href={articleUrl(next)} class="article-link"><span>{labels.next} →</span><span>{next.data.title}</span></a></li>}
+      </ul>
+      <a href={blogUrl} class="mt-4 inline-flex min-h-[44px] items-center gap-2 font-medium text-[color:var(--site-action)] underline underline-offset-4">
+        <span aria-hidden="true">←</span>{nav.blog}
+      </a>
+    </nav>
+  </article>
+</BlogLayout>
+
+<style>
+  .article-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem 1rem;
+    padding-block: 1rem;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+  }
+  .article-link > :first-child { color: var(--site-muted); font-size: var(--text-small); }
+  .article-link > :last-child { font-weight: 500; text-wrap: pretty; }
+  .article-link:hover > :last-child { color: var(--site-action); text-decoration: underline; text-underline-offset: .25em; }
+  @media (min-width: 40rem) {
+    .article-link { grid-template-columns: 10rem 1fr; }
+  }
+</style>
