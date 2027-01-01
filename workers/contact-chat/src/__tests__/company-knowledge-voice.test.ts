@@ -57,6 +57,16 @@ describe('会社の説明で、仕事の主語は Cor.', () => {
     expect(COMPANY_KNOWLEDGE).toContain('never state any advisory fee');
   });
 
+  it.each(['ja', 'en'] as const)('%s の受付は3件の受託開発の目的と担当範囲を区別する', (locale) => {
+    const prompt = buildSystemPrompt({ mode: 'intake', locale });
+    expect(prompt).toMatch(/took over development of an AI survey.*follow-up questions.*each conversation as a single row/);
+    expect(prompt).toMatch(/prototype ran on Azure.*OpenAI API directly/);
+    expect(prompt).toMatch(/LangGraph.*conversation history during survey setup/);
+    expect(prompt).toMatch(/membership service for creators on Google Cloud.*chat with Gemini.*AI models to generate videos/);
+    expect(prompt).toMatch(/label features in CAD drawings.*generate draft floor plans from site plans/);
+    expect(prompt).toContain('Only name エンジニアカフェ among clients');
+  });
+
   it('会社紹介資料はフォームの入力後に渡し、LINE は日本語の会話でだけ案内する', () => {
     expect(COMPANY_KNOWLEDGE).not.toContain('without registration');
     expect(COMPANY_KNOWLEDGE).toContain('https://cor-jp.com/en/contact/materials/');
