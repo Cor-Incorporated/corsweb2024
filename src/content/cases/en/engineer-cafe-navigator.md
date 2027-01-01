@@ -1,35 +1,35 @@
 ---
-title: "Engineer Cafe Navigator — An OSS Project Supporting Reception Desk Services with Multilingual Voice AI"
-description: "Introducing our project where we developed a multilingual voice AI reception agent using a multi-agent architecture for Engineer Cafe in Fukuoka City, and released it as open-source software (OSS)."
+title: "Helping visitors ask questions in their own language at Fukuoka’s Engineer Cafe"
+description: "Engineer Cafe Navigator uses Japanese source material to answer questions in multiple languages. We released the code under an open-source license."
 category: "ai-contract"
-tags: ["Voice AI", "Multi-Agent", "RAG", "OSS", "Multilingual Support"]
+tags: ["Voice AI", "Multi-agent systems", "RAG", "Open source", "Multilingual support"]
 publishedAt: 2026-07-02
-updatedAt: 2026-10-23
-summary: "We developed a multilingual voice AI agent with a multi-agent architecture to support the reception desk at Engineer Cafe in Fukuoka City, releasing it as open-source software under the ISC license."
+updatedAt: 2027-01-01
+summary: "First-time visitors need to know which facilities they can use and what’s on today. Cor. built a voice guide for the front desk at Engineer Cafe in Fukuoka, Japan."
 isDraft: false
 featured: true
 lang: "en"
-translationSourceHash: "919e45d17fcb09829d8609ebe6ca300f7081caed88e0dacdae69c5ea3d8854b0"
-translatedAt: "2026-10-23T06:26:50.640Z"
-translationModel: "gemini-3.8-flash"
+translationSourceHash: "1b0053db8b342208c70760694f1fb312c5bed9b4fcb90ecd26a1342c8b5263f2"
+translatedAt: "2027-01-01T07:20:30.841Z"
+translationModel: "openai-gpt-6"
 ---
 
-## Challenges
+## The challenge
 
-Engineer Cafe in Fukuoka City welcomes a diverse range of visitors from both Japan and abroad. Inquiries span a wide variety of topics—such as opening hours, facilities, and event details—and assisting visitors from overseas is a daily occurrence. While staff valued answering each question thoroughly, the workload of handling new visitors was accumulating, and there was also a concern that visitors could not always quickly find the information they needed on their own.
+Visitors from Japan and abroad ask about opening hours, equipment and events. When staff fielded each question individually, newcomers sometimes had to wait for basic information.
 
-## Approach
+## Our approach
 
-From the start, Cor. decided against an architecture that simply passes questions directly to a single LLM and returns the response. Instead, we designed a system where specialized agents are divided by role—such as general guidance, business hours, events, and conversation memory—coordinated by a routing agent. By avoiding an uncurated, end-to-end approach and establishing an architecture where each agent's decisions can be traced, we believed we could systematically build up both multilingual support and guidance accuracy. In addition, with the intention of giving back to society mechanisms refined through real-world use, we established a policy to release the project as open-source software (ISC License).
+A question about opening hours draws on different information from one about an event. We assigned a specialist agent to each topic and built a router to direct questions.
 
 ## Implementation
 
-The frontend was built with Next.js 15, providing a kiosk-style UI featuring a 3D VRM character. The backend employs a multi-agent system using a LangGraph Supervisor architecture, coordinating specialized agents for routing, facility guidance, business hours, event guidance, conversation memory, and more. For the database, we adopted Supabase (PostgreSQL + pgvector) and designed a multilingual RAG (a mechanism that allows AI to reference internal documents and data) architecture that allows Japanese knowledge bases to be queried directly in other languages. Google Cloud was utilized for speech-to-text (STT) and text-to-speech (TTS). In terms of quality assurance, we established evaluation gates using RAGAS (an evaluation framework for RAG answer quality) and proceeded with development while maintaining ADRs (Architecture Decision Records). We also worked on the design of short-term and long-term conversational memory.
+When a visitor speaks to the kiosk, the system finds relevant information in Japanese sources. An on-screen character answers aloud. The same source material works for questions in other languages.
 
-- Repository: [github.com/terisuke/engineer-cafe-navigator](https://github.com/terisuke/engineer-cafe-navigator)
-- Tech Stack: Next.js 15 + LangGraph Supervisor + Supabase (pgvector) + Google Cloud STT/TTS
-- Quality Assurance: RAGAS evaluation gates, ADR-driven development
+We used Google Cloud for speech recognition and synthesis, and LangGraph for routing. We can trace which sources the system used and check the quality of its responses.
 
 ## Results
 
-Engineer Cafe Navigator allows visitors to ask about facility information, operating hours, and event schedules in multiple languages. The project scale stands at 182,368 lines of code, 1,506 commits, and 8 contributors (including official Engineer Cafe staff; actual Git metrics as of June 2026), with Cor. contributing 87.7% (actual Git metrics). By releasing it as open-source software, we established a structure where continuous improvements are made, including contributions from the community. Rather than stopping at simply creating a working prototype, implementing a production-grade architecture covering routing, retrieval, and evaluation has led to its current stable performance.
+Visitors can now ask about facilities and events in several languages. The [Engineer Cafe Navigator source code](https://github.com/terisuke/engineer-cafe-navigator) is available under the ISC license.
+
+As of June 2026, the Git history showed 1,506 commits from eight contributors, including facility staff. Cor. accounted for 87.7% of code contributions.

@@ -1,42 +1,40 @@
 ---
-title: "Vocational School Core Data Migration: Managing and Handing Over the Data Infrastructure"
-description: "A case study of managing the data infrastructure for approximately eight months under the primary development contractor during a vocational school's core data migration."
+title: "Keeping student records traceable when staff change at a vocational school"
+description: "With student records spread across nine locations, Cor. spent about eight months designing the data layer and migrating 5.86 million rows under the lead developer."
 category: "ai-contract"
-tags: ["Cloud Migration", "Core System", "PostgreSQL", "Data Migration"]
+tags: ["Cloud migration", "Core systems", "PostgreSQL", "Data migration"]
 publishedAt: 2026-07-02
-updatedAt: 2026-12-09
-summary: "As a secondary contractor, we managed the data infrastructure (DB migration, design, and organization) for approximately eight months during a vocational school's core data migration. Starting with an investigation that separated facts from hypotheses, we migrated the data to the cloud."
-securityNote: "Due to an NDA, identifying details such as client names and system names have been abstracted in this case study."
+updatedAt: 2027-01-01
+summary: "How can a new staff member follow one student’s records from recruitment through attendance and career planning? As a subcontractor to the lead development firm, Cor. designed, prepared and migrated the data layer for a vocational school’s new academic system."
+securityNote: "A confidentiality agreement limits the client and system details we can disclose."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "1d7c8043cf19011f2b888bbd69173cfe45d4f579bca4c449f865dc112d6c222a"
-translatedAt: "2026-12-09T02:34:45.522Z"
-translationModel: "gemini-3.8-flash"
+translationSourceHash: "cf01903e00f6bc8994c575578490ce3eaf6c78c05cc7fcc932715cc20ed5fdc5"
+translatedAt: "2027-01-01T07:20:30.865Z"
+translationModel: "openai-gpt-6"
 ---
 
-## Challenges
+## The challenge
 
-At a vocational school, in a project that began with consultations regarding renewing their academic affairs system and utilizing AI, data accumulated over many years was scattered across nine locations, including three databases, Access, FileMaker, Excel macros, and shared folders. Foreign key constraints were not defined, and data integrity was maintained purely through application-level operations. Cor. considered that simply transferring such data carried the risk of losing years of tacit knowledge and causing confusion on site.
+A vocational school was planning to replace its academic system and exploring future uses for AI. When staff changed, incoming colleagues needed to know where to find student information and how to interpret it.
 
-## Approach
+## Our approach
 
-Rather than moving data immediately, we began by investigating the existing databases. During the investigation, we placed great importance on distinguishing and organizing "confirmed facts" and "hypotheses requiring verification." We articulated table relationships and data definitions not only against documentation but also in light of actual on-site operations, ensuring that mere hypotheses were not carried over into the design. We selected Google Cloud (Cloud SQL / PostgreSQL + Cloud Run) as the migration destination, choosing a redesign tailored to current operations rather than a simple replication.
+We found records in nine locations, including three databases, Access, FileMaker, Excel macros and shared folders.
+
+For example, the databases did not enforce how an attendance record linked to a student. The old application and staff procedures maintained that relationship. Simply copying the records would have lost the rule.
 
 ## Implementation
 
-Based on the structure uncovered during the investigation, we redesigned the schema to accommodate multinational names. The migration was carried out in stages rather than all at once, establishing a system of third-party double-checks at each stage. For areas lacking foreign key constraints, we identified data relationships and made integrity visible before reflecting them in the migration work.
+We separated what the documentation established from what staff still needed to confirm. After checking how each record was used, we encoded the verified relationships in PostgreSQL on Google Cloud.
 
-- Source: 3 databases + FileMaker
-- Destination: Google Cloud (Cloud SQL / PostgreSQL + Cloud Run)
-- Key initiatives: Distinguishing facts from hypotheses, schema redesign supporting multinational names, third-party double-checks
+We standardized text encoding on UTF-8 to support names from different languages. At each stage, we checked record counts and had a second person review the work.
 
 ## Results
 
-Cor. was in charge of the data infrastructure (DB migration, design, and cleanup). By sorting out facts and hypotheses before entering the design phase, the integrity that had previously relied on tacit knowledge was made visible. Upon completing approximately eight months of assigned work, we delivered Architectural Decision Records (ADR) and a complete set of handover materials.
+Working under the lead developer, Cor. migrated about 5.86 million rows across 30 tables in roughly eight months, with zero migration errors. We restored 54 of 73 foreign key constraints, the rules that preserve relationships between records.
 
-As the secondary contractor responsible for the data infrastructure, Cor. migrated 30 tables and approximately 5.86 million rows with zero errors. The character encoding was converted to UTF-8, and 54 out of 73 foreign key constraints were restored.
+We consolidated 25 years of data covering about 7,000 students, 4.5 million attendance records and 134,000 grade records. Automated count checks, multilingual name search, least-privilege access and audit logs supported the new interface another team launched in September 2026.
 
-Integrating 25 years of records—encompassing approximately 7,000 students, about 4.5 million attendance records, and around 134,000 grade records—we built automated record count reconciliation, multinational name searches, and a security-focused architecture (least privilege and audit logging). This supported the new interface deployed in September 2026 by another team.
-
-For name searches, we provided a read-only reference application. The application developed by the other team was released with a minimal configuration running on the database designed by Cor.
+We also delivered the design decisions and handover documents so future staff could trace why each choice was made.

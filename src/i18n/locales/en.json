@@ -25,40 +25,42 @@
   },
   "homeHero": {
     "kicker": "Based in Fukuoka, serving Japan",
-    "title": "Build the skills to run your own systems.<br />Cor. works alongside your team.",
-    "subtitle": "Need to search inspection records on site? Our engineer checks your setup and trains your team.",
-    "primaryCta": "Discuss a review",
+    "title": "Run your own systems.<br />We’ll show your team how.",
+    "subtitle": "Only one person knows where to find inspection records? We review your tools and help your team manage those records in-house.",
+    "primaryCta": "Discuss an assessment",
     "secondaryCta": "See our work",
     "fukuoka100Alt": "Selected as one of Fukuoka's Top 100 Representative Companies (Made In Local)",
-    "example": "An example for manufacturers",
+    "example": "Manufacturing example",
     "ask": "“Where can I find the inspection procedure for this part?”",
-    "reply": "Bring records from individual computers together so staff can search manuals and quality records in one place.",
-    "manufacturing": "Explore manufacturing",
-    "conditions": "See fees and terms"
+    "reply": "Organize manuals and inspection records from separate computers so staff can search them without sending files off site.",
+    "manufacturing": "How it works in a factory",
+    "conditions": "See fees and terms",
+    "before": "Separate records",
+    "after": "One internal search"
   },
   "homeChallenges": {
-    "title": "Where does work slow down?",
+    "title": "What gets in the way?",
     "items": [
       {
-        "title": "We’re unsure where to start",
-        "description": "We follow a task from start to finish and look for steps your current systems could simplify.",
+        "title": "Where do we start?",
+        "description": "We look for tasks that take up time and check what your existing tools can do.",
         "link": "/industries/manufacturing",
         "cta": "How we work with manufacturers"
       },
       {
-        "title": "We have several copies of the same record",
+        "title": "Which copy is current?",
         "description": "We agree on which copy to use and who will keep it up to date.",
         "link": "/works/legacy-core-system-cloud-migration",
         "cta": "A data migration project"
       },
       {
-        "title": "Drawings and inspection records must stay on site",
-        "description": "We define where staff can use the data and who can read it.",
+        "title": "Drawings must stay on site",
+        "description": "We agree on who can see drawings and inspection records, and where staff can use them.",
         "link": "/security",
         "cta": "How we handle information"
       },
       {
-        "title": "Every change requires outside help",
+        "title": "Every change needs a vendor",
         "description": "We build with your staff and document design decisions and how to make changes.",
         "link": "/services/ai-development",
         "cta": "Development and training"
@@ -69,17 +71,17 @@
     "stepsTitle": "How your team takes over",
     "steps": [
       {
-        "title": "Check your current setup",
+        "title": "Review your setup",
         "body": "If existing software can do the job, we show you how to use it.",
         "cta": "Assessment details"
       },
       {
-        "title": "Put one workflow into use",
+        "title": "Start with one task",
         "body": "If you need new software, we agree on what should change on the shop floor and build it with your team.",
         "cta": "First deployment"
       },
       {
-        "title": "Hand over operations",
+        "title": "Take over day-to-day work",
         "body": "We share the design, decisions and operating instructions. We step back once your team can run the system.",
         "cta": "Training and development"
       }
@@ -94,7 +96,7 @@
       "We put your first workflow into production.",
       "We document operating procedures and the reasons behind decisions."
     ],
-    "fees": "Stages and fees",
+    "fees": "Fees and contract terms",
     "terms": "Assessment and production deployment require separate contracts.",
     "conditions": "If needed, we build a prototype during assessment. It is for testing only and is excluded from delivery and production use. Extending the deployment period requires a separate contract.",
     "intro": {
@@ -136,13 +138,13 @@
     "items": [
       {
         "id": "engineer-cafe",
-        "title": "Engineer Cafe's multilingual AI reception",
-        "body": "We developed a multilingual voice guide for Engineer Cafe in Fukuoka and published the source code."
+        "title": "Multilingual reception at Engineer Cafe",
+        "body": "Visitors in Fukuoka can ask about opening hours and facilities in their own language. We built the voice guide and published its source code."
       },
       {
         "id": "legacy-migration",
-        "title": "Vocational school core data migration",
-        "body": "Working under the lead developer, we organized the school’s data and migrated it to the cloud."
+        "title": "Student records at a vocational school",
+        "body": "Attendance records and grades were stored in different places. As a subcontractor, we organized the data, moved it to the cloud and handed over the documentation."
       },
       {
         "id": "isms",
@@ -281,7 +283,7 @@
     },
     "proposal": {
       "eyebrow": "Medical & Healthcare",
-      "title": "AI adoption for medical institutions, starting with organizing records and preparing documents.",
+      "title": "Draft referral letters from clinical records for physicians to review.",
       "lead": [
         {
           "p": "Say you want to try using AI to draft referral letters."
@@ -621,7 +623,7 @@
     },
     "proposal": {
       "eyebrow": "Professional Services",
-      "title": "Building AI into the work of licensed professional firms, while checking the grounds for each answer.",
+      "title": "Review client responses alongside the source documents.",
       "lead": [
         {
           "p": "Say a client sends you a question similar to one you have handled before."
@@ -936,7 +938,7 @@
     },
     "proposal": {
       "eyebrow": "Construction",
-      "title": "Less re-keying of daily construction reports. Connecting the information you already have to each prime contractor's formats.",
+      "title": "Reuse one site report across contractor templates.",
       "lead": [
         {
           "p": "Say a daily report entered on a smartphone at the site has reached the office."
@@ -1261,7 +1263,7 @@
     },
     "proposal": {
       "eyebrow": "Manufacturing",
-      "title": "Turning the tacit knowledge of the factory floor into knowledge the next person can use.",
+      "title": "Record how a technician spotted a fault.",
       "lead": [
         {
           "p": "Say a piece of equipment isn't running right."
@@ -1583,10 +1585,10 @@
     },
     "proposal": {
       "eyebrow": "Education",
-      "title": "Support for schools and universities, starting with data integration for school administration and academic affairs.",
+      "title": "Keep student records traceable when staff change.",
       "lead": [
         {
-          "p": "In a vocational school core data migration, the first thing we dealt with was scattered data."
+          "p": "A vocational school’s records were spread across nine locations. What did we need to preserve so incoming staff could follow the same student’s history after migration?"
         }
       ],
       "sections": [
@@ -1798,61 +1800,62 @@
     }
   },
   "works": {
-    "title": "Our work speaks for itself.",
-    "intro": "We showcase implementation work spanning different domains and different starting points. We show it through code, operations, and numbers — not claims.",
-    "note": "* For confidentiality, we withhold client names, product names and some specifications, focusing instead on the challenge, design, implementation and operation.",
+    "title": "How the work changed",
+    "intro": "From handing over student records to answering a visitor in their own language, each example describes the problem and the part Cor. played.",
+    "note": "Some client names and technical details are withheld for confidentiality.",
     "ndaNote": "* Under NDA: client names, product names, and some specifications are presented in abstracted form.",
     "items": [
       {
-        "name": "Grift — our own product that extracts verifiable facts from git history",
-        "tag": "In-house product",
-        "description": "Challenge: résumés and interviews alone rarely convey what an engineer's work actually involves, and activity metrics such as commit counts are easily inflated with generative AI. Design & implementation: we built a CLI that uses no AI (LLM) for measurement and extracts facts such as attribution and test co-changes from git history, and published it as open source (MIT License). Operation: we are accepting inquiries about trials from sales teams at recruiting agencies and SES companies and from hiring teams at companies that build their own software.",
-        "href": "grift"
+        "name": "Using Grift to ask about the work behind a résumé",
+        "tag": "Our product · Grift",
+        "description": "Recruitment agencies, staffing firms and hiring teams at companies that build their own software can discuss code changes and tests using Git records the engineer chooses to share. Grift CLI is free.",
+        "href": "/works/grift"
       },
       {
-        "name": "Engineer Cafe Navigator",
+        "name": "A multilingual voice guide at Engineer Cafe in Fukuoka",
         "tag": "OSS / Public release",
-        "description": "An AI guidance system that answers visitors' questions in natural dialogue based on facility information. Challenge: responding to the wide range of questions about the facility was costly, and visitors had difficulty finding information. Design & implementation: we organized public information and FAQs and designed and built an AI chatbot platform that generates appropriate answers. Operation: released as open source, aiming for a structure in which the community can lead continuous improvement and operation.",
+        "description": "Visitors can ask questions in their own language. The system uses facility information written in Japanese. We released Engineer Cafe Navigator as open source.",
         "href": "/works/engineer-cafe-navigator"
       },
       {
-        "name": "Development of a generative-AI SaaS platform that handles images and text together",
+        "name": "Creating images and text in one workflow",
         "tag": "SaaS development",
-        "description": "A SaaS platform that combines multiple AI models to automate content generation for each purpose. Challenge: producing content that combines images and text required a large amount of human effort. Design & implementation: we designed an API integration platform that unifies several multimodal AI models and generates output matching the requirements consistently. Operation: we provided an interface that end users can operate intuitively and built an operating structure that allows continuous feature expansion.",
+        "description": "We combined several AI models and built an interface that lets users generate images and text together for the content they need.",
         "href": null,
         "nda": true,
         "note": "* For confidentiality reasons, we withhold information that could identify the project."
       },
       {
-        "name": "Renewal and operational design of a large-scale survey collection and analysis platform",
+        "name": "Asking follow-up questions in a survey",
         "tag": "Core system renewal",
-        "description": "A system renewal for processing and analyzing a large volume of response data securely and in real time. Challenge: the performance of the existing system had declined, and both the lag before analysis and the operational load were increasing. Design & implementation: we designed and reimplemented load balancing that withstands heavy access, together with secure data storage rules. Operation: we put operation logging and permission management in place and moved to a data management structure that reduces concerns when running it day to day.",
+        "description": "We took over development and automated testing and releases. The conversational feature saw 484 uses across 12 projects after launch.",
         "href": "/works/survey-platform-renewal",
         "nda": true,
         "note": "* Under NDA, the client name, product name, and some specifications are presented in abstracted form."
       },
       {
-        "name": "Vocational school core data migration (data platform)",
+        "name": "Keeping student records traceable through staff changes",
         "tag": "Core system renewal",
-        "description": "Over about eight months, we migrated, designed, and prepared the data platform as a second-tier subcontractor. Working under the lead developer, we organized scattered data and migrated three databases to cloud-hosted PostgreSQL, moving about 5.86 million rows across 30 tables with zero errors. We standardized the encoding to UTF-8 and delivered decision records (ADRs) and handover documentation.",
+        "description": "Records were scattered across nine locations. As a subcontractor to the lead developer, we spent about eight months designing the data layer and migrating three databases to cloud PostgreSQL. We standardized text encoding and moved 5.86 million rows in 30 tables with zero migration errors.",
         "href": "/works/legacy-core-system-cloud-migration",
         "nda": true,
         "note": "* For confidentiality reasons, we withhold information that could identify the project."
       },
       {
-        "name": "Prototype of software that helps draft floor plans",
+        "name": "Drafting floor plans for designers to review",
         "tag": "Prototype",
-        "description": "A validation combining specialist knowledge from the architecture industry with AI to support drawing work in the early design phase. Challenge: preparing floor-plan proposals in the early design phase took time, which held back the speed of client proposals. Design & implementation: we defined data-shaping rules so that AI could work with building standards and industry-specific design rules, and designed and built a prototype. Operation: we set out a flow in which people carry out the final check of the generated drawings, and assessed whether it could be incorporated into day-to-day work.",
+        "description": "We organized building codes and design rules for an early-stage drafting prototype. Designers reviewed the plans generated by AI.",
         "href": null,
         "nda": true,
         "note": "* Under NDA, the client name, product name, and some specifications are presented in abstracted form."
       },
       {
-        "name": "Corporate training and technical advisory",
+        "name": "Helping in-house teams use AI",
         "tag": "Training & technical advisory",
-        "description": "Training at a major manufacturer, local LLM workshops, LLM courses for data analysis companies, and technical advice on using on-device AI on iPhone to generate meeting minutes."
+        "description": "We ran training for a large manufacturer, workshops on local language models and courses for a data analytics company. We also advised on an iPhone app that generates meeting minutes on the device."
       }
-    ]
+    ],
+    "guidesTitle": "Before you start a project"
   },
   "services2026": {
     "title": "Five Cor. businesses built around in-house enablement",
@@ -1936,7 +1939,7 @@
     "entryLabel": "Get the company profile",
     "entryNote": "Enter your company, name and email to download the PDF right away.",
     "title": "Company profile",
-    "lead": "A PDF in English covering how we work, what it costs, implementation examples and company facts.",
+    "lead": "What will your team need to bring development in-house? The PDF covers how we work, project costs, implementation examples and company details.",
     "consultHeading": "Discuss your project",
     "consultNote": "Tell us about your work and where you need help. You can leave out real data and confidential documents.",
     "pdfDownload": "Download the company profile (PDF)",
@@ -2047,8 +2050,8 @@
   },
   "aboutPage": {
     "kicker": "About Cor.Inc.",
-    "title": "Chasing \"Kyousou.\"",
-    "lead": "Cor.Inc. is a development firm specializing in in-house enablement. From the start, we build systems your team can run. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. AI and digital technology are tools to help your team work independently, not goals in themselves.",
+    "title": "Start with the problem your team needs to solve.",
+    "lead": "At Cor.Inc., we work alongside your team to build software you can run in-house. We review how you work, assess your existing systems and help you set up a secure environment. We train your staff and step back once they can run the system on their own.",
     "kyousouTitle": "What \"Kyousou\" means.",
     "kyousouLead": "AI and systems create value only when they are used on the ground. That is why we are not simply order-takers who build whatever we are told. We face the challenge alongside our customers as equals, and when systematization is not the best path, we honestly suggest that it may be better not to build yet. We value the spirit of \"Kyousou\" — co-creating essential problem-solving together.",
     "kyousou": [
@@ -2074,8 +2077,8 @@
       }
     ],
     "kyousouAxis": "\"Kyousou\" is the implementation mindset that turns differences into outcomes.",
-    "whyFocusTitle": "To go beyond the walls that stall real work.",
-    "whyFocusBody": "Confidential information is often hard to share with external AI, and résumés and interviews alone tell you little about how an engineer works. Some workplace problems cannot be solved by general-purpose cloud AI alone. To reduce that uncertainty, Cor. focuses on secure in-house environments that keep data inside the company (local AI, etc.) and Grift, which extracts verifiable facts from git history.",
+    "whyFocusTitle": "Where does the work get stuck?",
+    "whyFocusBody": "Two questions come up in day-to-day work. How can a team use AI when its data must stay in-house? How can a hiring manager learn what a candidate actually built? We help companies set up AI on their own systems. Our tool Grift helps hiring teams discuss specific changes in the Git history a candidate chooses to share.",
     "structuralChallenges": {
       "title": "Beyond an interest in AI, are you facing any of these structural challenges in management and day-to-day operations?",
       "items": [
@@ -2815,13 +2818,56 @@
     "empty": "No press releases are published at the moment.",
     "contactLabel": "Press inquiries"
   },
+  "industryJourney": {
+    "label": "Example workflow",
+    "medical": {
+      "title": "Drafting a referral letter",
+      "steps": [
+        "Select the necessary chart entries.",
+        "Draft the letter in the clinic’s format.",
+        "The physician checks the content."
+      ]
+    },
+    "shigyo": {
+      "title": "Replying to a client",
+      "steps": [
+        "Find a similar case and its source documents.",
+        "Show the draft beside the sources it uses.",
+        "A professional checks the evidence against this case."
+      ]
+    },
+    "construction": {
+      "title": "Preparing a daily site report",
+      "steps": [
+        "Reuse the details entered on site.",
+        "Map each field to the contractor’s template.",
+        "The person responsible reviews and approves the report."
+      ]
+    },
+    "manufacturing": {
+      "title": "Passing on maintenance decisions",
+      "steps": [
+        "Collect recordings and the maintenance log.",
+        "Link the warning signs to the action taken.",
+        "The next technician can look up similar cases."
+      ]
+    },
+    "education": {
+      "title": "Handing over student records",
+      "steps": [
+        "Locate attendance and grade records.",
+        "Check how each entry links to the student.",
+        "Pass on the records and how to interpret them."
+      ]
+    }
+  },
   "caseStudy": {
     "griftReleaseNotes": "Grift CLI {version} release notes",
     "breadcrumbWorks": "Works",
     "ndaHeading": "* Parts of this case are abstracted due to NDA and confidentiality.",
     "updatedLabel": "Updated",
     "nextHeading": "Want to know more about this case?",
-    "nextLead": "Let us think through the challenges on your side, together.",
+    "nextLead": "Tell us about the task that’s giving you trouble and how you handle it today.",
     "relatedHeading": "Related work",
     "categories": {
       "grift": "Grift",
@@ -2838,7 +2884,10 @@
       "techCultureAbout": "About the company",
       "techCultureContact": "Contact"
     },
-    "titleSuffix": " | Cor.Inc."
+    "titleSuffix": " | Cor.Inc.",
+    "contents": "In this case study",
+    "griftProduct": "Get started with Grift",
+    "griftTep": "How measurement works (TEP)"
   },
   "regionalTrust": {
     "fukuoka100Title": "Fukuoka's 100 Representative Companies 2026-2027",
@@ -2847,7 +2896,7 @@
   "companyPage": {
     "kicker": "Company",
     "title": "Company Profile",
-    "lead": "Cor.Inc. is a Fukuoka development firm specializing in in-house enablement. We work with you throughout, from reviewing operations and assessing existing systems to training your staff and setting up a secure in-house environment. We step away once your team can handle the work on its own. As our own products, we develop Grift and software for smart glasses for factories.",
+    "lead": "Cor.Inc. is a software company based in Fukuoka, Japan. We help teams bring development in-house by reviewing existing systems, training staff and setting up secure environments. We also develop Grift and software for smart glasses for factories.",
     "asOf": "As of December 6, 2026",
     "profileTitle": "Basic Information",
     "profile": [
@@ -2897,13 +2946,13 @@
       }
     ],
     "businessTitle": "Five businesses",
-    "businessLead": "All five businesses focus on helping clients build in-house capabilities and operate independently. The list below also shows where each business stands. We have two products of our own: Grift and software for factory smart glasses. Both grew out of our belief that people can work from the same facts, and both are designed to keep sensitive information in-house.",
+    "businessLead": "We help companies run their own systems and train the people who maintain them. Our two products, Grift and software for factory smart glasses, help teams review records of real work while keeping sensitive information in-house.",
     "business": [
       {
         "name": "Grift",
         "tagline": "",
-        "description": "Our own product that extracts verifiable facts from an engineer's development record (git history). It assigns no scores and gives the same result no matter who runs it.",
-        "status": "The CLI is available free of charge under the MIT License. We are taking inquiries about company trials (PoC) from three groups. They are sales staff and coordinators at SES (IT staffing) and recruiting firms, hiring leads and engineering managers at companies that build their own software, and staff leading a move to in-house development."
+        "description": "Use the Git history a candidate chooses to share to see which parts of the code they changed and the tests they added. Hiring teams and engineers can use those examples to prepare interview questions together.",
+        "status": "The CLI is free under the MIT License. Contact us to discuss a company trial. The sales dashboard is still in development. We work with IT staffing and recruiting agencies, hiring and engineering leads at companies that build their own software, and teams bringing development in-house."
       },
       {
         "name": "Secure In-House Environments That Keep Data Inside the Company (Including Local AI)",
@@ -3023,7 +3072,7 @@
       "relatedWorksTitle": "Related work and case studies",
       "allWorksLabel": "See all work and case studies",
       "industriesTitle": "Common themes by industry",
-      "industriesLead": "Every industry gets stuck for different reasons. Our industry pages cover the usual problems and how Cor. works alongside you.",
+      "industriesLead": "Explore which records each workflow uses and where people make decisions.",
       "otherServicesTitle": "Other services",
       "ctaTitle": "Start by checking the information you handle.",
       "ctaNote": "The button takes you to our contact page, where our AI receptionist Cloudia will ask what you need.",
@@ -3031,7 +3080,7 @@
     },
     "serviceAssessment": {
       "catch": "We find the work AI can take on, starting from the information you handle.",
-      "lead": "Contracts, meeting minutes, customer information, quotes, internal know-how. Your company holds plenty of information AI could use, yet you can't tell whether it is safe to hand it to an external AI as is. This assessment is for executives and back-office teams at small and mid-sized companies, and we think it through with you from there.",
+      "lead": "When summarizing a meeting, can you send customer names and prices to an external AI service? We trace each task, identify information that must stay in-house and document what you need to decide whether to build.",
       "terms": [
         {
           "term": "Cloud AI",
@@ -3047,11 +3096,11 @@
         }
       ],
       "situations": {
-        "title": "Is this where you are stuck?",
+        "title": "Questions for the assessment",
         "items": [
-          "You don't know whether confidential data can go to an external AI.",
-          "You don't know where to start, and time keeps passing.",
-          "When you ask a vendor, the talk jumps straight to a large development project."
+          "Which part of the work takes the most time?",
+          "What information must stay in-house?",
+          "What can your existing tools already do?"
         ]
       },
       "steps": {
@@ -3106,7 +3155,7 @@
     },
     "serviceLocalLlm": {
       "catch": "Start by putting one workflow into production.",
-      "lead": "We do not run throwaway proofs of concept (PoCs). We proceed only if both sides confirm the need during the pre-study and assessment. One or two people from your company join the work. We work with them on one priority workflow to quickly deliver its first production system, set up a secure environment and help your team run it independently.²\n² The foundation build takes up to three months. Any extension or delay requires a separate contract.",
+      "lead": "After the assessment, we select one workflow both teams agree needs development. One or two people who will run it join us to build the production environment and document operating procedures. This phase takes up to three months. Extensions and delays require a separate agreement.",
       "terms": [
         {
           "term": "Local AI",
@@ -3122,11 +3171,11 @@
         }
       ],
       "situations": {
-        "title": "What to check before using AI in your production workflows",
+        "title": "Decisions before launch",
         "items": [
-          "You have confidential data, so you can't send it all to a cloud AI.",
-          "You can't judge in-house whether a local AI would really work for your business.",
-          "Without internal rules, what we build fails to become part of daily work."
+          "Which data stays in-house and which can go to the cloud?",
+          "Who checks the output?",
+          "Who will maintain the system after launch?"
         ]
       },
       "steps": {
@@ -3170,7 +3219,7 @@
     },
     "serviceAiDev": {
       "catch": "We integrate AI into real workflows and support its use beyond the build.",
-      "lead": "We work alongside you from defining the problem through design, implementation and operation, leaving the methods and know-how in-house. We use generative AI, RAG, AI agents, image and audio processing and other methods to build systems that fit into real workflows.",
+      "lead": "For a multilingual voice guide, which sources should it use and who will keep them current? We work through questions like these with staff, then design, build and hand over a system they can operate.",
       "terms": [
         {
           "term": "RAG",
@@ -3186,7 +3235,7 @@
         }
       ],
       "situations": {
-        "title": "If you want to get things like this moving",
+        "title": "Examples of development work",
         "items": [
           "Move an aging core system to the cloud.",
           "Introduce AI reception or chat that can guide people in multiple languages.",

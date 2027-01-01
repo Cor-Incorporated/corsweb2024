@@ -1,6 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
+import { localizeEntries, toCleanSlug } from '../../utils/content-i18n';
+import LbClauses from '../common/LbClauses.astro';
 import NextStep from '../common/NextStep.astro';
-import { getContactUrl, resolveExternalHref } from '../../config/site';
+import { getContactUrl } from '../../config/site';
 import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
@@ -22,78 +25,61 @@ type WorkItem = {
 };
 
 // 公開実績: href なしでも NDA 匿名事例は残す。「準備中」バッジは出さない（ADR-0007）。
-// griftai.org / センチネル 'grift' は env 経由に解決（ADR-0010）。
-const workItems = (t.works.items as readonly WorkItem[]).map((item) => {
-  const resolved = resolveExternalHref(item.href ?? null, {
-    intent: 'grift-team-beta',
-    source: 'works',
-  });
-  // href は ja 基準のサイト内パス（/works/<slug>）。翻訳済みの詳細が各言語に存在するため、
-  // 現在ロケールの版へ向ける（ja は素通り）。これをしないと非ja 一覧から ja 詳細へ落ちる。
-  const href = resolved?.startsWith('/') ? getLocalizedUrl(resolved, currentLocale) : resolved;
-  return { ...item, href };
-});
+const workItems = (t.works.items as readonly WorkItem[]).map((item) => ({
+  ...item,
+  href: item.href ? getLocalizedUrl(item.href, currentLocale) : null,
+}));
+
+// 進め方を説明する2本は、顧客に納品した実績とは別に案内する。
+const guides = localizeEntries(
+  await getCollection('cases', ({ data }) => !data.isDraft && ['confidential-ai', 'local-llm'].includes(data.category)),
+  currentLocale,
+).sort((a, b) => a.data.category.localeCompare(b.data.category));
 ---
 
-<div class="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20 lg:max-w-content lg:px-8">
-  <div class="flex max-w-3xl flex-col gap-4 pb-10 sm:pb-12 lg:max-w-content">
-    <LbHeading as="h1" class="type-heading text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl" text={t.works.title} />
-    <LbText class="type-copy max-w-[40em] text-lg text-primary-950/70 dark:text-primary-200/70" text={t.works.intro} />
-  </div>
+<div class="mx-auto max-w-content px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+  <header class="flex flex-col gap-5 pb-8">
+    <LbHeading as="h1" class="type-heading text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl" text={t.works.title} />
+    <LbText class="type-copy max-w-[40em] text-lg text-primary-950/85 dark:text-primary-200/90" text={t.works.intro} />
+    <LbText class="type-copy max-w-[40em] text-sm text-primary-950/70 dark:text-primary-200/75" text={t.works.note} />
+  </header>
 
-  <LbText class="type-copy mb-12 max-w-[40em] text-sm text-primary-950/70 dark:text-primary-200/70" text={t.works.note} />
-
-  <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      workItems.map((item) => {
-        const isNda = Boolean(item.nda);
-        const tag = (
-          <span class="inline-flex w-fit rounded-full bg-primary-500/15 px-3 py-1 text-xs font-medium text-primary-950/70 dark:bg-primary-400/15 dark:text-primary-200/70">
-            {item.tag}
-          </span>
-        );
-        const body = (
-          <>
-            <div class="flex items-center gap-2">{tag}</div>
-            <LbHeading as="h2" class="type-heading text-lg font-medium tracking-tight" text={item.name} />
-            {/* card の説明は card 全体を覆う <a> の中にあり、link の文字以外も包むため印を付けない */}
-            <p class="type-copy text-base text-primary-950/70 dark:text-primary-200/70">
-              {item.description}
-            </p>
-            {isNda && (
-              <p class="type-copy mt-auto text-xs text-primary-950/70 dark:text-primary-200/70">
-                {item.note || t.works.ndaNote}
-              </p>
-            )}
-          </>
-        );
-
-        return item.href ? (
-          <li>
-            <a
-              class="group relative flex h-full cursor-pointer flex-col gap-3 rounded-3xl bg-primary-500/10 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-primary-400/10 dark:focus-visible:ring-offset-primary-950"
-              href={item.href}
-              rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              target={item.href.startsWith('http') ? '_blank' : undefined}
-            >
-              <span
-                aria-hidden="true"
-                class="absolute right-5 top-5 text-primary-950/40 opacity-0 transition group-hover:opacity-100 dark:text-primary-200/40"
-              >
-                ↗
-              </span>
-              {body}
-            </a>
-          </li>
-        ) : (
-          <li class="flex h-full flex-col gap-3 rounded-3xl bg-primary-500/10 p-6 dark:bg-primary-400/10">
-            {body}
-          </li>
-        );
-      })
-    }
+  <ul class="border-y border-primary-950/20 dark:border-primary-200/25" data-work-list>
+    {workItems.map((item) => (
+      <li class="group relative grid gap-3 border-b border-primary-950/15 py-7 last:border-b-0 dark:border-primary-200/20 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:py-9">
+        <div>
+          <p class="mb-2 text-sm font-semibold text-[color:var(--site-action)]">{item.tag}</p>
+          <h2 class="type-heading lb-heading text-xl font-semibold tracking-tight sm:text-2xl">
+            {item.href ? (
+              <a href={item.href} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4 focus-visible:outline-2">
+                <LbClauses text={item.name} />
+              </a>
+            ) : <LbClauses text={item.name} />}
+          </h2>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <LbText class="type-copy max-w-[40em] text-base text-primary-950/80 dark:text-primary-200/90 sm:text-lg" text={item.description} />
+          {item.href && <span class="shrink-0 text-2xl text-[color:var(--site-action)]" aria-hidden="true">→</span>}
+        </div>
+      </li>
+    ))}
   </ul>
 
+  <section class="mt-16">
+    <LbHeading as="h2" class="type-heading text-2xl font-semibold sm:text-3xl" text={t.works.guidesTitle} />
+    <ul class="mt-6 grid gap-6 md:grid-cols-2">
+      {guides.map(({ data, id }) => (
+        <li class="border-l-2 border-[color:var(--site-action)] pl-5">
+          <h3 class="lb-heading type-heading text-xl font-medium">
+            <a href={getLocalizedUrl(`/works/${toCleanSlug(id)}`, currentLocale)} class="underline-offset-4 hover:underline">
+              <LbClauses text={data.title} /><span aria-hidden="true">&nbsp;→</span>
+            </a>
+          </h3>
+          <LbText class="type-copy mt-3 max-w-[40em] text-base text-primary-950/80 dark:text-primary-200/90" text={data.description} />
+        </li>
+      ))}
+    </ul>
+  </section>
 </div>
 
 <NextStep

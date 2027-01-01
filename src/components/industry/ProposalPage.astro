@@ -8,6 +8,7 @@ import type { IndustrySlug } from '../../config/industry-context';
 import { industryContactSource } from '../../config/industry-context';
 import { getCurrentLocale, getTranslations } from '../../utils/i18n';
 import DocumentRequestEntry from '../contact/DocumentRequestEntry.astro';
+import LbText from '../common/LbText.astro';
 import IndustryPaths from './IndustryPaths.astro';
 import ProposalBlocks from './ProposalBlocks.astro';
 import ProposalHeading from './ProposalHeading.astro';
@@ -34,7 +35,9 @@ const locale = getCurrentLocale(Astro.url);
 if (!isProposalLocale(locale)) {
   throw new Error(`ProposalPage は PROPOSAL_LOCALES の言語だけで使う（${locale} の ${industry} で呼ばれた）`);
 }
-const page = proposalPageSchema.parse(getTranslations(locale)[PAGE_KEYS[industry]].proposal);
+const t = getTranslations(locale);
+const page = proposalPageSchema.parse(t[PAGE_KEYS[industry]].proposal);
+const example = t.industryJourney[industry];
 assertProposalLinks(page, PROPOSAL_LINKS[industry], `${locale}/${PAGE_KEYS[industry]}`);
 const inquiryHref = industryInquiryHref(locale, industry);
 const inquiryClass = 'site-action inline-flex min-h-[48px] w-full max-w-sm scroll-mb-28 items-center justify-center rounded-full px-4 py-3 text-center text-base font-semibold [overflow-wrap:anywhere] sm:w-auto';
@@ -56,6 +59,23 @@ const ctaParagraphs = page.cta.body.flatMap((block) => 'p' in block ? [block.p] 
         {page.cta.primary}
       </a>
     </div>
+    <figure class="mt-9 border-y border-primary-950/20 py-6 dark:border-primary-200/25" data-industry-example>
+      <figcaption class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <span class="text-sm font-semibold text-[color:var(--site-action)]">{t.industryJourney.label}</span>
+        <LbText as="span" class="text-xl font-semibold" text={example.title} />
+      </figcaption>
+      <ol class="mt-5 grid gap-4 sm:grid-cols-3">
+        {example.steps.map((step, index) => (
+          <li class="flex items-baseline gap-3 sm:flex-col sm:items-stretch sm:gap-2">
+            <div class="flex shrink-0 items-center gap-3 text-sm font-semibold tabular-nums text-[color:var(--site-action)]" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+              <span class="hidden h-px grow bg-current opacity-40 sm:block"></span>
+            </div>
+            <LbText class="type-copy text-base text-primary-950/85 dark:text-primary-200/90" text={step} />
+          </li>
+        ))}
+      </ol>
+    </figure>
     <div class="mt-6 sm:mt-8">
       <ProposalBlocks blocks={page.lead} industry={industry} page={page} />
     </div>

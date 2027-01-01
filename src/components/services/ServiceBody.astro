@@ -17,7 +17,7 @@ import LbClauses from '../common/LbClauses.astro';
 import LbText from '../common/LbText.astro';
 
 // /services/<slug>（ja）と /[lang]/services/<slug>（非ja）で共有する、サービスのページの本体（ADR-0024）。
-// どんな業務がよくなるか → 業種ごとのよくあるテーマ → 止まっているところ → 言葉 → 進め方 → 手元に残るもの →
+// どんな業務がよくなるか・先に確かめること → 業種ごとのよくあるテーマ → 言葉 → 進め方 → 手元に残るもの →
 // 費用 → 実績 → ほかのサービス → 最後に 1 か所だけ相談の CTA。
 // 技術の言葉（ローカルAI・自走基盤構築 など）で始めない（読み手はエンジニアではない決裁者。ADR-0024 の 2）。サービス名は見出しの上の小さなラベルにする。
 // 以前はヘッダーの「サービス」から intent 付きの問い合わせページへ直行していた。読んでから Cloudia へつなぐ。
@@ -92,13 +92,13 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
 
 <!-- 1. Hero -->
 <section class="pb-12 pt-12 sm:pb-16 sm:pt-20">
-  <div class="mx-auto w-full max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
-    <div class="flex max-w-4xl flex-col items-start gap-4 text-left sm:gap-6 lg:max-w-content">
+  <div class="mx-auto grid w-full max-w-2xl gap-9 px-4 sm:px-6 lg:max-w-content lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-14 lg:px-8">
+    <div class="flex flex-col items-start gap-4 text-left sm:gap-6">
       <p class="text-base font-medium text-primary-600 dark:text-primary-400 sm:text-lg" data-reveal>
         {name}
       </p>
       <h1
-        class="lb-heading text-balance text-3xl font-semibold leading-[1.2] sm:text-4xl lg:text-5xl"
+        class="lb-heading text-balance text-3xl font-semibold leading-snug sm:text-4xl xl:text-5xl"
         data-reveal
         style="--reveal-delay:0.1s"
       >
@@ -107,13 +107,39 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
       {/* 説明の p は data-reveal と style を持つため、p を残して中に印を置く。
           lg:max-w-content は外す（lg: 付きの幅は max-w-[40em] に勝つため、R2 の 40 字の箱が効かなくなる） */}
       <p
-        class="max-w-[40em] text-pretty text-lg leading-relaxed text-primary-950/70 dark:text-primary-200/70 sm:text-xl"
+        class="max-w-[40em] text-pretty text-base leading-relaxed text-primary-950/85 dark:text-primary-200/90 sm:text-lg"
         data-reveal
         style="--reveal-delay:0.2s"
       >
         <LbText as="span" text={page.lead} />
       </p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-1">
+        {[
+          { label: common.stepsTitle, href: '#process' },
+          { label: common.costTitle, href: '#cost' },
+          { label: common.relatedWorksTitle, href: '#examples' },
+        ].map(({ label, href }) => (
+          <li>
+            <a href={href} class="inline-flex min-h-[44px] items-center gap-1 font-medium text-[color:var(--site-action)] underline underline-offset-4">
+              {label}<span aria-hidden="true">↓</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
+    <section class="border-t-2 border-[color:var(--site-action)] pt-5" data-service-questions>
+      <LbHeading as="h2" class="type-heading text-xl font-semibold sm:text-2xl" text={page.situations.title} />
+      <ul class="mt-3 divide-y divide-primary-950/15 dark:divide-primary-200/20">
+        {page.situations.items.map((item, i) => (
+          <li class="flex items-baseline gap-3 py-3 sm:gap-5">
+            <span class="shrink-0 text-sm font-semibold tabular-nums text-[color:var(--site-action)]" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <LbText as="span" class="type-copy text-base" text={item} />
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </section>
 
@@ -125,11 +151,11 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
         <LbHeading as="h2" class="text-balance text-2xl font-medium tracking-tight sm:text-3xl" text={common.industriesTitle} />
         <LbText class="max-w-[40em] text-pretty text-lg leading-relaxed text-primary-950/70 dark:text-primary-200/70" text={common.industriesLead} />
       </div>
-      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <ul class="grid gap-x-10 border-t border-primary-950/20 dark:border-primary-200/25 lg:grid-cols-2 lg:border-t-0">
         {
           industries.map((industry, i) => (
             <li
-              class="group relative flex h-full flex-col gap-2 rounded-3xl bg-primary-500/10 p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:bg-primary-400/10"
+              class="group relative flex h-full flex-col gap-2 border-b border-primary-950/20 py-5 dark:border-primary-200/25"
               data-reveal
               style={`--reveal-delay:${(0.1 + i * 0.06).toFixed(2)}s`}
             >
@@ -138,14 +164,14 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
                 <h3 class="lb-heading text-lg font-medium tracking-tight">
                   <a
                     href={industry.href}
-                    class="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                    class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
                   >
                     <LbClauses text={industry.name} />
                   </a>
                 </h3>
                 <span aria-hidden="true" class="mt-0.5 shrink-0 text-primary-600 transition group-hover:translate-x-0.5 dark:text-primary-400">→</span>
               </div>
-              <LbText class="text-pretty text-sm leading-relaxed text-primary-950/70 dark:text-primary-200/70" text={industry.theme} />
+              <LbText class="max-w-[40em] text-pretty text-base leading-relaxed text-primary-950/80 dark:text-primary-200/80" text={industry.theme} />
             </li>
           ))
         }
@@ -154,34 +180,10 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   </div>
 </section>
 
-<!-- 3. 読み手が止まっているところ -->
-<section class="py-20 sm:py-28">
+<!-- 3. このページで使う言葉（エンジニアではない決裁者向けに、専門用語を平易に言い換える。業務の話のあと、進め方の前に置く） -->
+<section class="py-12 sm:py-16">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
-    <div class="flex flex-col gap-10 sm:gap-12">
-      <h2 class="lb-heading max-w-3xl text-balance text-3xl font-medium tracking-tight sm:text-4xl lg:max-w-content" data-reveal>
-        <LbClauses text={page.situations.title} />
-      </h2>
-      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          page.situations.items.map((item, i) => (
-            <li
-              class="rounded-3xl bg-primary-500/10 p-6 text-pretty text-lg leading-relaxed dark:bg-primary-400/10"
-              data-reveal
-              style={`--reveal-delay:${(0.1 + i * 0.08).toFixed(2)}s`}
-            >
-              <LbText as="span" class="leading-relaxed" text={item} />
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 4. このページで使う言葉（エンジニアではない決裁者向けに、専門用語を平易に言い換える。業務の話のあと、進め方の前に置く） -->
-<section class="pb-20 sm:pb-28">
-  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
-    <div class="rounded-3xl border border-primary-900/10 p-6 dark:border-primary-300/10 sm:p-8" data-reveal>
+    <div class="rounded-2xl border border-primary-900/10 p-6 dark:border-primary-300/10 sm:p-8" data-reveal>
       <h2 class="text-base font-medium text-primary-950/70 dark:text-primary-200/70">{common.termsTitle}</h2>
       <dl class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3">
         {
@@ -199,8 +201,8 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   </div>
 </section>
 
-<!-- 5. 進め方 -->
-<section class="border-y border-primary-200 bg-primary-50 py-12 dark:border-primary-700 dark:bg-primary-950 sm:py-20">
+<!-- 4. 進め方 -->
+<section id="process" class="scroll-mt-28 border-y border-primary-200 bg-primary-50 py-12 dark:border-primary-700 dark:bg-primary-950 sm:py-20">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <div class="flex flex-col gap-10 sm:gap-12">
       <div class="flex max-w-3xl flex-col gap-4 lg:max-w-content" data-reveal>
@@ -228,7 +230,7 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   </div>
 </section>
 
-<!-- 6. 手元に残るもの・そのあと（書ける事実があるサービスだけ） -->
+<!-- 5. 手元に残るもの・そのあと（書ける事実があるサービスだけ） -->
 {
   (page.results || page.next) && (
     <section class="pt-20 sm:pt-28">
@@ -267,8 +269,8 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   )
 }
 
-<!-- 7. 費用（価格はこのページに載せない。判断待ち: ADR-0024）。6 がないページ（AI受託）でも進め方の帯から離すため、上にも余白を取る -->
-<section class="py-20 sm:py-28">
+<!-- 6. 費用と期間の目安 -->
+<section id="cost" class="scroll-mt-28 py-14 sm:py-20">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <div class="flex max-w-3xl flex-col gap-4 lg:max-w-content" data-reveal>
       <LbHeading as="h2" class="text-2xl font-medium tracking-tight sm:text-3xl" text={common.costTitle} />
@@ -277,8 +279,8 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   </div>
 </section>
 
-<!-- 8. 関係する実績・事例 -->
-<section class="pb-20 sm:pb-28">
+<!-- 7. 関係する実績・事例 -->
+<section id="examples" class="scroll-mt-28 pb-16 sm:pb-20">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <div class="flex flex-col gap-10">
       <h2 class="lb-heading text-balance text-2xl font-medium tracking-tight sm:text-3xl" data-reveal><LbClauses text={common.relatedWorksTitle} /></h2>
@@ -299,7 +301,7 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
                   <LbClauses text={item.title} />
                 </a>
               </h3>
-              <LbText class="line-clamp-3 text-pretty text-base text-primary-950/70 dark:text-primary-200/70" text={item.summary} />
+              <LbText class="text-pretty text-base text-primary-950/70 dark:text-primary-200/70" text={item.summary} />
             </li>
           ))
         }
@@ -315,7 +317,7 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   </div>
 </section>
 
-<!-- 9. ほかのサービス -->
+<!-- 8. ほかのサービス -->
 <section class="pb-20 sm:pb-28">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <div class="flex flex-col gap-10">
@@ -348,7 +350,7 @@ const serviceJsonLd = buildServiceJsonLd(currentLocale, {
   </div>
 </section>
 
-<!-- 10. CTA（ページの最後に 1 か所だけ。intent 付きで Cloudia のチャットへ） -->
+<!-- 9. CTA（ページの最後に 1 か所だけ。intent 付きで Cloudia のチャットへ） -->
 <section class="pb-24 sm:pb-32">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-content lg:px-8">
     <div
