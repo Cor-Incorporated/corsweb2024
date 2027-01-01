@@ -63,8 +63,20 @@ describe('会社の説明で、仕事の主語は Cor.', () => {
     expect(prompt).toMatch(/prototype ran on Azure.*OpenAI API directly/);
     expect(prompt).toMatch(/LangGraph.*conversation history during survey setup/);
     expect(prompt).toMatch(/membership service for creators on Google Cloud.*chat with Gemini.*AI models to generate videos/);
-    expect(prompt).toMatch(/label features in CAD drawings.*generate draft floor plans from site plans/);
+    expect(prompt).toMatch(/automatically generates floor plans from a site plan.*home sales staff.*family.*detached house/);
+    expect(prompt).toContain('speaking or typing a request was a design goal');
+    expect(prompt).not.toMatch(/real estate teams|before buying (it|the plot)|land acquisition/i);
     expect(prompt).toContain('Only name エンジニアカフェ among clients');
+  });
+
+  it.each(['ja', 'en'] as const)('%s の受付は実機での社内検証と工場での検証計画を区別し、各実績を案内する', (locale) => {
+    const prompt = buildSystemPrompt({ mode: 'intake', locale });
+    expect(prompt).toMatch(/internal test.*handwritten note.*checks the text against the original/);
+    expect(prompt).toContain('plans to test using photos in factory inspection reports');
+    const prefix = locale === 'en' ? '/en' : '';
+    for (const slug of ['floor-plan-prototype', 'smart-glasses']) {
+      expect(prompt).toContain(`https://cor-jp.com${prefix}/works/${slug}/`);
+    }
   });
 
   it('会社紹介資料はフォームの入力後に渡し、LINE は日本語の会話でだけ案内する', () => {
