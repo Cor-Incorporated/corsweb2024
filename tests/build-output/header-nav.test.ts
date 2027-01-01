@@ -22,7 +22,7 @@ function readHome(locale: Locale): string {
 }
 
 function desktopNav(html: string): string {
-  const match = html.match(/<nav\b[^>]*aria-label=["']?主要ページ["']?[^>]*>([\s\S]*?)<\/nav>/);
+  const match = html.match(/<nav\b[^>]*aria-label=["']?(?:主要ページ|Main navigation)["']?[^>]*>([\s\S]*?)<\/nav>/);
   return match?.[1] ?? '';
 }
 
@@ -40,7 +40,7 @@ describe('パソコンのヘッダー', () => {
   for (const locale of LOCALES) {
     it(`${locale}: ブログ・About・会社概要・実績・セキュリティ・ニュースへ行ける`, () => {
       const nav = desktopNav(readHome(locale));
-      expect(nav, `aria-label="主要ページ" の nav が無い（${locale}）`).not.toBe('');
+      expect(nav, `主要ナビゲーション が無い（${locale}）`).not.toBe('');
       const found = hrefs(nav);
       const missing = prefixed(locale, REQUIRED_PAGES).filter((p) => !found.includes(p));
       expect(missing, `ヘッダーにあるリンク: ${found.join(', ')}`).toEqual([]);
@@ -57,7 +57,7 @@ describe('パソコンのヘッダー', () => {
       const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
       expect(header, `<header> が無い（${locale}）`).not.toBe('');
       const nav = desktopNav(html);
-      expect(nav, 'aria-label="主要ページ" の nav が無い').not.toBe('');
+      expect(nav, '主要ナビゲーション が無い').not.toBe('');
       // 2026-11-19: nav の末尾にあった「お問い合わせ」を右の組の CTA（pill）へ移した。
       expect(nav, 'nav の中に CTA が残っている').not.toContain('source=header-quick');
       const cta = header.match(/<a\b(?=[^>]*source=header-quick)[^>]*>/)?.[0] ?? '';

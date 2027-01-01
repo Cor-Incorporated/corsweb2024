@@ -6,13 +6,13 @@ import { CONTACT_CALENDAR_VISIBLE } from '../../config/contact';
 import { getLineContactLink } from '../../config/line-contact';
 import { ORGANIZATION_NAMES, SOCIAL_LINKS } from '../../config/organization';
 import { SERVICE_PAGES, getServiceUrl } from '../../config/services';
-import { CURRENT_SITE, SITE_CHROME, commonLinksFor, siteChromeYear } from '../../config/site-chrome';
+import { CURRENT_SITE, commonLinksFor, siteChromeYear, siteLinks } from '../../config/site-chrome';
 
 const currentLocale = getCurrentLocale(Astro.url);
 const t = getTranslations(currentLocale);
 // 一番下の行（共通の帯）の中身。link とサイト切替の URL の正本は src/config/site-chrome.json。
 const chromeLinks = commonLinksFor(currentLocale);
-const chromeSites = SITE_CHROME.sites;
+const chromeSites = siteLinks(currentLocale);
 const line = getLineContactLink(currentLocale);
 
 const bottomLinks = [
@@ -133,7 +133,7 @@ const linkGroups = bottomLinks.map((group) => ({
           width="65"
           height="40"
           src="/assets/logo.avif"
-          alt="Cor.株式会社"
+          alt={ORGANIZATION_NAMES[currentLocale]}
           loading="lazy"
         />
         <p class="text-base leading-[1.8] text-[color:var(--site-muted)]">

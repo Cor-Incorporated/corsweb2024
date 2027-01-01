@@ -12,27 +12,22 @@ const copy = t.documentRequest;
 const line = getLineContactLink(locale);
 ---
 
-<div class="mx-auto max-w-reading px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-  <LbHeading as="h1" class="type-heading text-3xl font-medium tracking-tight sm:text-4xl" text={copy.title} />
-  <LbText class="mt-5 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.lead} />
+<div class="mx-auto max-w-reading px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+  <LbHeading as="h1" class="type-heading text-3xl font-semibold tracking-tight sm:text-4xl" text={copy.title} />
+  <LbText class="mt-4 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.lead} />
   <DocumentRequestForm />
-  <section class="mt-12 border-t border-primary-900/15 pt-8 dark:border-primary-300/20">
-    <LbHeading as="h2" class="text-xl font-medium sm:text-2xl" text={copy.consultHeading} />
+  <section class="mt-10 rounded-xl bg-[color:var(--color-alt)] p-5 sm:p-8">
+    <LbHeading as="h2" class="text-xl font-semibold sm:text-2xl" text={copy.consultHeading} />
     <LbText class="mt-3 max-w-[40em] text-base leading-relaxed sm:text-lg" text={copy.consultNote} />
-    <a
-      href={getGeneralConsultationUrl(locale, 'materials')}
-      class="mt-3 inline-flex min-h-[48px] items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-200"
-    >
-      {t.footer.links.contact}
-    </a>
-    {line && (
+    <div class="mt-5 flex flex-wrap gap-3">
       <a
-        href={line.href}
-        class="flex min-h-[48px] w-fit items-center font-medium text-[color:var(--site-action)] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-blue-200"
+        href={getGeneralConsultationUrl(locale, 'materials')}
+        class="inline-flex min-h-[48px] items-center rounded-lg border border-[color:var(--site-action)] px-5 py-3 font-semibold text-[color:var(--site-action)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        {line.label}
+        {t.footer.links.contact}
       </a>
-    )}
+      {line && <a href={line.href} class="line-action">{line.label}</a>}
+    </div>
   </section>
 </div>
 

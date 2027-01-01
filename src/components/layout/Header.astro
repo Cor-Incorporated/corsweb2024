@@ -32,7 +32,7 @@ const serviceLinks = [
   })),
   {
     name: nav.grift,
-    href: getGriftUrl('/', { intent: 'grift-team-beta', source: 'header' }),
+    href: getGriftUrl(currentLocale === 'en' ? '/en/' : '/', { intent: 'grift-team-beta', source: 'header' }),
     isExternal: true,
   },
   // メニューは頼めるサービスと Grift だけなので、事業の数（5つ）と食い違って見える。全体の一覧へつなぐ。
@@ -181,7 +181,7 @@ const langOptions = localeOrder.map((loc) => ({
       </span>
     </a>
 
-    <nav class="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex" aria-label="主要ページ">
+    <nav class="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex" aria-label={currentLocale === 'ja' ? '主要ページ' : 'Main navigation'}>
       {
         desktopNav.map((entry) =>
           entry.kind === 'menu' ? (
@@ -270,7 +270,7 @@ const langOptions = localeOrder.map((loc) => ({
         @click="$store.theme?.toggle()"
         class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-primary-900/10 hover:bg-primary-500/10 text-primary-950 transition focus:outline-none focus-visible:ring-2 dark:focus-visible:ring-primary-200 ring-primary-950 dark:border-primary-300/10 dark:bg-primary-400/10 dark:text-primary-200"
       >
-        <span class="sr-only">ライト / ダークモード切り替え</span>
+        <span class="sr-only">{currentLocale === 'ja' ? 'ライト / ダークモード切り替え' : 'Toggle light or dark mode'}</span>
         <!-- Moon (dark時)。Alpine 起動前も dark: バリアントで正しい方を出す -->
         <svg
           class="hidden h-[18px] w-[18px] dark:block"
@@ -315,7 +315,7 @@ const langOptions = localeOrder.map((loc) => ({
           aria-haspopup="true"
           class="inline-flex h-11 min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-primary-900/10 px-3.5 py-2 text-sm font-medium text-primary-950 ring-primary-950 transition hover:bg-primary-500/10 focus:outline-none focus-visible:ring-2 dark:focus-visible:ring-primary-200 dark:border-primary-300/10 dark:text-primary-200 dark:hover:bg-primary-400/10"
         >
-          <span class="sr-only">言語を切り替え / Language（{langShort[currentLocale]}）</span>
+          <span class="sr-only">{currentLocale === 'ja' ? '言語を切り替え' : 'Change language'} ({langShort[currentLocale]})</span>
           <span class="text-base leading-none" aria-hidden="true">{langFlags[currentLocale]}</span>
           <span aria-hidden="true">{langShort[currentLocale]}</span>
           <svg
@@ -391,7 +391,7 @@ const langOptions = localeOrder.map((loc) => ({
         aria-expanded="false"
         :aria-expanded="open.toString()"
       >
-        <span class="sr-only">Toggle menu</span>
+        <span class="sr-only">{currentLocale === 'ja' ? 'メニューを開閉' : 'Toggle menu'}</span>
         <svg
           class="block h-6 w-6"
           :class="{ 'hidden': open, 'block': !(open) }"
