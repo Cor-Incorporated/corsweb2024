@@ -1838,7 +1838,7 @@
       {
         "name": "Designing interviews for different surveys",
         "tag": "Client project",
-        "description": "Researchers wanted people to speak freely while covering the same points in every interview. We took over a chat prototype and built a system spanning survey design through to response tables in about four months. We replay earlier conversations to check each change.",
+        "description": "Researchers wanted people to speak freely while covering the same points in every interview. We took over a chat prototype and built a system spanning survey design through to response tables in about four months. We used sample conversations to test each change to the interview.",
         "href": "/works/survey-platform-renewal",
         "nda": true,
         "note": "We have agreed to keep the client and product names private.",

@@ -10,8 +10,8 @@ securityNote: "This is a project we worked on. We have agreed to keep the client
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "7ea354998ccbbd100d7f3c1fc7c533db3f9f5ee97bb25c0f0e8a5a51d2871151"
-translatedAt: "2027-01-01T13:50:45.519Z"
+translationSourceHash: "bfe019f0a8bc5111687de8ac4b26f3eaf5fffdc8243555910058eb76ac536dc0"
+translatedAt: "2027-01-01T13:57:49.355Z"
 translationModel: "openai-gpt-6"
 ---
 
@@ -33,12 +33,12 @@ The AI looks back over the conversation and asks about missing details. When it�
 
 When researchers exported the results, each question and answer took up a separate row. Following a single interview could mean reading dozens of rows.
 
-On February 10, 2026, we changed the export at the researchers’ request. Each interview now occupies one row, with questions and answers arranged in order across the columns. Researchers can compare responses side by side. We added a test for the new format that day.
+On February 10, 2026, we changed the export at the researchers’ request. The table showed each interview in one row, with up to 15 question-and-answer pairs across the columns. Researchers could compare how different people answered the same question. We added a test for the new format that day.
 
-## Checking earlier conversations with each change
+## Testing each change with sample conversations
 
 On February 25, testers found that an interview could get stuck on one topic. The next day, we taught the system to detect repetition and move on. We also added a test that recreates the problem.
 
-Could that fix cut short a useful follow-up? We use earlier conversations to check for that risk when we change how the AI asks questions.
+Could that fix cut short a useful follow-up? Whenever we changed how the AI asked questions, we used sample conversations to test when it should follow up and when it should move on.
 
 By March, researchers could set a different interview plan for each study. The March 14 development report listed 2,544 automated checks across the system, covering everything from interview flow to on-screen actions. We documented how to release changes for the next developer.

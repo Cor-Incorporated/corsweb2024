@@ -176,6 +176,8 @@ describe('Japanese company and product copy', () => {
     const jp = lang === 'ja';
 
     expect(survey).toContain(jp ? '一つの会話を1行' : 'one row');
+    expect(survey).toContain(jp ? '最大15組' : 'up to 15 question-and-answer pairs');
+    expect(housing).toContain(jp ? '2025年2月' : 'February 2025');
     // 当時の開発記録にある全体の項目数。実行回数や通過件数とは区別する。
     expect(survey).toContain('2,544');
     expect(survey).toContain(jp ? '3月14日の開発記録' : 'March 14 development report');
@@ -183,6 +185,7 @@ describe('Japanese company and product copy', () => {
     expect(survey).toContain(jp ? '翌日' : 'next day');
     expect(items[3].description).toContain(jp ? '試作版を引き継ぎ' : 'took over a chat prototype');
     for (const text of [survey, items[3].description]) {
+      expect(text).toContain(jp ? 'テスト用の会話例' : 'sample conversations');
       // 開発環境で作られた会話数は利用実績ではない。
       expect(text).not.toMatch(/484|27本|27 (?:automated )?workflows|決まった順に質問するアンケート|questionnaire followed a fixed sequence/i);
     }

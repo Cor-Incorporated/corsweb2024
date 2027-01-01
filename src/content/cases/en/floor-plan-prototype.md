@@ -9,8 +9,8 @@ securityNote: "This is a project we worked on. We have agreed to keep the client
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "c0f9adea48d3025d79d6a4e9abc3710a7ae5704c93dcdb602c450c28dc02fefa"
-translatedAt: "2027-01-01T13:50:45.517Z"
+translationSourceHash: "4315530254dad969d1b0225b19c04d12e0ec36ae0f787c27bc69808b5204f0f7"
+translatedAt: "2027-01-01T13:57:49.346Z"
 translationModel: "openai-gpt-6"
 ---
 
@@ -40,4 +40,4 @@ On June 10, 2025, we discussed how hard it was to move a wall when the drawing w
 
 The next day, we updated the interface. Designers could open a drawing, select a region and save the wall positions the AI identified in a format their design software could edit, all on one screen.
 
-We began examining drawings in February. In July, we moved the prototype and training data into the client’s cloud environment. We documented how to update the data so the next developer could add drawings and continue testing.
+We began examining drawings in February 2025. That July, we moved the prototype and training data into the client’s cloud environment. We documented how to update the data so the next developer could add drawings and continue testing.
