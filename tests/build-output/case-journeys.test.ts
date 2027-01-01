@@ -66,8 +66,8 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
     const technologies = {
       'legacy-core-system-cloud-migration': ['UTF-8', 'PostgreSQL'],
       'survey-platform-renewal': ['Azure', 'OpenAI', 'LangGraph'],
-      'creative-workflow': ['Gemini', 'Veo', 'Cloud SQL', 'LTX-2 Pro'],
-      'floor-plan-prototype': ['DXF', 'FreeCAD'],
+      'creative-workflow': ['Gemini', 'Veo', 'Google Cloud'],
+      'floor-plan-prototype': ['FreeCAD', '20'],
     };
     for (const [slug, terms] of Object.entries(technologies)) {
       const article = load(works + slug).querySelector('article');
@@ -75,6 +75,9 @@ describe.each(['ja', 'en'])('%s の事例・サービス・業種の導線', (lo
         .toContain(locale === 'ja' ? '私たちが実際に担当した仕事です' : 'This is a project we worked on');
       expect(article?.textContent).not.toContain('NDA');
       expect(article?.querySelector('.case-content')?.textContent).not.toMatch(/UTF-8|PostgreSQL|外部キー制約/);
+      // 専門用語は、必要な人が開いて読む補足に限る。
+      expect(article?.querySelector('.case-content')?.textContent)
+        .not.toMatch(/LangGraph|OpenAI|Cloud SQL|FreeCAD|DXF|\bAPI\b|アノテーション/);
       const more = article?.querySelector('details');
       expect(more?.querySelector('summary')?.textContent?.trim()).toBeTruthy();
       expect(more?.hasAttribute('open')).toBe(false);

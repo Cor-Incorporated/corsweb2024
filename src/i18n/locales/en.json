@@ -1825,27 +1825,27 @@
       {
         "name": "Making a video with AI",
         "tag": "Client project",
-        "description": "Creators had to search through past chats to pick up a project. We built a subscription service that groups chats by project. Creators can plan a video with Gemini, make images and turn them into clips.",
+        "description": "In about six months we built a subscription service for creators using AI models still in preview. Creators can plan a story with Gemini and generate images and videos. Two weeks after a request during development, we added a way to animate a face to match a recorded voice.",
         "href": "/works/creative-workflow",
         "nda": true,
         "note": "We have agreed to keep the client and product names private.",
         "technicalDetails": {
-          "label": "AI models and membership features",
-          "role": "We built sign-up, payments, saved conversations and a usage dashboard for the operator. The service runs on Cloud Run and stores account information and chats in Cloud SQL on Google Cloud.",
-          "technology": "We used Gemini 3 Flash for chat and Gemini 3 Pro Image for images. We connected Veo 3.1 for video and LTX-2 Pro to animate a face in sync with recorded speech."
+          "label": "How the service works for members",
+          "role": "We built the service on Google Cloud to save conversations for each member and track subscriptions and usage.",
+          "technology": "We used Gemini for planning and image creation, Veo to make videos from text and images, and a second provider’s model to animate a character from a picture and a recording."
         }
       },
       {
         "name": "Designing interviews for different surveys",
         "tag": "Client project",
-        "description": "We took over a chat prototype and built a conversational survey system in about four months. Researchers can specify which questions everyone gets and when the AI should ask for a reason.",
+        "description": "Researchers wanted people to speak freely while covering the same points in every interview. We took over a chat prototype and built a system spanning survey design through to response tables in about four months. We replay earlier conversations to check each change.",
         "href": "/works/survey-platform-renewal",
         "nda": true,
         "note": "We have agreed to keep the client and product names private.",
         "technicalDetails": {
-          "label": "How we rebuilt the prototype",
-          "role": "The original application on Azure called the OpenAI API directly. We separated tracking question order and progress from the AI’s job of asking follow-up questions.",
-          "technology": "We used LangGraph to define how to combine messages in the survey design conversation. We also changed the export to put each interview on one row."
+          "label": "How the system handles survey design and interviews",
+          "role": "The prototype ran on Azure and sent requests directly to OpenAI. We added a way to track question order and left the wording of follow-ups to the AI.",
+          "technology": "We used LangGraph to define how to combine the messages researchers exchange with AI when designing a survey."
         }
       },
       {
@@ -1864,14 +1864,14 @@
       {
         "name": "Assessing a site before making an offer",
         "tag": "Prototype",
-        "description": "A competitor might buy the land while the acquisitions team waits for a drawing. We labeled architectural drawings for AI training and built a prototype that generates preliminary floor plans from a site plan.",
+        "description": "A competitor could buy a lot while the acquisitions team waited for a drawing. We taught AI to read drawings, expanding from 5 types of labels to 27. In about six months we built a prototype that generates preliminary floor plans from a site plan.",
         "href": "/works/floor-plan-prototype",
         "nda": true,
         "note": "We have agreed to keep the client and product names private.",
         "technicalDetails": {
-          "label": "Preparing drawings and connecting to CAD software",
-          "role": "We marked rooms and roads on drawings to prepare training data, a process known as annotation. Our work extended from labeling the drawings to generating preliminary floor plans from a site plan.",
-          "technology": "We imported ten pairs of drawings in DXF, a CAD exchange format. Each pair showed a site with and without the building. We also made wall positions extracted from images editable in FreeCAD."
+          "label": "How we made drawings easier to review and edit",
+          "role": "We imported 20 drawings in ten pairs from design software. Each pair showed the same site before and after a designer added a building.",
+          "technology": "We extracted wall positions from images and converted them into a format designers can edit in FreeCAD."
         }
       },
       {

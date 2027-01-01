@@ -1,42 +1,44 @@
 ---
-title: "An AI interviewer that follows each study’s research plan"
-description: "We took over a chat prototype and gave researchers control over question order and when to ask a respondent for more detail."
+title: "An AI survey that gets back on track after a detour"
+description: "In about four months, we took a chat prototype through to a system for planning interviews and comparing responses in a table."
 category: "ai-contract"
 tags: ["Survey research", "Conversational AI", "Project takeover"]
 publishedAt: 2026-07-02
 updatedAt: 2027-01-01
-summary: "The AI could hold a conversation, but it sometimes strayed from the researcher’s plan. In about four months, we turned the prototype into a system for designing studies, conducting interviews and exporting responses in a table."
+summary: "Researchers need to cover the same questions with everyone to compare answers. But why ask someone to explain a choice they’ve already explained? We took over a research firm’s AI chat prototype and built a system for designing studies, conducting interviews and comparing answers in about four months."
 securityNote: "This is a project we worked on. We have agreed to keep the client and product names private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "9abf406d26ec52b5380053d3849fe0dc6199f756e6d1e4edda8d7a21d08f0a63"
-translatedAt: "2027-01-01T13:28:43.143Z"
+translationSourceHash: "7ea354998ccbbd100d7f3c1fc7c533db3f9f5ee97bb25c0f0e8a5a51d2871151"
+translatedAt: "2027-01-01T13:50:45.519Z"
 translationModel: "openai-gpt-6"
 ---
 
-## One answer, two very different follow-ups
+## What if you already gave the answer?
 
-Suppose someone tells you they use a product every morning. If you’re measuring frequency, you can move on. If you’re studying purchase decisions, you might want to know why they reach for that product on a busy morning.
+Imagine a survey about a product you use in the morning. If you say you use it every day, it makes sense to ask why. If you’ve already explained that you can use it with one hand on busy mornings, asking why again makes it sound as though nobody is listening.
 
-Our client conducts research for other companies. Each study calls for a different line of questioning. Yet even when researchers changed the instructions in the dashboard, the AI sometimes kept asking the same kinds of questions.
+Other studies only need to establish how often people use the product. Even when researchers adjusted their instructions for different studies, the prototype sometimes kept asking the same kinds of questions.
 
-## Researchers set the sequence and AI handles follow-ups
+## Separating the questions everyone gets from individual follow-ups
 
-We took over development in November 2025. The prototype sent the conversation history and instructions to an AI model. The model’s reply determined where the interview went next.
+When we took over development in November 2025, the prototype sent instructions and the conversation history to the AI, which then wrote the next question. The hard part was returning to unanswered questions after a conversation branched off.
 
-We proposed tracking progress in the application. Researchers now specify the required questions and their order. The system keeps track of which ones each respondent has answered.
+We proposed tracking the question order and progress of each interview. Researchers specify what to ask everyone. Where a reason matters, they can also define how much detail is enough.
 
-For questions that call for more detail, researchers specify what they need to learn before moving on. The AI checks earlier answers and asks about anything still missing.
+The AI looks back over the conversation and asks about missing details. When it’s time to move on, the system checks the record to find the next unanswered question.
 
-## One row per interview
+## Following an interview all the way to the client’s report
 
-The original export put each question and answer on a separate row. Researchers sometimes had to read dozens of rows to follow a single interview.
+When researchers exported the results, each question and answer took up a separate row. Following a single interview could mean reading dozens of rows.
 
-On February 10, 2026, we changed the export at the research team’s request. Each interview now occupies one row, with questions and answers arranged in order across the columns. That makes it easier to compare respondents. We added automated tests for the export the same day.
+On February 10, 2026, we changed the export at the researchers’ request. Each interview now occupies one row, with questions and answers arranged in order across the columns. Researchers can compare responses side by side. We added a test for the new format that day.
 
-## Fixing an interview that got stuck
+## Checking earlier conversations with each change
 
-On February 25, testers found that an interview could get stuck on a single topic. The next day, we added a check that detects repetition and moves the interview along. We also added a test that reproduces the problem.
+On February 25, testers found that an interview could get stuck on one topic. The next day, we taught the system to detect repetition and move on. We also added a test that recreates the problem.
 
-By March, we had completed the system for running conversational surveys with a different interview plan for each study. We left the next developers release instructions and automated tests to check that interviews follow the plan.
+Could that fix cut short a useful follow-up? We use earlier conversations to check for that risk when we change how the AI asks questions.
+
+By March, researchers could set a different interview plan for each study. The March 14 development report listed 2,544 automated checks across the system, covering everything from interview flow to on-screen actions. We documented how to release changes for the next developer.

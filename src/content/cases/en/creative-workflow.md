@@ -1,41 +1,45 @@
 ---
-title: "A subscription service where creators can plan and make videos in a chat"
-description: "We built a service on Google Cloud where creators can plan scenes with Gemini and make videos from images and recorded voices."
+title: "Turning early access to video AI into a subscription service for creators"
+description: "We tested new AI tools while building a service that combines story planning, image and video creation, project history, membership and payments."
 category: "ai-contract"
 tags: ["Video production", "Generative AI", "Subscription service"]
 publishedAt: 2027-01-01
-summary: "Creators can brainstorm a video with Gemini, make images for each scene and animate a character to match a recorded voice. We brought several AI models together in a chat-based service on Google Cloud."
+summary: "Our client wanted creators to use AI models that were still in preview. In about six months, we brought story planning, image and video creation, sign-up and payments into one service. When the client asked to animate a character’s lips to match a recording, we added the feature in two weeks."
 securityNote: "This is a project we worked on. We have agreed to keep the client and service names private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "6ea08404b862f9215bdd5834f4a0d5528e6ddb813730e830c1db5e71282b5ed9"
-translatedAt: "2027-01-01T13:28:43.134Z"
+translationSourceHash: "a4a0e4522f4dd87fb269cd13d187be0ab2deb03b7c3019fc2aef5a99063b7c15"
+translatedAt: "2027-01-01T13:50:45.506Z"
 translationModel: "openai-gpt-6"
 ---
 
-## Where did I leave off yesterday?
+## One video can span many conversations
 
-Our client was planning a course on creative work with AI. They had a prototype for chatting with AI and generating images and videos. They wanted to offer a service that students could keep using for their own projects after the course.
+Our client was planning a course on creative work with AI. They had a prototype for chatting with AI and generating images and videos. They wanted students to keep using the service for their own projects after the course.
 
-A creator might plan the story in one conversation and draw the characters in another. With each new project, finding the right chats to resume work got harder.
+A creator might plan the story in one conversation and draw the characters in another. When they want to try animating a picture with a different AI tool, where do they find it?
 
-## Keeping chats together and choosing a model for each task
+We proposed keeping the conversations for each project together. Beginners can choose how the AI speaks to them on screen without writing lengthy instructions.
 
-We proposed a chat interface that groups conversations by project. Beginners can choose how the AI should speak to them without having to write lengthy instructions.
+## Preserving the voice and timing of a recording
 
-Creators use Gemini to plan their story and make images. They can then use Veo to turn text or a still image into a video.
+On January 15, 2026, the client asked to use recorded speech in videos. Sending a written script alone would lose the speaker’s voice and timing.
 
-## Making a character speak in a recorded voice
+Creators could already plan a story with Gemini, make pictures and turn them into video. We connected a second video tool that takes a picture and a recording together. Two weeks later, on January 29, we added a screen where creators select both files to animate the character’s lips in sync with the voice.
 
-On January 15, 2026, the client asked to use their own recordings in videos. To preserve the speaker’s voice and timing, we needed to use the recording itself.
+## One button for creators, different instructions behind the scenes
 
-We connected another video model that accepts both an image and an audio file. Two weeks later, on January 29, we added a screen where creators can select a picture and a recording to make a character’s lips move in sync with the voice.
+On the evening of February 22, we received a report that the first attempt to make a video often failed. The same AI needed different instructions depending on whether the creator started with text alone or supplied a picture.
 
-## From a prototype to a subscription service
+The next day, we changed the service to adjust the instructions automatically. We confirmed in production that it accepted both kinds of requests.
 
-Starting with the November 2025 prototype, we built the subscription service on Google Cloud. Members can sign in and reopen earlier conversations. The operator can check each member’s subscription and usage.
+## Should an unreadable image count against a member’s allowance?
 
-On February 24, a user reported that a paid account appeared to be on the free plan. We changed the page to wait for subscription data before displaying the plan and verified the fix in production that day.
+Each plan lets members make a limited number of videos. If the AI can’t read a chosen image, making a different video without it would use up one of those attempts on something the creator never wanted.
 
-In April, about six months after the prototype, we went through the documentation and outstanding issues with the next developer.
+We stop the request before video creation begins and suggest changing the image format or size. At that point, the member still has the same number of attempts left.
+
+We also built sign-up, payments and a usage dashboard for the operator. On February 24, a paid account appeared to be on the free plan. We fixed the display and checked it in production that day.
+
+In April, about six months after the November 2025 prototype, we went over the documentation and outstanding issues with the next developer.

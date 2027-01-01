@@ -176,6 +176,9 @@ describe('Japanese company and product copy', () => {
     const jp = lang === 'ja';
 
     expect(survey).toContain(jp ? '一つの会話を1行' : 'one row');
+    // 当時の開発記録にある全体の項目数。実行回数や通過件数とは区別する。
+    expect(survey).toContain('2,544');
+    expect(survey).toContain(jp ? '3月14日の開発記録' : 'March 14 development report');
     expect(survey).toContain(jp ? '2月25日' : 'February 25');
     expect(survey).toContain(jp ? '翌日' : 'next day');
     expect(items[3].description).toContain(jp ? '試作版を引き継ぎ' : 'took over a chat prototype');
@@ -188,13 +191,16 @@ describe('Japanese company and product copy', () => {
       expect(text).toContain('Gemini');
       expect(text).not.toMatch(/原稿と写真|draft copy and edit photos/i);
     }
-    expect(creative).toContain('Google Cloud');
+    expect(creative).toContain(jp ? '試験提供中' : 'still in preview');
+    expect(creative).toContain(jp ? 'この時点では会員の残り回数は減りません' : 'same number of attempts left');
     expect(creative).toContain(jp ? '2週間' : 'Two weeks');
     expect(creative).toContain(jp ? '本番の画面' : 'in production');
     for (const text of [housing, items[5].description]) {
       expect(text).toContain(jp ? '敷地図' : 'site plan');
-      expect(text).not.toMatch(/キッチン|kitchen/i);
+      expect(text).toContain(jp ? '5種類から27種類' : '5 types of labels to 27');
+      expect(text).toContain(jp ? '仕入れ' : 'lot');
     }
+    expect(housing).toContain(jp ? '台所の位置まで戻って' : 'tries a different spot for the kitchen');
     expect(housing).toContain(jp ? '6月10日' : 'June 10');
     expect(housing).toContain(jp ? '翌日' : 'next day');
     expect(housing).toContain(jp ? '試作' : 'prototype');
