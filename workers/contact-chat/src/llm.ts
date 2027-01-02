@@ -6,6 +6,7 @@ import type { ConsultationSelection, TrafficReading } from './industry-context';
 import { industryFollowUpPolicy, selectionPromptLine, trafficPromptLine } from './industry-context';
 import type { ChatLocale, ChatMessage, ChatMode, ContactIntent, Env, StructuredLead } from './types';
 import { CONTACT_INTENTS, CONTACT_KINDS } from './types';
+import { guidePrompt } from './public-guide';
 import { COMPANY_KNOWLEDGE } from './company-knowledge';
 
 // Anthropicへ切り替える場合の互換モデル（本番の既定プロバイダはVertex Gemini）。
@@ -418,6 +419,7 @@ export function buildSystemPrompt(opts: {
   parts.push('Do not use web search, external tools, or function calling.');
   parts.push('', '# Approved public company knowledge', COMPANY_KNOWLEDGE,
     'Answer company questions only from the approved knowledge above. If it is insufficient, say so and offer the formal inquiry flow.');
+  if (mode === 'intake') parts.push(guidePrompt(locale));
   if (opts.intent) {
     const label = INTENT_LABELS[opts.intent] || opts.intent;
     parts.push(

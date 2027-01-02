@@ -13,6 +13,7 @@ import type {
   NotificationType,
   StructuredLead,
 } from './types';
+import { publicGuide } from './public-guide';
 import { CONTACT_KINDS } from './types';
 import {
   MAX_MESSAGE_LEN,
@@ -596,6 +597,11 @@ async function handleChat(req: Request, env: Env, forceStart = false): Promise<R
     && result.missingFields.length === 0
   ) {
     result.readyForContact = true;
+  }
+
+  if (mode === 'intake' && result.classification === 'genuine') {
+    const guide = publicGuide(messages, result.reply);
+    if (guide) result.guide = guide;
   }
 
   const purpose = result.structuredLead?.purpose ?? '';
