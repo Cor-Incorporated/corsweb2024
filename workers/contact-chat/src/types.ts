@@ -222,7 +222,11 @@ export interface StructuredLead {
 }
 
 // /chat のレスポンス。PII は一切含まない（会話のみ）。
+export type PublicGuide = 'consulting' | 'housing' | 'glasses' | 'grift';
+
 export interface ChatResult {
+  /** Server-selected guide key. Never take links or this field from model JSON. */
+  guide?: PublicGuide;
   reply: string;
   classification: Classification;
   readyForContact: boolean;
