@@ -10,7 +10,7 @@ import { organizationRef } from '../../utils/structured-data'
 import { ORGANIZATION_LOGO } from '../../config/organization'
 import { GRIFT_CLI_RELEASE } from '../../config/grift-cli'
 import { findServiceByCaseCategory, formatServiceLinkLabel, getServiceUrl } from '../../config/services'
-import { getContactUrl, getGeneralConsultationUrl } from '../../config/site'
+import { getContactUrl, getGeneralConsultationUrl, getGriftUrl } from '../../config/site'
 
 // /works/<slug>（ja）と /[lang]/works/<slug>（非ja）で共有する実績記事本体。
 // 本文の見出し（## 課題 / アプローチ / 実装 / 成果）は markdown 側にある。
@@ -19,7 +19,8 @@ interface Props {
 }
 
 const { entry } = Astro.props
-const { Content } = await render(entry)
+const { Content, headings } = await render(entry)
+const sections = headings.filter(({ depth }) => depth === 2)
 const data = entry.data
 const currentLocale = getCurrentLocale(Astro.url)
 const t = getTranslations(currentLocale)
@@ -86,6 +87,11 @@ const allCases = localizeEntries(
   currentLocale,
 )
 const currentSlug = toCleanSlug(entry.id)
+const griftPrefix = currentLocale === 'en' ? '/en/' : '/'
+const griftLinks = [
+  { label: t.caseStudy.griftProduct, href: getGriftUrl(griftPrefix, { source: contactSource }) },
+  { label: t.caseStudy.griftTep, href: getGriftUrl(griftPrefix + 'tep/', { source: contactSource }) },
+]
 
 let relatedCases: CollectionEntry<'cases'>[] = []
 if (data.relatedSlugs && data.relatedSlugs.length > 0) {
@@ -98,7 +104,11 @@ if (data.relatedSlugs && data.relatedSlugs.length > 0) {
     .slice(0, 3)
 }
 
-const categoryLabel = t.caseStudy.categories[data.category as CtaKey]
+// 実績一覧と同じ分類を使い、匿名案件にも担当した仕事の種類を示す。
+const isGuide = data.category === 'confidential-ai' || data.category === 'local-llm'
+const work = t.works.items.find(item => 'href' in item && item.href === `/works/${currentSlug}`)
+const technicalDetails = work && 'technicalDetails' in work ? work.technicalDetails : undefined
+const categoryLabel = isGuide ? t.caseStudy.guideLabel : work?.tag ?? t.caseStudy.categories[data.category as CtaKey]
 
 const formatDate = (d: Date) =>
   new Date(d).toLocaleDateString(DATE_LOCALES[currentLocale], {
@@ -149,9 +159,9 @@ const articleJsonLd = {
 }
 ---
 
-<article class="mx-auto max-w-reading px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+<article class="mx-auto max-w-reading px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
   <!-- Breadcrumb -->
-  <nav class="mb-8" aria-label="Breadcrumb">
+  <nav class="mb-6" aria-label="Breadcrumb">
     <ol class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm text-primary-950/60 dark:text-primary-200/60">
       <li><a href={getLocalizedUrl('/', currentLocale)} class="hover:text-primary-950 dark:hover:text-primary-100">{t.nav.home}</a></li>
       <li class="before:mx-2 before:content-['/']">
@@ -164,7 +174,7 @@ const articleJsonLd = {
   </nav>
 
   <!-- Hero -->
-  <header class="mb-10">
+  <header class="mb-7">
     <div class="mb-4 flex flex-wrap items-center gap-3 text-sm">
       {categoryLabel && (
         <span class="inline-flex w-fit rounded-full bg-primary-500/15 px-3 py-1 text-xs font-medium text-primary-950/70 dark:bg-primary-400/15 dark:text-primary-200/70">
@@ -179,8 +189,14 @@ const articleJsonLd = {
       )}
     </div>
 
-    <LbHeading as="h1" class="type-heading mb-4 text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl" text={data.title} />
-    <LbText class="type-copy text-lg text-primary-950/70 dark:text-primary-200/70" text={data.summary} />
+    <LbHeading as="h1" class="type-heading mb-4 text-3xl font-semibold leading-snug tracking-tight sm:text-4xl md:text-[2.55rem]" text={data.title} />
+    <LbText class="type-copy text-base text-primary-950/85 dark:text-primary-200/90 sm:text-lg" text={data.summary} />
+    <!-- 実際の担当範囲と匿名の理由は、目次よりも前に示す。 -->
+    {data.securityNote && (
+      <aside class="mt-4 border-l-2 border-primary-500 pl-4 text-sm text-primary-950/75 dark:text-primary-200/80">
+        <LbText class="type-copy" text={data.securityNote} />
+      </aside>
+    )}
     {currentSlug === 'grift' && (
       <p class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <a href={GRIFT_CLI_RELEASE.releaseNotesUrl} class="font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
@@ -193,6 +209,61 @@ const articleJsonLd = {
     )}
   </header>
 
+  {currentSlug === 'legacy-core-system-cloud-migration' && (
+    <figure class="mb-7 rounded-xl bg-[var(--color-alt)] p-5 text-center" data-record-flow>
+      <figcaption class="font-semibold">{t.caseStudy.studentRecords.start}</figcaption>
+      <ul class="my-3 flex flex-wrap justify-center gap-2">
+        {t.caseStudy.studentRecords.records.map((record) => (
+          <li class="rounded border border-[var(--site-control)] px-3 py-1 text-sm">{record}</li>
+        ))}
+      </ul>
+      <div class="text-sm text-[var(--site-action)]">
+        <svg class="mx-auto mb-2" width="176" height="32" viewBox="0 0 176 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 0v5q0 6 6 6h160q6 0 6-6V0M88 0v30m-6-6 6 6 6-6" />
+        </svg>
+        {t.caseStudy.studentRecords.action}
+      </div>
+      <strong class="mt-2 block text-[var(--site-action)]">{t.caseStudy.studentRecords.result}</strong>
+    </figure>
+  )}
+
+  {currentSlug === 'smart-glasses' && (
+    <figure class="mb-7 rounded-xl bg-[var(--color-alt)] p-5" data-glasses-flow>
+      <figcaption class="font-semibold">{t.caseStudy.glassesFlow.title}</figcaption>
+      <ol class="mt-4 grid gap-4 sm:grid-cols-4">
+        {t.caseStudy.glassesFlow.steps.map((step, i) => (
+          <li class="flex items-center gap-3 sm:flex-col sm:items-start">
+            <span class="flex shrink-0 items-center gap-2 text-[var(--site-action)]" aria-hidden="true">
+              <span class="font-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                {i === 0 && <path d="M2 16l4-8h4M34 16l-4-8h-4M2 16h13v5a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6Zm19 0h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm-6 2q3-3 6 0M5 12h2" />}
+                {i === 1 && <><rect x="8" y="2" width="20" height="32" rx="4" /><path d="M13 10h10m-10 5h10m-10 5h7m-4 9h4" /><rect x="11" y="12.5" width="14" height="5" rx="1" /></>}
+                {i === 2 && <><rect x="5" y="6" width="26" height="19" rx="2" /><path d="M5 25l-3 5h32l-3-5M12 12h12m-12 4h9m-9 4h11" /></>}
+                {i === 3 && <path d="M27 15v-5l-7-7H6v30h18M20 3v7h7m-16 4h10m-10 5h6m2 5 4 4 9-10" />}
+              </svg>
+            </span>
+            <span class="text-sm leading-relaxed">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  )}
+
+  {sections.length > 0 && (
+    <nav aria-label={isGuide ? t.caseStudy.guideContents : t.caseStudy.contents} class="mb-7 border-y border-primary-950/20 py-2 dark:border-primary-200/25" data-case-sections>
+      <ol class="flex flex-wrap gap-x-5">
+        {sections.map(({ slug, text }, i) => (
+          <li>
+            <a href={`#${slug}`} class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2">
+              <span class="font-mono text-xs text-[color:var(--site-action)]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+
   <!-- Hero image -->
   {data.heroImage && (
     <div class="mb-10 overflow-hidden rounded-3xl">
@@ -200,25 +271,37 @@ const articleJsonLd = {
     </div>
   )}
 
-  <!-- NDA / 機密案件の注記 -->
-  {data.securityNote && (
-    <aside class="mb-10 rounded-2xl bg-primary-950/5 p-5 text-sm text-primary-950/70 dark:bg-primary-200/5 dark:text-primary-200/70">
-      <LbText class="type-copy font-medium" text={t.caseStudy.ndaHeading} />
-      <LbText class="type-copy mt-2" text={data.securityNote} />
-    </aside>
-  )}
-
   <!-- 本文（## 課題 / アプローチ / 実装 / 成果） -->
-  <div class="prose prose-lg prose-stone mx-auto max-w-none dark:prose-invert prose-headings:font-bold prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-blue-400">
+  <div class="case-content prose prose-base sm:prose-lg prose-stone mx-auto max-w-none dark:prose-invert prose-headings:font-semibold prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-blue-400">
     <Content />
   </div>
+
+  {technicalDetails && (
+    <details class="mt-6 border-y border-primary-950/20 py-3 dark:border-primary-200/25">
+      <summary class="cursor-pointer py-2 font-medium text-[color:var(--site-action)]">{technicalDetails.label}</summary>
+      <LbText class="type-copy my-3 text-base sm:text-lg" text={technicalDetails.role} />
+      <LbText class="type-copy my-3 text-base sm:text-lg" text={technicalDetails.technology} />
+    </details>
+  )}
+
+  {currentSlug === 'grift' && (
+    <ul class="mt-8 flex flex-wrap gap-x-6 border-t border-primary-950/15 pt-4 dark:border-primary-200/20" data-grift-resources>
+      {griftLinks.map(({ label, href }) => (
+        <li>
+          <a class="inline-flex min-h-[44px] items-center gap-2 font-medium text-[color:var(--site-action)] underline underline-offset-4" href={href}>
+            {label}<span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
 
   <!-- CTA（ctaType/category 出し分け） -->
   <div class="mt-16">
     {/* 記事の列はすでに左右の余白を持つので、NextStep の余白を打ち消し、card の左端を本文に揃える */}
     <div class="-mx-4 sm:-mx-6 lg:-mx-8">
       <NextStep
-        heading={t.caseStudy.nextHeading}
+        heading={isGuide ? t.caseStudy.guideNext : t.caseStudy.nextHeading}
         lead={t.caseStudy.nextLead}
         ctas={ctas}
         width="reading"
@@ -240,7 +323,7 @@ const articleJsonLd = {
   <!-- 関連記事 -->
   {relatedCases.length > 0 && (
     <section class="mt-16 border-t border-primary-950/10 pt-12 dark:border-primary-200/10">
-      <h2 class="type-heading mb-8 text-2xl font-medium tracking-tight">{t.caseStudy.relatedHeading}</h2>
+      <h2 class="type-heading mb-8 text-2xl font-medium tracking-tight">{isGuide ? t.caseStudy.guideRelated : t.caseStudy.relatedHeading}</h2>
       <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {relatedCases.map((c) => (
           <li>
@@ -259,5 +342,23 @@ const articleJsonLd = {
     </section>
   )}
 </article>
+
+<style>
+  .case-content :global(h2) {
+    scroll-margin-block-start: 7rem;
+    padding-block-start: .9rem;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  .case-content :global(h2:first-child) {
+    border-block-start: none;
+    padding-block-start: 0;
+  }
+
+  .case-content :global(td),
+  .case-content :global(:not(pre) > code) {
+    overflow-wrap: anywhere;
+  }
+</style>
 
 <script type="application/ld+json" set:html={safeJsonLd(articleJsonLd)} is:inline />

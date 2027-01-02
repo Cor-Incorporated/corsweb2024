@@ -5,16 +5,47 @@ import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/
 
 const locale = getCurrentLocale(Astro.url);
 const { homeChallenges } = getTranslations(locale);
+const icons: Record<string, string> = {
+  '/industries/manufacturing': 'M4 4h16v22H4z M8 10h8 M8 15h5 M8 20h3 M26 26l4 4 M27 21a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z',
+  '/works/legacy-core-system-cloud-migration': 'M3 8h10l3 3h13v17H3Z M7 4h10l3 3h7 M9 18h14 M9 22h9',
+  '/security': 'M5 13h22v16H5Z M9 13V9a7 7 0 0 1 14 0v4 M16 22v2 M18 20a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  '/services/ai-development': 'M4 5h24v18H4Z M9 28h14 M16 23v5 M12 11l-4 3 4 3 M20 11l4 3-4 3',
+};
 ---
-<section class="home-width home-row">
-  <LbHeading as="h2" text={homeChallenges.title} />
-  <div>
-    {homeChallenges.items.map(({ title, description, link, cta }, index) => (
-      <details open={index === 0}>
-        <summary>{title}</summary>
-        <LbText text={description} />
-        <a href={getLocalizedUrl(link + '/', locale)}>{cta} →</a>
-      </details>
-    ))}
+<section class="home-alt">
+  <div class="home-width home-pad">
+    <LbHeading as="h2" text={homeChallenges.title} />
+    <ul>
+      {homeChallenges.items.map(({ title, description, link, cta }) => (
+        <li>
+          <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+            <path d={icons[link]} />
+          </svg>
+          <LbHeading as="h3" text={title} />
+          <LbText text={description} />
+          <a href={getLocalizedUrl(link + '/', locale)}>{cta} →</a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
+<style>
+  ul { display: grid; gap: 1rem; margin-top: 1.75rem; }
+  li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; gap: .4rem 1rem; min-width: 0; }
+  li + li { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+  li :global(.lb-text), li a { grid-column: 2; }
+  li a { align-self: end; align-content: center; min-height: 44px; font-size: var(--text-small); }
+  svg { color: var(--ink); stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  @media (min-width: 46rem) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+    li + li { padding: 0; border: 0; }
+  }
+  @media (min-width: 68rem) {
+    ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    li { display: flex; flex-direction: column; padding-right: 1.5rem; gap: .75rem; }
+    li + li { border-left: 1px solid var(--rule); padding-left: 1.5rem; }
+    li:last-child { padding-right: 0; }
+    li a { align-self: flex-start; margin-top: auto; }
+    svg { margin-bottom: .4rem; }
+  }
+</style>

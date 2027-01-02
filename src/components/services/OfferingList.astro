@@ -1,0 +1,58 @@
+---
+import { getOfferingGroups } from '../../config/offerings';
+import { GRIFT_CLI_RELEASE } from '../../config/grift-cli';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+import { DATE_LOCALES } from '../../utils/content-i18n';
+import LbText from '../common/LbText.astro';
+
+interface Props { placement: 'company' | 'home' | 'service' }
+const { placement } = Astro.props;
+const locale = getCurrentLocale(Astro.url);
+const { offerings, griftBridge } = getTranslations(locale);
+const groups = getOfferingGroups(locale, placement === 'home' ? 'services-reframed' : placement);
+const expanded = placement === 'company';
+const current = (url: string) => url.replace(/\/$/, '') === Astro.url.pathname.replace(/\/$/, '');
+---
+
+<div class:list={['offerings', placement]} data-offerings={placement}>
+  {groups.map((group) => (
+    <div data-offering-group={group.id}>
+      <h3 data-offering-heading>{group.title}</h3>
+      <ul>
+        {group.links.map((item) => (
+          <li id={expanded && item.id === 'smart-glasses' ? item.id : undefined} data-offering-id={item.id}>
+            {current(item.href) ? (
+              <strong aria-current={current(item.href) ? 'page' : undefined}>{item.name}</strong>
+            ) : (
+              <a href={item.href} target={item.isExternal ? '_blank' : undefined} rel={item.isExternal ? 'noopener noreferrer' : undefined}>
+                {item.name} <span aria-hidden="true">{item.isExternal ? '↗' : '→'}</span>
+              </a>
+            )}
+            {placement !== 'service' && <LbText class="mt-1" text={(locale === 'ja' && item.id === 'grift' ? griftBridge.title + ' ' : '') + item.description} />}
+            {expanded && item.id === 'grift' && (
+              <div class="mt-3">
+                <a href={getLocalizedUrl('/works/grift/', locale)}>Grift CLI v{GRIFT_CLI_RELEASE.version}</a>
+                <time datetime={GRIFT_CLI_RELEASE.releasedOn} class="ml-3 text-sm">
+                  {new Date(GRIFT_CLI_RELEASE.releasedOn).toLocaleDateString(DATE_LOCALES[locale], { dateStyle: 'long', timeZone: 'UTC' })}
+                </time>
+                <LbText class="mt-1" text={offerings.grift.status} />
+              </div>
+            )}
+            {expanded && item.id === 'smart-glasses' && <LbText class="mt-2" text={offerings.glasses.status} />}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .offerings { display: grid; gap: 1.6rem; margin-top: 1.5rem; overflow-wrap: anywhere; }
+  .offerings > div { min-width: 0; }
+  h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 .4rem; }
+  li { scroll-margin-top: 6rem; padding-block: .6rem; border-top: 1px solid var(--color-line); }
+  a { display: inline-block; padding-block: .6rem; min-height: 44px; color: var(--site-action); font-weight: 600; text-decoration: underline; text-underline-offset: .24em; }
+  .service li { padding-block: .15rem; }
+  .service strong { display: inline-block; padding-block: .6rem; }
+  @media(min-width: 58rem) { .service { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+</style>

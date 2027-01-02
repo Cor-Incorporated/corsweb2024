@@ -42,3 +42,33 @@ body {
   outline: 3px solid var(--site-action);
   outline-offset: 3px;
 }
+
+/* LINE への入口は白文字のコントラストを保つ深緑。日本語の窓口にだけ使う。 */
+a.line-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: .75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: #fff;
+  background-color: #00743b;
+  font-weight: var(--weight-action);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+a.line-action:hover {
+  background-color: #00592d;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+a.line-action:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}

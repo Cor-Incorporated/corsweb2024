@@ -67,6 +67,18 @@ describe('案内するページ', () => {
     expect(paths.length).toBeGreaterThan(0);
     expect(paths.length).toBe((COMPANY_KNOWLEDGE.match(/https:\/\//g) ?? []).length);
     for (const path of paths) {
+      // 実績記事の URL は Astro が言語別の Markdown から生成する。
+      const article = /^\/(en\/)?works\/([a-z-]+)$/.exec(path);
+      if (article) {
+        const lang = article[1] ? 'en' : 'ja';
+        const template = lang === 'en' ? '[lang]/works' : 'works';
+        expect(read(`src/pages/${template}/[...slug].astro`)).toContain("getCollection('cases'");
+        const page = read(`src/content/cases/${lang}/${article[2]}.md`);
+        const frontmatter = page.split(/^---$/m)[1];
+        expect(frontmatter, path).toMatch(/^isDraft: false$/m);
+        expect(frontmatter, path).toMatch(new RegExp(`^lang: ['"]${lang}['"]$`, 'm'));
+        continue;
+      }
       const found = [`src/pages${path}.astro`, `src/pages${path}/index.astro`].some((file) => {
         try { return read(file).length > 0; } catch { return false; }
       });

@@ -23,11 +23,11 @@ export interface BlogOgInput {
 export const OG_PAGES: OgPage[] = [
   {
     slug: 'home',
-    title: '覚悟に応え、自走へ導く。',
-    subtitle: '内製化支援の開発ファーム、Cor.',
+    title: '担当者が休むと、仕事が止まりませんか。',
+    subtitle: '中小企業の内製化コンサルティング',
   },
   { slug: 'about', title: 'Cor.株式会社について', subtitle: 'ミッション・ビジョン・バリューと代表の歩み' },
-  { slug: 'company', title: '会社概要', subtitle: '内製化支援の開発ファーム・Cor.株式会社' },
+  { slug: 'company', title: '会社概要', subtitle: '内製化コンサルティング・Cor.株式会社' },
   {
     slug: 'works',
     title: '実績・事例',

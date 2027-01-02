@@ -1,0 +1,14 @@
+---
+import LbText from './LbText.astro';
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+
+<div class:list={['space-y-3', className]}>
+  {text.split('\n\n').map((paragraph) => <LbText text={paragraph} />)}
+</div>

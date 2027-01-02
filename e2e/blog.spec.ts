@@ -48,3 +48,26 @@ test.describe('Blog functionality', () => {
     await expect(ogImage).toHaveAttribute('content', /\/og\/.*\.(svg|png)$/);
   });
 });
+
+for (const locale of ['ja', 'en']) {
+  const prefix = locale === 'ja' ? '' : '/en';
+  const slug = 'ai-development-estimate-knowledge-asset';
+  test(locale + ' 記事の要点・目次・相談先を確認する', async ({ page }) => {
+    await page.goto(prefix + '/blog/' + slug + '/');
+    const article = page.locator('main article[data-blog-article]');
+    await expect(article.locator('h1')).toHaveCount(1);
+    await expect(article.getByTestId('article-summary')).toBeVisible();
+    await expect(article).not.toContainText(/投げ銭|この記事を応援|Support this article|Send Tip/);
+    const toc = article.locator('details').first();
+    const link = toc.locator('a').first();
+    await expect(link).toBeHidden();
+    await toc.locator('summary').click();
+    await expect(link).toBeVisible();
+    const target = await link.getAttribute('href');
+    await link.click();
+    await expect.poll(() => page.evaluate(() => decodeURIComponent(location.hash))).toBe(decodeURIComponent(target!));
+    await expect(article.getByTestId('blog-cta')).toHaveCount(1);
+    await expect(article.getByTestId('blog-cta').locator('a[href="' + prefix + '/contact/materials/"]')).toBeVisible();
+    await expect(article.locator('a[href*="buy.stripe.com"]')).toHaveCount(0);
+  });
+}

@@ -1,55 +1,54 @@
 ---
 import LbHeading from '../common/LbHeading.astro';
 import LbText from '../common/LbText.astro';
-import { getCurrentLocale, getTranslations, getLocalizedUrl } from '../../utils/i18n';
-import { getGriftUrl } from '../../config/site';
-import { getServicePage, getServiceUrl } from '../../config/services';
+import { getCurrentLocale, getTranslations } from '../../utils/i18n';
+import OfferingList from '../services/OfferingList.astro';
 
 const locale = getCurrentLocale(Astro.url);
-const { homeJourney: flow, companyPage, services2026, griftBridge } = getTranslations(locale);
-const services = [
-  getGriftUrl('/', { intent: 'grift-team-beta', source: 'services-reframed' }),
-  getServiceUrl(getServicePage('serviceLocalLlm'), locale),
-  getLocalizedUrl('/industries/manufacturing/', locale),
-  getServiceUrl(getServicePage('serviceAiDev'), locale),
-  getLocalizedUrl('/company/', locale),
-];
+const { homeJourney: flow, companyPage, offerings } = getTranslations(locale);
 const fees = [
   flow.intro,
   ...flow.prices.map(({ label, price, term }, i) => ({
-    name: i === 1 ? flow.delivery : label,
-    detail: price + ' · ' + term,
+    name: label,
+    plan: i === 1 ? flow.delivery : null,
+    price,
+    term,
   })),
   ...flow.follow,
 ];
 ---
-<section id="fees" class="home-width home-row scroll-mt-24" data-reveal>
-  <div>
-    <LbHeading as="h2" text={flow.fees} />
-    <LbText text={flow.terms} />
-    <LbText text={companyPage.engagement.taxNote} />
-  </div>
-  <div>
-    <dl>
-      {fees.map(({ name, detail }) => (
-        <div><dt>{name}</dt><dd>{detail}</dd></div>
-      ))}
-    </dl>
-    <LbText class="home-note" text={flow.conditions} />
-    <details class="mt-6">
-      <summary>{services2026.title}</summary>
-      {services2026.items.map(({ name, description }, i) => (
-        <div class="mb-5">
-          <a class="business-name" href={services[i]}>{name}</a>
-          <p>{i === 0 && griftBridge.title} {description}</p>
-        </div>
-      ))}
-    </details>
+<section id="fees" class="home-alt" data-reveal>
+  <div class="home-width home-row">
+    <div>
+      <LbHeading as="h2" text={flow.fees} />
+      <LbText text={flow.terms} />
+      <LbText text={companyPage.engagement.taxNote} />
+    </div>
+    <div>
+      <dl>
+        {fees.map((fee) => (
+          <div>
+            <dt>
+              {fee.name}
+              {'plan' in fee && fee.plan && <span class="home-note block font-normal">{fee.plan}</span>}
+            </dt>
+            <dd>{'price' in fee ? <><strong>{fee.price}</strong> · {fee.term}</> : fee.detail}</dd>
+          </div>
+        ))}
+      </dl>
+      <LbText class="home-note" text={flow.conditions} />
+      <details class="mt-6">
+        <summary>{offerings.overview}</summary>
+        <OfferingList placement="home" />
+      </details>
+    </div>
   </div>
 </section>
 <style>
-  .business-name { display: inline-block; max-width: 100%; text-wrap: balance; }
-  dl > div { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: .85rem; border-top: 1px solid var(--rule); gap: .25rem; }
+  dl { margin-bottom: 1.25rem; font-variant-numeric: tabular-nums; }
+  dl > div { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: .9rem; border-top: 1px solid var(--rule); gap: .25rem; align-items: baseline; }
+  dl > div:last-child { border-bottom: 1px solid var(--rule); }
   dt { font-weight: 600; }
-  @media(min-width: 38rem) { dl > div { grid-template-columns: 2fr 3fr; } }
+  dd strong { color: var(--ink); font-size: 1.25rem; }
+  @media(min-width: 38rem) { dl > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 </style>

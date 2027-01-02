@@ -34,7 +34,7 @@ describe('contact form option values', () => {
 
   it('shows the new Japanese label for the existing pilot option', () => {
     const options = getTranslations('ja').contact.form.fields.consultationOptions;
-    expect(options[3]).toBe('自走基盤構築（パイロット本番導入）について');
+    expect(options[3]).toBe('最初の業務への本番導入について');
   });
 
   it('maps the displayed label to the submitted value in ContactForm', () => {

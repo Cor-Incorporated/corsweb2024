@@ -41,11 +41,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
   ></script>
 )}
 
-<section class="py-16 sm:py-20">
-  <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 lg:max-w-content">
+<section class="pb-10 pt-4 sm:pb-12">
+  <div class="mx-auto max-w-reading px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col gap-3">
-      <LbHeading as="h2" class="text-3xl font-medium tracking-tight sm:text-4xl" text={c.heading} />
-      <LbText class="max-w-[40em] text-lg text-primary-950/70 dark:text-primary-200/70" text={c.intro} />
+      <LbHeading as="h2" class="text-xl font-semibold tracking-tight sm:text-2xl" text={c.heading} />
+      <LbText class="max-w-[40em] text-lg text-[color:var(--site-muted)]" text={c.intro} />
 
       <!-- PII 注意喚起（常時表示）。role="note" を残すため p の中に印を置く -->
       <p

@@ -1,5 +1,5 @@
-// 最初の画面（scroll 0）に、5 業種の入口が 5 つとも見えるかを、14 の画面の大きさ × 日英と、パソコンの窓 5 つ
-// （入口が入る言語だけ）で測る。
+// 最初の画面（scroll 0）に、5業種、料金、相談、資料への入口が見えるかを、
+// 14の画面サイズとパソコンの窓5通りで、日英ともに測る。LINEは日本語だけ。
 //
 // 見える = 要素の上端が 0 以上・下端が画面の高さ以下・左右が画面の幅の中・display が none でない・visibility が hidden でない・
 // 親まで掛けた opacity が 0.9 以上・要素の中の 9 点（横 25%・50%・75% × 縦 上の端から 2px・真ん中・下の端から 2px）が
@@ -41,15 +41,13 @@ const VIEWPORTS = [
 const LOCALES = ['ja', 'en'] as const;
 type Locale = (typeof LOCALES)[number];
 
-// ブラウザの枠とタスクバーを引いたパソコンの窓（画面の解像度から 111〜135px 引いた高さ）。入口が 5 つとも入る
-// 言語だけを見る。en は説明の文と主ボタンの文が長く、1366×657・1280×665 では入らない。1280×609（1280×720 の
-// 画面の窓）は、どの言語も入らないので対象にしない。
+// ブラウザの枠とタスクバーを引いたパソコンの窓（画面の解像度から 111〜135px 引いた高さ）。
 const WINDOWS = [
-  { name: 'win-1920x953', width: 1920, height: 953, mobile: false, locales: LOCALES },
-  { name: 'win-1536x730', width: 1536, height: 730, mobile: false, locales: LOCALES },
-  { name: 'win-1440x789', width: 1440, height: 789, mobile: false, locales: LOCALES },
-  { name: 'win-1366x657', width: 1366, height: 657, mobile: false, locales: ['ja'] },
-  { name: 'win-1280x665', width: 1280, height: 665, mobile: false, locales: ['ja'] },
+  { name: 'win-1920x953', width: 1920, height: 953, mobile: false },
+  { name: 'win-1536x730', width: 1536, height: 730, mobile: false },
+  { name: 'win-1440x789', width: 1440, height: 789, mobile: false },
+  { name: 'win-1366x657', width: 1366, height: 657, mobile: false },
+  { name: 'win-1280x665', width: 1280, height: 665, mobile: false },
 ] as const;
 
 const OUT_DIR = path.resolve(process.env.FIRST_VIEW_OUT_DIR ?? 'test-results/first-view');
@@ -132,7 +130,6 @@ async function openHome(page: Page, baseURL: string, locale: Locale, { settle }:
 
 for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
   for (const locale of LOCALES) {
-    if ('locales' in viewport && !(viewport.locales as readonly Locale[]).includes(locale)) continue;
     test(`${viewport.name} ${locale}: 最初の画面に 5 業種の入口とヒーローの h1・主ボタンが見え、押すと業種ページへ進む`, async ({
       browser,
       browserName,
@@ -155,6 +152,7 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
         const [primaryCta] = await measure(page, PRIMARY_CTA_SELECTOR);
         const [fees] = await measure(page, '[data-hero-content] a[href="#fees"]');
         const [materials] = await measure(page, '[data-hero-content] a[href$="/contact/materials/"]');
+        const [line] = await measure(page, '[data-hero-content] a[href="/line/"]');
         // ヒーローの中の、見えているリンクとボタンを DOM の順に並べ、見た目の順と比べる
         const heroFocusOrder = await page.evaluate(() => {
           const hero = document.querySelector('main section');
@@ -217,6 +215,9 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
           entries,
           h1,
           primaryCta,
+          fees,
+          materials,
+          line,
           clicks,
           heroFocusOrder,
           visibleWorksLinks,
@@ -231,6 +232,11 @@ for (const viewport of [...VIEWPORTS, ...WINDOWS]) {
         expect.soft(primaryCta?.inFold, `主ボタン: ${JSON.stringify(primaryCta)}`).toBe(true);
         expect.soft(fees?.inFold, `料金と条件: ${JSON.stringify(fees)}`).toBe(true);
         expect.soft(materials?.inFold, `資料: ${JSON.stringify(materials)}`).toBe(true);
+        if (locale === 'ja') {
+          expect.soft(line?.inFold, `LINE: ${JSON.stringify(line)}`).toBe(true);
+        } else {
+          expect.soft(line).toBeUndefined();
+        }
         expect.soft(metrics.scrollWidth, '横にはみ出している').toBeLessThanOrEqual(metrics.innerWidth);
         expect.soft(outOfOrder, `ヒーローの Tab の順が見た目の順と違う: ${JSON.stringify(heroFocusOrder)}`).toEqual([]);
         expect.soft(visibleWorksLinks, 'ヒーローで見えている「実績を見る」の本数').toBe(1);
@@ -392,7 +398,7 @@ for (const locale of LOCALES) {
   test(`${locale}: 文字200%で手順と相談先の文が横にはみ出さない`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     // LINE の窓口（日本語だけ）は、横並びに切り替わる 640px でも確かめる
-    for (const [path, width] of [['', 320], ['industries/manufacturing/', 320], ['contact/materials/', 320], ...(locale === 'ja' ? [['line/', 320], ['line/', 640]] as const : [])] as const) {
+    for (const [path, width] of [['', 320], ['', 768], ['industries/manufacturing/', 320], ['contact/materials/', 320], ...(locale === 'ja' ? [['line/', 320], ['line/', 640]] as const : [])] as const) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(homePath(locale) + path);
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });

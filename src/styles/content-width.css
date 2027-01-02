@@ -115,21 +115,19 @@ h3.lb-heading,
 }
 
 /* header が sticky になったため、ページ内の先（#anchor）へ飛ぶときに見出しを隠さないための空き。
-   header の高さ（1024px 未満 56px・以上 64px）+ 8px。Header.astro の bar の高さと合わせる。 */
+   header の高さ（1024px 未満 56px・以上 64px）+ 8px。Header.astro の bar の高さと合わせる。
+   WebKit で html 自身の文字を拡大した場合にも、その倍率を反映するため em を使う。 */
 html {
-  scroll-padding-top: 4rem;
-}
-
-/* Tab で移ったリンクが、画面下に固定した相談ランチャー（CloudiaLauncher.astro）に隠れないための空き。
-   ランチャーの下余白 1rem + ボタンの高さ 3rem + 8px。CloudiaLauncher.astro の bottom と min-h と合わせる。
-   文字を大きくした狭い画面では、ボタンの文字が 2 行になり高さが 4rem になるため、1rem 多く空ける。 */
-html:has(#cloudia-launcher) {
-  scroll-padding-bottom: calc(5.5rem + 8px + env(safe-area-inset-bottom));
+  scroll-padding-top: 4em;
 }
 
 @media (min-width: 1024px) {
   html {
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 4.5em;
+  }
+  /* PC で Tab 移動したリンクが固定ボタンに隠れないよう、拡大表示の高さも見込む。 */
+  html:has(#cloudia-launcher) {
+    scroll-padding-bottom: calc(5.5em + 8px + env(safe-area-inset-bottom));
   }
 }
 

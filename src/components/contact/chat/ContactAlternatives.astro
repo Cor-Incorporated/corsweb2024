@@ -26,9 +26,9 @@ const line = getLineContactLink(locale);
 const link = 'inline-flex min-h-[44px] items-center font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2';
 ---
 
-<ul data-contact-alternatives={locale} class:list={['[overflow-wrap:anywhere]', className]} lang={locale} hidden={hidden}>
+<ul data-contact-alternatives={locale} class:list={['space-y-3 [overflow-wrap:anywhere]', className]} lang={locale} hidden={hidden}>
   <li>{copy.mailLabel}: <a class={link} href={`mailto:${CONTACT_ALTERNATIVE_EMAIL}`}>{CONTACT_ALTERNATIVE_EMAIL}</a></li>
-  {line && <li><a class={link} href={line.href}>{line.label}</a></li>}
+  {line && <li><a class="line-action" href={line.href}>{line.label}</a></li>}
   {phone && !deferPhone && (
     <li data-contact-alternative-phone>{phone.label}: <a class={link} href={phone.href}>{phone.display}</a><span class="block">{phone.lead}</span></li>
   )}

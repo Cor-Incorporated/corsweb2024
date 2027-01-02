@@ -9,6 +9,7 @@ import { PROPOSAL_LOCALES } from '../proposal-locales';
 import { assertProposalLinks, proposalPageSchema } from '../proposal-schema';
 import en from '../../../i18n/locales/en.json';
 import ja from '../../../i18n/locales/ja.json';
+import { groupClauses } from '../../../utils/line-breaks';
 
 const LOCALES = { ja, en } as const;
 type LocaleKey = keyof typeof LOCALES;
@@ -76,6 +77,12 @@ const TRANSLATED = PROPOSAL_LOCALES.filter((locale) => locale !== 'ja') as Local
 const CASES = TRANSLATED.flatMap((locale) => SLUGS.map((slug) => ({ locale, slug, name: `${locale}/${slug}` })));
 
 describe('業種のページの本文の形', () => {
+  it.each(SLUGS)('ja/%s: 提案の見出しを意味の区切りで折り返せる', (slug) => {
+    const { title } = proposalPageSchema.parse(proposal('ja', slug));
+    const clauses = groupClauses([{ text: title }], 'ja');
+    expect(clauses.length, title).toBeGreaterThanOrEqual(2);
+  });
+
   it.each(SLUGS)('ja/%s: 形の検証と、出典の番号・リンク先の表がそろう', (slug) => {
     const page = proposalPageSchema.parse(proposal('ja', slug));
     expect(() => assertProposalLinks(page, PROPOSAL_LINKS[slug], `ja/${slug}`)).not.toThrow();

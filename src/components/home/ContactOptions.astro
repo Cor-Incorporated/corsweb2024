@@ -1,0 +1,23 @@
+---
+import { getLineContactLink } from '../../config/line-contact';
+import { getCurrentLocale, getLocalizedUrl, getTranslations } from '../../utils/i18n';
+
+const locale = getCurrentLocale(Astro.url);
+const line = getLineContactLink(locale);
+const { documentRequest } = getTranslations(locale);
+---
+{line && (
+  <a href={line.href} class="line-action">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M21.5 10.8c0 4.8-4.3 8.2-9.5 8.2h-1l-5.8 3 .9-4.7a7.7 7.7 0 0 1-3.6-6.5c0-4.6 4.1-8.1 9.5-8.1s9.5 3.5 9.5 8.1Z" stroke-linejoin="round"/>
+      <path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <span>{line.label}</span>
+  </a>
+)}
+<a href={getLocalizedUrl('/contact/materials/', locale)} class="materials-link">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h8"/>
+  </svg>
+  {documentRequest.entryLabel}
+</a>

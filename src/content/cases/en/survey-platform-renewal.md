@@ -1,35 +1,44 @@
 ---
-title: "Revamping a Large-Scale Survey Collection and Analysis Platform — First, Creating an Environment Where Change Isn't Feared"
-description: "A track record of taking over a survey collection and analysis platform mid-project, rebuilding it starting with tests and CI/CD, and bringing it to production."
+title: "An AI survey that gets back on track after a detour"
+description: "In about four months, we took a chat prototype through to a system for planning interviews and comparing responses in a table."
 category: "ai-contract"
-tags: ["Platform Modernization", "CI/CD", "FastAPI", "AI Agent"]
+tags: ["Survey research", "Conversational AI", "Project takeover"]
 publishedAt: 2026-07-02
-updatedAt: 2026-10-23
-summary: "We took over an in-progress survey platform, rebuilt it by establishing testing, CI/CD, and IaC, and renewed it into an experience where AI engages in dialogue to delve deeper into responses."
-securityNote: "Due to an NDA, identifying details such as client and product names have been abstracted in this case study."
+updatedAt: 2027-01-01
+summary: "Researchers need to cover the same questions with everyone to compare answers. But why ask someone to explain a choice they’ve already explained? We took over a research firm’s AI chat prototype and built a system for designing studies, conducting interviews and comparing answers in about four months."
+securityNote: "This is a project we worked on. We have agreed to keep the client and product names private."
 isDraft: false
 featured: false
 lang: "en"
-translationSourceHash: "cae16436a7713a03aac5232249ec9c304999d0efbaa9eafc29099d8f81578cdf"
-translatedAt: "2026-10-23T06:27:37.123Z"
-translationModel: "gemini-3.8-flash"
+translationSourceHash: "bfe019f0a8bc5111687de8ac4b26f3eaf5fffdc8243555910058eb76ac536dc0"
+translatedAt: "2027-01-01T13:57:49.355Z"
+translationModel: "openai-gpt-6"
 ---
 
-## Challenges
+## What if you already gave the answer?
 
-This survey collection and analysis platform was a project that Cor. took over midstream. At the time of takeover, testing was insufficiently established and deployment procedures were not standardized, meaning that every time a single feature was added, a significant amount of time was spent checking for impacts on other areas. While the goal was to move beyond static forms to an experience where AI engages in dialogue to probe deeper into responses, the initial obstacle was that the system simply was not in a state where changes could be made with peace of mind.
+Imagine a survey about a product you use in the morning. If you say you use it every day, it makes sense to ask why. If you’ve already explained that you can use it with one hand on busy mornings, asking why again makes it sound as though nobody is listening.
 
-## Approach
+Other studies only need to establish how often people use the product. Even when researchers adjusted their instructions for different studies, the prototype sometimes kept asking the same kinds of questions.
 
-Rather than immediately rebuilding from scratch, Cor. chose to first create a state where "changes can be made safely." Before adding new features, we established testing, CI/CD, and infrastructure as code, solidifying the foundation before tackling the core AI dialogue functionality. At the same time, we reorganized permissions management—defining who can access what—and data handling during this stage.
+## Separating the questions everyone gets from individual follow-ups
 
-## Implementation
+When we took over development in November 2025, the prototype sent instructions and the conversation history to the AI, which then wrote the next question. The hard part was returning to unanswered questions after a conversation branched off.
 
-The technical foundation was built with Python, FastAPI, and PostgreSQL, designed to allow switching between multiple LLMs. For the AI agent component, we advanced the migration to Google's Agent Development Kit (ADK), and we transitioned infrastructure management to code using Terraform. We also overhauled the authentication infrastructure, organizing permissions management and access control alongside it. We established approximately 2,500 tests, operated 27 CI/CD workflows, and put observability in place through logging and tracing.
+We proposed tracking the question order and progress of each interview. Researchers specify what to ask everyone. Where a reason matters, they can also define how much detail is enough.
 
-- Technologies: Python / FastAPI / PostgreSQL, multi-LLM switching architecture, Google ADK, Terraform
-- Quality & Operations: Approx. 2,500 tests, 27 CI/CD workflows, observability, overhauled permissions management
+The AI looks back over the conversation and asks about missing details. When it’s time to move on, the system checks the record to find the next unanswered question.
 
-## Results
+## Following an interview all the way to the client’s report
 
-During the post-takeover phase (November 2025 to March 2026), Cor. accounted for 77.5% of commits (actual Git measurement), driving everything from rebuilding the foundation to putting the AI dialogue features into production. Currently, the deployment frequency averages 2.5 times per day, and the median pull request lead time has been reduced to 24 minutes. Actual usage has reached 484 instances across 12 projects. By solidifying testing and CI/CD first, there is no longer a need to brace for impact every time a feature is added; we feel the greatest outcome has been transforming the system into a "foundation where change is not feared."
+When researchers exported the results, each question and answer took up a separate row. Following a single interview could mean reading dozens of rows.
+
+On February 10, 2026, we changed the export at the researchers’ request. The table showed each interview in one row, with up to 15 question-and-answer pairs across the columns. Researchers could compare how different people answered the same question. We added a test for the new format that day.
+
+## Testing each change with sample conversations
+
+On February 25, testers found that an interview could get stuck on one topic. The next day, we taught the system to detect repetition and move on. We also added a test that recreates the problem.
+
+Could that fix cut short a useful follow-up? Whenever we changed how the AI asked questions, we used sample conversations to test when it should follow up and when it should move on.
+
+By March, researchers could set a different interview plan for each study. The March 14 development report listed 2,544 automated checks across the system, covering everything from interview flow to on-screen actions. We documented how to release changes for the next developer.

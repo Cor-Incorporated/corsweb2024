@@ -12,29 +12,41 @@ const urls: Record<string, string> = {
   isms: getLocalizedUrl('/security/', locale),
   fukuoka100: FUKUOKA100_PAGE_URL,
 };
-const cases = proof.items.filter(({ id }) => id === 'legacy-migration' || id === 'engineer-cafe');
+const cases = ['legacy-migration', 'engineer-cafe']
+  .map((id) => proof.items.find((item) => item.id === id))
+  .filter((item) => item !== undefined);
 const credentials = proof.items.filter(({ id }) => id === 'isms' || id === 'fukuoka100');
 ---
-<section class="home-width home-row" data-reveal>
-  <div>
+<section class="home-width home-pad examples" data-reveal>
+  <div class="case-heading">
     <LbHeading as="h2" text={proof.title} />
     <a href={getLocalizedUrl('/works/', locale)}>{proof.cta} →</a>
   </div>
-  <div>
+  <div class="case-list">
     {cases.map(({ id, title, body }) => (
-      <article class="mb-6">
+      <article>
         <h3><a href={urls[id]}>{title} →</a></h3>
         <LbText text={body} />
       </article>
     ))}
-    <details>
-      <summary>{homeJourney.trust}</summary>
+  </div>
+  <details>
+    <summary>{homeJourney.trust}</summary>
+    <div class="case-list">
       {credentials.map(({ id, title, body }) => (
-        <div class="mb-4">
+        <div>
           <a href={urls[id]}>{id === 'isms' ? companyPage.securityLink : title}</a>
           <LbText class="home-note" text={body} />
         </div>
       ))}
-    </details>
-  </div>
+    </div>
+  </details>
 </section>
+<style>
+  .case-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+  .case-list { display: grid; gap: 2rem; margin-block: 2rem; }
+  .case-list > * { min-width: 0; }
+  .case-list :global(p) { margin-top: .85rem; }
+  article { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  @media (min-width: 48rem) { .case-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

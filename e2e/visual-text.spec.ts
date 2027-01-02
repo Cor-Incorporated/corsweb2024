@@ -1515,3 +1515,37 @@ test('privacy links can receive keyboard focus without the mobile launcher cover
   await page.setViewportSize({ width: 1280, height: 900 });
   await test.expect(page.locator('#cloudia-launcher')).toBeVisible();
 });
+
+
+test('mobile chat stays between the article and footer while reading, opening and closing', async ({ page }) => {
+  await page.route('**/contact/chat/**', (route) => route.fulfill({ body: '<div id="root">Chat</div>' }));
+  for (const route of [
+    '/works/legacy-core-system-cloud-migration/',
+    '/en/works/',
+    '/industries/manufacturing/',
+    '/en/blog/ai-development-estimate-knowledge-asset/',
+  ]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route);
+    const trigger = page.locator('#cloudia-launcher-open');
+    await test.expect(trigger, route).toBeVisible();
+    for (const [width, height] of [[390, 844], [844, 390]]) {
+      await page.setViewportSize({ width, height });
+      for (const fraction of [0, 0.5, 1]) {
+        const gaps = await trigger.evaluate(async (button, at) => {
+          window.scrollTo({ top: at * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
+          await new Promise(requestAnimationFrame);
+          const main = document.querySelector('main')!.getBoundingClientRect();
+          const footer = document.querySelector('footer')!.getBoundingClientRect();
+          const box = button.getBoundingClientRect();
+          return [box.top - main.bottom, footer.top - box.bottom];
+        }, fraction);
+        test.expect(Math.min(...gaps), route).toBeGreaterThanOrEqual(0);
+      }
+      await trigger.click();
+      await test.expect(page.locator('#cloudia-launcher-panel'), route).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('Escape');
+      await test.expect(trigger, route).toBeFocused();
+    }
+  }
+});

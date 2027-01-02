@@ -55,14 +55,14 @@ const unavailableNotice = buildUnavailableNotice({
 });
 
 const copy: LauncherCopy = LAUNCHER_COPY[currentLocale];
-const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold shadow-md';
+const launcherClass = 'site-action pointer-events-auto max-w-full min-h-[3rem] inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold shadow-md';
 ---
 
 <aside
   id="cloudia-launcher"
   class:list={[
-    'pointer-events-none fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-max max-w-[calc(100vw-2rem)] flex-col items-end sm:right-5',
-    desktopOnly ? 'hidden sm:flex' : 'flex',
+    'pointer-events-none mx-auto w-max max-w-[calc(100vw-2rem)] flex-col items-center lg:fixed lg:bottom-[calc(1rem+env(safe-area-inset-bottom))] lg:right-5 lg:z-40 lg:max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] lg:items-end',
+    desktopOnly ? 'hidden lg:flex' : 'flex',
   ]}
   data-chat-path={embedChatPath}
   data-contact-intents={CONTACT_INTENTS.join(' ')}
@@ -123,7 +123,7 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
       </div>
     </div>
   </div>
-  <div class="shrink-0">
+  <div class="max-w-full shrink-0">
     <button
       type="button"
       id="cloudia-launcher-open"
@@ -165,23 +165,6 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
     let handoffNavigationStarted = false;
     let fallbackTimer;
 
-    // スマホで事前調査の入口が見える間は、同じ画面にもう一つの相談ボタンを重ねない。
-    // 別の相談を引き継いだ場合は、その文脈で開ける入口を残す。
-    const heroAction = document.querySelector('[data-hero-primary-cta]');
-    if (heroAction && !new URLSearchParams(location.search).has('intent') && window.IntersectionObserver) {
-      let observer;
-      try {
-        observer = new IntersectionObserver(([entry]) => {
-          openButton.toggleAttribute('data-hero-in-view', entry.intersectionRatio >= 0.5);
-        }, { rootMargin: '-56px 0px 0px', threshold: 0.5 });
-        observer.observe(heroAction);
-        document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
-      } catch {
-        observer?.disconnect();
-        openButton.removeAttribute('data-hero-in-view');
-      }
-    }
-
     const allowedHandoffOrigins = (() => {
       try {
         const values = JSON.parse(launcher.dataset.griftHandoffOrigins || '[]');
@@ -203,6 +186,11 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
       // 相談元には blog/記事名 などもある。重複や誤って入った連絡先は引き継がない。
       const source = sources.length === 1 && !/[@\r\n]/.test(sources[0]) ? sources[0] : null;
       if (!intent && !source) return;
+      // 相談の種類を受け取った時だけ、スマホでも最初にそのまま相談できるようにする。
+      // iframe は初期化時に一度だけ移す。開閉や回転で移すと入力途中の内容が消えてしまう。
+      if (intent && window.matchMedia?.('(width < 1024px)').matches) {
+        document.getElementById('main-content')?.before(launcher);
+      }
       const target = new URL(frame.src, window.location.href);
       if (intent) target.searchParams.set('intent', intent);
       if (source) target.searchParams.set('source', source);
@@ -336,6 +324,10 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
       openButton.setAttribute('aria-expanded', 'true');
       setOpenButtonLabel(true);
       closeButton.focus();
+      // 狭い画面では開いたパネルの見出しから入力欄までが見える位置へ移す。
+      if (window.matchMedia?.('(width < 1024px)').matches) {
+        panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
       // 閉じている間に逃げ道が出ていたら、開いた次の描画で 1 回だけ入れ直して読ませる。
       if (!fallback.classList.contains('hidden')) reinsertFallbackMessage();
       window.clearTimeout(fallbackTimer);
@@ -347,9 +339,9 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
       opened = false;
       openButton.setAttribute('aria-expanded', 'false');
       setOpenButtonLabel(false);
-      openButton.focus();
       panel.classList.replace('flex', 'hidden');
       panel.setAttribute('aria-hidden', 'true');
+      openButton.focus();
     };
 
     const closeOnEscape = (event) => {
@@ -395,7 +387,8 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
     closeButton.addEventListener('click', closePanel);
     frame.addEventListener('load', () => {
       bindFrameEscape();
-      inspectFrame();
+      // まだ開いていない時は、先読みで別画面への案内を消さない。開く時に必ず判定する。
+      if (opened) inspectFrame();
     });
     bindFrameEscape();
 
@@ -456,9 +449,11 @@ const launcherClass = 'site-action pointer-events-auto min-h-[3rem] inline-flex 
     overflow-wrap: anywhere;
     justify-content: safe center;
   }
-  @media (max-width: 639px) {
-    #cloudia-launcher-open[data-hero-in-view][aria-expanded="false"]:not(:focus) {
-      visibility: hidden;
+  /* スマホでは開閉のどちらも通常の文書の流れに置く。上部の固定ヘッダーと安全領域を除く。 */
+  @media (width < 1024px) {
+    #cloudia-launcher { margin-top: 1rem; }
+    #cloudia-launcher-panel {
+      max-height: calc(100dvh - 4.5rem - env(safe-area-inset-bottom));
     }
   }
   @media (scripting: none) {

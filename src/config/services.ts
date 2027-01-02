@@ -1,13 +1,13 @@
 /**
  * サービスのページの正本（ADR-0024）。
  *
- * ヘッダーの「サービス」（パソコン・スマホ）、フッター、トップの事業の柱、OG 画像、llms.txt と
- * テストは、ここに並べた 3 つのページを読む。ページの URL（slug）と、最後の CTA が Cloudia へ渡す
+ * 提供内容と進め方の分類は offerings.ts がこのページ定義を参照する。
+ * ページの URL（slug）と、最後の CTA が Cloudia へ渡す
  * 相談の種類（intent。ADR-0014 の 7 キー。キーの改名はしない）を、この 1 か所で結ぶ。
  *
  * key は locale の `nav.<key>`（ページ名）・`meta.<key>`（title と description）・
  * `servicePages.<key>`（本文）の 3 か所で同じ名前を使う。
- * 本文は、サイトにすでに載せている事実だけで書く（ADR-0007・ADR-0022）。価格はこのページに載せない（判断待ち、ADR-0024）。
+ * 本文は、サイトにすでに載せている事実だけで書く（ADR-0007・ADR-0022）。料金と契約条件は共通の費用欄を使う。
  */
 import type { ContactIntent } from './site';
 import { getLocalizedUrl, type Locale } from '../utils/i18n';

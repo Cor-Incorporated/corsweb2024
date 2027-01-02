@@ -9,42 +9,31 @@ interface Props {
 const { currentCategory } = Astro.props;
 const currentLocale = getCurrentLocale(Astro.url);
 
-const labels = {
-  ja: { all: 'すべて', nav: 'カテゴリ' },
-  en: { all: 'All', nav: 'Categories' },
-  zh: { all: '全部', nav: '分类' },
-  ko: { all: '전체', nav: '카테고리' },
-  es: { all: 'Todo', nav: 'Categorías' },
-};
-
-const currentLabels = labels[currentLocale] ?? labels.en;
-const allHref = getLocalizedUrl('/blog', currentLocale);
+const currentLabels = currentLocale === 'ja'
+  ? { all: 'すべて', nav: 'カテゴリ' }
+  : { all: 'All', nav: 'Categories' };
+const categories = [
+  { href: '/blog/', name: currentLabels.all, active: !currentCategory },
+  ...BLOG_CATEGORIES.map(category => ({
+    href: '/blog/category/' + category.id + '/',
+    name: getCategoryLabel(category.id, currentLocale),
+    active: currentCategory === category.id,
+  })),
+];
 ---
 
-<nav class="mb-8 border-y border-stone-200 py-4 dark:border-stone-800" aria-label={currentLabels.nav}>
-  <div class="mx-auto flex max-w-5xl gap-2 overflow-x-auto sm:flex-wrap sm:px-0 lg:max-w-content">
-    <a
-      href={allHref}
-      class={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-150 ${
-        !currentCategory
-          ? 'border-stone-950 bg-stone-950 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-950'
-          : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-stone-500'
-      }`}
-      aria-current={!currentCategory ? 'page' : undefined}
-    >
-      {currentLabels.all}
-    </a>
-    {BLOG_CATEGORIES.map((category) => (
+<nav class="mb-3 border-y border-[color:var(--color-line)] py-2" aria-label={currentLabels.nav}>
+  <div class="mx-auto flex max-w-5xl flex-wrap gap-1 lg:max-w-content">
+    {categories.map(item => (
       <a
-        href={getLocalizedUrl(`/blog/category/${category.id}`, currentLocale)}
-        class={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-150 ${
-          category.id === currentCategory
-            ? 'border-stone-950 bg-stone-950 text-white dark:border-stone-100 dark:bg-stone-100 dark:text-stone-950'
-            : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-stone-500'
-        }`}
-        aria-current={category.id === currentCategory ? 'page' : undefined}
+        href={getLocalizedUrl(item.href, currentLocale)}
+        class:list={[
+          'inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium [overflow-wrap:anywhere] hover:underline underline-offset-4',
+          item.active ? 'site-action' : 'text-[color:var(--site-muted)] hover:bg-[color:var(--color-alt)]',
+        ]}
+        aria-current={item.active ? 'page' : undefined}
       >
-        {getCategoryLabel(category.id, currentLocale)}
+        {item.name}
       </a>
     ))}
   </div>
