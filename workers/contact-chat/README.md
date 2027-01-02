@@ -330,6 +330,13 @@ npx wrangler deploy --dry-run
 
 WAF の画面設定と readback、1,000 req/s の負荷試験、本番とプレビューの秘密情報の分離は、このリポジトリの変更では確認しない。#259 の E2E を待つ機能フラグをオンにすることも、ここでは行わない。
 
+### 受付の案内先（2027-01-02）
+
+通常の受付の回答には任意の `guide` が付く。内製化支援は `consulting`、戸建て住宅の開発実績は `housing`、スマートグラスの社内試験は `glasses`、Grift公式サイトは `grift`。
+Worker が質問と回答の話題から選ぶ。モデルが返した JSON の同名フィールドは使わない。
+Cloudia は選択中の言語とこの4種類の値から、画面側で定義したリンクを本文の外に表示する。会話の本文は引き続きプレーンテキストとし、URL を自動でリンクに変えない。
+案内先を変えるときは `src/public-guide.ts` と Cloudia の表示、日英それぞれのリンク先を合わせて確認する。Grift の版は会社サイトの `src/config/grift-cli-release.json` を参照する。
+
 ## セキュリティ設計
 
 - **fail closed**: `LLM_PROVIDER` で選んだ LLM の秘密情報や `RESEND_API_KEY` が未設定のときはエラー応答（黙って成功にしない）。Turnstileのみ未設定時 fail open（任意機能のため）。
